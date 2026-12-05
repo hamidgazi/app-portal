@@ -1,0 +1,5047 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#0d1117">
+    <title>Events Countdown</title>
+    <!-- Mobile Home Screen Icons & Favicon -->
+    <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-app-192.png?v=2.1.0">
+    <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-app-512.png?v=2.1.0">
+    <link rel="icon" type="image/svg+xml" href="icons/icon.svg?v=2.1.0">
+    <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2.1.0">
+    <link rel="apple-touch-icon" sizes="512x512" href="icons/icon-app-512.png?v=2.1.0">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=2.1.0">
+    <link rel="shortcut icon" href="icons/icon-app-192.png?v=2.1.0">
+    <link rel="manifest" href="manifest.json?v=2.1.0">
+    <style>
+        /* ============================================
+           CSS VARIABLES (Deep OLED Glassmorphic)
+        ============================================ */
+        :root {
+            --bg:           #090d13;
+            --bg-2:         #111620;
+            --surface:      rgba(255, 255, 255, 0.055);
+            --surface-h:    rgba(255, 255, 255, 0.11);
+            --border:       rgba(240, 246, 252, 0.10);
+            --border-h:     rgba(240, 246, 252, 0.22);
+
+            --text-1:  #f0f6fc;
+            --text-2:  #8b949e;
+            --text-3:  #6e7681;
+
+            /* Apple-grade semantic urgency colors */
+            --c-today:   #ff453a;
+            --c-high:    #ff9f0a;
+            --c-medium:  #ffd60a;
+            --c-low:     #0a84ff;
+            --c-future:  #30d158;
+            --c-far:     #8e8e93;
+
+            --radius:    18px;
+            --radius-sm: 12px;
+            --shadow:    0 8px 32px rgba(0,0,0,0.55);
+        }
+
+        /* ============================================
+           RESET & BASE
+        ============================================ */
+        *, *::before, *::after {
+            margin: 0; padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html { height: 100%; }
+
+        body {
+            background: var(--bg);
+            background-image:
+                radial-gradient(ellipse 70% 50% at 15% 10%,  rgba(10,132,255,.08) 0%, transparent 60%),
+                radial-gradient(ellipse 60% 45% at 85% 90%,  rgba(48,209,88,.05) 0%, transparent 60%);
+            color: var(--text-1);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, 'Helvetica Neue', sans-serif;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+            overflow-x: hidden;
+            overscroll-behavior-y: contain;
+        }
+
+        main {
+            flex: 1 0 auto;
+            width: 100%;
+            max-width: 560px;
+            margin: 0 auto;
+            padding: 4px 14px 8px;
+            contain: layout style;
+        }
+
+        button { font-family: inherit; cursor: pointer; touch-action: manipulation; }
+
+        :focus-visible {
+            outline: 2px solid #4a9eff;
+            outline-offset: 2px;
+        }
+
+        /* ============================================
+           HEADER (Android-First Compact Sticky Chrome)
+        ============================================ */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(9,13,19,0.92);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-bottom: 1px solid var(--border);
+            padding: calc(8px + env(safe-area-inset-top, 0px)) 14px 8px;
+        }
+
+        .hdr-inner {
+            width: 100%;
+            max-width: 560px;
+            margin: 0 auto;
+        }
+
+        .hdr-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+
+        .hdr-brand {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            min-width: 0;
+        }
+
+        header h1 {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 19px;
+            font-weight: 900;
+            letter-spacing: -.5px;
+            white-space: nowrap;
+        }
+
+        .hdr-emoji {
+            font-size: 19px;
+            line-height: 1;
+            flex-shrink: 0;
+        }
+
+        .hdr-title-txt {
+            background: linear-gradient(120deg, #f0f6fc 30%, #9fb1c4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hdr-chip {
+            font-size: 10.5px;
+            font-weight: 700;
+            color: #58a6ff;
+            background: rgba(88, 166, 255, 0.12);
+            border: 1px solid rgba(88, 166, 255, 0.28);
+            padding: 2px 8px;
+            border-radius: 20px;
+            white-space: nowrap;
+        }
+        @media (max-width: 420px) {
+            .hdr-chip { display: none; }
+        }
+
+        .hdr-right {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .hdr-date {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-3);
+            letter-spacing: .1px;
+            white-space: nowrap;
+        }
+
+        .search-toggle-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-1);
+            font-size: 15px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: background .15s, border-color .15s, transform .12s;
+        }
+        .search-toggle-btn:active { transform: scale(0.92); }
+        .search-toggle-btn.active {
+            background: rgba(74, 158, 255, 0.18);
+            border-color: rgba(74, 158, 255, 0.5);
+            color: #58a6ff;
+        }
+
+        /* Collapsible Search Bar */
+        .search-bar-wrap {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            max-height: 0;
+            opacity: 0;
+            margin-top: 0;
+            overflow: hidden;
+            pointer-events: none;
+            transition: max-height .24s ease, opacity .2s ease, margin-top .2s ease;
+        }
+        .search-bar-wrap.open {
+            max-height: 52px;
+            opacity: 1;
+            margin-top: 7px;
+            pointer-events: auto;
+        }
+
+        .search-input-box {
+            position: relative;
+            flex: 1;
+            display: flex;
+            align-items: center;
+        }
+
+        .search-ico {
+            position: absolute;
+            left: 12px;
+            font-size: 13px;
+            pointer-events: none;
+            opacity: 0.6;
+        }
+
+        #search-input {
+            width: 100%;
+            min-height: 40px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 8px 36px 8px 34px;
+            color: var(--text-1);
+            font-size: 14px;
+            outline: none;
+            transition: all .2s ease;
+        }
+
+        #search-input:focus {
+            background: rgba(255, 255, 255, 0.10);
+            border-color: rgba(74, 158, 255, 0.5);
+            box-shadow: 0 0 0 3px rgba(74, 158, 255, 0.15);
+        }
+
+        #search-input::placeholder {
+            color: var(--text-3);
+        }
+
+        .search-clear-btn {
+            position: absolute;
+            right: 6px;
+            background: rgba(255, 255, 255, 0.14);
+            border: none;
+            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-2);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 0;
+            cursor: pointer;
+            transition: all .15s;
+        }
+        .search-clear-btn:hover {
+            background: rgba(255, 255, 255, 0.28);
+            color: #fff;
+        }
+
+        .search-badge {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--c-low);
+            background: rgba(74, 158, 255, 0.12);
+            border: 1px solid rgba(74, 158, 255, 0.25);
+            padding: 6px 10px;
+            border-radius: 12px;
+            white-space: nowrap;
+        }
+
+        /* ============================================
+           VIEW SWITCHER (Birthdays vs All Events)
+        ============================================ */
+        .view-switcher-wrap {
+            display: flex;
+            justify-content: center;
+            margin: 2px 0 0;
+        }
+        .view-switcher {
+            display: flex;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            padding: 3px;
+            gap: 4px;
+            width: 100%;
+        }
+        .view-btn {
+            flex: 1;
+            min-height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 6px 10px;
+            border: 1px solid transparent;
+            border-radius: 18px;
+            background: transparent;
+            color: var(--text-2);
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+            white-space: nowrap;
+        }
+        .view-btn.active {
+            background: linear-gradient(135deg, rgba(255, 69, 58, 0.22), rgba(255, 159, 10, 0.22));
+            border-color: rgba(255, 159, 10, 0.45);
+            color: #ff9f0a;
+            box-shadow: 0 2px 10px rgba(255, 159, 10, 0.18);
+        }
+        .view-btn[data-tab="events"].active {
+            background: rgba(10, 132, 255, 0.22);
+            border-color: rgba(10, 132, 255, 0.45);
+            color: #58a6ff;
+            box-shadow: 0 2px 10px rgba(10, 132, 255, 0.18);
+        }
+        .view-count {
+            font-size: 10.5px;
+            font-weight: 800;
+            background: rgba(255, 255, 255, 0.12);
+            padding: 1px 7px;
+            border-radius: 10px;
+            color: var(--text-1);
+        }
+        .view-btn.active .view-count {
+            background: rgba(255, 255, 255, 0.22);
+        }
+
+        /* ============================================
+           BIRTHDAY CARD & HERO STYLING
+        ============================================ */
+        .bday-card {
+            border-color: rgba(255, 159, 10, 0.22);
+        }
+        .bday-card:hover {
+            border-color: rgba(255, 159, 10, 0.45);
+        }
+        .bday-hero {
+            background: linear-gradient(145deg, rgba(32, 20, 10, 0.75), rgba(17, 22, 32, 0.9));
+            border: 1px solid rgba(255, 159, 10, 0.35);
+        }
+        .bday-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff9f0a, #ff453a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            font-weight: 800;
+            color: #ffffff;
+            box-shadow: 0 3px 12px rgba(255, 159, 10, 0.35);
+            flex-shrink: 0;
+        }
+        .bday-milestone-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 10.5px;
+            font-weight: 800;
+            background: linear-gradient(90deg, rgba(255, 214, 10, 0.2), rgba(255, 159, 10, 0.2));
+            border: 1px solid rgba(255, 214, 10, 0.45);
+            color: #ffd60a;
+            padding: 2px 7px;
+            border-radius: 10px;
+        }
+        .bday-turning-headline {
+            font-size: 19px;
+            font-weight: 900;
+            color: #f0f6fc;
+            letter-spacing: -0.4px;
+        }
+        .bday-exact-age {
+            font-size: 12px;
+            font-weight: 600;
+            color: #8b949e;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-top: 5px;
+        }
+        .btn-whatsapp-wish {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            border: none;
+            color: #ffffff !important;
+            font-weight: 700;
+            font-size: 13px;
+            min-height: 44px;
+            padding: 8px 14px;
+            border-radius: 12px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            text-decoration: none;
+            cursor: pointer;
+            box-shadow: 0 2px 10px rgba(37, 211, 102, 0.28);
+            transition: transform 0.15s;
+            flex: 1;
+            white-space: nowrap;
+        }
+        .btn-whatsapp-wish:active {
+            transform: scale(0.96);
+        }
+        .decade-scrubber {
+            display: flex;
+            gap: 6px;
+            overflow-x: auto;
+            padding: 4px 0 6px;
+            scrollbar-width: none;
+            -webkit-mask-image: linear-gradient(to right, #000 90%, transparent 100%);
+            mask-image: linear-gradient(to right, #000 90%, transparent 100%);
+        }
+        .decade-scrubber::-webkit-scrollbar { display: none; }
+        .decade-btn {
+            font-size: 12px;
+            font-weight: 700;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--border);
+            color: var(--text-2);
+            min-height: 36px;
+            padding: 6px 12px;
+            border-radius: 14px;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .decade-btn:hover, .decade-btn:active {
+            background: rgba(255, 159, 10, 0.18);
+            border-color: rgba(255, 159, 10, 0.4);
+            color: #ff9f0a;
+        }
+        .bday-preview-box {
+            background: rgba(255, 159, 10, 0.09);
+            border: 1px solid rgba(255, 159, 10, 0.28);
+            border-radius: 10px;
+            padding: 9px 12px;
+            font-size: 12px;
+            color: var(--text-1);
+            margin: 8px 0 4px;
+            display: none;
+            line-height: 1.45;
+        }
+
+        /* ============================================
+           SINGLE-LINE FAMILY PULSE & SORT STRIP (v2.1.0)
+        ============================================ */
+        .bday-toolbar-strip {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            flex-wrap: nowrap;
+            background: rgba(255, 255, 255, 0.035);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: var(--radius-sm);
+            padding: 5px 8px;
+            margin: 4px 0 8px;
+            backdrop-filter: blur(8px);
+        }
+        .family-pulse-bar {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 11px;
+            min-width: 0;
+            flex: 1 1 auto;
+            overflow: hidden;
+        }
+        .family-pulse-item {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            min-width: 0;
+        }
+        .family-pulse-count {
+            font-weight: 700;
+            color: var(--text-1);
+            letter-spacing: -0.2px;
+            white-space: nowrap;
+        }
+        .family-pulse-sep {
+            color: var(--text-3);
+            font-size: 10px;
+            flex-shrink: 0;
+        }
+        .family-pulse-next {
+            color: #ffd60a;
+            font-weight: 600;
+            font-size: 11px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .bday-sort-bar {
+            display: flex;
+            align-items: center;
+            gap: 3px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 999px;
+            padding: 2px;
+            flex-shrink: 0;
+        }
+        .bday-sort-btn {
+            background: transparent;
+            border: 1px solid transparent;
+            border-radius: 999px;
+            min-height: 34px;
+            padding: 4px 8px;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-2);
+            cursor: pointer;
+            touch-action: manipulation;
+            white-space: nowrap;
+            transition: background 0.15s, border-color 0.15s, color 0.15s;
+        }
+        .bday-sort-btn:hover {
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--text-1);
+        }
+        .bday-sort-btn.active {
+            background: rgba(255, 214, 10, 0.16);
+            border-color: rgba(255, 214, 10, 0.4);
+            color: #ffd60a;
+        }
+
+        /* ============================================
+           FILTER BAR
+        ============================================ */
+        #filter-bar {
+            display: flex;
+            gap: 8px;
+            padding: 10px 14px;
+            width: 100%;
+            max-width: 560px;
+            margin: 0 auto;
+            overflow-x: auto;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            background: var(--bg);
+            border-bottom: 1px solid rgba(255,255,255,.04);
+        }
+        #filter-bar::-webkit-scrollbar { display: none; }
+
+        .pill {
+            flex-shrink: 0;
+            min-height: 38px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 13px;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text-2);
+            font-size: 13px;
+            font-weight: 500;
+            transition: all .2s;
+            white-space: nowrap;
+        }
+        .pill.active {
+            background: rgba(74,158,255,.14);
+            border-color: rgba(74,158,255,.45);
+            color: #4a9eff;
+            box-shadow: 0 0 14px rgba(74,158,255,.18);
+        }
+        .pill:not(.active):hover {
+            background: var(--surface-h);
+            color: var(--text-1);
+        }
+
+        .pill-count {
+            font-size: 11px;
+            font-weight: 700;
+            background: rgba(255, 255, 255, 0.12);
+            padding: 1px 6px;
+            border-radius: 10px;
+        }
+        .pill.active .pill-count {
+            background: rgba(74, 158, 255, 0.32);
+            color: #ffffff;
+        }
+
+        /* ============================================
+           COMPACT 2-COLUMN HERO SPOTLIGHT (ANDROID-FIRST)
+        ============================================ */
+        .hero-spotlight-container {
+            margin: 4px 0 10px;
+        }
+        .hero-card {
+            position: relative;
+            border-radius: 20px;
+            background: linear-gradient(145deg, rgba(22, 27, 34, 0.95), rgba(13, 17, 23, 0.98));
+            border: 1px solid var(--border-h);
+            padding: 14px 16px 13px;
+            overflow: hidden;
+            cursor: pointer;
+            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.65);
+            transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .hero-card:active {
+            transform: scale(0.985);
+        }
+        .hero-ambient-glow {
+            position: absolute;
+            top: -40px;
+            right: -40px;
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(var(--accent-rgb), 0.35) 0%, transparent 70%);
+            pointer-events: none;
+            filter: blur(20px);
+        }
+        .hero-top-badge {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+        .hero-spotlight-pill {
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.7px;
+            text-transform: uppercase;
+            background: rgba(var(--accent-rgb), 0.18);
+            border: 1px solid rgba(var(--accent-rgb), 0.38);
+            color: var(--accent);
+            padding: 3px 9px;
+            border-radius: 12px;
+            white-space: nowrap;
+        }
+        .hero-split-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .hero-digits-wrap, .hero-digits-badge {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-width: 82px;
+            padding: 8px 10px;
+            border-radius: 14px;
+            background: rgba(var(--accent-rgb), 0.10);
+            border: 1px solid rgba(var(--accent-rgb), 0.28);
+            flex-shrink: 0;
+            text-align: center;
+        }
+        .hero-days-number {
+            font-size: 28px;
+            font-weight: 900;
+            line-height: 1.05;
+            letter-spacing: -1px;
+            color: var(--accent);
+            text-shadow: 0 0 20px rgba(var(--accent-rgb), 0.45);
+            white-space: nowrap;
+        }
+        .hero-days-number.is-word {
+            font-size: 15px;
+            letter-spacing: 0.2px;
+        }
+        .hero-days-label {
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--text-2);
+            margin-top: 3px;
+            white-space: nowrap;
+        }
+        .hero-info-col {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .bday-hero .bday-turning-headline {
+            font-size: 18px;
+            font-weight: 900;
+            color: #f0f6fc;
+            letter-spacing: -0.35px;
+            line-height: 1.2;
+        }
+        .hero-date-ticker-row {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+            font-size: 12px;
+            color: var(--text-2);
+        }
+        .hero-age-strip {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            background: rgba(255,255,255,0.045);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 7px 10px;
+            margin-top: 10px;
+            font-size: 11.5px;
+            color: var(--text-2);
+        }
+        .hero-age-val-strong {
+            color: var(--text-1);
+            font-weight: 700;
+            white-space: nowrap;
+        }
+        .hero-lived-pill {
+            font-size: 10.5px;
+            font-weight: 600;
+            color: var(--text-3);
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .hero-name {
+            font-size: 17.5px;
+            font-weight: 800;
+            color: var(--text-1);
+            letter-spacing: -0.3px;
+            line-height: 1.25;
+        }
+        .hero-date {
+            font-size: 12px;
+            color: var(--text-2);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .hero-live-ticker {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--accent);
+            background: rgba(var(--accent-rgb), 0.14);
+            padding: 2px 7px;
+            border-radius: 6px;
+            white-space: nowrap;
+        }
+        .hero-notes {
+            font-size: 11.5px;
+            color: var(--text-2);
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 8px;
+            padding: 6px 10px;
+            margin-top: 8px;
+            line-height: 1.35;
+        }
+        .hero-prog-wrap {
+            margin-top: 10px;
+        }
+        .hero-quick-row {
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 8px;
+        }
+        .hero-action-btn {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-1);
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid var(--border);
+            min-height: 44px;
+            padding: 8px 14px;
+            border-radius: 12px;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+        .hero-action-btn:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: var(--border-h);
+        }
+
+        /* ============================================
+           CHUNKED TIME HORIZONS
+        ============================================ */
+        .horizon-group {
+            margin-bottom: 12px;
+        }
+        .horizon-hdr {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            padding: 8px 4px 6px;
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--text-2);
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+        .horizon-icon {
+            font-size: 14px;
+        }
+        .horizon-title {
+            font-size: 11.5px;
+            font-weight: 800;
+            color: var(--text-1);
+            letter-spacing: 0.5px;
+        }
+        .horizon-count {
+            font-size: 10.5px;
+            font-weight: 700;
+            background: rgba(255, 255, 255, 0.09);
+            padding: 1px 7px;
+            border-radius: 10px;
+            color: var(--text-2);
+            margin-left: auto;
+        }
+
+        /* ============================================
+           SECTION HEADERS
+        ============================================ */
+        .section-hdr {
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: 1.1px;
+            text-transform: uppercase;
+            color: var(--text-3);
+            padding: 10px 4px 6px;
+        }
+
+        /* ============================================
+           EVENT CARD & SWIPE-TO-DELETE CONTAINER
+        ============================================ */
+        .card-wrapper {
+            position: relative;
+            border-radius: var(--radius);
+            margin-bottom: 9px;
+            overflow: hidden;
+            touch-action: pan-y;
+            animation: card-in .25s ease both;
+            content-visibility: auto;
+            contain-intrinsic-size: 0 88px;
+        }
+
+        .card-swipe-bg {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, #991b1b 0%, #dc2626 40%, #ef4444 100%);
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 22px;
+            border-radius: var(--radius);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .swipe-trash-content {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 700;
+            transform-origin: right center;
+            transform: scale(0.85);
+            opacity: 0.85;
+            transition: transform 0.08s ease, opacity 0.15s ease;
+            user-select: none;
+        }
+
+        .swipe-trash-icon {
+            font-size: 22px;
+            line-height: 1;
+            display: inline-block;
+            transition: transform 0.15s ease;
+        }
+
+        .swipe-trash-text {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            opacity: 0;
+            transition: opacity 0.15s ease;
+            white-space: nowrap;
+        }
+
+        .swipe-trash-content.threshold-met {
+            opacity: 1;
+        }
+        .swipe-trash-content.threshold-met .swipe-trash-text {
+            opacity: 1;
+        }
+        .swipe-trash-content.threshold-met .swipe-trash-icon {
+            transform: scale(1.3) rotate(-12deg);
+        }
+
+        /* MEDIUM CARD ROW */
+        .card {
+            --accent: var(--c-far);
+            --accent-rgb: 110,118,129;
+            position: relative;
+            z-index: 2;
+            background: #161b22;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            margin-bottom: 0;
+            cursor: pointer;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: 0 3px 12px rgba(0,0,0,0.28);
+            transition: border-color .18s, transform .15s, background .18s;
+            touch-action: pan-y;
+            user-select: none;
+            will-change: transform;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 14px;
+            min-height: 84px;
+            gap: 12px;
+        }
+        .card:not(.swiping):active { transform: scale(0.985); }
+        .card:hover {
+            border-color: rgba(255,255,255,0.24);
+            background: #1c2128;
+        }
+
+        /* Urgency left stripe */
+        .card::before {
+            content: '';
+            position: absolute;
+            left: 0; top: 0; bottom: 0;
+            width: 4px;
+            background: var(--accent);
+            border-radius: 4px 0 0 4px;
+        }
+
+        /* Urgency classes */
+        .u-today  { --accent: var(--c-today);  --accent-rgb: 255,69,58; }
+        .u-high   { --accent: var(--c-high);   --accent-rgb: 255,159,10; }
+        .u-medium { --accent: var(--c-medium); --accent-rgb: 255,214,10; }
+        .u-low    { --accent: var(--c-low);    --accent-rgb: 10,132,255; }
+        .u-future { --accent: var(--c-future); --accent-rgb: 48,209,88; }
+        .u-far    { --accent: var(--c-far);    --accent-rgb: 142,142,147; }
+
+        /* Pulse for urgent */
+        .card.pulsing {
+            animation: pulse-ring 2.8s ease-in-out .6s infinite;
+        }
+
+        /* Medium Card Interior Elements */
+        .card-bubble {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            font-weight: 800;
+            flex-shrink: 0;
+            background: rgba(var(--accent-rgb), 0.16);
+            border: 1px solid rgba(var(--accent-rgb), 0.32);
+            color: var(--accent);
+            letter-spacing: -0.5px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+        .card-bubble.bday-bubble {
+            background: linear-gradient(135deg, rgba(255,159,10,0.28), rgba(255,69,58,0.28));
+            border: 1px solid rgba(255,159,10,0.5);
+            color: #ffd60a;
+            font-size: 14.5px;
+        }
+
+        .card-content-stack {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 4px;
+        }
+
+        .card-title-row {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            min-width: 0;
+        }
+
+        .card-name-txt {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-1);
+            letter-spacing: -0.25px;
+            line-height: 1.25;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .card-turning-pill {
+            font-size: 11px;
+            font-weight: 800;
+            padding: 2px 7px;
+            border-radius: 10px;
+            background: rgba(255, 214, 10, 0.15);
+            border: 1px solid rgba(255, 214, 10, 0.38);
+            color: #ffd60a;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .card-cat-pill {
+            font-size: 10.5px;
+            font-weight: 600;
+            padding: 2px 7px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid var(--border);
+            color: var(--text-2);
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .card-age-row {
+            font-size: 12.5px;
+            font-weight: 600;
+            color: #f1f5f9;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            line-height: 1.3;
+            letter-spacing: -0.1px;
+        }
+        .card-age-tag {
+            color: var(--text-3);
+            font-weight: 500;
+            font-size: 11.5px;
+        }
+        .card-age-val {
+            color: #38bdf8;
+            font-weight: 700;
+        }
+
+        .card-sub-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11.5px;
+            color: var(--text-2);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            line-height: 1.2;
+        }
+
+        .card-date-sub {
+            font-weight: 600;
+            color: var(--text-2);
+            flex-shrink: 0;
+        }
+
+        .card-meta-dot {
+            opacity: 0.35;
+            flex-shrink: 0;
+        }
+
+        .card-sub-tag {
+            font-size: 10.5px;
+            font-weight: 600;
+            padding: 1px 6px;
+            border-radius: 6px;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.09);
+            color: var(--text-3);
+            flex-shrink: 0;
+        }
+
+        .card-notes-sub {
+            color: var(--text-3);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .card-right-group {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            flex-shrink: 0;
+        }
+
+        .days-badge-compact, .days-badge {
+            font-size: 12.5px;
+            font-weight: 800;
+            letter-spacing: .2px;
+            padding: 5px 11px;
+            border-radius: 14px;
+            color: var(--accent);
+            background: rgba(var(--accent-rgb), .14);
+            border: 1px solid rgba(var(--accent-rgb), .30);
+            white-space: nowrap;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .days-badge-compact.badge-today, .days-badge.badge-today {
+            background: linear-gradient(135deg, rgba(255,69,58,0.25), rgba(255,159,10,0.25));
+            border-color: rgba(255,214,10,0.6);
+            color: #ffd60a;
+            animation: today-pulse 2s infinite ease-in-out;
+        }
+
+        @keyframes today-pulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 214, 10, 0.4); }
+            50% { transform: scale(1.05); box-shadow: 0 0 8px 2px rgba(255, 214, 10, 0.45); }
+        }
+
+        .card-chevron {
+            color: var(--text-3);
+            font-size: 18px;
+            font-weight: 700;
+            opacity: 0.45;
+            transition: transform .15s ease, opacity .15s ease;
+            line-height: 1;
+        }
+        .card:hover .card-chevron {
+            opacity: 0.9;
+            transform: translateX(2px);
+        }
+
+        /* Hero Spotlight & Legacy Support */
+        .cat-tag {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-2);
+        }
+        .cat-icon { font-size: 15px; line-height: 1; }
+
+        .prog-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 10px;
+            color: var(--text-3);
+            margin-bottom: 5px;
+        }
+        .prog-track {
+            height: 4px;
+            background: rgba(255,255,255,.07);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .prog-fill {
+            height: 100%;
+            border-radius: 4px;
+            background: var(--accent);
+            opacity: .75;
+            transition: width .9s cubic-bezier(.34,1.2,.64,1);
+        }
+
+        /* Archived card */
+        .card.archived { opacity: .48; }
+        .card.archived::before { background: var(--text-3); }
+
+        /* ============================================
+           ARCHIVE SECTION
+        ============================================ */
+        .archive-toggle {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            user-select: none;
+            padding: 10px 4px 8px;
+            color: var(--text-3);
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: 1.1px;
+            text-transform: uppercase;
+        }
+        .arch-arrow { font-size: 9px; transition: transform .3s; display: inline-block; }
+        .archive-toggle.open .arch-arrow { transform: rotate(90deg); }
+
+        #archived-list { display: none; }
+        #archived-list.open { display: block; }
+
+        /* ============================================
+           EMPTY STATE
+        ============================================ */
+        .empty {
+            text-align: center;
+            padding: 56px 24px;
+            color: var(--text-3);
+        }
+        .empty-icon { font-size: 52px; display: block; margin-bottom: 16px; }
+        .empty p { font-size: 15px; line-height: 1.6; }
+        .empty strong { color: var(--text-2); }
+
+        /* ============================================
+           OVERLAY
+        ============================================ */
+        #overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,.62);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            z-index: 300;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .3s;
+        }
+        #overlay.on { opacity: 1; pointer-events: all; }
+
+        /* ============================================
+           BOTTOM SHEET MODAL
+        ============================================ */
+        #modal {
+            position: fixed;
+            bottom: 0; left: 0; right: 0;
+            z-index: 400;
+            background: #161b22;
+            border: 1px solid var(--border);
+            border-bottom: none;
+            border-radius: 24px 24px 0 0;
+            padding: 0 18px calc(18px + env(safe-area-inset-bottom, 0px));
+            width: 100%;
+            max-width: 560px;
+            margin: 0 auto;
+            transform: translateY(102%);
+            transition: transform .42s cubic-bezier(.32,.72,0,1);
+            max-height: 92dvh;
+            overflow-y: auto;
+        }
+        #modal.on { transform: translateY(0); }
+
+        .modal-grip {
+            width: 38px; height: 4px;
+            background: rgba(255,255,255,.18);
+            border-radius: 4px;
+            margin: 12px auto 14px;
+        }
+        .modal-title {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--text-1);
+            margin-bottom: 14px;
+            letter-spacing: -.3px;
+        }
+
+        /* Form */
+        .fg { margin-bottom: 13px; }
+        .fg label {
+            display: block;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--text-2);
+            margin-bottom: 6px;
+            letter-spacing: .2px;
+        }
+        .fg input, .fg textarea, .fg select {
+            width: 100%;
+            background: rgba(255,255,255,.055);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            color: var(--text-1);
+            font-size: 16px;
+            padding: 11px 13px;
+            outline: none;
+            -webkit-appearance: none;
+            appearance: none;
+            font-family: inherit;
+            transition: border-color .2s, box-shadow .2s;
+        }
+        .fg input:focus, .fg textarea:focus, .fg select:focus {
+            border-color: rgba(74,158,255,.55);
+            box-shadow: 0 0 0 3px rgba(74,158,255,.13);
+        }
+        .fg textarea { resize: none; height: 68px; line-height: 1.5; }
+        .fg select option { background: #161b22; }
+
+        .quick-chips-row {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 9px;
+            overflow-x: auto;
+            padding-bottom: 2px;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+        }
+        .quick-chips-row::-webkit-scrollbar { display: none; }
+
+        .q-chip {
+            flex: 1;
+            min-width: fit-content;
+            min-height: 40px;
+            padding: 8px 11px;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid var(--border);
+            color: var(--text-2);
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all .15s ease;
+            white-space: nowrap;
+            text-align: center;
+        }
+        .q-chip:hover {
+            background: rgba(74, 158, 255, 0.15);
+            border-color: rgba(74, 158, 255, 0.4);
+            color: #fff;
+        }
+        .q-chip.active {
+            background: rgba(74, 158, 255, 0.22);
+            border-color: var(--c-low);
+            color: #fff;
+        }
+
+        .form-btns {
+            display: flex;
+            gap: 10px;
+            margin-top: 14px;
+            position: sticky;
+            bottom: calc(-18px - env(safe-area-inset-bottom, 0px));
+            background: #161b22;
+            padding: 10px 0 calc(10px + env(safe-area-inset-bottom, 0px));
+            border-top: 1px solid rgba(255,255,255,0.06);
+        }
+        .btn-cancel-form {
+            flex: 1;
+            padding: 14px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--text-2);
+            font-size: 15px;
+            font-weight: 600;
+        }
+        .btn-save-form {
+            flex: 2;
+            padding: 14px;
+            border-radius: var(--radius-sm);
+            border: none;
+            background: linear-gradient(135deg, #4a9eff, #1d5fd4);
+            color: #fff;
+            font-size: 15px;
+            font-weight: 800;
+            transition: opacity .2s;
+        }
+        .btn-save-form:active { opacity: .82; }
+
+        /* ============================================
+           DELETE & IMPORT CONFIRM SHEETS
+        ============================================ */
+        .sheet-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 500;
+            display: flex;
+            align-items: flex-end;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .22s;
+        }
+        .sheet-modal.on { opacity: 1; pointer-events: all; }
+
+        .del-bg { position: absolute; inset: 0; background: rgba(0,0,0,.6); }
+
+        .del-box {
+            position: relative;
+            z-index: 1;
+            background: #1c2128;
+            border: 1px solid var(--border);
+            border-bottom: none;
+            border-radius: 22px 22px 0 0;
+            padding: 26px 20px calc(28px + env(safe-area-inset-bottom, 0px));
+            width: 100%;
+            max-width: 560px;
+            margin: 0 auto;
+        }
+        .del-box h3 {
+            font-size: 17px;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+        .del-box p {
+            font-size: 14px;
+            color: var(--text-2);
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+        .del-btns { display: flex; gap: 10px; }
+        .del-cancel {
+            flex: 1; padding: 13px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--text-2);
+            font-size: 15px;
+            font-weight: 600;
+        }
+        .del-confirm {
+            flex: 1; padding: 13px;
+            border-radius: var(--radius-sm);
+            border: 1px solid rgba(255,68,68,.3);
+            background: rgba(255,68,68,.12);
+            color: #ff5555;
+            font-size: 15px;
+            font-weight: 800;
+        }
+        .del-confirm:hover { background: rgba(255,68,68,.22); }
+
+        /* Import options */
+        .import-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+        .import-opt-btn {
+            width: 100%;
+            text-align: left;
+            padding: 13px 15px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            background: rgba(255,255,255,0.05);
+            color: var(--text-1);
+            transition: all .2s;
+        }
+        .import-opt-btn:hover {
+            background: var(--surface-h);
+            border-color: rgba(74,158,255,0.4);
+        }
+        .import-opt-btn.danger {
+            border-color: rgba(255,68,68,0.25);
+            background: rgba(255,68,68,0.06);
+        }
+        .import-opt-btn.danger:hover {
+            background: rgba(255,68,68,0.14);
+            border-color: rgba(255,68,68,0.45);
+        }
+        .import-opt-title {
+            font-size: 14.5px;
+            font-weight: 700;
+            margin-bottom: 3px;
+        }
+        .import-opt-btn.danger .import-opt-title {
+            color: #ff6b6b;
+        }
+        .import-opt-desc {
+            font-size: 12px;
+            color: var(--text-2);
+            line-height: 1.35;
+        }
+
+        /* ============================================
+           TOAST NOTIFICATION
+        ============================================ */
+        .toast {
+            position: fixed;
+            bottom: 26px;
+            left: 50%;
+            transform: translateX(-50%) translateY(90px);
+            background: #1c2128;
+            color: var(--text-1);
+            border: 1px solid var(--border-h);
+            padding: 10px 18px;
+            border-radius: 28px;
+            font-size: 13.5px;
+            font-weight: 600;
+            box-shadow: 0 10px 36px rgba(0,0,0,0.55);
+            z-index: 600;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            opacity: 0;
+            pointer-events: none;
+            transition: transform 0.32s cubic-bezier(0.18, 0.89, 0.32, 1.28), opacity 0.25s ease;
+            max-width: 90vw;
+            white-space: nowrap;
+        }
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+            pointer-events: all;
+        }
+        .toast-btn {
+            background: rgba(74, 158, 255, 0.18);
+            border: 1px solid rgba(74, 158, 255, 0.45);
+            color: #4a9eff;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 14px;
+            font-size: 12.5px;
+            transition: background .2s;
+        }
+        .toast-btn:hover {
+            background: rgba(74, 158, 255, 0.3);
+        }
+
+        /* ============================================
+           KEYFRAMES
+        ============================================ */
+        @keyframes card-in {
+            from { opacity: 0; transform: translateY(14px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse-ring {
+            0%,100% { box-shadow: var(--shadow), 0 0 0 0 rgba(var(--accent-rgb),.0); }
+            50%      { box-shadow: var(--shadow), 0 0 0 7px rgba(var(--accent-rgb),.18); }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(28px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Stagger card animation delays */
+        .card-wrapper:nth-child(1) { animation-delay: .00s }
+        .card-wrapper:nth-child(2) { animation-delay: .04s }
+        .card-wrapper:nth-child(3) { animation-delay: .08s }
+        .card-wrapper:nth-child(4) { animation-delay: .12s }
+        .card-wrapper:nth-child(5) { animation-delay: .16s }
+        .card-wrapper:nth-child(6) { animation-delay: .20s }
+        .card-wrapper:nth-child(7) { animation-delay: .24s }
+        .card-wrapper:nth-child(n+8) { animation-delay: .28s }
+
+        /* ============================================
+           FOOTER & VERSION DETAILS
+        ============================================ */
+        .app-footer {
+            width: 100%;
+            max-width: 560px;
+            margin: auto auto 0;
+            padding: 20px 16px 18px;
+            text-align: center;
+            border-top: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+        .footer-version-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            font-size: 13px;
+            color: var(--text-2);
+        }
+        .footer-version-badge {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid var(--border);
+            padding: 3px 8px;
+            border-radius: 6px;
+            color: var(--text-1);
+            font-weight: 700;
+        }
+        .btn-check-update {
+            background: rgba(56, 139, 253, 0.15);
+            border: 1px solid rgba(56, 139, 253, 0.35);
+            color: #58a6ff;
+            font-size: 12px;
+            font-weight: 600;
+            min-height: 38px;
+            padding: 7px 14px;
+            border-radius: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn-check-update:active { transform: scale(0.96); }
+        .footer-status-text {
+            font-size: 11px;
+            color: var(--text-3);
+        }
+
+        /* ============================================
+           DETAIL SHEET & MORE SHEET (Glassmorphism)
+        ============================================ */
+        .detail-box, .more-box {
+            position: relative;
+            z-index: 1;
+            background: #161b22;
+            border: 1px solid var(--border-h);
+            border-bottom: none;
+            border-radius: 26px 26px 0 0;
+            padding: 16px 20px calc(28px + env(safe-area-inset-bottom, 0px));
+            width: 100%;
+            max-width: 560px;
+            margin: 0 auto;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.7);
+            animation: slideUp 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .detail-top-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        .detail-cat-badge {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-2);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .detail-countdown-chip {
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--accent, #0a84ff);
+            background: rgba(10, 132, 255, 0.15);
+            border: 1px solid rgba(10, 132, 255, 0.3);
+            padding: 3px 12px;
+            border-radius: 20px;
+        }
+        .detail-title {
+            font-size: 22px;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 6px;
+            letter-spacing: -0.4px;
+            line-height: 1.25;
+        }
+        .detail-date-row {
+            font-size: 13.5px;
+            color: var(--text-2);
+            margin-bottom: 16px;
+        }
+        .detail-timer-box {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 14px 16px;
+            text-align: center;
+            margin-bottom: 16px;
+        }
+        .detail-timer-val {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--c-low);
+            letter-spacing: 0.5px;
+        }
+        .detail-timer-lbl {
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--text-3);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-top: 4px;
+        }
+        .detail-notes-box {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 12px 14px;
+            margin-bottom: 18px;
+        }
+        .detail-notes-lbl {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-3);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+        .detail-notes-txt {
+            font-size: 14px;
+            color: var(--text-1);
+            line-height: 1.45;
+            white-space: pre-wrap;
+        }
+        .detail-actions-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+        .detail-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text-1);
+            font-size: 14px;
+            font-weight: 700;
+            transition: all 0.2s;
+        }
+        .detail-btn:hover {
+            background: var(--surface-h);
+            border-color: var(--border-h);
+        }
+        .detail-btn.btn-action-del {
+            color: #ff5555;
+            background: rgba(255, 69, 58, 0.1);
+            border-color: rgba(255, 69, 58, 0.3);
+        }
+        .detail-btn.btn-action-del:hover {
+            background: rgba(255, 69, 58, 0.2);
+        }
+
+        /* More sheet styling */
+        .more-title {
+            font-size: 18px;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 16px;
+            letter-spacing: -0.3px;
+        }
+        .more-options-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+        .more-item-btn {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 13px 16px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--text-1);
+            text-align: left;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+        .more-item-btn:hover {
+            background: rgba(255, 255, 255, 0.09);
+            border-color: var(--border-h);
+        }
+        .more-item-btn:active {
+            transform: scale(0.98);
+        }
+        .more-item-icon {
+            font-size: 22px;
+            width: 28px;
+            text-align: center;
+        }
+        .more-item-title {
+            font-size: 14.5px;
+            font-weight: 700;
+            color: var(--text-1);
+        }
+        .more-item-desc {
+            font-size: 12px;
+            color: var(--text-2);
+            margin-top: 1px;
+        }
+        .more-footer-info {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 12px;
+            color: var(--text-3);
+            margin: 12px 0 6px;
+        }
+
+        /* Category Chips Selector in Modal */
+        .category-chips-row {
+            display: flex;
+            gap: 7px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+            scrollbar-width: none;
+            -webkit-overflow-scrolling: touch;
+            -webkit-mask-image: linear-gradient(to right, #000 90%, transparent 100%);
+            mask-image: linear-gradient(to right, #000 90%, transparent 100%);
+        }
+        .category-chips-row::-webkit-scrollbar { display: none; }
+        .cat-chip {
+            flex-shrink: 0;
+            min-height: 40px;
+            padding: 8px 13px;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-2);
+            font-size: 12.5px;
+            font-weight: 600;
+            transition: all 0.15s ease;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .cat-chip:hover {
+            background: var(--surface-h);
+            color: var(--text-1);
+        }
+        .cat-chip.active {
+            background: rgba(10, 132, 255, 0.2);
+            border-color: #0a84ff;
+            color: #fff;
+            box-shadow: 0 0 12px rgba(10, 132, 255, 0.3);
+        }
+
+        /* ============================================
+           ERGONOMIC BOTTOM THUMB DOCK (CENTERED FAB)
+        ============================================ */
+        .bottom-dock {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            min-height: calc(64px + env(safe-area-inset-bottom, 0px));
+            background: rgba(9, 13, 19, 0.92);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-top: 1px solid var(--border);
+            padding: 4px 16px calc(6px + env(safe-area-inset-bottom, 0px));
+            z-index: 250;
+            box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.45);
+        }
+        .bottom-dock-inner {
+            width: 100%;
+            max-width: 560px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+        }
+        .dock-btn {
+            min-height: 48px;
+            min-width: 78px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            background: transparent;
+            border: none;
+            color: var(--text-2);
+            padding: 6px 14px;
+            border-radius: 14px;
+            transition: all 0.2s;
+            user-select: none;
+            cursor: pointer;
+        }
+        .dock-btn:hover {
+            color: var(--text-1);
+            background: rgba(255, 255, 255, 0.05);
+        }
+        .dock-btn:active {
+            transform: scale(0.92);
+        }
+        .dock-icon {
+            font-size: 18px;
+            line-height: 1;
+        }
+        .dock-lbl {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.2px;
+        }
+        .dock-fab-wrap {
+            position: relative;
+            top: -14px;
+        }
+        .dock-fab {
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #0a84ff 0%, #1d5fd4 100%);
+            border: 3px solid #090d13;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            font-weight: 300;
+            line-height: 1;
+            box-shadow: 0 6px 24px rgba(10, 132, 255, 0.45);
+            cursor: pointer;
+            transition: transform 0.2s cubic-bezier(0.18, 0.89, 0.32, 1.28), box-shadow 0.2s;
+        }
+        .dock-fab:hover {
+            transform: scale(1.08);
+            box-shadow: 0 8px 30px rgba(10, 132, 255, 0.65);
+        }
+        .dock-fab:active {
+            transform: scale(0.92);
+        }
+
+        /* Auto-Popup Update Modal */
+        .update-popup-box {
+            max-width: 360px !important;
+            text-align: center;
+            animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+    </style>
+</head>
+<body>
+
+<!-- ===== IN-APP UPDATE NOTIFICATION BANNER ===== -->
+<div id="updateBanner" style="display:none; align-items:center; justify-content:space-between; background:linear-gradient(90deg, #1f6feb, #238636); color:#fff; padding:10px 16px; font-size:13px; font-weight:600; position:sticky; top:0; z-index:999; box-shadow:0 4px 14px rgba(0,0,0,0.5);">
+    <div style="display:flex; align-items:center; gap:8px;">
+        <span>✨</span>
+        <span>New update available! (<span id="txtNewVersion">v2.1.0</span>)</span>
+    </div>
+    <button id="btnReloadUpdate" style="background:#fff; color:#0d1117; border:none; padding:6px 12px; border-radius:8px; font-weight:700; font-size:12px; cursor:pointer;">Update Now</button>
+</div>
+
+<!-- ===== HEADER ===== -->
+<header>
+    <div class="hdr-inner">
+        <div class="hdr-row">
+            <div class="hdr-brand">
+                <h1 id="app-main-heading"><span class="hdr-emoji" id="hdr-emoji">🎉</span><span class="hdr-title-txt" id="hdr-title-txt">Birthdays</span></h1>
+                <span class="hdr-chip" id="hdr-chip">0 upcoming</span>
+            </div>
+            <div class="hdr-right">
+                <div class="hdr-date" id="hdr-date"></div>
+                <button type="button" class="search-toggle-btn" id="btn-search-toggle" aria-label="Search events and birthdays" aria-expanded="false" title="Search">🔍</button>
+            </div>
+        </div>
+
+        <!-- View Switcher: Birthdays vs All Events -->
+        <div class="view-switcher-wrap">
+            <div class="view-switcher" id="view-switcher" role="tablist">
+                <button type="button" class="view-btn active" id="tab-birthdays" data-tab="birthdays" role="tab" aria-selected="true" onclick="switchViewTab('birthdays')">
+                    <span>🎉 Birthdays</span> <span class="view-count" id="bday-badge-count">0</span>
+                </button>
+                <button type="button" class="view-btn" id="tab-events" data-tab="events" role="tab" aria-selected="false" onclick="switchViewTab('events')">
+                    <span>📋 All Events</span> <span class="view-count" id="events-badge-count">0</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Real-time Expandable Search Bar -->
+        <div class="search-bar-wrap" id="search-bar-wrap">
+            <div class="search-input-box">
+                <span class="search-ico">🔍</span>
+                <input type="search" id="search-input" placeholder="Search birthdays, events, notes…" autocomplete="off" spellcheck="false">
+                <button type="button" id="search-clear" class="search-clear-btn" title="Clear search" aria-label="Clear search" style="display:none">✕</button>
+            </div>
+            <span id="search-badge" class="search-badge" style="display:none">0 found</span>
+        </div>
+    </div>
+</header>
+
+<!-- ===== FILTER BAR ===== -->
+<div id="filter-bar">
+    <button class="pill active" data-cat="all">All <span class="pill-count" id="cnt-all">0</span></button>
+    <button class="pill" data-cat="general">🏷️ General <span class="pill-count" id="cnt-general">0</span></button>
+    <button class="pill" data-cat="birthday">🎂 Birthday <span class="pill-count" id="cnt-birthday">0</span></button>
+    <button class="pill" data-cat="meeting">📋 Meeting <span class="pill-count" id="cnt-meeting">0</span></button>
+    <button class="pill" data-cat="deadline">⏰ Deadline <span class="pill-count" id="cnt-deadline">0</span></button>
+    <button class="pill" data-cat="holiday">🏖️ Holiday <span class="pill-count" id="cnt-holiday">0</span></button>
+    <button class="pill" data-cat="reminder">🔔 Reminder <span class="pill-count" id="cnt-reminder">0</span></button>
+    <button class="pill" data-cat="other">📌 Other <span class="pill-count" id="cnt-other">0</span></button>
+</div>
+
+<!-- ===== MAIN ===== -->
+<main>
+    <!-- Unified Family Pulse & Sort Strip (Birthdays Mode) -->
+    <div class="bday-toolbar-strip" id="bday-toolbar-strip" style="display:none">
+        <div class="family-pulse-bar" id="family-pulse-bar">
+            <div class="family-pulse-item">
+                <span class="family-pulse-icon">🎂</span>
+                <span class="family-pulse-count" id="family-pulse-count">13 Birthdays Tracked</span>
+            </div>
+            <span class="family-pulse-sep">•</span>
+            <div class="family-pulse-item">
+                <span class="family-pulse-next" id="family-pulse-next">Next: —</span>
+            </div>
+        </div>
+
+        <div class="bday-sort-bar" id="bday-sort-bar">
+            <button type="button" class="bday-sort-btn active" id="sort-btn-upcoming" onclick="setBdaySortMode('upcoming')">📅 Soon</button>
+            <button type="button" class="bday-sort-btn" id="sort-btn-age" onclick="setBdaySortMode('age')">👑 Eldest</button>
+        </div>
+    </div>
+
+    <!-- Hero Spotlight for Nearest Urgent Event -->
+    <div id="hero-spotlight" class="hero-spotlight-container"></div>
+
+    <div class="section-hdr" id="active-hdr"></div>
+    <div id="active-list"></div>
+
+    <div id="archive-wrap" style="display:none">
+        <div class="archive-toggle" id="arch-toggle">
+            <span class="arch-arrow">▶</span>
+            <span id="arch-label">Past Events</span>
+        </div>
+        <div id="archived-list"></div>
+    </div>
+</main>
+
+<!-- ===== FOOTER (VERSION & UPDATE STATUS) ===== -->
+<footer class="app-footer">
+    <div class="footer-version-row">
+        <span>📅 Events Countdown <span class="footer-version-badge" id="app-version-display">v2.1.0</span></span>
+        <button type="button" id="btn-manual-update-check" class="btn-check-update">🔄 Check for Updates</button>
+    </div>
+    <div class="footer-status-text" id="footer-status-text">App is up to date • 100% Offline PWA</div>
+</footer>
+
+<!-- ===== ERGONOMIC BOTTOM THUMB DOCK ===== -->
+<nav id="bottom-dock" class="bottom-dock" aria-label="Bottom Navigation">
+    <div class="bottom-dock-inner">
+        <button type="button" class="dock-btn" id="dock-btn-filter" aria-label="Toggle Sort or Categories">
+            <span class="dock-icon" id="dock-btn-filter-icon">↕️</span>
+            <span class="dock-lbl" id="dock-btn-filter-lbl">Sort</span>
+        </button>
+        <div class="dock-fab-wrap">
+            <button id="fab" class="dock-fab" title="Add Event" aria-label="Add Event">
+                <span class="fab-plus-icon">+</span>
+            </button>
+        </div>
+        <button type="button" class="dock-btn" id="dock-btn-more" aria-label="More tools and settings">
+            <span class="dock-icon">⋯</span>
+            <span class="dock-lbl">More</span>
+        </button>
+    </div>
+</nav>
+
+<!-- ===== OVERLAY ===== -->
+<div id="overlay"></div>
+
+<!-- ===== BOTTOM SHEET MODAL (CREATE / EDIT) ===== -->
+<div id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-grip"></div>
+    <div class="modal-title" id="modal-title">✨ New Event</div>
+
+    <form id="ev-form" autocomplete="off" novalidate>
+        <input type="hidden" id="f-id">
+
+        <div class="fg">
+            <label for="f-name" id="lbl-f-name">Event Name <span style="color:var(--c-today)">*</span></label>
+            <input id="f-name" type="text" placeholder="e.g. Mom's Birthday, Team Review" maxlength="80" required>
+        </div>
+
+        <div class="fg">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
+                <label for="f-date" id="lbl-f-date" style="margin-bottom:0;">Date <span style="color:var(--c-today)">*</span></label>
+                <span id="quick-presets-lbl" style="font-size:11px; color:var(--text-3);">Quick Presets</span>
+            </div>
+            <div id="bday-decade-wrap" style="display:none; margin-bottom:6px;">
+                <div style="font-size:11px; color:var(--text-3); margin-bottom:4px;">Quick Birth Decade:</div>
+                <div class="decade-scrubber">
+                    <button type="button" class="decade-btn" onclick="jumpDecade(1950)">1950s</button>
+                    <button type="button" class="decade-btn" onclick="jumpDecade(1960)">1960s</button>
+                    <button type="button" class="decade-btn" onclick="jumpDecade(1970)">1970s</button>
+                    <button type="button" class="decade-btn" onclick="jumpDecade(1980)">1980s</button>
+                    <button type="button" class="decade-btn" onclick="jumpDecade(1990)">1990s</button>
+                    <button type="button" class="decade-btn" onclick="jumpDecade(2000)">2000s</button>
+                    <button type="button" class="decade-btn" onclick="jumpDecade(2010)">2010s</button>
+                    <button type="button" class="decade-btn" onclick="jumpDecade(2020)">2020s</button>
+                </div>
+            </div>
+            <div class="quick-chips-row" id="quick-date-presets">
+                <button type="button" class="q-chip" data-days="0" onclick="setQuickDate(0)">Today</button>
+                <button type="button" class="q-chip" data-days="1" onclick="setQuickDate(1)">Tomorrow</button>
+                <button type="button" class="q-chip" data-days="3" onclick="setQuickDate(3)">+3 Days</button>
+                <button type="button" class="q-chip" data-days="7" onclick="setQuickDate(7)">Next Week</button>
+                <button type="button" class="q-chip" data-days="30" onclick="setQuickDate(30)">+1 Mo</button>
+            </div>
+            <input id="f-date" type="date" required oninput="updateBdayFormPreview()">
+            <div id="bday-age-preview" class="bday-preview-box"></div>
+        </div>
+
+        <div class="fg" id="bday-gifts-wrap" style="display:none;">
+            <label for="f-gifts">Gift Ideas & Sizes <span style="font-weight:400;opacity:.6">(optional)</span></label>
+            <input type="text" id="f-gifts" placeholder="e.g. Watch, shirt M, chocolates">
+        </div>
+
+        <div class="fg">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                <label style="margin-bottom:0;">Category</label>
+                <span id="cat-auto-badge" style="font-size:11px; color:var(--c-future); font-weight:700; display:none;">✨ Auto-detected</span>
+            </div>
+            <div class="category-chips-row" id="category-chips-selector">
+                <button type="button" class="cat-chip active" data-cat="general">🏷️ General</button>
+                <button type="button" class="cat-chip" data-cat="birthday">🎂 Birthday</button>
+                <button type="button" class="cat-chip" data-cat="meeting">📋 Meeting</button>
+                <button type="button" class="cat-chip" data-cat="deadline">⏰ Deadline</button>
+                <button type="button" class="cat-chip" data-cat="holiday">🏖️ Holiday</button>
+                <button type="button" class="cat-chip" data-cat="reminder">🔔 Reminder</button>
+                <button type="button" class="cat-chip" data-cat="other">📌 Other</button>
+            </div>
+            <select id="f-cat" style="display:none">
+                <option value="general" selected>🏷️ General</option>
+                <option value="birthday">🎂 Birthday</option>
+                <option value="meeting">📋 Meeting</option>
+                <option value="deadline">⏰ Deadline</option>
+                <option value="holiday">🏖️ Holiday</option>
+                <option value="reminder">🔔 Reminder</option>
+                <option value="other">📌 Other</option>
+            </select>
+        </div>
+
+        <div class="fg">
+            <label for="f-notes">Notes <span style="font-weight:400;opacity:.6">(optional)</span></label>
+            <textarea id="f-notes" placeholder="Add extra details, zoom links, reminders…"></textarea>
+        </div>
+
+        <div class="form-btns">
+            <button type="button" class="btn-cancel-form" id="btn-cancel">Cancel</button>
+            <button type="submit" class="btn-save-form" id="btn-save">Save Event</button>
+        </div>
+    </form>
+</div>
+
+<!-- ===== EVENT DETAIL QUICK-VIEW MODAL ===== -->
+<div id="detail-sheet" class="sheet-modal" role="dialog" aria-modal="true">
+    <div class="del-bg" id="detail-bg"></div>
+    <div class="detail-box">
+        <div class="modal-grip"></div>
+        <div class="detail-top-row">
+            <span class="detail-cat-badge" id="detail-cat">🏷️ General</span>
+            <span class="detail-countdown-chip" id="detail-badge">2d left</span>
+        </div>
+        <h2 class="detail-title" id="detail-title">Event Title</h2>
+        <div class="detail-date-row" id="detail-date">📅 Saturday, 25 October 2026</div>
+
+        <div id="detail-bday-box" style="display:none; background:rgba(255,159,10,0.09); border:1px solid rgba(255,159,10,0.3); border-radius:12px; padding:10px 14px; margin:10px 0;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                <span id="detail-turning-title" style="font-size:16px; font-weight:800; color:#ffd60a;">Turning 32</span>
+            </div>
+            <div id="detail-exact-age-txt" style="font-size:12.5px; color:var(--text-1); margin-bottom:3px;">Currently 31 yrs, 7 mos, 9 days</div>
+            <div id="detail-lived-txt" style="font-size:11px; color:var(--text-3);">11,546 days lived</div>
+        </div>
+        <div id="detail-gifts-wrap" style="display:none; background:rgba(255,255,255,0.05); border:1px solid var(--border); border-radius:10px; padding:8px 12px; font-size:12px; color:var(--text-1); margin-bottom:10px;">
+            <strong style="color:#ffd60a;">🎁 Gift Ideas:</strong> <span id="detail-gifts-txt"></span>
+        </div>
+        <a id="detail-btn-whatsapp" class="btn-whatsapp-wish" style="display:none; width:100%; justify-content:center; padding:10px; margin-bottom:12px; font-size:13px; text-decoration:none;" target="_blank" rel="noopener noreferrer">
+            <span>📲</span> Send Birthday Wish on WhatsApp
+        </a>
+
+        <div class="detail-timer-box" id="detail-timer-box">
+            <div class="detail-timer-val" id="detail-timer-val">00d 00h 00m 00s</div>
+            <div class="detail-timer-lbl">LIVE COUNTDOWN</div>
+        </div>
+        <div class="detail-notes-box" id="detail-notes-wrap" style="display:none">
+            <div class="detail-notes-lbl">Notes</div>
+            <div class="detail-notes-txt" id="detail-notes"></div>
+        </div>
+        <div class="detail-actions-grid">
+            <button type="button" class="detail-btn btn-action-edit" id="detail-btn-edit">
+                <span>✏️</span> Edit
+            </button>
+            <button type="button" class="detail-btn btn-action-share" id="detail-btn-share">
+                <span>↗️</span> Share
+            </button>
+            <button type="button" class="detail-btn btn-action-cal" id="detail-btn-cal">
+                <span>📅</span> Add to Cal
+            </button>
+            <button type="button" class="detail-btn btn-action-del" id="detail-btn-del">
+                <span>🗑️</span> Delete
+            </button>
+        </div>
+        <button type="button" class="del-cancel" id="detail-close" style="width:100%;margin-top:14px">Close</button>
+    </div>
+</div>
+
+<!-- ===== MORE UTILITIES SHEET ===== -->
+<div id="more-sheet" class="sheet-modal" role="dialog" aria-modal="true">
+    <div class="del-bg" id="more-bg"></div>
+    <div class="more-box">
+        <div class="modal-grip"></div>
+        <h3 class="more-title">⚡ Quick Actions & Tools</h3>
+        <div class="more-options-grid">
+            <button type="button" class="more-item-btn" id="btn-sound-toggle">
+                <span class="more-item-icon" id="sound-icon">🔊</span>
+                <div class="more-item-info">
+                    <div class="more-item-title">Sound Effects</div>
+                    <div class="more-item-desc" id="sound-desc">Tactile non-musical acoustic clicks</div>
+                </div>
+            </button>
+            <button type="button" class="more-item-btn" id="btn-share-app">
+                <span class="more-item-icon">↗️</span>
+                <div class="more-item-info">
+                    <div class="more-item-title">Share App</div>
+                    <div class="more-item-desc">Share with friends or family</div>
+                </div>
+            </button>
+            <button type="button" class="more-item-btn" id="btn-export">
+                <span class="more-item-icon">📤</span>
+                <div class="more-item-info">
+                    <div class="more-item-title">Export Backup</div>
+                    <div class="more-item-desc">Save events & birthdays to JSON</div>
+                </div>
+            </button>
+            <button type="button" class="more-item-btn" id="btn-import">
+                <span class="more-item-icon">📥</span>
+                <div class="more-item-info">
+                    <div class="more-item-title">Import Backup</div>
+                    <div class="more-item-desc">Restore from JSON file</div>
+                </div>
+            </button>
+        </div>
+        <input type="file" id="file-import" accept=".json,application/json" style="display:none">
+        <div class="more-footer-info">
+            <span>📅 Events Countdown <span class="footer-version-badge" id="more-version-display">v2.1.0</span></span>
+            <span style="opacity:0.6;">• 100% Offline PWA</span>
+        </div>
+        <button type="button" class="del-cancel" id="more-close" style="width:100%;margin-top:12px">Close</button>
+    </div>
+</div>
+
+<!-- ===== DELETE CONFIRM SHEET ===== -->
+<div id="del-sheet" class="sheet-modal" role="dialog" aria-modal="true">
+    <div class="del-bg" id="del-bg"></div>
+    <div class="del-box">
+        <h3>🗑️ Delete Event?</h3>
+        <p id="del-msg"></p>
+        <div class="del-btns">
+            <button class="del-cancel" id="del-cancel">Keep It</button>
+            <button class="del-confirm" id="del-ok">Delete</button>
+        </div>
+    </div>
+</div>
+
+<!-- ===== IMPORT MODAL SHEET ===== -->
+<div id="import-sheet" class="sheet-modal" role="dialog" aria-modal="true">
+    <div class="del-bg" id="import-bg"></div>
+    <div class="del-box">
+        <h3>📥 Import Events</h3>
+        <p id="import-msg">Found events in backup file. Choose how to import:</p>
+        <div class="import-options">
+            <button type="button" class="import-opt-btn" id="import-btn-merge">
+                <div class="import-opt-title">✨ Merge Events</div>
+                <div class="import-opt-desc">Keep your existing events and add new ones (skips duplicates)</div>
+            </button>
+            <button type="button" class="import-opt-btn danger" id="import-btn-replace">
+                <div class="import-opt-title">⚠️ Replace All</div>
+                <div class="import-opt-desc">Wipe existing events and replace with backup contents</div>
+            </button>
+            <button type="button" class="del-cancel" id="import-cancel" style="width:100%;margin-top:4px">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<!-- ===== AUTO-POPUP UPDATE MODAL ===== -->
+<div id="update-popup-modal" class="sheet-modal" role="dialog" aria-modal="true">
+    <div class="del-bg" id="update-popup-bg"></div>
+    <div class="del-box update-popup-box">
+        <div style="font-size:40px; margin-bottom:6px;">🚀</div>
+        <h3 style="font-size:18px; margin-bottom:4px; color:#fff;">New Update Available!</h3>
+        <p style="font-size:13.5px; color:var(--text-2); margin-bottom:14px;">
+            A newer version <b id="popup-new-version" style="color:#3dd68c;">v2.1.0</b> is ready for you.
+        </p>
+        <div id="popup-changelog-box" style="background:rgba(255,255,255,0.05); border:1px solid var(--border); border-radius:10px; padding:12px; font-size:12px; color:var(--text-1); text-align:left; margin-bottom:18px; line-height:1.45;">
+            <b style="color:var(--text-3); font-size:11px; text-transform:uppercase;">What's New:</b><br>
+            <span id="popup-changelog-text">Performance improvements and new features.</span>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+            <button type="button" id="btn-popup-update-now" style="background:linear-gradient(135deg, #1f6feb, #238636); border:none; color:#fff; font-size:15px; font-weight:700; min-height:44px; padding:12px; border-radius:10px; cursor:pointer; box-shadow:0 4px 15px rgba(35,134,54,0.4);">
+                ⚡ Update Now (1-Tap)
+            </button>
+            <button type="button" id="btn-popup-later" class="del-cancel" style="width:100%; min-height:44px; border:none; background:transparent; font-size:13px; color:var(--text-3); cursor:pointer; padding:10px;">
+                Maybe Later
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- ===== TOAST NOTIFICATION ===== -->
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* =====================================================
+   CONFIGURATION
+===================================================== */
+const STORAGE_KEY = 'events_v2';
+
+const CATS = {
+    general:  { icon: '🏷️', label: 'General'  },
+    birthday: { icon: '🎂', label: 'Birthday' },
+    meeting:  { icon: '📋', label: 'Meeting'  },
+    deadline: { icon: '⏰', label: 'Deadline' },
+    holiday:  { icon: '🏖️', label: 'Holiday'  },
+    reminder: { icon: '🔔', label: 'Reminder' },
+    other:    { icon: '📌', label: 'Other'    },
+};
+
+function formatLocalDate(d) {
+    const yyyy = d.getFullYear();
+    const mm = String(d.getMonth() + 1).padStart(2, '0');
+    const dd = String(d.getDate()).padStart(2, '0');
+    return yyyy + '-' + mm + '-' + dd;
+}
+
+function relDate(daysFromNow) {
+    const d = new Date();
+    d.setDate(d.getDate() + daysFromNow);
+    return formatLocalDate(d);
+}
+
+const FAMILY_ROSTER = [
+    { name: "Siraj",   birthDate: "1966-07-30", date: "1966-07-30", category: "birthday", relationship: "family", notes: "Diamond Jubilee (60)" },
+    { name: "Rasida",  birthDate: "1971-12-22", date: "1971-12-22", category: "birthday", relationship: "family", notes: "55th Milestone" },
+    { name: "Munira",  birthDate: "1993-11-07", date: "1993-11-07", category: "birthday", relationship: "family", notes: "" },
+    { name: "Ahamed",  birthDate: "1995-09-19", date: "1995-09-19", category: "birthday", relationship: "family", notes: "" },
+    { name: "Mahmood", birthDate: "1997-09-08", date: "1997-09-08", category: "birthday", relationship: "family", notes: "30th Milestone upcoming" },
+    { name: "Shemil",  birthDate: "2001-07-27", date: "2001-07-27", category: "birthday", relationship: "family", notes: "" },
+    { name: "Aamena",  birthDate: "2001-05-11", date: "2001-05-11", category: "birthday", relationship: "family", notes: "" },
+    { name: "Hamid",   birthDate: "2002-11-23", date: "2002-11-23", category: "birthday", relationship: "family", notes: "" },
+    { name: "Amina",   birthDate: "2003-09-17", date: "2003-09-17", category: "birthday", relationship: "family", notes: "" },
+    { name: "Saqlain", birthDate: "2013-07-29", date: "2013-07-29", category: "birthday", relationship: "family", notes: "" },
+    { name: "Anas",    birthDate: "2018-04-08", date: "2018-04-08", category: "birthday", relationship: "family", notes: "" },
+    { name: "Hamza",   birthDate: "2022-10-31", date: "2022-10-31", category: "birthday", relationship: "family", notes: "" },
+    { name: "Yusuf",   birthDate: "2023-07-05", date: "2023-07-05", category: "birthday", relationship: "family", notes: "" }
+];
+
+const SAMPLES = FAMILY_ROSTER;
+
+/* =====================================================
+   STATE
+===================================================== */
+let events = [];
+let activeFilter = 'all';
+let currentViewTab = (function() {
+    try {
+        const saved = localStorage.getItem('events_view_tab');
+        return saved === 'events' ? 'events' : 'birthdays';
+    } catch (_) {
+        return 'birthdays';
+    }
+})();
+let bdaySortMode = (function() {
+    try {
+        return localStorage.getItem('events_bday_sort_mode') || 'upcoming';
+    } catch (_) {
+        return 'upcoming';
+    }
+})();
+let searchQuery = '';
+let lastRenderedDayKey = '';
+
+function setBdaySortMode(mode) {
+    bdaySortMode = mode;
+    try { localStorage.setItem('events_bday_sort_mode', mode); } catch (_) {}
+    const btnUp = $('sort-btn-upcoming');
+    const btnAge = $('sort-btn-age');
+    if (btnUp && btnAge) {
+        if (mode === 'age') {
+            btnUp.classList.remove('active');
+            btnAge.classList.add('active');
+        } else {
+            btnAge.classList.remove('active');
+            btnUp.classList.add('active');
+        }
+    }
+    SoundFX.playTick();
+    doHaptic(8);
+    render();
+}
+let pendingDelId = null;
+let pendingImportEvents = null;
+let liveTimer = null;
+let toastTimer = null;
+
+/* =====================================================
+   SOUND EFFECTS ENGINE (Web Audio API Synthesizer)
+===================================================== */
+const SoundFX = {
+    audioCtx: null,
+    enabled: (function() {
+        try {
+            const saved = localStorage.getItem('events_sound_enabled');
+            return saved === null ? true : saved === 'true';
+        } catch (_) {
+            return true;
+        }
+    })(),
+
+    init() {
+        if (typeof window === 'undefined') return;
+        if (!this.audioCtx && (window.AudioContext || window.webkitAudioContext)) {
+            const AudioClass = window.AudioContext || window.webkitAudioContext;
+            this.audioCtx = new AudioClass();
+        }
+        if (this.audioCtx && this.audioCtx.state === 'suspended') {
+            this.audioCtx.resume().catch(() => {});
+        }
+    },
+
+    toggle() {
+        this.enabled = !this.enabled;
+        try {
+            localStorage.setItem('events_sound_enabled', this.enabled ? 'true' : 'false');
+        } catch (_) {}
+        this.updateUI();
+        if (this.enabled) {
+            this.playPop();
+            showToast('Sound effects enabled 🔊');
+        } else {
+            showToast('Sound effects muted 🔇');
+        }
+    },
+
+    updateUI() {
+        const icon = document.getElementById('sound-icon');
+        const btn  = document.getElementById('btn-sound-toggle');
+        const desc = document.getElementById('sound-desc');
+        if (icon) icon.textContent = this.enabled ? '🔊' : '🔇';
+        if (btn) btn.title = this.enabled ? 'Sound Effects: On' : 'Sound Effects: Muted';
+        if (desc) desc.textContent = this.enabled ? 'Tactile non-musical acoustic clicks (On)' : 'Sound effects muted (Off)';
+    },
+
+    playTick() {
+        if (!this.enabled) return;
+        try {
+            this.init();
+            if (!this.audioCtx) return;
+            const now = this.audioCtx.currentTime;
+            const osc = this.audioCtx.createOscillator();
+            const gain = this.audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(620, now);
+            osc.frequency.exponentialRampToValueAtTime(320, now + 0.025);
+
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.exponentialRampToValueAtTime(0.08, now + 0.005);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.03);
+
+            osc.connect(gain);
+            gain.connect(this.audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.035);
+        } catch (_) {}
+    },
+
+    playPop() {
+        if (!this.enabled) return;
+        try {
+            this.init();
+            if (!this.audioCtx) return;
+            const now = this.audioCtx.currentTime;
+            const osc = this.audioCtx.createOscillator();
+            const gain = this.audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(520, now);
+            osc.frequency.exponentialRampToValueAtTime(300, now + 0.05);
+
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.exponentialRampToValueAtTime(0.18, now + 0.01);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.06);
+
+            osc.connect(gain);
+            gain.connect(this.audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.07);
+        } catch (_) {}
+    },
+
+    playWhoosh() {
+        if (!this.enabled) return;
+        try {
+            this.init();
+            if (!this.audioCtx) return;
+            const now = this.audioCtx.currentTime;
+            const osc = this.audioCtx.createOscillator();
+            const gain = this.audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(360, now);
+            osc.frequency.exponentialRampToValueAtTime(140, now + 0.12);
+
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.exponentialRampToValueAtTime(0.15, now + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.14);
+
+            osc.connect(gain);
+            gain.connect(this.audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.15);
+        } catch (_) {}
+    },
+
+    playCelebrate() {
+        if (!this.enabled) return;
+        try {
+            this.init();
+            if (!this.audioCtx) return;
+            const now = this.audioCtx.currentTime;
+            const chords = [
+                { f: 523.25, start: 0.00, dur: 0.12 },
+                { f: 659.25, start: 0.08, dur: 0.14 },
+                { f: 783.99, start: 0.16, dur: 0.20 },
+                { f: 1046.50, start: 0.24, dur: 0.35 }
+            ];
+            chords.forEach(n => {
+                const osc = this.audioCtx.createOscillator();
+                const gain = this.audioCtx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(n.f, now + n.start);
+
+                gain.gain.setValueAtTime(0.001, now + n.start);
+                gain.gain.exponentialRampToValueAtTime(0.18, now + n.start + 0.02);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + n.start + n.dur);
+
+                osc.connect(gain);
+                gain.connect(this.audioCtx.destination);
+                osc.start(now + n.start);
+                osc.stop(now + n.start + n.dur + 0.02);
+            });
+        } catch (_) {}
+    }
+};
+
+/* =====================================================
+   CONFETTI CELEBRATION ENGINE (60 FPS Canvas)
+===================================================== */
+const CanvasConfetti = {
+    canvas: null,
+    ctx: null,
+    particles: [],
+    animationId: null,
+
+    init() {
+        if (typeof document === 'undefined') return;
+        if (!this.canvas) {
+            this.canvas = document.getElementById('confetti-canvas');
+            if (this.canvas && typeof this.canvas.getContext === 'function') {
+                this.ctx = this.canvas.getContext('2d');
+            }
+        }
+    },
+
+    burst() {
+        this.init();
+        if (!this.canvas || !this.ctx || typeof window === 'undefined') return;
+
+        this.canvas.width = window.innerWidth || 800;
+        this.canvas.height = window.innerHeight || 600;
+        this.canvas.style.display = 'block';
+
+        const colors = ['#ff4444', '#ff8c00', '#e8b030', '#4a9eff', '#3dd68c', '#a371f7', '#ffffff'];
+        this.particles = [];
+        const count = 45;
+
+        for (let i = 0; i < count; i++) {
+            this.particles.push({
+                x: this.canvas.width * (0.3 + Math.random() * 0.4),
+                y: this.canvas.height * 0.35,
+                vx: (Math.random() - 0.5) * 8,
+                vy: (Math.random() - 0.8) * 9 - 2,
+                size: Math.random() * 7 + 4,
+                color: colors[Math.floor(Math.random() * colors.length)],
+                rotation: Math.random() * 360,
+                rotSpeed: (Math.random() - 0.5) * 10,
+                opacity: 1
+            });
+        }
+
+        if (this.animationId && typeof cancelAnimationFrame === 'function') {
+            cancelAnimationFrame(this.animationId);
+        }
+        const startTime = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
+
+        const animate = (now) => {
+            const elapsed = now - startTime;
+            if (elapsed > 1800) {
+                this.canvas.style.display = 'none';
+                if (this.ctx && this.ctx.clearRect) {
+                    this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+                }
+                this.animationId = null;
+                return;
+            }
+
+            if (this.ctx && this.ctx.clearRect) {
+                this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+                this.particles.forEach(p => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vy += 0.22;
+                    p.rotation += p.rotSpeed;
+                    p.opacity = Math.max(0, 1 - (elapsed / 1800));
+
+                    this.ctx.save();
+                    this.ctx.translate(p.x, p.y);
+                    this.ctx.rotate((p.rotation * Math.PI) / 180);
+                    this.ctx.fillStyle = p.color;
+                    this.ctx.globalAlpha = p.opacity;
+                    this.ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.7);
+                    this.ctx.restore();
+                });
+            }
+
+            if (typeof requestAnimationFrame === 'function') {
+                this.animationId = requestAnimationFrame(animate);
+            }
+        };
+
+        if (typeof requestAnimationFrame === 'function') {
+            this.animationId = requestAnimationFrame(animate);
+        }
+    }
+};
+
+/* =====================================================
+   HELPERS
+===================================================== */
+function uid() {
+    try { return crypto.randomUUID(); } catch(_) {
+        return Math.random().toString(36).slice(2) + Date.now().toString(36);
+    }
+}
+
+function $(id) {
+    return typeof document !== 'undefined' ? document.getElementById(id) : null;
+}
+
+function todayMid() {
+    const d = new Date();
+    d.setHours(0,0,0,0);
+    return d;
+}
+
+function daysLeft(dateStr) {
+    const p = parseDateParts(dateStr);
+    const t = p ? new Date(p.y, p.m - 1, p.d) : new Date(dateStr + 'T00:00:00');
+    if (isNaN(t.getTime())) return 0;
+    return Math.round((t - todayMid()) / 864e5);
+}
+
+function progress(dateStr) {
+    const d = daysLeft(dateStr);
+    if (d <= 0)  return 100;
+    if (d >= 30) return 0;
+    return Math.round(((30 - d) / 30) * 100);
+}
+
+function urgencyClass(d) {
+    if (d === 0)  return 'u-today';
+    if (d <= 3)   return 'u-high';
+    if (d <= 7)   return 'u-medium';
+    if (d <= 14)  return 'u-low';
+    if (d <= 30)  return 'u-future';
+    return 'u-far';
+}
+
+function badgeText(evt) {
+    const d = daysLeft(evt.date);
+    if (d === 0)  return liveCountdown(evt.date);
+    if (d > 0)    return d + 'd left';
+    return Math.abs(d) + 'd ago';
+}
+
+function liveCountdown(dateStr) {
+    const p = parseDateParts(dateStr);
+    const end = p ? new Date(p.y, p.m - 1, p.d, 23, 59, 59) : new Date(dateStr + 'T23:59:59');
+    const diff = end - Date.now();
+    if (diff <= 0) return '🎉 TODAY!';
+    const h = Math.floor(diff / 36e5);
+    const m = Math.floor((diff % 36e5) / 6e4);
+    return h + 'h ' + String(m).padStart(2,'0') + 'm';
+}
+
+function fmtDate(s) {
+    const p = parseDateParts(s);
+    const dt = p ? new Date(p.y, p.m - 1, p.d) : new Date(s + 'T00:00:00');
+    return dt.toLocaleDateString('en-GB', { day:'numeric', month:'short', year:'numeric' });
+}
+
+function esc(s) {
+    return String(s)
+        .replace(/&/g,'&amp;')
+        .replace(/</g,'&lt;')
+        .replace(/>/g,'&gt;')
+        .replace(/"/g,'&quot;')
+        .replace(/'/g,'&#39;');
+}
+
+function doHaptic(pattern = 10) {
+    if (typeof navigator !== 'undefined' && navigator.vibrate) {
+        try { navigator.vibrate(pattern); } catch (_) {}
+    }
+}
+
+function liveExactTicker(dateStr) {
+    if (!dateStr) return '';
+    const p = parseDateParts(dateStr);
+    const start = p ? new Date(p.y, p.m - 1, p.d, 0, 0, 0) : new Date(dateStr + 'T00:00:00');
+    const now = Date.now();
+    const diff = start - now;
+
+    if (diff <= 0) {
+        const end = p ? new Date(p.y, p.m - 1, p.d, 23, 59, 59) : new Date(dateStr + 'T23:59:59');
+        if (now <= end) {
+            return '🎉 TODAY!';
+        }
+        return 'Today!';
+    }
+
+    const d = Math.floor(diff / 864e5);
+    const h = Math.floor((diff % 864e5) / 36e5);
+    const m = Math.floor((diff % 36e5) / 6e4);
+    const s = Math.floor((diff % 6e4) / 1e3);
+
+    if (d > 0) {
+        return d + 'd ' + String(h).padStart(2,'0') + 'h ' + String(m).padStart(2,'0') + 'm ' + String(s).padStart(2,'0') + 's';
+    }
+    return String(h).padStart(2,'0') + 'h ' + String(m).padStart(2,'0') + 'm ' + String(s).padStart(2,'0') + 's';
+}
+
+/* =====================================================
+   PERPETUAL BIRTHDAY & AGE COMPUTATION ENGINE
+===================================================== */
+function parseDateParts(dateStr) {
+    if (!dateStr || typeof dateStr !== 'string') return null;
+    const raw = dateStr.trim().slice(0, 10);
+    const parts = raw.split('-');
+    if (parts.length !== 3) return null;
+    const y = parseInt(parts[0], 10);
+    const m = parseInt(parts[1], 10);
+    const d = parseInt(parts[2], 10);
+    if (isNaN(y) || isNaN(m) || isNaN(d) || m < 1 || m > 12 || d < 1 || d > 31) return null;
+    return { y: y, m: m, d: d };
+}
+
+function dateTupleScore(dateStr) {
+    const p = parseDateParts(dateStr);
+    return p ? (p.y * 10000 + p.m * 100 + p.d) : Number.MAX_SAFE_INTEGER;
+}
+
+function computeRemainingHorizon(targetDate, fromDate) {
+    const from = fromDate || new Date();
+    const tStart = new Date(from.getFullYear(), from.getMonth(), from.getDate());
+    let tEnd = null;
+    if (typeof targetDate === 'string') {
+        const p = parseDateParts(targetDate);
+        tEnd = p ? new Date(p.y, p.m - 1, p.d) : new Date(targetDate + 'T00:00:00');
+    } else if (targetDate instanceof Date) {
+        tEnd = new Date(targetDate.getFullYear(), targetDate.getMonth(), targetDate.getDate());
+    }
+    if (!tEnd || isNaN(tEnd.getTime())) return { diffDays: 0, months: 0, days: 0, text: '0d left' };
+
+    const diffMs = tEnd - tStart;
+    const diffDays = Math.round(diffMs / 864e5);
+    if (diffDays <= 0) return { diffDays: 0, months: 0, days: 0, text: '🎉 TODAY!' };
+    if (diffDays === 1) return { diffDays: 1, months: 0, days: 1, text: 'Tomorrow!' };
+    if (diffDays <= 30) return { diffDays: diffDays, months: 0, days: diffDays, text: diffDays + 'd left' };
+
+    // Anchor every monthly step to original tStart day to prevent cursor-clamping drift (e.g., Jan 31 -> Feb 28 -> Mar 28)
+    let months = 0;
+    let cursor = new Date(tStart.getFullYear(), tStart.getMonth(), tStart.getDate());
+    const startAnchorDay = tStart.getDate();
+
+    while (true) {
+        const candidate = new Date(tStart.getFullYear(), tStart.getMonth() + months + 1, 1);
+        const daysInCandMonth = new Date(candidate.getFullYear(), candidate.getMonth() + 1, 0).getDate();
+        candidate.setDate(Math.min(startAnchorDay, daysInCandMonth));
+        if (candidate <= tEnd) {
+            cursor = candidate;
+            months++;
+        } else {
+            break;
+        }
+    }
+
+    const remainingMs = tEnd - cursor;
+    const remainingDays = Math.max(0, Math.round(remainingMs / 864e5));
+    const text = remainingDays > 0 ? (months + 'M ' + remainingDays + 'D') : (months + 'M');
+    return { diffDays: diffDays, months: months, days: remainingDays, text: text };
+}
+
+function computeBirthdayMetrics(birthDateStr, refDate) {
+    const p = parseDateParts(birthDateStr);
+    if (!p) {
+        return {
+            currentAgeYears: 0, currentAgeMonths: 0, currentAgeDays: 0,
+            totalDaysLived: 0, nextDateStr: birthDateStr || '',
+            daysLeft: 0, isToday: false, turningAge: 0, milestoneLabel: '',
+            horizon: { diffDays: 0, months: 0, days: 0, text: '0d left' }
+        };
+    }
+
+    const today = refDate || new Date();
+    const ty = today.getFullYear();
+    const tm = today.getMonth() + 1; // 1-12
+    const td = today.getDate();
+
+    // 1. Current Completed Age (years, months, days) — clamped prev-month anchor prevents negative days (e.g. Jan 31 -> Mar 1)
+    let curYears = ty - p.y;
+    const isPastThisYear = (tm > p.m) || (tm === p.m && td > p.d);
+    const isToday = (tm === p.m && td === p.d);
+
+    if (tm < p.m || (tm === p.m && td < p.d)) {
+        curYears--;
+    }
+    if (curYears < 0) curYears = 0;
+
+    let curMonths = tm - p.m;
+    let curDays = td - p.d;
+    const todayMidnight = new Date(ty, tm - 1, td);
+    if (curDays < 0) {
+        curMonths--;
+        const prevMonthYear = tm === 1 ? ty - 1 : ty;
+        const prevMonthNum = tm === 1 ? 12 : tm - 1;
+        const prevMonthDays = new Date(prevMonthYear, prevMonthNum, 0).getDate();
+        const clampedAnchorDay = Math.min(p.d, prevMonthDays);
+        const prevAnchor = new Date(prevMonthYear, prevMonthNum - 1, clampedAnchorDay);
+        curDays = Math.max(0, Math.round((todayMidnight - prevAnchor) / 864e5));
+    }
+    if (curMonths < 0) {
+        curMonths += 12;
+    }
+
+    // Total days lived
+    const birthMidnight = new Date(p.y, p.m - 1, p.d);
+    const totalDaysLived = Math.max(0, Math.round((todayMidnight - birthMidnight) / 864e5));
+
+    // 2. Next Birthday Date (Perpetual Rollover)
+    let nextYear = ty;
+    if (isPastThisYear) {
+        nextYear = ty + 1;
+    }
+
+    // Leap year handling for Feb 29
+    let nextDay = p.d;
+    const nextMonth = p.m;
+    if (p.m === 2 && p.d === 29) {
+        const isLeap = (nextYear % 4 === 0 && nextYear % 100 !== 0) || (nextYear % 400 === 0);
+        if (!isLeap) nextDay = 28;
+    }
+
+    const nextDateStr = nextYear + '-' + String(nextMonth).padStart(2, '0') + '-' + String(nextDay).padStart(2, '0');
+    const nextBdayMidnight = new Date(nextYear, nextMonth - 1, nextDay);
+    const daysLeftVal = Math.round((nextBdayMidnight - todayMidnight) / 864e5);
+
+    const turningAge = isToday ? curYears : (curYears + 1);
+    const milestoneLabel = getMilestoneLabel(turningAge);
+    const horizon = computeRemainingHorizon(nextBdayMidnight, todayMidnight);
+
+    return {
+        currentAgeYears: curYears,
+        currentAgeMonths: curMonths,
+        currentAgeDays: curDays,
+        totalDaysLived: totalDaysLived,
+        nextDateStr: nextDateStr,
+        daysLeft: Math.max(0, daysLeftVal),
+        isToday: isToday,
+        turningAge: turningAge,
+        milestoneLabel: milestoneLabel,
+        horizon: horizon
+    };
+}
+
+function getMilestoneLabel(age) {
+    if (age === 1) return '🍼 1st Birthday';
+    if (age === 18) return '🎓 18th Milestone';
+    if (age === 21) return '🔑 21st Milestone';
+    if (age === 25) return '🥈 Silver Jubilee (25)';
+    if (age === 50) return '🥇 Golden Jubilee (50)';
+    if (age === 60) return '💎 Diamond 60th';
+    if (age === 75) return '👑 Platinum 75th';
+    if (age === 100) return '🌟 Century Milestone (100)';
+    if (age % 10 === 0 && age > 0) return '🌟 ' + age + 'th Milestone';
+    return '';
+}
+
+function buildWhatsAppWishLink(personName, turningAge) {
+    const name = personName || 'Friend';
+    const mod100 = turningAge % 100;
+    const ageSuffix = (mod100 >= 11 && mod100 <= 13) ? 'th'
+        : (turningAge % 10 === 1 ? 'st' : turningAge % 10 === 2 ? 'nd' : turningAge % 10 === 3 ? 'rd' : 'th');
+    const ageText = turningAge ? ' ' + turningAge + ageSuffix : '';
+    const text = 'Happy' + ageText + ' Birthday, ' + name + '! 🎂🎉 Wishing you good health, joy, and a fantastic year ahead!';
+    return 'https://wa.me/?text=' + encodeURIComponent(text);
+}
+
+function updateHeaderHeading(tab) {
+    const emojiEl = $('hdr-emoji');
+    const titleEl = $('hdr-title-txt');
+    const isBday = tab === 'birthdays';
+    if (emojiEl && titleEl) {
+        emojiEl.textContent = isBday ? '🎉' : '📅';
+        titleEl.textContent = isBday ? 'Birthdays' : 'Events';
+        return;
+    }
+    const heading = $('app-main-heading');
+    if (heading) heading.textContent = isBday ? '🎉 Birthdays' : '📅 Events';
+}
+
+function switchViewTab(tab) {
+    currentViewTab = tab;
+    try { localStorage.setItem('events_view_tab', tab); } catch(_) {}
+
+    const tabBday = $('tab-birthdays');
+    const tabEvents = $('tab-events');
+    if (tabBday && tabEvents) {
+        if (tab === 'birthdays') {
+            tabBday.classList.add('active');
+            tabBday.setAttribute('aria-selected', 'true');
+            tabEvents.classList.remove('active');
+            tabEvents.setAttribute('aria-selected', 'false');
+        } else {
+            tabEvents.classList.add('active');
+            tabEvents.setAttribute('aria-selected', 'true');
+            tabBday.classList.remove('active');
+            tabBday.setAttribute('aria-selected', 'false');
+        }
+    }
+    updateHeaderHeading(tab);
+    SoundFX.playPop();
+    doHaptic(10);
+    render();
+}
+
+function updateBdayFormPreview() {
+    const fCat = $('f-cat');
+    const isBday = (currentViewTab === 'birthdays' && (!fCat || fCat.value === 'birthday')) || (fCat && fCat.value === 'birthday');
+    const previewBox = $('bday-age-preview');
+    const dateInput = $('f-date');
+    if (!previewBox || !dateInput) return;
+
+    if (!isBday || !dateInput.value) {
+        previewBox.style.display = 'none';
+        previewBox.innerHTML = '';
+        return;
+    }
+
+    const m = computeBirthdayMetrics(dateInput.value);
+    previewBox.style.display = 'block';
+    previewBox.innerHTML = '✨ <strong>Age Today:</strong> <span style="white-space:nowrap;">' + m.currentAgeYears + ' yrs (' + m.currentAgeMonths + 'm ' + m.currentAgeDays + 'd)</span> • '
+        + '<span style="white-space:nowrap;"><strong>Turning ' + m.turningAge + '</strong> in ' + (m.isToday ? '🎉 TODAY!' : m.daysLeft + ' days') + '</span>'
+        + (m.milestoneLabel ? '<br><span style="color:#ffd60a;font-weight:700;">' + esc(m.milestoneLabel) + '</span>' : '');
+}
+
+function jumpDecade(year) {
+    const dateInput = $('f-date');
+    if (!dateInput) return;
+    const currentVal = dateInput.value;
+    let monthDay = '01-01';
+    if (currentVal && currentVal.length >= 10) {
+        monthDay = currentVal.substring(5);
+    }
+    dateInput.value = year + '-' + monthDay;
+    updateBdayFormPreview();
+    SoundFX.playTick();
+    doHaptic(8);
+}
+
+function bdayCardHtml(evt) {
+    const m = evt._bMetrics || computeBirthdayMetrics(evt.birthDate || evt.date);
+    const d = m.daysLeft;
+    const isToday = m.isToday;
+    const uc = isToday ? 'u-today' : urgencyClass(d);
+    const pls = isToday || d <= 3 ? 'pulsing' : '';
+    const horizon = m.horizon || computeRemainingHorizon(m.nextDateStr);
+    const badgeTextStr = isToday ? '🎉 TODAY!' : horizon.text;
+    const todayBadgeClass = isToday ? 'badge-today' : '';
+    const celebrateAttr = isToday ? ' data-celebrate="1" title="🎉 Celebrate Today!" style="cursor:pointer;"' : '';
+    const milestonePill = m.milestoneLabel ? '<span class="card-turning-pill" style="color:#ffd60a;border-color:rgba(255,214,10,0.45);background:rgba(255,214,10,0.18);">' + esc(m.milestoneLabel) + '</span>' : '';
+
+    const rawName = (evt.name || 'B').trim();
+    const initials = rawName.split(/\s+/).slice(0, 2).map(function(w) { return w[0] ? w[0].toUpperCase() : ''; }).join('') || '🎂';
+    const safeId = esc(evt.id);
+
+    return '<div class="card-wrapper" data-id="' + safeId + '">'
+        + '<div class="card-swipe-bg">'
+        +   '<div class="swipe-trash-content">'
+        +     '<span class="swipe-trash-icon">🗑️</span>'
+        +     '<span class="swipe-trash-text">Release to delete</span>'
+        +   '</div>'
+        + '</div>'
+        + '<div class="card bday-card ' + uc + ' ' + pls + '" data-id="' + safeId + '" role="button" tabindex="0">'
+        +   '<div class="card-bubble bday-bubble">' + esc(initials) + '</div>'
+        +   '<div class="card-content-stack">'
+        +     '<div class="card-title-row">'
+        +       '<span class="card-name-txt">' + esc(evt.name) + '</span>'
+        +       '<span class="card-turning-pill">Turning ' + m.turningAge + '</span>'
+        +       milestonePill
+        +     '</div>'
+        +     '<div class="card-age-row">'
+        +       '<span class="card-age-tag">Age:</span>'
+        +       '<span class="card-age-val">' + m.currentAgeYears + ' yrs, ' + m.currentAgeMonths + ' mos, ' + m.currentAgeDays + ' days</span>'
+        +     '</div>'
+        +     '<div class="card-sub-row">'
+        +       '<span class="card-date-sub">📅 ' + fmtDate(m.nextDateStr) + '</span>'
+        +     '</div>'
+        +   '</div>'
+        +   '<div class="card-right-group">'
+        +     '<div class="days-badge-compact ' + todayBadgeClass + '" id="badge-' + safeId + '"' + celebrateAttr + '>' + badgeTextStr + '</div>'
+        +     '<span class="card-chevron">›</span>'
+        +   '</div>'
+        + '</div>'
+        + '</div>';
+}
+
+function bdayHeroHtml(evt) {
+    if (!evt) return '';
+    const m = evt._bMetrics || computeBirthdayMetrics(evt.birthDate || evt.date);
+    const d = m.daysLeft;
+    const isToday = m.isToday;
+    const uc = isToday ? 'u-today' : urgencyClass(d);
+    const milestone = m.milestoneLabel ? '<span class="bday-milestone-pill">' + esc(m.milestoneLabel) + '</span>' : '';
+    const waLink = buildWhatsAppWishLink(evt.name, m.turningAge);
+    const celebrateAttr = isToday ? ' data-celebrate="1" style="cursor:pointer;"' : '';
+    const safeId = esc(evt.id);
+    const numWordCls = (isToday || d === 1) ? ' is-word' : '';
+    const daysText = isToday ? '🎂 TODAY' : (d === 1 ? 'TOMORROW' : d);
+    const daysSub = isToday ? 'CELEBRATE!' : (d === 1 ? 'DAY LEFT' : 'DAYS LEFT');
+
+    return '<div class="hero-card bday-hero ' + uc + '" data-id="' + safeId + '" role="button" tabindex="0">'
+        + '<div class="hero-ambient-glow"></div>'
+        + '<div class="hero-top-badge">'
+        +   '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">'
+        +     milestone
+        +   '</div>'
+        +   '<span class="hero-spotlight-pill">🎂 NEXT BIRTHDAY</span>'
+        + '</div>'
+        + '<div class="hero-split-row">'
+        +   '<div class="hero-digits-badge"' + celebrateAttr + '>'
+        +     '<div class="hero-days-number' + numWordCls + '">' + daysText + '</div>'
+        +     '<div class="hero-days-label">' + daysSub + '</div>'
+        +   '</div>'
+        +   '<div class="hero-info-col">'
+        +     '<div class="bday-turning-headline">'
+        +       (isToday ? '🎉 ' + esc(evt.name) + ' Turns ' + m.turningAge + ' Today!' : esc(evt.name) + ' is Turning ' + m.turningAge)
+        +     '</div>'
+        +     '<div class="hero-date-ticker-row">'
+        +       '<span>📅 <strong>' + fmtDate(m.nextDateStr) + '</strong></span>'
+        +       '<span class="hero-live-ticker" id="hero-ticker">' + liveExactTicker(m.nextDateStr) + '</span>'
+        +     '</div>'
+        +   '</div>'
+        + '</div>'
+        + '<div class="hero-age-strip">'
+        +   '<span>Age: <span class="hero-age-val-strong">' + m.currentAgeYears + 'y, ' + m.currentAgeMonths + 'm, ' + m.currentAgeDays + 'd</span></span>'
+        +   '<span class="hero-lived-pill">' + m.totalDaysLived.toLocaleString() + 'd lived</span>'
+        + '</div>'
+        + (evt.giftIdeas ? '<div class="hero-notes">🎁 Gift Ideas: ' + esc(evt.giftIdeas) + '</div>' : (evt.notes ? '<div class="hero-notes">📝 ' + esc(evt.notes) + '</div>' : ''))
+        + '<div class="hero-quick-row">'
+        +   '<a class="btn-whatsapp-wish" href="' + esc(waLink) + '" target="_blank" rel="noopener noreferrer" data-stop-card="1">📲 Wish on WhatsApp</a>'
+        +   '<button type="button" class="hero-action-btn" data-open-detail="' + safeId + '">Details →</button>'
+        + '</div>'
+        + '</div>';
+}
+
+function heroHtml(evt) {
+    if (!evt) return '';
+    const d = daysLeft(evt.date);
+    const cat = CATS[evt.category] || CATS.general;
+    const uc = urgencyClass(d);
+    const pg = progress(evt.date);
+    const celebrateAttr = d === 0 ? ' data-celebrate="1" style="cursor:pointer;"' : '';
+    const safeId = esc(evt.id);
+    const numWordCls = d === 0 ? ' is-word' : '';
+    const daysSub = d === 0 ? 'CELEBRATE!' : (d === 1 ? 'DAY LEFT' : 'DAYS LEFT');
+
+    return '<div class="hero-card ' + uc + '" data-id="' + safeId + '" role="button" tabindex="0">'
+        + '<div class="hero-ambient-glow"></div>'
+        + '<div class="hero-top-badge">'
+        +   '<div class="cat-tag"><span class="cat-icon">' + cat.icon + '</span><span>' + cat.label + '</span></div>'
+        +   '<span class="hero-spotlight-pill">⭐ NEXT UP</span>'
+        + '</div>'
+        + '<div class="hero-split-row">'
+        +   '<div class="hero-digits-badge"' + celebrateAttr + '>'
+        +     '<div class="hero-days-number' + numWordCls + '">' + (d === 0 ? '🎉 TODAY' : d) + '</div>'
+        +     '<div class="hero-days-label">' + daysSub + '</div>'
+        +   '</div>'
+        +   '<div class="hero-info-col">'
+        +     '<div class="hero-name">' + esc(evt.name) + '</div>'
+        +     '<div class="hero-date">📅 ' + fmtDate(evt.date) + ' <span class="hero-live-ticker" id="hero-ticker">' + liveExactTicker(evt.date) + '</span></div>'
+        +   '</div>'
+        + '</div>'
+        + (evt.notes ? '<div class="hero-notes">📝 ' + esc(evt.notes) + '</div>' : '')
+        + '<div class="hero-prog-wrap">'
+        +   '<div class="prog-meta"><span>Progress</span><span>' + pg + '% to event</span></div>'
+        +   '<div class="prog-track"><div class="prog-fill" style="width:' + pg + '%"></div></div>'
+        + '</div>'
+        + '<div class="hero-quick-row">'
+        +   '<button type="button" class="hero-action-btn" data-open-detail="' + safeId + '">🔍 Details & Actions</button>'
+        + '</div>'
+        + '</div>';
+}
+
+function exportFileContent(filename, mimeType, contentStr) {
+    if (typeof window !== 'undefined' && window.AndroidWidget && typeof window.AndroidWidget.saveExportFile === 'function') {
+        window.AndroidWidget.saveExportFile(filename, mimeType, contentStr);
+        return;
+    }
+    const blob = new Blob([contentStr], { type: mimeType });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+}
+
+function downloadIcsFile(evt) {
+    if (!evt || !evt.date) return;
+    try {
+        let y, m, d;
+        if (evt.category === 'birthday') {
+            const bm = computeBirthdayMetrics(evt.birthDate || evt.date);
+            const p = parseDateParts(bm.nextDateStr);
+            if (!p) return;
+            y = String(p.y);
+            m = String(p.m).padStart(2, '0');
+            d = String(p.d).padStart(2, '0');
+        } else {
+            const parts = evt.date.split('-');
+            if (parts.length !== 3) return;
+            y = parts[0]; m = parts[1]; d = parts[2];
+        }
+
+        const nextDay = new Date(Number(y), Number(m) - 1, Number(d) + 1);
+        const ny = nextDay.getFullYear();
+        const nm = String(nextDay.getMonth() + 1).padStart(2, '0');
+        const nd = String(nextDay.getDate()).padStart(2, '0');
+
+        const dtStart = y + m + d;
+        const dtEnd = ny + nm + nd;
+        const icsUid = (evt.id || Date.now()) + '@eventscountdown.app';
+
+        const lines = [
+            'BEGIN:VCALENDAR',
+            'VERSION:2.0',
+            'PRODID:-//Events Countdown App//EN',
+            'CALSCALE:GREGORIAN',
+            'METHOD:PUBLISH',
+            'BEGIN:VEVENT',
+            'UID:' + icsUid,
+            'DTSTAMP:' + y + m + d + 'T000000Z',
+            'DTSTART;VALUE=DATE:' + dtStart,
+            'DTEND;VALUE=DATE:' + dtEnd,
+            'SUMMARY:' + (evt.category === 'birthday' ? '🎂 ' + evt.name + ' Birthday' : evt.name).replace(/[,;\\]/g, ' '),
+            'DESCRIPTION:' + ((evt.giftIdeas ? 'Gift Ideas: ' + evt.giftIdeas + ' | ' : '') + (evt.notes || '')).replace(/[,;\\]/g, ' '),
+            'STATUS:CONFIRMED'
+        ];
+
+        if (evt.category === 'birthday') {
+            lines.push('RRULE:FREQ=YEARLY');
+        }
+
+        lines.push('END:VEVENT');
+        lines.push('END:VCALENDAR');
+
+        const filename = (evt.name.replace(/[^a-zA-Z0-9_-]/g, '_') || 'event') + '.ics';
+        exportFileContent(filename, 'text/calendar;charset=utf-8', lines.join('\r\n'));
+        SoundFX.playPop();
+        doHaptic(12);
+        showToast('Calendar event exported! 📅');
+    } catch (err) {
+        showToast('Calendar export failed');
+    }
+}
+
+let currentDetailId = null;
+let manualCategoryTouched = false;
+
+function pushModalHistory(modalId) {
+    try {
+        if (typeof window !== 'undefined' && window.history && typeof window.history.pushState === 'function') {
+            window.history.pushState({ modal: modalId }, '');
+        }
+    } catch (_) {}
+}
+
+function getTopOpenModalId() {
+    const order = ['update-popup-modal', 'import-sheet', 'del-sheet', 'modal', 'detail-sheet', 'more-sheet'];
+    for (let i = 0; i < order.length; i++) {
+        const el = $(order[i]);
+        if (el && el.classList.contains('on')) return order[i];
+    }
+    return null;
+}
+
+function closeTopModal() {
+    const topId = getTopOpenModalId();
+    if (!topId) return false;
+    if (topId === 'update-popup-modal') {
+        const el = $('update-popup-modal');
+        if (el) el.classList.remove('on');
+    } else if (topId === 'import-sheet') {
+        closeImportModal();
+    } else if (topId === 'del-sheet') {
+        pendingDelId = null;
+        const el = $('del-sheet');
+        if (el) el.classList.remove('on');
+    } else if (topId === 'modal') {
+        closeModal();
+    } else if (topId === 'detail-sheet') {
+        closeDetailModal();
+    } else if (topId === 'more-sheet') {
+        closeMoreModal();
+    }
+    return true;
+}
+
+if (typeof window !== 'undefined') {
+    window.__closeTopModal = closeTopModal;
+}
+
+function findRenderedCardById(id) {
+    if (typeof document === 'undefined') return null;
+    const cards = document.querySelectorAll('.card');
+    for (let i = 0; i < cards.length; i++) {
+        if (cards[i].dataset && cards[i].dataset.id === id) return cards[i];
+    }
+    return null;
+}
+
+function openDetailModal(id, e) {
+    if (e && e.stopPropagation) e.stopPropagation();
+    const card = findRenderedCardById(id);
+    if (card && card._justSwiped) return;
+
+    const evt = events.find(function(item) { return item.id === id; });
+    if (!evt) return;
+
+    currentDetailId = id;
+    const d = daysLeft(evt.date);
+    const cat = CATS[evt.category] || CATS.general;
+
+    const sheet = $('detail-sheet');
+    if (!sheet) return;
+
+    const elTitle = $('detail-title');
+    const elCat = $('detail-cat');
+    const elBadge = $('detail-badge');
+    const elDate = $('detail-date');
+    const elTimerVal = $('detail-timer-val');
+    const elNotesWrap = $('detail-notes-wrap');
+    const elNotes = $('detail-notes');
+    const bdayBox = $('detail-bday-box');
+    const bdayGiftsWrap = $('detail-gifts-wrap');
+    const bdayGiftsTxt = $('detail-gifts-txt');
+    const btnWhatsApp = $('detail-btn-whatsapp');
+
+    let countdownTargetDate = evt.date;
+
+    if (elTitle) elTitle.textContent = evt.name;
+    if (elCat) elCat.innerHTML = cat.icon + ' ' + cat.label;
+
+    if (evt.category === 'birthday') {
+        const m = computeBirthdayMetrics(evt.birthDate || evt.date);
+        countdownTargetDate = m.nextDateStr;
+        if (elCat) elCat.innerHTML = '🎂 Birthday';
+
+        if (elBadge) {
+            elBadge.textContent = m.isToday ? '🎂 TODAY!' : (m.daysLeft === 1 ? 'Tomorrow!' : (m.horizon ? m.horizon.text : m.daysLeft + 'd left'));
+            elBadge.style.color = m.isToday ? 'var(--c-today)' : (m.daysLeft <= 3 ? 'var(--c-high)' : 'var(--c-low)');
+        }
+        if (elDate) {
+            elDate.textContent = '📅 Next: ' + new Date(m.nextDateStr + 'T00:00:00').toLocaleDateString('en-GB', {
+                weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+            }) + ' • Born: ' + fmtDate(evt.birthDate || evt.date);
+        }
+        if (bdayBox) {
+            bdayBox.style.display = 'block';
+            const tTitle = $('detail-turning-title');
+            const exactAge = $('detail-exact-age-txt');
+            const livedTxt = $('detail-lived-txt');
+            if (tTitle) tTitle.textContent = (m.isToday ? '🎂 Turning ' + m.turningAge + ' Today!' : 'Turning ' + m.turningAge);
+            if (exactAge) exactAge.textContent = 'Currently ' + m.currentAgeYears + ' yrs, ' + m.currentAgeMonths + ' mos, ' + m.currentAgeDays + ' days';
+            if (livedTxt) livedTxt.textContent = m.totalDaysLived.toLocaleString() + ' days lived on Earth' + (m.milestoneLabel ? ' • ' + m.milestoneLabel : '');
+        }
+        if (evt.giftIdeas && evt.giftIdeas.trim()) {
+            if (bdayGiftsWrap) bdayGiftsWrap.style.display = 'block';
+            if (bdayGiftsTxt) bdayGiftsTxt.textContent = evt.giftIdeas;
+        } else {
+            if (bdayGiftsWrap) bdayGiftsWrap.style.display = 'none';
+        }
+        if (btnWhatsApp) {
+            btnWhatsApp.style.display = 'inline-flex';
+            btnWhatsApp.href = buildWhatsAppWishLink(evt.name, m.turningAge);
+        }
+    } else {
+        if (elBadge) {
+            elBadge.textContent = d === 0 ? '🎉 TODAY!' : (d > 0 ? d + 'd left' : Math.abs(d) + 'd ago');
+            elBadge.style.color = d === 0 ? 'var(--c-today)' : (d <= 3 ? 'var(--c-high)' : 'var(--c-low)');
+        }
+        if (elDate) {
+            elDate.textContent = '📅 ' + new Date(evt.date + 'T00:00:00').toLocaleDateString('en-GB', {
+                weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+            });
+        }
+        if (bdayBox) bdayBox.style.display = 'none';
+        if (bdayGiftsWrap) bdayGiftsWrap.style.display = 'none';
+        if (btnWhatsApp) btnWhatsApp.style.display = 'none';
+    }
+
+    if (elTimerVal) {
+        elTimerVal.textContent = liveExactTicker(countdownTargetDate);
+    }
+
+    if (evt.notes && evt.notes.trim()) {
+        if (elNotes) elNotes.textContent = evt.notes;
+        if (elNotesWrap) elNotesWrap.style.display = 'block';
+    } else {
+        if (elNotesWrap) elNotesWrap.style.display = 'none';
+    }
+
+    const btnEdit = $('detail-btn-edit');
+    if (btnEdit) {
+        btnEdit.onclick = function() {
+            closeDetailModal();
+            doEdit(id);
+        };
+    }
+
+    const btnShare = $('detail-btn-share');
+    if (btnShare) {
+        btnShare.onclick = function(ev) {
+            doShareEvent(id, ev);
+        };
+    }
+
+    const btnCal = $('detail-btn-cal');
+    if (btnCal) {
+        btnCal.onclick = function() {
+            downloadIcsFile(evt);
+        };
+    }
+
+    const btnDel = $('detail-btn-del');
+    if (btnDel) {
+        btnDel.onclick = function(ev) {
+            closeDetailModal();
+            doDelPrompt(id, ev);
+        };
+    }
+
+    sheet.classList.add('on');
+    pushModalHistory('detail-sheet');
+    SoundFX.playPop();
+    doHaptic(12);
+}
+
+function closeDetailModal() {
+    currentDetailId = null;
+    const sheet = $('detail-sheet');
+    if (sheet) sheet.classList.remove('on');
+}
+
+function openMoreModal() {
+    const sheet = $('more-sheet');
+    if (sheet) {
+        sheet.classList.add('on');
+        pushModalHistory('more-sheet');
+        SoundFX.playPop();
+        doHaptic(10);
+    }
+}
+
+function closeMoreModal() {
+    const sheet = $('more-sheet');
+    if (sheet) sheet.classList.remove('on');
+}
+
+const CAT_KEYWORDS = [
+    { cat: 'birthday', rx: /\b(birthday|bday|b-day|party|anniversary|cake|born)\b/i },
+    { cat: 'meeting',  rx: /\b(meeting|call|sync|interview|review|standup|conference|zoom|client|discuss|catchup)\b/i },
+    { cat: 'deadline', rx: /\b(deadline|due|tax|exam|test|submit|submission|project|bill|pay|payment|assignment|audit)\b/i },
+    { cat: 'holiday',  rx: /\b(holiday|flight|trip|vacation|tour|travel|hotel|beach|ticket|journey|cruise|getaway)\b/i },
+    { cat: 'reminder', rx: /\b(doctor|dentist|medicine|renew|renewal|passport|gym|appointment|checkup|service|repair|pill)\b/i }
+];
+
+function updateModalFieldsForCategory(cat) {
+    const isBday = (cat === 'birthday');
+    const lblName = $('lbl-f-name');
+    const lblDate = $('lbl-f-date');
+    const decadeWrap = $('bday-decade-wrap');
+    const giftsWrap = $('bday-gifts-wrap');
+    const quickPresets = $('quick-date-presets');
+    const quickLbl = $('quick-presets-lbl');
+
+    if (isBday) {
+        if (lblName) lblName.innerHTML = 'Person\'s Name <span style="color:var(--c-today)">*</span>';
+        if (lblDate) lblDate.innerHTML = 'Birth Date (Day, Month, Year) <span style="color:var(--c-today)">*</span>';
+        if (decadeWrap) decadeWrap.style.display = 'block';
+        if (giftsWrap) giftsWrap.style.display = 'block';
+        if (quickPresets) quickPresets.style.display = 'none';
+        if (quickLbl) quickLbl.style.display = 'none';
+    } else {
+        if (lblName) lblName.innerHTML = 'Event Name <span style="color:var(--c-today)">*</span>';
+        if (lblDate) lblDate.innerHTML = 'Date <span style="color:var(--c-today)">*</span>';
+        if (decadeWrap) decadeWrap.style.display = 'none';
+        if (giftsWrap) giftsWrap.style.display = 'none';
+        if (quickPresets) quickPresets.style.display = 'flex';
+        if (quickLbl) quickLbl.style.display = 'inline';
+    }
+    updateBdayFormPreview();
+}
+
+function selectCategoryChip(catKey) {
+    const sel = $('f-cat');
+    if (sel) sel.value = catKey;
+    document.querySelectorAll('#category-chips-selector .cat-chip').forEach(function(btn) {
+        if (btn.dataset.cat === catKey) {
+            btn.classList.add('active');
+        } else {
+            btn.classList.remove('active');
+        }
+    });
+    updateModalFieldsForCategory(catKey);
+}
+
+function checkAutoCategorize(text) {
+    const editIdEl = $('f-id');
+    const isEditing = editIdEl && editIdEl.value.trim().length > 0;
+    if (isEditing || manualCategoryTouched) return;
+
+    const badge = $('cat-auto-badge');
+    if (!text || !text.trim()) {
+        if (badge) badge.style.display = 'none';
+        return;
+    }
+    for (let i = 0; i < CAT_KEYWORDS.length; i++) {
+        if (CAT_KEYWORDS[i].rx.test(text)) {
+            const detected = CAT_KEYWORDS[i].cat;
+            selectCategoryChip(detected);
+            if (badge) {
+                badge.style.display = 'inline-block';
+                badge.textContent = '✨ Auto-detected ' + (CATS[detected] ? CATS[detected].label : detected);
+            }
+            return;
+        }
+    }
+    if (badge) badge.style.display = 'none';
+}
+
+/* =====================================================
+   TOAST NOTIFICATION
+===================================================== */
+function showToast(msg, options) {
+    options = options || {};
+    const toast = $('toast');
+    if (!toast) return;
+    clearTimeout(toastTimer);
+
+    let html = '<span>' + esc(msg) + '</span>';
+    if (options.actionText && options.onAction) {
+        html += '<button class="toast-btn" id="toast-action-btn">' + esc(options.actionText) + '</button>';
+    }
+    toast.innerHTML = html;
+
+    if (options.actionText && options.onAction) {
+        const actionBtn = $('toast-action-btn');
+        if (actionBtn) {
+            actionBtn.onclick = function(e) {
+                e.stopPropagation();
+                options.onAction();
+                toast.classList.remove('show');
+            };
+        }
+    }
+
+    toast.classList.add('show');
+    toastTimer = setTimeout(function() {
+        toast.classList.remove('show');
+    }, options.duration || 4500);
+}
+
+/* =====================================================
+   STORAGE
+===================================================== */
+function syncToAndroidWidget() {
+    try {
+        if (typeof window !== 'undefined' && window.AndroidWidget && typeof window.AndroidWidget.syncEvents === 'function') {
+            window.AndroidWidget.syncEvents(JSON.stringify(events));
+        }
+    } catch(err) {
+        console.warn('Widget sync:', err);
+    }
+}
+
+function migrateFamilyRoster() {
+    try {
+        const migratedKey = 'events_family_roster_v160_migrated';
+        if (localStorage.getItem(migratedKey)) return;
+
+        // 1. Purge legacy dummy samples
+        const dummyNames = [
+            "mom's birthday",
+            "alex johnson",
+            "sarah miller",
+            "team meeting",
+            "project deadline",
+            "beach holiday",
+            "doctor reminder"
+        ];
+        events = events.filter(function(e) {
+            const n = (e.name || '').trim().toLowerCase();
+            return !dummyNames.includes(n);
+        });
+
+        // 2. Deduplicating insert of official family members
+        FAMILY_ROSTER.forEach(function(member, idx) {
+            const exists = events.some(function(ex) {
+                const sameName = (ex.name || '').trim().toLowerCase() === member.name.toLowerCase();
+                const exDate = ex.birthDate || ex.date;
+                const memDate = member.birthDate || member.date;
+                return sameName || (exDate === memDate && sameName);
+            });
+            if (!exists) {
+                events.push({
+                    id: uid(),
+                    name: member.name,
+                    birthDate: member.birthDate,
+                    date: member.date,
+                    category: member.category,
+                    relationship: member.relationship,
+                    notes: member.notes,
+                    createdAt: Date.now() + idx
+                });
+            }
+        });
+
+        // 3. Clean up any redundant "Family Member" notes from existing cards
+        events.forEach(function(e) {
+            if (e.notes === 'Family Member') e.notes = '';
+            if (e.notes === 'Family Elder • Diamond Jubilee') e.notes = 'Diamond Jubilee (60)';
+            if (e.notes === 'Family Elder • 55th Milestone') e.notes = '55th Milestone';
+            if (e.notes === 'Family Member • 30th Milestone upcoming') e.notes = '30th Milestone upcoming';
+        });
+
+        save();
+        localStorage.setItem(migratedKey, '1');
+    } catch (_) {}
+}
+
+function cleanLegacyNotes() {
+    let changed = false;
+    events.forEach(function(e) {
+        if (!e.notes) return;
+        const trimmed = e.notes.trim();
+        if (trimmed === 'Family Member' || trimmed.toLowerCase() === 'family member') {
+            e.notes = '';
+            changed = true;
+        } else if (trimmed.includes('Diamond Jubilee')) {
+            if (e.notes !== 'Diamond Jubilee (60)') {
+                e.notes = 'Diamond Jubilee (60)';
+                changed = true;
+            }
+        } else if (trimmed.includes('55th Milestone')) {
+            if (e.notes !== '55th Milestone') {
+                e.notes = '55th Milestone';
+                changed = true;
+            }
+        } else if (trimmed.includes('30th Milestone')) {
+            if (e.notes !== '30th Milestone upcoming') {
+                e.notes = '30th Milestone upcoming';
+                changed = true;
+            }
+        }
+    });
+    if (changed) save();
+}
+
+function load() {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+        try {
+            const parsed = JSON.parse(raw);
+            events = Array.isArray(parsed) ? parsed : [];
+        } catch(_) {
+            events = [];
+        }
+    } else {
+        events = SAMPLES.map((e,i) => ({ ...e, id: uid(), createdAt: Date.now()+i }));
+        save();
+    }
+    migrateFamilyRoster();
+    cleanLegacyNotes();
+    syncToAndroidWidget();
+}
+
+function save() {
+    try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(events));
+    } catch (_) {}
+    syncToAndroidWidget();
+}
+
+/* =====================================================
+   SORT & FILTER
+===================================================== */
+function isGeneralEventRecord(e) {
+    return !(e && e.category === 'birthday' && Boolean(e.birthDate));
+}
+
+function sortedFiltered() {
+    let evts = events.filter(isGeneralEventRecord);
+    if (activeFilter !== 'all') {
+        evts = evts.filter(e => (e.category || 'general') === activeFilter);
+    }
+
+    if (searchQuery && searchQuery.trim()) {
+        const q = searchQuery.toLowerCase().trim();
+        evts = evts.filter(e => {
+            const name = (e.name || '').toLowerCase();
+            const notes = (e.notes || '').toLowerCase();
+            const catObj = CATS[e.category] || CATS.general;
+            const catLabel = (catObj.label || '').toLowerCase();
+            return name.includes(q) || notes.includes(q) || catLabel.includes(q);
+        });
+    }
+
+    return evts.sort((a, b) => {
+        const da = daysLeft(a.date), db = daysLeft(b.date);
+        if (da >= 0 && db >= 0) return da - db || a.name.localeCompare(b.name);
+        if (da < 0  && db < 0)  return db - da;
+        return da >= 0 ? -1 : 1;
+    });
+}
+
+function updateFilterCounts() {
+    const activeEvents = events.filter(e => isGeneralEventRecord(e) && daysLeft(e.date) >= 0);
+    const counts = { all: activeEvents.length };
+    Object.keys(CATS).forEach(function(k) { counts[k] = 0; });
+
+    activeEvents.forEach(function(e) {
+        const k = (e.category && CATS[e.category]) ? e.category : 'general';
+        counts[k] = (counts[k] || 0) + 1;
+    });
+
+    const cntAll = $('cnt-all');
+    if (cntAll) cntAll.textContent = counts.all;
+
+    Object.keys(CATS).forEach(function(k) {
+        const el = $('cnt-' + k);
+        if (el) el.textContent = counts[k] || 0;
+    });
+}
+
+/* =====================================================
+   CARD HTML
+===================================================== */
+function cardHtml(evt, archived) {
+    const d   = daysLeft(evt.date);
+    const uc  = archived ? 'u-far archived' : urgencyClass(d);
+    const pls = (!archived && d >= 0 && d <= 3) ? 'pulsing' : '';
+    const cat = CATS[evt.category] || CATS.general;
+    const horizon = (!archived && d > 30) ? computeRemainingHorizon(evt.date) : null;
+    const badge = archived ? Math.abs(d) + 'd ago' : (horizon ? horizon.text : badgeText(evt));
+    const todayBadgeClass = (!archived && d === 0) ? 'badge-today' : '';
+    const celebrateAttr = (!archived && d === 0) ? ' data-celebrate="1" title="🎉 Celebrate Today!" style="cursor:pointer;"' : '';
+    const notesSnippet = evt.notes ? '<span class="card-notes-sub">📝 ' + esc(evt.notes) + '</span>' : '';
+    const safeId = esc(evt.id);
+
+    return '<div class="card-wrapper" data-id="' + safeId + '">'
+        + '<div class="card-swipe-bg">'
+        +   '<div class="swipe-trash-content">'
+        +     '<span class="swipe-trash-icon">🗑️</span>'
+        +     '<span class="swipe-trash-text">Release to delete</span>'
+        +   '</div>'
+        + '</div>'
+        + '<div class="card ' + uc + ' ' + pls + '" data-id="' + safeId + '" role="button" tabindex="0">'
+        +   '<div class="card-bubble">' + cat.icon + '</div>'
+        +   '<div class="card-content-stack">'
+        +     '<div class="card-title-row">'
+        +       '<span class="card-name-txt">' + esc(evt.name) + '</span>'
+        +       '<span class="card-cat-pill">' + cat.label + '</span>'
+        +     '</div>'
+        +     '<div class="card-age-row">'
+        +       '<span class="card-date-sub">📅 ' + fmtDate(evt.date) + '</span>'
+        +       (notesSnippet ? '<span class="card-meta-dot">•</span>' + notesSnippet : '')
+        +     '</div>'
+        +     '<div class="card-sub-row">'
+        +       '<span class="card-sub-tag">' + (archived ? 'Past Event' : (d <= 7 ? 'Upcoming' : 'Scheduled')) + '</span>'
+        +     '</div>'
+        +   '</div>'
+        +   '<div class="card-right-group">'
+        +     '<div class="days-badge-compact ' + todayBadgeClass + '" id="badge-' + safeId + '"' + celebrateAttr + '>' + badge + '</div>'
+        +     '<span class="card-chevron">›</span>'
+        +   '</div>'
+        + '</div>'
+        + '</div>';
+}
+
+/* =====================================================
+   REAL-TIME SWIPE-TO-DELETE GESTURE
+===================================================== */
+function attachSwipeHandlers(cardEl) {
+    if (cardEl._swipeAttached) return;
+    cardEl._swipeAttached = true;
+
+    const wrapper = cardEl.closest('.card-wrapper');
+    if (!wrapper) return;
+    const trashContent = wrapper.querySelector('.swipe-trash-content');
+
+    let startX = 0;
+    let startY = 0;
+    let currentX = 0;
+    let isTracking = false;
+    let isSwiping = false;
+    let pointerId = null;
+    let cardWidth = 0;
+
+    cardEl.addEventListener('pointerdown', function(e) {
+        if (e.target.closest('button, input, select, textarea, a')) return;
+        if (e.button !== 0) return; // Primary button only
+
+        startX = e.clientX;
+        startY = e.clientY;
+        currentX = 0;
+        isTracking = true;
+        isSwiping = false;
+        pointerId = e.pointerId;
+        cardWidth = cardEl.offsetWidth || 320;
+        cardEl.style.transition = 'none';
+    });
+
+    cardEl.addEventListener('pointermove', function(e) {
+        if (!isTracking || e.pointerId !== pointerId) return;
+
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+
+        if (!isSwiping) {
+            if (Math.abs(dx) > 8 || Math.abs(dy) > 8) {
+                if (Math.abs(dx) > Math.abs(dy) && dx < 0) {
+                    isSwiping = true;
+                    cardEl.classList.add('swiping');
+                    try { cardEl.setPointerCapture(pointerId); } catch (_) {}
+                } else {
+                    isTracking = false;
+                    return;
+                }
+            } else {
+                return;
+            }
+        }
+
+        // Swiping left: 1:1 direct tracking
+        currentX = dx < 0 ? dx : dx * 0.12;
+        cardEl.style.transform = 'translateX(' + currentX + 'px)';
+
+        const absDx = Math.abs(currentX);
+        const threshold = cardWidth * 0.35;
+        const scale = Math.min(0.75 + (absDx / cardWidth) * 1.3, 1.4);
+
+        if (trashContent) {
+            trashContent.style.transform = 'scale(' + scale + ')';
+            if (absDx >= threshold) {
+                trashContent.classList.add('threshold-met');
+            } else {
+                trashContent.classList.remove('threshold-met');
+            }
+        }
+    });
+
+    function snapBack() {
+        cardEl.style.transition = 'transform 0.25s cubic-bezier(0.25, 1, 0.5, 1)';
+        cardEl.style.transform = 'translateX(0px)';
+        if (trashContent) {
+            trashContent.classList.remove('threshold-met');
+            trashContent.style.transform = '';
+        }
+        setTimeout(function() {
+            cardEl.style.transition = '';
+        }, 260);
+    }
+
+    function endSwipe() {
+        if (!isTracking && !isSwiping) return;
+        const wasSwiping = isSwiping;
+        isTracking = false;
+        isSwiping = false;
+
+        try { cardEl.releasePointerCapture(pointerId); } catch (_) {}
+        cardEl.classList.remove('swiping');
+
+        if (!wasSwiping) {
+            cardEl.style.transform = '';
+            cardEl.style.transition = '';
+            return;
+        }
+
+        cardEl._justSwiped = true;
+        setTimeout(function() { cardEl._justSwiped = false; }, 260);
+
+        const threshold = cardWidth * 0.35;
+        const absDx = Math.abs(currentX);
+
+        if (absDx >= threshold) {
+            const targetId = wrapper.dataset.id;
+            const targetEvt = events.find(function(item) { return item.id === targetId; });
+
+            // Birthdays guard: confirm via modal sheet to prevent accidental swipe loss
+            if (targetEvt && targetEvt.category === 'birthday') {
+                snapBack();
+                doDelPrompt(targetId);
+                return;
+            }
+
+            // Regular event: fly off-screen & execute instant swipe-delete with 6s Undo toast
+            cardEl.style.transition = 'transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1)';
+            cardEl.style.transform = 'translateX(-115%)';
+
+            setTimeout(function() {
+                const h = wrapper.offsetHeight;
+                wrapper.style.height = h + 'px';
+                wrapper.offsetHeight; // Force reflow
+                wrapper.style.transition = 'height 0.3s cubic-bezier(0.4, 0, 0.2, 1), margin-bottom 0.3s ease, opacity 0.25s ease';
+                wrapper.style.height = '0px';
+                wrapper.style.marginBottom = '0px';
+                wrapper.style.opacity = '0';
+
+                setTimeout(function() {
+                    executeSwipeDelete(targetId);
+                }, 300);
+            }, 180);
+        } else {
+            snapBack();
+        }
+    }
+
+    cardEl.addEventListener('pointerup', endSwipe);
+    cardEl.addEventListener('pointercancel', endSwipe);
+}
+
+function executeSwipeDelete(id) {
+    const idx = events.findIndex(function(e) { return e.id === id; });
+    if (idx === -1) return;
+    const deleted = events[idx];
+    events.splice(idx, 1);
+    save();
+    render();
+    SoundFX.playWhoosh();
+
+    showToast('Deleted "' + deleted.name + '"', {
+        duration: 6000,
+        actionText: 'Undo',
+        onAction: function() {
+            events.splice(Math.min(idx, events.length), 0, deleted);
+            save();
+            render();
+            SoundFX.playPop();
+            showToast('Restored "' + deleted.name + '"');
+        }
+    });
+}
+
+/* =====================================================
+   SEARCH HELPER & SHARED HORIZON CHUNKER
+===================================================== */
+function toggleSearchBar(forceOpen) {
+    const wrap = $('search-bar-wrap');
+    const btn = $('btn-search-toggle');
+    const input = $('search-input');
+    if (!wrap) return;
+    const willOpen = typeof forceOpen === 'boolean' ? forceOpen : !wrap.classList.contains('open');
+    wrap.classList.toggle('open', willOpen);
+    if (btn) {
+        btn.classList.toggle('active', willOpen);
+        btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+    }
+    if (willOpen && input) {
+        input.focus();
+    }
+}
+
+function clearSearch() {
+    searchQuery = '';
+    const input = $('search-input');
+    if (input) {
+        input.value = '';
+        input.focus();
+    }
+    render();
+}
+
+function updateSearchIndicators(foundCount) {
+    const searchClear = $('search-clear');
+    const searchBadge = $('search-badge');
+    if (searchQuery.trim()) {
+        if (searchClear) searchClear.style.display = 'flex';
+        if (searchBadge) {
+            searchBadge.style.display = 'inline-block';
+            searchBadge.textContent = foundCount + ' found';
+        }
+    } else {
+        if (searchClear) searchClear.style.display = 'none';
+        if (searchBadge) searchBadge.style.display = 'none';
+    }
+}
+
+function renderHorizonGroups(remaining, getDaysFn, rendererFn) {
+    const groups = [
+        { icon: '🔥', title: 'This Week',  items: remaining.filter(function(e) { return getDaysFn(e) <= 7; }) },
+        { icon: '🗓️', title: 'This Month', items: remaining.filter(function(e) { const d = getDaysFn(e); return d > 7 && d <= 30; }) },
+        { icon: '⏳', title: 'Later On',   items: remaining.filter(function(e) { return getDaysFn(e) > 30; }) }
+    ];
+    let html = '';
+    groups.forEach(function(g) {
+        if (g.items.length) {
+            html += '<div class="horizon-group">'
+                + '<div class="horizon-hdr"><span class="horizon-icon">' + g.icon + '</span><span class="horizon-title">' + g.title + '</span><span class="horizon-count">' + g.items.length + '</span></div>'
+                + g.items.map(rendererFn).join('')
+                + '</div>';
+        }
+    });
+    return html;
+}
+
+/* =====================================================
+   RENDER
+===================================================== */
+function renderBirthdaysView(allBdays) {
+    let bdays = [...allBdays];
+
+    if (searchQuery && searchQuery.trim()) {
+        const q = searchQuery.toLowerCase().trim();
+        bdays = bdays.filter(e => {
+            const name = (e.name || '').toLowerCase();
+            const notes = (e.notes || '').toLowerCase();
+            const gifts = (e.giftIdeas || '').toLowerCase();
+            const m = e._bMetrics;
+            const ageStr = m ? String(m.turningAge) : '';
+            return name.includes(q) || notes.includes(q) || gifts.includes(q) || ageStr.includes(q);
+        });
+    }
+
+    updateSearchIndicators(bdays.length);
+
+    const heroSpot = $('hero-spotlight');
+    const aList = $('active-list');
+    const aHdr  = $('active-hdr');
+
+    if (bdaySortMode === 'age') {
+        // Eldest to Youngest via timezone-safe numeric date tuple
+        bdays.sort((a, b) => dateTupleScore(a.birthDate || a.date) - dateTupleScore(b.birthDate || b.date) || a.name.localeCompare(b.name));
+        if (heroSpot) {
+            heroSpot.style.display = 'none';
+            heroSpot.innerHTML = '';
+        }
+        if (bdays.length) {
+            aHdr.textContent = (searchQuery.trim() ? 'Matching Birthdays — ' : 'Birthdays by Age (Eldest to Youngest) — ') + bdays.length;
+            aList.innerHTML = bdays.map(bdayCardHtml).join('');
+        } else {
+            aHdr.textContent = '';
+            aList.innerHTML = searchQuery.trim()
+                ? '<div class="empty"><span class="empty-icon">🔍</span><p>No birthdays match "<strong>' + esc(searchQuery) + '</strong>".<br><button type="button" data-clear-search="1" class="toast-btn" style="margin-top:12px;padding:6px 14px;border-radius:12px;cursor:pointer;">Clear Search</button></p></div>'
+                : '<div class="empty"><span class="empty-icon">🎂</span><p>No birthdays tracked yet.<br>Tap <strong>+</strong> to add your family & friends!</p></div>';
+        }
+    } else {
+        bdays.sort((a, b) => a._daysLeft - b._daysLeft || a.name.localeCompare(b.name));
+
+        if (heroSpot) {
+            if (bdays.length > 0) {
+                heroSpot.style.display = 'block';
+                heroSpot.innerHTML = bdayHeroHtml(bdays[0]);
+            } else {
+                heroSpot.style.display = 'none';
+                heroSpot.innerHTML = '';
+            }
+        }
+
+        if (bdays.length) {
+            if (bdays.length === 1) {
+                aHdr.textContent = (searchQuery.trim() ? 'Matching Birthday (1)' : 'Upcoming Birthday (1)');
+                aList.innerHTML = '<div style="text-align:center;padding:12px 10px 8px;font-size:12px;color:var(--text-3);">🎂 Nearest birthday spotlighted above. Tap + to add more!</div>';
+            } else {
+                aHdr.textContent = (searchQuery.trim() ? 'Matching Birthdays — ' : 'Upcoming Birthdays — ') + bdays.length;
+                aList.innerHTML = renderHorizonGroups(
+                    bdays.slice(1),
+                    function(e) { return e._daysLeft; },
+                    bdayCardHtml
+                );
+            }
+        } else {
+            aHdr.textContent = '';
+            if (searchQuery.trim()) {
+                aList.innerHTML = '<div class="empty"><span class="empty-icon">🔍</span><p>No birthdays match "<strong>' + esc(searchQuery) + '</strong>".<br><button type="button" data-clear-search="1" class="toast-btn" style="margin-top:12px;padding:6px 14px;border-radius:12px;cursor:pointer;">Clear Search</button></p></div>';
+            } else {
+                aList.innerHTML = '<div class="empty"><span class="empty-icon">🎂</span><p>No birthdays tracked yet.<br>Tap <strong>+</strong> to add your family & friends!</p></div>';
+            }
+        }
+    }
+
+    const archWrap = $('archive-wrap');
+    if (archWrap) archWrap.style.display = 'none';
+
+    const hdrChip = $('hdr-chip');
+    if (hdrChip) hdrChip.textContent = allBdays.length + ' birthdays';
+}
+
+function renderEventsView() {
+    const all      = sortedFiltered();
+    const active   = all.filter(e => daysLeft(e.date) >= 0);
+    const archived = all.filter(e => daysLeft(e.date) < 0);
+
+    updateSearchIndicators(active.length);
+
+    const heroSpot = $('hero-spotlight');
+    if (heroSpot) {
+        if (active.length > 0) {
+            heroSpot.style.display = 'block';
+            heroSpot.innerHTML = heroHtml(active[0]);
+        } else {
+            heroSpot.style.display = 'none';
+            heroSpot.innerHTML = '';
+        }
+    }
+
+    const aList = $('active-list');
+    const aHdr  = $('active-hdr');
+
+    if (active.length) {
+        if (active.length === 1) {
+            aHdr.textContent = (searchQuery.trim() ? 'Matching Upcoming (1)' : 'Upcoming — 1 event');
+            aList.innerHTML = '<div style="text-align:center;padding:12px 10px 8px;font-size:12px;color:var(--text-3);">✨ Nearest event spotlighted above. Tap + to add more!</div>';
+        } else {
+            aHdr.textContent = (searchQuery.trim() ? 'Matching Upcoming — ' : 'Upcoming Queue — ') + active.length + ' events';
+            aList.innerHTML = renderHorizonGroups(
+                active.slice(1),
+                function(e) { return daysLeft(e.date); },
+                function(e) { return cardHtml(e, false); }
+            );
+        }
+    } else {
+        aHdr.textContent = '';
+        if (searchQuery.trim()) {
+            aList.innerHTML = '<div class="empty"><span class="empty-icon">🔍</span><p>No events match "<strong>' + esc(searchQuery) + '</strong>".<br><button type="button" data-clear-search="1" class="toast-btn" style="margin-top:12px;padding:6px 14px;border-radius:12px;cursor:pointer;">Clear Search</button></p></div>';
+        } else {
+            aList.innerHTML = '<div class="empty"><span class="empty-icon">🗓️</span><p>No upcoming events.<br>Tap <strong>+</strong> to add one!</p></div>';
+        }
+    }
+
+    const archWrap = $('archive-wrap');
+    const archList = $('archived-list');
+    const archLbl  = $('arch-label');
+    if (archived.length) {
+        archWrap.style.display = 'block';
+        archLbl.textContent = (searchQuery.trim() ? 'Matching Past Events (' : 'Past Events (') + archived.length + ')';
+        archList.innerHTML = archived.map(e => cardHtml(e, true)).join('');
+    } else {
+        archWrap.style.display = 'none';
+    }
+
+    const upCount = events.filter(e => isGeneralEventRecord(e) && daysLeft(e.date) >= 0).length;
+    const hdrChip = $('hdr-chip');
+    if (hdrChip) hdrChip.textContent = upCount + ' upcoming';
+}
+
+function updateBottomDockContext() {
+    const dockBtn = $('dock-btn-filter');
+    const icon = $('dock-btn-filter-icon');
+    const lbl = $('dock-btn-filter-lbl');
+    if (!dockBtn) return;
+
+    if (currentViewTab === 'birthdays') {
+        if (icon) icon.textContent = bdaySortMode === 'age' ? '📅' : '👑';
+        if (lbl) lbl.textContent = bdaySortMode === 'age' ? 'By Soon' : 'By Age';
+        dockBtn.setAttribute('aria-label', 'Toggle Birthday Sort Order');
+    } else {
+        if (icon) icon.textContent = '🏷️';
+        if (lbl) lbl.textContent = 'Categories';
+        dockBtn.setAttribute('aria-label', 'Scroll to Categories');
+    }
+}
+
+function updateHeaderDate() {
+    const hdrDate = $('hdr-date');
+    if (hdrDate) {
+        hdrDate.textContent = new Date().toLocaleDateString('en-GB', {
+            weekday:'short', day:'numeric', month:'short', year:'numeric'
+        });
+    }
+}
+
+function render() {
+    lastRenderedDayKey = formatLocalDate(new Date());
+
+    const searchWrap = $('search-bar-wrap');
+    const searchToggle = $('btn-search-toggle');
+    if (searchWrap && searchQuery && searchQuery.trim()) {
+        searchWrap.classList.add('open');
+        if (searchToggle) {
+            searchToggle.classList.add('active');
+            searchToggle.setAttribute('aria-expanded', 'true');
+        }
+    }
+
+    const allBdays = events.filter(e => e.category === 'birthday').map(e => {
+        const m = computeBirthdayMetrics(e.birthDate || e.date);
+        return Object.assign({}, e, { _bMetrics: m, _daysLeft: m.daysLeft });
+    }).sort((a, b) => a._daysLeft - b._daysLeft || a.name.localeCompare(b.name));
+
+    const bdayBadge = $('bday-badge-count');
+    if (bdayBadge) bdayBadge.textContent = allBdays.length;
+
+    const activeGenEvents = events.filter(e => isGeneralEventRecord(e) && daysLeft(e.date) >= 0);
+    const eventsBadge = $('events-badge-count');
+    if (eventsBadge) eventsBadge.textContent = activeGenEvents.length;
+
+    const catFilterBar = $('filter-bar');
+    const toolbarStrip = $('bday-toolbar-strip');
+    const pulseBar = $('family-pulse-bar');
+    const sortBar = $('bday-sort-bar');
+
+    if (currentViewTab === 'birthdays') {
+        if (catFilterBar) catFilterBar.style.display = 'none';
+        updateHeaderHeading('birthdays');
+        if (toolbarStrip) toolbarStrip.style.display = 'flex';
+        if (pulseBar) {
+            pulseBar.style.display = 'flex';
+            const bdayCount = allBdays.length;
+            const pulseCountEl = $('family-pulse-count');
+            if (pulseCountEl) pulseCountEl.textContent = bdayCount + ' Tracked';
+
+            const pulseNextEl = $('family-pulse-next');
+            if (pulseNextEl) {
+                if (allBdays.length > 0) {
+                    const nextB = allBdays[0];
+                    const bm = nextB._bMetrics;
+                    const nextDays = bm ? bm.daysLeft : daysLeft(nextB.birthDate || nextB.date);
+                    const turning = bm ? bm.turningAge : '';
+                    if (nextDays === 0) {
+                        pulseNextEl.textContent = '🎉 ' + nextB.name + ' TODAY!';
+                    } else if (nextDays === 1) {
+                        pulseNextEl.textContent = 'Next: ' + nextB.name + ' Tomorrow (' + turning + ')';
+                    } else {
+                        const horizonTxt = (nextDays <= 30) ? (nextDays + 'd') : (bm && bm.horizon ? bm.horizon.text : (nextDays + 'd'));
+                        pulseNextEl.textContent = nextB.name + ' · ' + horizonTxt;
+                    }
+                } else {
+                    pulseNextEl.textContent = 'Add a birthday to track';
+                }
+            }
+        }
+        if (sortBar) {
+            sortBar.style.display = 'flex';
+            const btnUp = $('sort-btn-upcoming');
+            const btnAge = $('sort-btn-age');
+            if (btnUp && btnAge) {
+                if (bdaySortMode === 'age') {
+                    btnUp.classList.remove('active');
+                    btnAge.classList.add('active');
+                } else {
+                    btnAge.classList.remove('active');
+                    btnUp.classList.add('active');
+                }
+            }
+        }
+        renderBirthdaysView(allBdays);
+    } else {
+        if (catFilterBar) catFilterBar.style.display = 'flex';
+        if (toolbarStrip) toolbarStrip.style.display = 'none';
+        if (pulseBar) pulseBar.style.display = 'none';
+        if (sortBar) sortBar.style.display = 'none';
+        updateHeaderHeading('events');
+        renderEventsView();
+    }
+
+    document.querySelectorAll('.card').forEach(attachSwipeHandlers);
+    updateFilterCounts();
+    updateBottomDockContext();
+    setupLive();
+}
+
+/* Live countdown for hero ticker, open detail modal, today badges & midnight rollover */
+function setupLive() {
+    clearInterval(liveTimer);
+    liveTimer = setInterval(function() {
+        // Automatic midnight date-rollover sync so open sessions never go 1-day stale
+        const todayKey = formatLocalDate(new Date());
+        if (lastRenderedDayKey && todayKey !== lastRenderedDayKey) {
+            updateHeaderDate();
+            render();
+            return;
+        }
+
+        const ticker = $('hero-ticker');
+        const heroCard = document.querySelector('.hero-card');
+        if (ticker && heroCard) {
+            const hId = heroCard.dataset.id;
+            const hEv = events.find(function(ev) { return ev.id === hId; });
+            if (hEv) {
+                if (hEv.category === 'birthday') {
+                    const m = computeBirthdayMetrics(hEv.birthDate || hEv.date);
+                    ticker.textContent = liveExactTicker(m.nextDateStr);
+                } else {
+                    ticker.textContent = liveExactTicker(hEv.date);
+                }
+            }
+        }
+
+        // Update live countdown in detail sheet when visible (.on class)
+        const detailSheet = $('detail-sheet');
+        const detailTimer = $('detail-timer-val');
+        if (detailSheet && detailSheet.classList.contains('on') && detailTimer && currentDetailId) {
+            const dEv = events.find(function(ev) { return ev.id === currentDetailId; });
+            if (dEv) {
+                const targetDate = (dEv.category === 'birthday')
+                    ? (computeBirthdayMetrics(dEv.birthDate || dEv.date).nextDateStr)
+                    : dEv.date;
+                detailTimer.textContent = liveExactTicker(targetDate);
+            }
+        }
+
+        // Update live countdown badges for today's events (skip birthdays which display '🎉 TODAY!')
+        events.forEach(function(ev) {
+            if (ev.category === 'birthday') return;
+            if (daysLeft(ev.date) === 0) {
+                const el = $('badge-' + ev.id);
+                if (el) el.textContent = liveCountdown(ev.date);
+            }
+        });
+    }, 1000);
+}
+
+/* =====================================================
+   QUICK DATE CHIPS & MODAL
+===================================================== */
+function highlightActiveQuickChip(days) {
+    if (typeof document === 'undefined') return;
+    document.querySelectorAll('.q-chip').forEach(function(c) {
+        if (parseInt(c.dataset.days, 10) === days) {
+            c.classList.add('active');
+        } else {
+            c.classList.remove('active');
+        }
+    });
+}
+
+function setQuickDate(days) {
+    const d = new Date();
+    d.setDate(d.getDate() + days);
+    const dateStr = formatLocalDate(d);
+    const input = $('f-date');
+    if (input) {
+        input.value = dateStr;
+        highlightActiveQuickChip(days);
+        SoundFX.playPop();
+    }
+}
+
+function openModal(evtId) {
+    const modal   = $('modal');
+    const overlay = $('overlay');
+    const title   = $('modal-title');
+    const saveLbl = $('btn-save');
+
+    $('f-id').value    = '';
+    $('f-name').value  = '';
+    $('f-date').value  = '';
+    $('f-notes').value = '';
+    const fGifts = $('f-gifts');
+    if (fGifts) fGifts.value = '';
+
+    manualCategoryTouched = false;
+    highlightActiveQuickChip(-999);
+    const autoBadge = $('cat-auto-badge');
+    if (autoBadge) autoBadge.style.display = 'none';
+
+    if (evtId) {
+        const ev = events.find(function(e) { return e.id === evtId; });
+        if (ev) {
+            const isBday = (ev.category === 'birthday');
+            title.textContent   = isBday ? '✏️ Edit Birthday' : '✏️ Edit Event';
+            saveLbl.textContent = 'Save Changes';
+            $('f-id').value    = ev.id;
+            $('f-name').value  = ev.name;
+            $('f-date').value  = ev.birthDate || ev.date;
+            $('f-cat').value   = ev.category || 'general';
+            $('f-notes').value = ev.notes || '';
+            if (fGifts) fGifts.value = ev.giftIdeas || '';
+            selectCategoryChip(ev.category || 'general');
+            if (!isBday) {
+                const d = daysLeft(ev.date);
+                highlightActiveQuickChip(d);
+            }
+        }
+    } else {
+        const isBdayMode = (currentViewTab === 'birthdays');
+        title.textContent   = isBdayMode ? '🎂 Add Birthday' : '✨ New Event';
+        saveLbl.textContent = isBdayMode ? 'Save Birthday' : 'Save Event';
+        if (isBdayMode) {
+            selectCategoryChip('birthday');
+            $('f-date').value = '1995-01-01';
+            updateBdayFormPreview();
+        } else {
+            selectCategoryChip('general');
+            setQuickDate(0);
+        }
+    }
+
+    overlay.classList.add('on');
+    modal.classList.add('on');
+    pushModalHistory('modal');
+    SoundFX.playPop();
+    doHaptic(10);
+    setTimeout(function() {
+        const nameInput = $('f-name');
+        if (nameInput) nameInput.focus();
+    }, 420);
+}
+
+function closeModal() {
+    const m = $('modal');
+    const ov = $('overlay');
+    if (m) m.classList.remove('on');
+    if (ov) ov.classList.remove('on');
+    const autoBadge = $('cat-auto-badge');
+    if (autoBadge) autoBadge.style.display = 'none';
+}
+
+function doEdit(id, e) {
+    if (e && e.stopPropagation) e.stopPropagation();
+    openModal(id);
+}
+
+/* =====================================================
+   DELETE MODAL PROMPT
+===================================================== */
+function doDelPrompt(id, e) {
+    if (e && e.stopPropagation) e.stopPropagation();
+    const ev = events.find(function(ev) { return ev.id === id; });
+    if (!ev) return;
+    pendingDelId = id;
+    const delMsg = $('del-msg');
+    const delSheet = $('del-sheet');
+    if (delMsg) delMsg.textContent = '"' + ev.name + '" will be permanently removed.';
+    if (delSheet) {
+        delSheet.classList.add('on');
+        pushModalHistory('del-sheet');
+    }
+}
+
+/* =====================================================
+   BACKUP & RESTORE (IMPORT / EXPORT)
+===================================================== */
+function exportData() {
+    try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const dataToExport = raw ? JSON.parse(raw) : events;
+        const now = new Date();
+        const yyyy = now.getFullYear();
+        const mm = String(now.getMonth() + 1).padStart(2, '0');
+        const dd = String(now.getDate()).padStart(2, '0');
+        const filename = 'events_backup_' + yyyy + '-' + mm + '-' + dd + '.json';
+
+        exportFileContent(filename, 'application/json', JSON.stringify(dataToExport, null, 2));
+        showToast('Backup saved as ' + filename);
+    } catch (err) {
+        showToast('Export failed: ' + err.message);
+    }
+}
+
+function normalizeImportDate(rawDate) {
+    if (!rawDate || typeof rawDate !== 'string') return null;
+    const s = rawDate.trim();
+    if (/^\d{4}-\d{2}-\d{2}/.test(s)) return s.slice(0, 10);
+    const dmy = s.match(/^(\d{2})-(\d{2})-(\d{4})$/);
+    if (dmy) return dmy[3] + '-' + dmy[2] + '-' + dmy[1];
+    return null;
+}
+
+function handleFileSelect(e) {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = function(evt) {
+        try {
+            const parsed = JSON.parse(evt.target.result);
+            let items = [];
+            if (Array.isArray(parsed)) {
+                items = parsed;
+            } else if (parsed && Array.isArray(parsed.events)) {
+                items = parsed.events;
+            } else {
+                throw new Error('File does not contain a valid events list.');
+            }
+
+            const validList = items.reduce(function(acc, item) {
+                if (!item || typeof item !== 'object') return acc;
+                if (typeof item.name !== 'string' || !item.name.trim()) return acc;
+                const normDate = normalizeImportDate(item.date || item.birthDate);
+                if (!normDate) return acc;
+                const cat = (item.category && CATS[item.category]) ? item.category : 'general';
+                const obj = {
+                    id: item.id || uid(),
+                    name: item.name.trim(),
+                    date: normDate,
+                    category: cat,
+                    notes: typeof item.notes === 'string' ? item.notes.trim() : '',
+                    createdAt: item.createdAt || Date.now()
+                };
+                if (cat === 'birthday') {
+                    const normBirth = normalizeImportDate(item.birthDate || item.date) || normDate;
+                    obj.birthDate = normBirth;
+                    obj.relationship = typeof item.relationship === 'string' ? item.relationship : 'family';
+                    if (typeof item.giftIdeas === 'string' && item.giftIdeas.trim()) {
+                        obj.giftIdeas = item.giftIdeas.trim();
+                    }
+                }
+                acc.push(obj);
+                return acc;
+            }, []);
+
+            if (validList.length === 0) {
+                alert('No valid events found in the backup file.');
+                return;
+            }
+
+            pendingImportEvents = validList;
+            openImportModal(validList.length);
+        } catch (err) {
+            alert('Failed to parse backup file: ' + (err.message || 'Invalid format'));
+        } finally {
+            e.target.value = '';
+        }
+    };
+    reader.readAsText(file);
+}
+
+function openImportModal(count) {
+    const sheet = $('import-sheet');
+    const msg = $('import-msg');
+    if (msg) msg.textContent = 'Found ' + count + ' event' + (count !== 1 ? 's' : '') + ' in backup file. Choose how to restore:';
+    if (sheet) {
+        sheet.classList.add('on');
+        pushModalHistory('import-sheet');
+    }
+}
+
+function closeImportModal() {
+    const sheet = $('import-sheet');
+    if (sheet) sheet.classList.remove('on');
+    pendingImportEvents = null;
+}
+
+function executeImportMerge() {
+    if (!pendingImportEvents || !pendingImportEvents.length) return;
+    let addedCount = 0;
+    let skippedCount = 0;
+
+    pendingImportEvents.forEach(function(imported) {
+        const impDate = imported.birthDate || imported.date;
+        const isDup = events.some(function(ex) {
+            const exDate = ex.birthDate || ex.date;
+            return (ex.id && imported.id && ex.id === imported.id) ||
+                   (ex.name.toLowerCase().trim() === imported.name.toLowerCase().trim() && exDate === impDate);
+        });
+
+        if (isDup) {
+            skippedCount++;
+        } else {
+            events.push(imported);
+            addedCount++;
+        }
+    });
+
+    save();
+    render();
+    closeImportModal();
+    showToast('Imported ' + addedCount + ' new event' + (addedCount !== 1 ? 's' : '') + (skippedCount > 0 ? ' (' + skippedCount + ' duplicate' + (skippedCount !== 1 ? 's' : '') + ' skipped)' : ''));
+}
+
+function executeImportReplace() {
+    if (!pendingImportEvents || !pendingImportEvents.length) return;
+    events = pendingImportEvents.slice();
+    save();
+    render();
+    closeImportModal();
+    showToast('Replaced all events with ' + events.length + ' event' + (events.length !== 1 ? 's' : ''));
+}
+
+/* =====================================================
+   WEB SHARE API & CELEBRATION
+===================================================== */
+async function doShareApp() {
+    SoundFX.playPop();
+    const appUrl = 'https://hamidgazi.github.io/events/';
+    const shareData = {
+        title: 'Events Countdown',
+        text: 'Track birthdays, deadlines, meetings, and upcoming events with real-time countdowns.',
+        url: appUrl
+    };
+
+    if (typeof navigator !== 'undefined' && navigator.share) {
+        try {
+            await navigator.share(shareData);
+            return;
+        } catch (err) {
+            if (err.name === 'AbortError') return;
+        }
+    }
+
+    try {
+        if (typeof navigator !== 'undefined' && navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(appUrl);
+            showToast('App link copied to clipboard! 📋');
+        } else {
+            prompt('Copy app link:', appUrl);
+        }
+    } catch (_) {
+        prompt('Copy app link:', appUrl);
+    }
+}
+
+async function doShareEvent(id, e) {
+    if (e && e.stopPropagation) e.stopPropagation();
+    SoundFX.playPop();
+
+    const evt = events.find(function(item) { return item.id === id; });
+    if (!evt) return;
+
+    let text = '';
+    if (evt.category === 'birthday') {
+        const m = computeBirthdayMetrics(evt.birthDate || evt.date);
+        if (m.isToday) {
+            text = '🎂 ' + evt.name + ' turns ' + m.turningAge + ' TODAY! 🎉';
+        } else if (m.daysLeft === 1) {
+            text = '🎂 ' + evt.name + ' turns ' + m.turningAge + ' TOMORROW! (' + fmtDate(m.nextDateStr) + ') ⏳';
+        } else {
+            text = '🎂 ' + evt.name + ' turns ' + m.turningAge + ' in ' + m.daysLeft + ' days (' + fmtDate(m.nextDateStr) + ') ⏳';
+        }
+        if (evt.giftIdeas) text += '\n🎁 Gift Ideas: ' + evt.giftIdeas;
+    } else {
+        const d = daysLeft(evt.date);
+        const cat = CATS[evt.category] || CATS.general;
+        let timingStr = '';
+        if (d === 0) timingStr = 'is TODAY! 🎉';
+        else if (d === 1) timingStr = 'is TOMORROW! ⏳';
+        else if (d > 1) timingStr = 'is in ' + d + ' days (' + fmtDate(evt.date) + ') ⏳';
+        else timingStr = 'took place ' + Math.abs(d) + ' days ago (' + fmtDate(evt.date) + ')';
+        text = cat.icon + ' ' + evt.name + ' ' + timingStr;
+    }
+
+    if (evt.notes) {
+        text += '\n📝 ' + evt.notes;
+    }
+    const appUrl = 'https://hamidgazi.github.io/events/';
+    text += '\n\nTrack countdown: ' + appUrl;
+
+    const shareData = {
+        title: evt.name + ' - Events Countdown',
+        text: text,
+        url: appUrl
+    };
+
+    if (typeof navigator !== 'undefined' && navigator.share) {
+        try {
+            await navigator.share(shareData);
+            return;
+        } catch (err) {
+            if (err.name === 'AbortError') return;
+        }
+    }
+
+    try {
+        if (typeof navigator !== 'undefined' && navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+            showToast('Event countdown copied! 📋');
+        } else {
+            prompt('Copy event text:', text);
+        }
+    } catch (_) {
+        prompt('Copy event text:', text);
+    }
+}
+
+function celebrateToday(e) {
+    if (e && e.stopPropagation) e.stopPropagation();
+    SoundFX.playCelebrate();
+    CanvasConfetti.burst();
+    showToast('🎉 Celebration! Wishing joy today!');
+}
+
+/* =====================================================
+   ONLINE AUTO-UPDATE SYSTEM (PWA & Service Worker)
+===================================================== */
+const CURRENT_APP_VERSION = "2.1.0";
+
+function isNewerVersion(remoteVer, currentVer) {
+    if (!remoteVer || !currentVer) return false;
+    const r = String(remoteVer).replace(/^v/i, '').split('.').map(n => parseInt(n, 10) || 0);
+    const c = String(currentVer).replace(/^v/i, '').split('.').map(n => parseInt(n, 10) || 0);
+    const len = Math.max(r.length, c.length, 3);
+    for (let i = 0; i < len; i++) {
+        const rv = r[i] || 0;
+        const cv = c[i] || 0;
+        if (rv > cv) return true;
+        if (rv < cv) return false;
+    }
+    return false;
+}
+
+async function checkForAppUpdates(isManual = false) {
+    const statusText = $('footer-status-text');
+    const btnCheck   = $('btn-manual-update-check');
+
+    if (isManual) {
+        if (btnCheck)   btnCheck.textContent = 'Checking...';
+        if (statusText) statusText.textContent = 'Checking remote server for updates...';
+    }
+
+    const versionEndpoint = (typeof window !== 'undefined' && window.location && window.location.protocol === 'file:')
+        ? 'https://hamidgazi.github.io/events/version.json?_t=' + Date.now()
+        : 'version.json?_t=' + Date.now();
+
+    try {
+        const response = await fetch(versionEndpoint, { cache: 'no-store' });
+        if (response.ok) {
+            const data = await response.json();
+            const remoteVersion = data.version;
+
+            if (isNewerVersion(remoteVersion, CURRENT_APP_VERSION)) {
+                const banner = $('updateBanner');
+                const txt = $('txtNewVersion');
+                if (txt) txt.textContent = 'v' + remoteVersion;
+                if (banner) banner.style.display = 'flex';
+
+                const popupModal = $('update-popup-modal');
+                const popupVer   = $('popup-new-version');
+                const popupLog   = $('popup-changelog-text');
+                if (popupVer) popupVer.textContent = 'v' + remoteVersion;
+                if (popupLog && data.changelog) popupLog.textContent = data.changelog;
+                if (popupModal) {
+                    popupModal.classList.add('on');
+                    pushModalHistory('update-popup-modal');
+                }
+
+                if (statusText) {
+                    statusText.innerHTML = '<strong style="color:#3dd68c;">New version v' + esc(remoteVersion) + ' available!</strong> Tap Update Now.';
+                }
+            } else {
+                if (statusText) statusText.textContent = 'App is up to date (v' + CURRENT_APP_VERSION + ')';
+                if (isManual) alert('You are already using the latest version (v' + CURRENT_APP_VERSION + ')!');
+            }
+        }
+    } catch (err) {
+        if (statusText) statusText.textContent = 'Running offline (v' + CURRENT_APP_VERSION + ')';
+        if (isManual) alert('Could not reach update server. Check your internet connection.');
+    } finally {
+        if (isManual && btnCheck) {
+            btnCheck.textContent = '🔄 Check for Updates';
+        }
+    }
+}
+
+async function applyAppUpdate() {
+    if (typeof window !== 'undefined' && window.location && window.location.protocol === 'file:') {
+        window.open('https://hamidgazi.github.io/events/', '_blank');
+        return;
+    }
+    if ('caches' in window) {
+        try {
+            const keys = await caches.keys();
+            await Promise.all(keys.map(k => caches.delete(k)));
+        } catch(e) {}
+    }
+    if ('serviceWorker' in navigator) {
+        try {
+            const regs = await navigator.serviceWorker.getRegistrations();
+            await Promise.all(regs.map(r => r.unregister()));
+        } catch(e) {}
+    }
+    window.location.href = window.location.pathname + '?_v=' + Date.now();
+}
+
+/* =====================================================
+   DEFENSIVE COMPONENT BOOTLOADER (ISOLATED INIT)
+===================================================== */
+function bindDelegatedCardContainer(container) {
+    if (!container) return;
+    container.addEventListener('click', function(e) {
+        if (e.target.closest('[data-stop-card]')) {
+            e.stopPropagation();
+            return;
+        }
+        const clearBtn = e.target.closest('[data-clear-search]');
+        if (clearBtn) {
+            e.stopPropagation();
+            clearSearch();
+            return;
+        }
+        const celBtn = e.target.closest('[data-celebrate]');
+        if (celBtn) {
+            celebrateToday(e);
+            return;
+        }
+        const openBtn = e.target.closest('[data-open-detail]');
+        if (openBtn) {
+            openDetailModal(openBtn.dataset.openDetail, e);
+            return;
+        }
+        const cardOrHero = e.target.closest('.card[data-id], .hero-card[data-id]');
+        if (cardOrHero && cardOrHero.dataset.id) {
+            openDetailModal(cardOrHero.dataset.id, e);
+        }
+    });
+    container.addEventListener('keydown', function(e) {
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        const cardOrHero = e.target.closest('.card[data-id], .hero-card[data-id]');
+        if (cardOrHero && cardOrHero.dataset.id) {
+            e.preventDefault();
+            openDetailModal(cardOrHero.dataset.id, e);
+        }
+    });
+}
+
+function bindDomEvents() {
+    const evForm = $('ev-form');
+    if (evForm) {
+        evForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const id    = $('f-id').value.trim();
+            const name  = $('f-name').value.trim();
+            const date  = $('f-date').value;
+            const cat   = $('f-cat').value || 'general';
+            const notes = $('f-notes').value.trim();
+            const fGifts= $('f-gifts');
+            const gifts = fGifts ? fGifts.value.trim() : '';
+
+            if (!name || !date) {
+                showToast('Please enter a name and date');
+                return;
+            }
+
+            const dataObj = { name: name, date: date, category: cat, notes: notes };
+            if (cat === 'birthday') {
+                dataObj.birthDate = date;
+                dataObj.giftIdeas = gifts;
+            }
+
+            if (id) {
+                const idx = events.findIndex(function(ev) { return ev.id === id; });
+                if (idx > -1) events[idx] = Object.assign({}, events[idx], dataObj);
+            } else {
+                events.push(Object.assign({ id: uid(), createdAt: Date.now() }, dataObj));
+            }
+
+            save();
+            closeModal();
+            render();
+            showToast(id ? (cat === 'birthday' ? 'Birthday updated' : 'Event updated') : (cat === 'birthday' ? 'Birthday added! 🎂' : 'Event created'));
+        });
+    }
+
+    const delOk = $('del-ok');
+    if (delOk) {
+        delOk.addEventListener('click', function() {
+            if (pendingDelId) {
+                const idToDelete = pendingDelId;
+                const evIndex = events.findIndex(function(e) { return e.id === idToDelete; });
+                if (evIndex > -1) {
+                    const removed = events.splice(evIndex, 1)[0];
+                    save();
+                    render();
+                    showToast('Deleted "' + removed.name + '"', {
+                        duration: 6000,
+                        actionText: 'Undo',
+                        onAction: function() {
+                            events.splice(Math.min(evIndex, events.length), 0, removed);
+                            save();
+                            render();
+                            showToast('Restored "' + removed.name + '"');
+                        }
+                    });
+                }
+                pendingDelId = null;
+            }
+            const delSheet = $('del-sheet');
+            if (delSheet) delSheet.classList.remove('on');
+        });
+    }
+
+    ['del-cancel','del-bg'].forEach(function(id) {
+        const el = $(id);
+        if (el) {
+            el.addEventListener('click', function() {
+                pendingDelId = null;
+                const delSheet = $('del-sheet');
+                if (delSheet) delSheet.classList.remove('on');
+            });
+        }
+    });
+
+    const btnExport = $('btn-export');
+    if (btnExport) btnExport.addEventListener('click', exportData);
+    const btnImport = $('btn-import');
+    if (btnImport) btnImport.addEventListener('click', function() {
+        const fi = $('file-import');
+        if (fi) fi.click();
+    });
+    const fileImport = $('file-import');
+    if (fileImport) fileImport.addEventListener('change', handleFileSelect);
+    const mergeBtn = $('import-btn-merge');
+    if (mergeBtn) mergeBtn.addEventListener('click', executeImportMerge);
+    const replaceBtn = $('import-btn-replace');
+    if (replaceBtn) replaceBtn.addEventListener('click', executeImportReplace);
+    ['import-cancel', 'import-bg'].forEach(function(id) {
+        const el = $(id);
+        if (el) el.addEventListener('click', closeImportModal);
+    });
+
+    // Scope category filter pills strictly to #filter-bar
+    document.querySelectorAll('#filter-bar .pill').forEach(function(pill) {
+        pill.addEventListener('click', function() {
+            document.querySelectorAll('#filter-bar .pill').forEach(function(p) { p.classList.remove('active'); });
+            this.classList.add('active');
+            activeFilter = this.dataset.cat;
+            render();
+        });
+    });
+
+    const archToggle = $('arch-toggle');
+    if (archToggle) {
+        archToggle.addEventListener('click', function() {
+            this.classList.toggle('open');
+            const list = $('archived-list');
+            if (list) list.classList.toggle('open');
+        });
+    }
+
+    const fab = $('fab');
+    if (fab) fab.addEventListener('click', function() { openModal(null); });
+    const btnCancel = $('btn-cancel');
+    if (btnCancel) btnCancel.addEventListener('click', closeModal);
+    const overlay = $('overlay');
+    if (overlay) overlay.addEventListener('click', closeModal);
+
+    bindDelegatedCardContainer($('hero-spotlight'));
+    bindDelegatedCardContainer($('active-list'));
+    bindDelegatedCardContainer($('archived-list'));
+
+    const btnSound = $('btn-sound-toggle');
+    if (btnSound) btnSound.addEventListener('click', function() { SoundFX.toggle(); });
+
+    const btnShare = $('btn-share-app');
+    if (btnShare) btnShare.addEventListener('click', doShareApp);
+
+    const btnSearchToggle = $('btn-search-toggle');
+    if (btnSearchToggle) {
+        btnSearchToggle.addEventListener('click', function() {
+            SoundFX.playTick();
+            doHaptic(8);
+            toggleSearchBar();
+        });
+    }
+
+    const sInput = $('search-input');
+    if (sInput) {
+        sInput.addEventListener('input', function(e) {
+            searchQuery = e.target.value;
+            render();
+        });
+    }
+
+    const sClear = $('search-clear');
+    if (sClear) sClear.addEventListener('click', clearSearch);
+
+    const fDateInput = $('f-date');
+    if (fDateInput) {
+        fDateInput.addEventListener('change', function() {
+            const val = fDateInput.value;
+            let matched = false;
+            document.querySelectorAll('.q-chip').forEach(function(c) {
+                const days = parseInt(c.dataset.days, 10);
+                const d = new Date();
+                d.setDate(d.getDate() + days);
+                if (formatLocalDate(d) === val) {
+                    c.classList.add('active');
+                    matched = true;
+                } else {
+                    c.classList.remove('active');
+                }
+            });
+            if (!matched) highlightActiveQuickChip(-999);
+            updateBdayFormPreview();
+        });
+    }
+
+    document.querySelectorAll('#category-chips-selector .cat-chip').forEach(function(chip) {
+        chip.addEventListener('click', function() {
+            manualCategoryTouched = true;
+            selectCategoryChip(this.dataset.cat);
+            SoundFX.playTick();
+            doHaptic(8);
+            const autoBadge = $('cat-auto-badge');
+            if (autoBadge) autoBadge.style.display = 'none';
+        });
+    });
+
+    const fNameEl = $('f-name');
+    if (fNameEl) {
+        fNameEl.addEventListener('input', function(e) {
+            checkAutoCategorize(e.target.value);
+        });
+    }
+
+    // Context-aware Bottom Dock button (Sort toggle in Birthdays, Categories scroll in Events)
+    const dockBtnFilter = $('dock-btn-filter');
+    if (dockBtnFilter) {
+        dockBtnFilter.addEventListener('click', function() {
+            SoundFX.playTick();
+            doHaptic(10);
+            if (currentViewTab === 'birthdays') {
+                const nextMode = (bdaySortMode === 'upcoming') ? 'age' : 'upcoming';
+                setBdaySortMode(nextMode);
+                if (typeof window !== 'undefined' && typeof window.scrollTo === 'function') {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+                showToast(nextMode === 'age' ? 'Sorted: Eldest First 👑' : 'Sorted: Upcoming Birthdays 📅');
+            } else {
+                const fb = $('filter-bar');
+                if (fb) {
+                    fb.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    fb.style.transition = 'box-shadow 0.3s ease';
+                    fb.style.boxShadow = '0 0 16px rgba(10, 132, 255, 0.4)';
+                    setTimeout(function() { fb.style.boxShadow = ''; }, 600);
+                }
+            }
+        });
+    }
+
+    const dockBtnMore = $('dock-btn-more');
+    if (dockBtnMore) dockBtnMore.addEventListener('click', openMoreModal);
+
+    ['more-close', 'more-bg'].forEach(function(id) {
+        const el = $(id);
+        if (el) el.addEventListener('click', closeMoreModal);
+    });
+
+    ['detail-close', 'detail-bg'].forEach(function(id) {
+        const el = $(id);
+        if (el) el.addEventListener('click', closeDetailModal);
+    });
+
+    const btnReloadUpdate = $('btnReloadUpdate');
+    if (btnReloadUpdate) btnReloadUpdate.addEventListener('click', applyAppUpdate);
+    const btnPopupUpdate = $('btn-popup-update-now');
+    if (btnPopupUpdate) btnPopupUpdate.addEventListener('click', applyAppUpdate);
+    const btnPopupLater = $('btn-popup-later');
+    if (btnPopupLater) btnPopupLater.addEventListener('click', function() {
+        const pm = $('update-popup-modal');
+        if (pm) pm.classList.remove('on');
+    });
+    const btnManualCheck = $('btn-manual-update-check');
+    if (btnManualCheck) btnManualCheck.addEventListener('click', function() { checkForAppUpdates(true); });
+
+    // Hardware Back button & Escape key modal dismissal
+    if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+        window.addEventListener('popstate', function() {
+            closeTopModal();
+        });
+    }
+    if (typeof document !== 'undefined' && typeof document.addEventListener === 'function') {
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeTopModal();
+            }
+        });
+    }
+}
+
+function bootApp() {
+    try {
+        document.querySelectorAll('.footer-version-badge').forEach(function(b) {
+            b.textContent = 'v' + CURRENT_APP_VERSION;
+        });
+    } catch (e) { console.warn('Version UI init:', e); }
+
+    try {
+        updateHeaderDate();
+        SoundFX.updateUI();
+    } catch (e) { console.warn('Header/Audio init:', e); }
+
+    try {
+        bindDomEvents();
+    } catch (e) { console.error('DOM bind error:', e); }
+
+    try {
+        load();
+        render();
+    } catch (e) { console.error('Data/Render boot error:', e); }
+
+    try {
+        if (typeof window !== 'undefined' && window.location && window.location.search) {
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get('action') === 'add') {
+                setTimeout(function() { openModal(null); }, 200);
+            }
+            if (urlParams.has('_v') && window.history && typeof window.history.replaceState === 'function') {
+                window.history.replaceState(null, '', window.location.pathname);
+            }
+        }
+    } catch (_) {}
+
+    try {
+        setTimeout(function() { checkForAppUpdates(false); }, 2000);
+        if (typeof document !== 'undefined' && typeof document.addEventListener === 'function') {
+            document.addEventListener('visibilitychange', function() {
+                if (document.visibilityState === 'visible') {
+                    checkForAppUpdates(false);
+                }
+            });
+        }
+        if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator && typeof window !== 'undefined') {
+            window.addEventListener('load', function() {
+                navigator.serviceWorker.register('sw.js').catch(function() {});
+            });
+        }
+    } catch (e) { console.warn('Update/SW init:', e); }
+}
+
+bootApp();
+</script>
+
+<!-- ===== CONFETTI CANVAS ===== -->
+<canvas id="confetti-canvas" style="position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999;display:none;"></canvas>
+</body>
+</html>

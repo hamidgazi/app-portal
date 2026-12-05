@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+  <title>Antigravity Document Viewer</title>
+  <meta name="description" content="Cyber-Glass Markdown & Project Document Viewer for Antigravity Workspace">
+  <meta name="theme-color" content="#09090b">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📄</text></svg>">
+  <style>
+    :root {
+      --bg-base: #09090b;
+      --bg-surface: #121215;
+      --bg-surface-elevated: #18181d;
+      --bg-code: #0d0d11;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-accent: rgba(56, 189, 248, 0.35);
+      --accent-cyan: #38bdf8;
+      --accent-emerald: #10b981;
+      --accent-purple: #c084fc;
+      --accent-amber: #f59e0b;
+      --accent-rose: #f43f5e;
+      --text-primary: #f4f4f5;
+      --text-secondary: #a1a1aa;
+      --text-dim: #71717a;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background: var(--bg-base);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.65;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: var(--safe-bottom);
+      padding-left: var(--safe-left);
+      padding-right: var(--safe-right);
+    }
+
+    .doc-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(18, 18, 21, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: max(8px, var(--safe-top)) 16px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 52px;
+    }
+
+    .doc-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .doc-icon { font-size: 19px; flex-shrink: 0; }
+    .doc-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .doc-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent-cyan);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 560px) {
+      .doc-badge { display: none; }
+    }
+
+    .doc-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn-action {
+      background: var(--bg-surface-elevated);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      text-decoration: none;
+      touch-action: manipulation;
+      min-height: 36px;
+    }
+
+    .btn-action:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-primary);
+      border-color: var(--border-accent);
+    }
+
+    .btn-portal-home {
+      display: none;
+    }
+
+    body.standalone-mode .btn-portal-home {
+      display: inline-flex;
+    }
+
+    /* TOC Drawer */
+    .toc-drawer {
+      display: none;
+      position: sticky;
+      top: 52px;
+      z-index: 35;
+      background: rgba(16, 16, 20, 0.96);
+      border-bottom: 1px solid var(--border-accent);
+      padding: 12px 16px;
+      max-height: 55vh;
+      overflow-y: auto;
+    }
+
+    .toc-drawer.open { display: block; }
+    .toc-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .toc-chip {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      text-decoration: none;
+      touch-action: manipulation;
+    }
+
+    .toc-chip:hover {
+      background: rgba(56, 189, 248, 0.14);
+      border-color: var(--border-accent);
+      color: var(--accent-cyan);
+    }
+
+    .doc-container {
+      max-width: 920px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+      flex: 1;
+    }
+
+    .markdown-body { color: var(--text-primary); font-size: 15px; }
+    .markdown-body h1,
+    .markdown-body h2,
+    .markdown-body h3,
+    .markdown-body h4 { scroll-margin-top: 68px; }
+
+    .markdown-body h1 {
+      font-size: 1.8rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: #fff;
+      margin: 0.8rem 0 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .markdown-body h2 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #fff;
+      margin: 1.7rem 0 0.8rem;
+      padding-bottom: 0.3rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .markdown-body h3 { font-size: 1.15rem; font-weight: 600; color: #e4e4e7; margin: 1.3rem 0 0.55rem; }
+    .markdown-body h4, .markdown-body h5, .markdown-body h6 { font-size: 1rem; font-weight: 600; color: #d4d4d8; margin: 1rem 0 0.4rem; }
+    .markdown-body p { margin-bottom: 0.95rem; color: #d4d4d8; }
+    .markdown-body strong { color: #fff; font-weight: 600; }
+    .markdown-body em { color: #cbd5e1; }
+
+    .markdown-body a {
+      color: var(--accent-cyan);
+      text-decoration: none;
+      border-bottom: 1px dotted rgba(56, 189, 248, 0.4);
+    }
+    .markdown-body a:hover { color: #7dd3fc; border-bottom-style: solid; }
+
+    .doc-local-pill {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 6px;
+      margin-left: 4px;
+      border-radius: 5px;
+      background: rgba(245, 158, 11, 0.14);
+      color: var(--accent-amber);
+      border: 1px solid rgba(245, 158, 11, 0.25);
+      vertical-align: middle;
+    }
+
+    .markdown-body blockquote {
+      border-left: 3px solid var(--accent-cyan);
+      padding: 8px 16px;
+      margin: 1rem 0;
+      background: rgba(56, 189, 248, 0.05);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      color: #cbd5e1;
+    }
+
+    .doc-alert {
+      border-left: 3px solid var(--accent-cyan);
+      padding: 10px 16px;
+      margin: 1rem 0;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      background: rgba(56, 189, 248, 0.07);
+      font-size: 14px;
+    }
+    .doc-alert.alert-tip { border-left-color: var(--accent-emerald); background: rgba(16, 185, 129, 0.07); }
+    .doc-alert.alert-warning { border-left-color: var(--accent-amber); background: rgba(245, 158, 11, 0.08); }
+    .doc-alert.alert-caution { border-left-color: var(--accent-rose); background: rgba(244, 63, 94, 0.08); }
+    .doc-alert-title { font-weight: 700; font-size: 12px; letter-spacing: 0.4px; margin-bottom: 4px; color: #fff; text-transform: uppercase; }
+
+    .markdown-body blockquote p:last-child { margin-bottom: 0; }
+    .markdown-body ul, .markdown-body ol { margin: 0.6rem 0 1rem 1.4rem; color: #d4d4d8; }
+    .markdown-body li { margin-bottom: 0.35rem; }
+    .markdown-body li input[type="checkbox"] { margin-right: 6px; vertical-align: middle; }
+    .markdown-body hr { border: 0; height: 1px; background: var(--border-subtle); margin: 1.8rem 0; }
+
+    .markdown-body code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.87em;
+      background: rgba(255, 255, 255, 0.07);
+      color: #38bdf8;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .code-block-wrapper {
+      position: relative;
+      margin: 1rem 0 1.2rem;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--bg-code);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .code-block-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      font-size: 11px;
+      color: var(--text-dim);
+      text-transform: uppercase;
+    }
+
+    .code-copy-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 11px;
+      cursor: pointer;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+    .code-copy-btn:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
+
+    .markdown-body pre {
+      margin: 0;
+      padding: 14px 16px;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      line-height: 1.55;
+      color: #e2e8f0;
+    }
+    .markdown-body pre code { background: transparent; padding: 0; color: inherit; }
+
+    .table-wrapper {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 1rem 0 1.5rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .markdown-body table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 13.5px;
+    }
+
+    .markdown-body th {
+      background: rgba(255, 255, 255, 0.04);
+      padding: 10px 14px;
+      font-weight: 600;
+      color: #fff;
+      border-bottom: 1px solid var(--border-subtle);
+      white-space: nowrap;
+    }
+
+    .markdown-body td {
+      padding: 10px 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      color: #d4d4d8;
+      vertical-align: top;
+    }
+
+    .markdown-body tr:last-child td { border-bottom: none; }
+    .markdown-body tr:hover td { background: rgba(255, 255, 255, 0.02); }
+
+    .doc-loading {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 20px;
+      gap: 16px;
+      color: var(--text-secondary);
+    }
+
+    .spinner {
+      width: 32px;
+      height: 32px;
+      border: 3px solid rgba(56, 189, 248, 0.15);
+      border-top-color: var(--accent-cyan);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .doc-error {
+      background: rgba(244, 63, 94, 0.08);
+      border: 1px solid rgba(244, 63, 94, 0.3);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin: 20px 0;
+      color: #fecdd3;
+    }
+    .doc-error h3 { color: #fda4af; margin-bottom: 8px; }
+
+    @media (max-width: 640px) {
+      .doc-container { padding: 16px 12px 48px; }
+      .markdown-body h1 { font-size: 1.45rem; }
+      .markdown-body h2 { font-size: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="doc-header">
+    <div class="doc-meta">
+      <a class="btn-action btn-portal-home" href="index.html" title="Return to Master Portal">← Portal</a>
+      <span class="doc-icon" id="header-icon">📄</span>
+      <div class="doc-title" id="header-title">Document Viewer</div>
+      <span class="doc-badge" id="header-badge">README</span>
+    </div>
+    <div class="doc-actions">
+      <button class="btn-action" id="btn-toc" title="Table of Contents">📑 <span class="btn-label">TOC</span></button>
+      <button class="btn-action" id="btn-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" title="Back to top">↑ Top</button>
+      <button class="btn-action" id="btn-reload" onclick="loadDocument()" title="Reload document">↻</button>
+    </div>
+  </header>
+
+  <nav class="toc-drawer" id="toc-drawer" aria-label="Document Outline">
+    <div class="toc-inner" id="toc-inner"></div>
+  </nav>
+
+  <main class="doc-container">
+    <div id="content" class="markdown-body">
+      <div class="doc-loading">
+        <div class="spinner"></div>
+        <div>Loading documentation...</div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const AudioEngine = {
+      ctx: null,
+      init() {
+        if (!this.ctx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (AudioContextClass) this.ctx = new AudioContextClass();
+        }
+      },
+      click() {
+        try {
+          this.init();
+          if (!this.ctx || this.ctx.state === "suspended") return;
+          const osc = this.ctx.createOscillator(), gain = this.ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(800, this.ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(400, this.ctx.currentTime + 0.04);
+          gain.gain.setValueAtTime(0.04, this.ctx.currentTime);
+          gain.gain.linearRampToValueAtTime(0.001, this.ctx.currentTime + 0.04);
+          osc.connect(gain); gain.connect(this.ctx.destination);
+          osc.start(); osc.stop(this.ctx.currentTime + 0.04);
+        } catch (_) {}
+      }
+    };
+
+    function escapeHtml(str) {
+      if (!str) return "";
+      return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function rewriteWorkspaceUrl(rawHref) {
+      if (!rawHref) return { href: "#", isMd: false, isLocalAsset: false };
+      let clean = rawHref.trim();
+
+      // Strip Windows file:///.../Antigravity Files/ prefixes into portable workspace relPaths
+      const agyMatch = clean.match(/^file:\/\/\/[a-zA-Z]:\/.*?Antigravity(?:%20| )Files\/(.*)$/i);
+      if (agyMatch) {
+        let relPath = agyMatch[1].replace(/%20/g, " ").replace(/\/+$/, "");
+        const extMatch = relPath.match(/\.([a-z0-9]+)(?:#.*)?$/i);
+        const ext = extMatch ? extMatch[1].toLowerCase() : "";
+        const prefix = (typeof window !== "undefined" && window.location && window.location.protocol === "file:") ? "../../" : "./";
+
+        if (ext === "md") {
+          const docParam = prefix + relPath;
+          const fileName = relPath.split("/").pop() || "Document";
+          return {
+            href: `doc_viewer.html?doc=${encodeURIComponent(docParam)}&title=${encodeURIComponent(fileName)}`,
+            relPath,
+            isMd: true,
+            isLocalAsset: false
+          };
+        }
+        if (ext === "html" || ext === "pdf") {
+          return { href: prefix + encodeURI(relPath), relPath, isMd: false, isLocalAsset: false };
+        }
+        if (["ps1", "bat", "vbs", "xlsb", "xlsx", "apk", "exe", "py"].includes(ext) || !ext) {
+          return { href: prefix + encodeURI(relPath), relPath, isMd: false, isLocalAsset: true };
+        }
+      }
+
+      // Handle relative .md links against current doc path
+      if (!clean.startsWith("http") && !clean.startsWith("#") && /\.md(#.*)?$/i.test(clean)) {
+        return {
+          href: `doc_viewer.html?doc=${encodeURIComponent(clean)}`,
+          relPath: clean,
+          isMd: true,
+          isLocalAsset: false
+        };
+      }
+
+      return { href: clean, isMd: false, isLocalAsset: false };
+    }
+
+    function slugifyHeading(text) {
+      return String(text || "")
+        .toLowerCase()
+        .replace(/<[^>]+>/g, "")
+        .replace(/[^\w\s\u0600-\u06FF-]/g, "")
+        .trim()
+        .replace(/[\s-]+/g, "-") || "section";
+    }
+
+    function formatInline(text) {
+      if (!text) return "";
+
+      // 1. Protect Markdown links BEFORE _italic_ / **bold** so snake_case filenames never split!
+      const linkTokens = [];
+      let protectedStr = text.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, label, url) => {
+        const id = "DOCLINKTOKEN_" + linkTokens.length + "_END";
+        linkTokens.push({ label, url });
+        return id;
+      });
+
+      // 2. Bold & Italic (require word boundaries for underscore italics)
+      protectedStr = protectedStr
+        .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+        .replace(/__([^_]+)__/g, "<strong>$1</strong>")
+        .replace(/\*([^*]+)\*/g, "<em>$1</em>")
+        .replace(/(^|\s)_([^_\s][^_]*?)_(?=\s|$|[.,;:!?])/g, "$1<em>$2</em>");
+
+      // 3. Restore links cleanly with workspace URL rewriting
+      protectedStr = protectedStr.replace(/DOCLINKTOKEN_(\d+)_END/g, (_, idx) => {
+        const item = linkTokens[Number(idx)];
+        const info = rewriteWorkspaceUrl(item.url);
+        const targetAttr = info.isMd ? `data-doc-href="${escapeHtml(info.href)}"` : `target="_blank" rel="noopener"`;
+        const suffix = info.isLocalAsset ? `<span class="doc-local-pill">Local File</span>` : "";
+        const safeLabel = item.label.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+        return `<a href="${escapeHtml(info.href)}" ${targetAttr}>${safeLabel}</a>${suffix}`;
+      });
+
+      return protectedStr;
+    }
+
+    function parseMarkdown(md) {
+      if (!md) return "";
+
+      // Strip Directive 9 responsive table wrappers before escaping raw HTML
+      let cleaned = md.replace(/\r\n/g, "\n").replace(/\r/g, "\n");
+      cleaned = cleaned.replace(/^\s*<div\s+class=["']table-responsive["'][^>]*>\s*$/gim, "");
+      cleaned = cleaned.replace(/^\s*<\/div>\s*$/gim, "");
+      cleaned = cleaned.replace(/&nbsp;/gi, "\u00A0").replace(/&amp;/gi, "&");
+
+      // Tokenize <br> before escaping angle brackets
+      const BR_TOKEN = "DOCBRTOKENX";
+      cleaned = cleaned.replace(/<br\s*\/?>/gi, BR_TOKEN);
+
+      // Escape raw HTML
+      let html = cleaned
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+
+      // Protect fenced code blocks
+      const codeBlocks = [];
+      html = html.replace(/```([a-zA-Z0-9_\-\+]*)[^\S\n]*\n([\s\S]*?)```/g, (_, lang, code) => {
+        const id = "CODEBLOCK_" + codeBlocks.length;
+        codeBlocks.push({ lang: lang || "text", code });
+        return id;
+      });
+
+      // Protect inline code
+      const inlineCodes = [];
+      html = html.replace(/`([^`\n]+)`/g, (_, code) => {
+        const id = "INLINECODE_" + inlineCodes.length;
+        inlineCodes.push(code);
+        return id;
+      });
+
+      const lines = html.split(/\n/);
+      const out = [];
+      let inTable = false;
+      let inList = false;
+      let listType = "ul";
+
+      for (let i = 0; i < lines.length; i++) {
+        const line = lines[i];
+        const trimmed = line.trim();
+
+        if (/^(\*{3,}|-{3,}|_{3,})$/.test(trimmed)) {
+          if (inList) { out.push(`</${listType}>`); inList = false; }
+          if (inTable) { out.push("</tbody></table></div>"); inTable = false; }
+          out.push("<hr>");
+          continue;
+        }
+
+        const headingMatch = line.match(/^(#{1,6})\s+(.*)$/);
+        if (headingMatch) {
+          if (inList) { out.push(`</${listType}>`); inList = false; }
+          if (inTable) { out.push("</tbody></table></div>"); inTable = false; }
+          const level = headingMatch[1].length;
+          const inner = formatInline(headingMatch[2]);
+          const slug = slugifyHeading(headingMatch[2]);
+          out.push(`<h${level} id="${slug}">${inner}</h${level}>`);
+          continue;
+        }
+
+        if (line.startsWith("&gt;")) {
+          if (inList) { out.push(`</${listType}>`); inList = false; }
+          if (inTable) { out.push("</tbody></table></div>"); inTable = false; }
+          const quoteContent = line.replace(/^&gt;\s?/, "");
+          const alertMatch = quoteContent.match(/^\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]\s*(.*)$/i);
+          if (alertMatch) {
+            const kind = alertMatch[1].toLowerCase();
+            const cls = (kind === "tip") ? "alert-tip" : (kind === "warning" || kind === "important") ? "alert-warning" : (kind === "caution") ? "alert-caution" : "";
+            out.push(`<div class="doc-alert ${cls}"><div class="doc-alert-title">${alertMatch[1]}</div><div>${formatInline(alertMatch[2])}</div></div>`);
+          } else {
+            out.push(`<blockquote><p>${formatInline(quoteContent)}</p></blockquote>`);
+          }
+          continue;
+        }
+
+        if (trimmed.startsWith("|") && trimmed.endsWith("|")) {
+          if (inList) { out.push(`</${listType}>`); inList = false; }
+          const cells = trimmed.split("|").slice(1, -1).map(c => c.trim());
+          if (!inTable) {
+            inTable = true;
+            out.push('<div class="table-wrapper"><table><thead><tr>');
+            cells.forEach(c => out.push(`<th>${formatInline(c)}</th>`));
+            out.push('</tr></thead><tbody>');
+            if (i + 1 < lines.length && /^\|(\s*:?-+:?\s*\|)+$/.test(lines[i + 1].trim())) {
+              i++;
+            }
+          } else {
+            out.push('<tr>');
+            cells.forEach(c => out.push(`<td>${formatInline(c)}</td>`));
+            out.push('</tr>');
+          }
+          continue;
+        } else if (inTable) {
+          out.push('</tbody></table></div>');
+          inTable = false;
+        }
+
+        const ulMatch = line.match(/^(\s*)[-*+]\s+(.*)$/);
+        if (ulMatch) {
+          if (!inList || listType !== "ul") {
+            if (inList) out.push(`</${listType}>`);
+            out.push('<ul>');
+            inList = true;
+            listType = "ul";
+          }
+          let item = ulMatch[2];
+          if (item.startsWith("[ ] ")) item = '<input type="checkbox" disabled> ' + item.slice(4);
+          else if (/^\[[xX]\]\s/.test(item)) item = '<input type="checkbox" checked disabled> ' + item.slice(4);
+          out.push(`<li>${formatInline(item)}</li>`);
+          continue;
+        }
+
+        const olMatch = line.match(/^(\s*)\d+\.\s+(.*)$/);
+        if (olMatch) {
+          if (!inList || listType !== "ol") {
+            if (inList) out.push(`</${listType}>`);
+            out.push('<ol>');
+            inList = true;
+            listType = "ol";
+          }
+          out.push(`<li>${formatInline(olMatch[2])}</li>`);
+          continue;
+        }
+
+        if (inList && trimmed === "") {
+          out.push(`</${listType}>`);
+          inList = false;
+        }
+        if (trimmed === "") continue;
+
+        if (inList) { out.push(`</${listType}>`); inList = false; }
+        if (inTable) { out.push("</tbody></table></div>"); inTable = false; }
+        out.push(`<p>${formatInline(line)}</p>`);
+      }
+
+      if (inList) out.push(`</${listType}>`);
+      if (inTable) out.push("</tbody></table></div>");
+
+      let rendered = out.join("\n");
+      rendered = rendered.replace(new RegExp(BR_TOKEN, "g"), "<br>");
+
+      rendered = rendered.replace(/INLINECODE_(\d+)/g, (_, idx) => {
+        return `<code>${inlineCodes[idx].replace(new RegExp(BR_TOKEN, "g"), "<br>")}</code>`;
+      });
+
+      rendered = rendered.replace(/CODEBLOCK_(\d+)/g, (_, idx) => {
+        const item = codeBlocks[idx];
+        const rawCode = item.code.replace(new RegExp(BR_TOKEN, "g"), "<br>").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+        const encoded = encodeURIComponent(rawCode).replace(/'/g, "%27");
+        return `<div class="code-block-wrapper">
+          <div class="code-block-header">
+            <span>${item.lang}</span>
+            <button class="code-copy-btn" onclick="copyCode(this, '${encoded}')">Copy</button>
+          </div>
+          <pre><code>${item.code.replace(new RegExp(BR_TOKEN, "g"), "<br>")}</code></pre>
+        </div>`;
+      });
+
+      return rendered;
+    }
+
+    function copyCode(btn, encoded) {
+      AudioEngine.click();
+      navigator.clipboard.writeText(decodeURIComponent(encoded)).then(() => {
+        const orig = btn.textContent;
+        btn.textContent = "Copied!";
+        btn.style.color = "var(--accent-emerald)";
+        setTimeout(() => { btn.textContent = orig; btn.style.color = ""; }, 1800);
+      });
+    }
+
+    function buildTocDrawer() {
+      const tocInner = document.getElementById("toc-inner");
+      const content = document.getElementById("content");
+      if (!tocInner || !content) return;
+      const headings = [...content.querySelectorAll("h2, h3")].slice(0, 24);
+      if (headings.length === 0) {
+        tocInner.innerHTML = `<span style="font-size:12px; color:var(--text-dim);">No sub-sections indexed.</span>`;
+        return;
+      }
+      tocInner.innerHTML = headings.map(h => `
+        <a class="toc-chip" href="#${escapeHtml(h.id)}">${escapeHtml(h.textContent)}</a>
+      `).join("");
+    }
+
+    async function loadDocument(overrideUrl = null) {
+      if (typeof document === "undefined" || typeof document.getElementById !== "function") return;
+      const searchStr = overrideUrl ? ("?" + overrideUrl.split("?")[1]) : ((typeof window !== "undefined" && window.location && window.location.search) ? window.location.search : "");
+      const params = new URLSearchParams(searchStr);
+      const docPath = params.get("doc");
+      const title = params.get("title");
+      const icon = params.get("icon");
+      const badge = params.get("badge");
+
+      const headerTitle = document.getElementById("header-title");
+      const headerIcon = document.getElementById("header-icon");
+      const headerBadge = document.getElementById("header-badge");
+      const content = document.getElementById("content");
+      if (!content) return;
+
+      if (icon && headerIcon) headerIcon.textContent = icon;
+      if (title && headerTitle) headerTitle.textContent = title;
+      if (badge && headerBadge) headerBadge.textContent = badge;
+
+      if (!docPath) {
+        content.innerHTML = `<div class="doc-error"><h3>⚠️ No Document Specified</h3><p>Provide a document path via <code>?doc=...</code>.</p></div>`;
+        return;
+      }
+
+      content.innerHTML = `<div class="doc-loading"><div class="spinner"></div><div>Loading ${escapeHtml(docPath)}...</div></div>`;
+
+      let markdown = "";
+      try {
+        const res = await fetch(docPath);
+        if (!res.ok) throw new Error(`HTTP ${res.status}: ${res.statusText}`);
+        markdown = await res.text();
+      } catch (localErr) {
+        const cleanDocPath = docPath.replace(/^(\.\.\/|\.\/|\/)+/, "");
+        const cloudUrl = `https://hamidgazi.github.io/app-portal/${cleanDocPath}`;
+        try {
+          const cloudRes = await fetch(cloudUrl);
+          if (!cloudRes.ok) throw new Error(`Cloud fetch failed (${cloudRes.status})`);
+          markdown = await cloudRes.text();
+        } catch (_) {
+          content.innerHTML = `
+            <div class="doc-error">
+              <h3>⚠️ Unable to Load Document</h3>
+              <p><strong>Path:</strong> <code>${escapeHtml(docPath)}</code></p>
+              <p><strong>Reason:</strong> ${escapeHtml(localErr.message)}</p>
+              <p style="margin-top: 10px; font-size: 13px; color: var(--text-secondary);">
+                Launch via <code>server.py</code> or view online at the live cloud portal.
+              </p>
+            </div>
+          `;
+          return;
+        }
+      }
+
+      if (!title) {
+        const match = markdown.match(/^#\s+(.+)$/m);
+        if (match) headerTitle.textContent = match[1].replace(/[^\w\s\u0600-\u06FF•—–-]/g, "").trim();
+      }
+
+      content.innerHTML = parseMarkdown(markdown);
+      buildTocDrawer();
+
+      try {
+        if (window.parent && window.parent !== window) {
+          window.parent.postMessage({ type: "PORTAL_SYNC_TITLE", title: headerTitle.textContent }, "*");
+        }
+      } catch (e) {}
+    }
+
+    function bootDocViewer() {
+      if (typeof document === "undefined" || typeof document.getElementById !== "function") return;
+      if (typeof window !== "undefined" && window.self === window.top && document.body && document.body.classList) {
+        document.body.classList.add("standalone-mode");
+      }
+
+      const btnToc = document.getElementById("btn-toc");
+      const tocDrawer = document.getElementById("toc-drawer");
+      if (btnToc && tocDrawer) {
+        btnToc.addEventListener("click", () => {
+          AudioEngine.click();
+          tocDrawer.classList.toggle("open");
+        });
+        tocDrawer.addEventListener("click", (e) => {
+          if (e.target.closest(".toc-chip")) tocDrawer.classList.remove("open");
+        });
+      }
+
+      // Smoothly navigate internal Markdown doc links without leaving doc_viewer shell
+      const content = document.getElementById("content");
+      if (content) {
+        content.addEventListener("click", (e) => {
+          const a = e.target.closest("a[data-doc-href]");
+          if (!a) return;
+          e.preventDefault();
+          const targetHref = a.getAttribute("data-doc-href");
+          AudioEngine.click();
+          history.pushState({ docUrl: targetHref }, "", targetHref);
+          loadDocument(targetHref);
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      }
+
+      window.addEventListener("popstate", () => loadDocument());
+      loadDocument();
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", bootDocViewer);
+    } else {
+      bootDocViewer();
+    }
+  </script>
+</body>
+</html>

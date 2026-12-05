@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ur-Latn" data-theme="amoled">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <title>Roman Urdu Islamic Library — موبائل مطالعہ گاہ</title>
+  
+  <!-- Mobile PWA & Web App Meta Tags -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="Seamless mobile reader and copy/share studio for Bahar-e-Shariat (Pt 16), Qareena-e-Zindagi, and Ghalat Fehmiyan in Roman Urdu.">
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/reader.css">
+</head>
+<body data-current-book="bahar_e_shariat_16">
+
+  <!-- ========================================================
+       STICKY TOP NAVIGATION BAR (CONSTANT 54PX HEIGHT — ZERO BLINK)
+       ======================================================== -->
+  <header class="sticky-header" id="app-header">
+    <div class="reading-header-bar" id="reading-header-bar">
+      <!-- Left: Brand Icon, Book Badge & Topic Title (Tap opens TOC) -->
+      <div class="reading-title-wrap" id="btn-reading-toc-jump" title="Tap to open Table of Contents (Fehrist)">
+        <span class="brand-icon" id="btn-brand-home" title="Back to Top / Books" style="cursor: pointer;">🌙</span>
+        <span class="reading-book-badge" id="reading-header-book-badge">BS16</span>
+        <div class="reading-title-text-group">
+          <span class="reading-header-title" id="reading-header-title">Loading...</span>
+          <span class="reading-header-sub" id="reading-header-sub">Chapter</span>
+        </div>
+      </div>
+
+      <!-- Right: Direct 1-Tap Action Icons -->
+      <div class="reading-actions">
+        <button class="icon-btn-compact" id="btn-reading-search" title="Search Hadith & Masail" aria-label="Search Library">🔍</button>
+        <button class="icon-btn-compact" id="btn-reading-copy" title="Copy Full Article (WhatsApp)" aria-label="Copy Article">📋</button>
+        <button class="icon-btn-compact" id="btn-reading-share" title="Share via WhatsApp" aria-label="Share Article">💬</button>
+        <button class="icon-btn-compact" id="btn-reading-bookmark" title="Bookmark Article" aria-label="Bookmark Article">⭐</button>
+        <button class="icon-btn-compact" id="btn-toggle-bookmarks" title="Saved Bookmarks List" aria-label="Open Saved Bookmarks" style="position: relative;">
+          🔖
+          <span class="badge-count" id="bookmark-count-badge" style="display: none;">0</span>
+        </button>
+        <button class="icon-btn-compact" id="btn-reading-toc" title="Table of Contents (Fehrist)" aria-label="Open Table of Contents">📑</button>
+        <button class="icon-btn-compact" id="btn-toggle-settings" title="Display Settings & Themes" aria-label="Open Settings">⚙️</button>
+        <!-- Retain btn-toggle-toc alias for test compatibility -->
+        <span id="btn-toggle-toc" style="display: none;"></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================
+       DISCOVERY HERO (BOOK TABS & SEARCH BAR — IN PAGE FLOW)
+       ======================================================== -->
+  <section class="discovery-hero" id="discovery-header">
+    <div class="discovery-hero-inner">
+      <!-- Book Switcher Pill Tabs -->
+      <div class="book-tabs-container" id="book-tabs-container">
+        <div class="book-tabs">
+          <button class="book-tab active" data-book-id="bahar_e_shariat_16">
+            <span class="tab-icon">📘</span>
+            <span>Bahar-e-Shariat (Pt 16)</span>
+            <span class="tab-count">47 Bab</span>
+          </button>
+          <button class="book-tab" data-book-id="qareena_e_zindagi">
+            <span class="tab-icon">📗</span>
+            <span>Qareena-e-Zindagi</span>
+            <span class="tab-count">132 Bab</span>
+          </button>
+          <button class="book-tab" data-book-id="ghalat_fehmiyan">
+            <span class="tab-icon">📕</span>
+            <span>Ghalat Fehmiyan</span>
+            <span class="tab-count">185 Topics</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Instant Search Bar -->
+      <div class="search-container">
+        <div class="search-bar-wrap">
+          <span class="search-icon-prefix">🔍</span>
+          <input type="text" id="search-input" class="search-input" placeholder="Search Hadith, Mas'ala, keyword (e.g. Libas, Nikah, Angoothi)..." autocomplete="off" spellcheck="false">
+          <button type="button" id="search-clear-btn" class="search-clear-btn" title="Clear Search">✕</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================
+       SEAMLESS EDITORIAL ARTICLE VIEWPORT (CONTINUOUS READING)
+       ======================================================== -->
+  <main class="article-viewport" id="article-viewport">
+    <div class="loading-wrap">
+      <div class="spinner"></div>
+      <p>Loading Roman Islamic Library...</p>
+    </div>
+  </main>
+
+  <!-- ========================================================
+       STICKY BOTTOM COMMAND DOCK (PREV / NEXT / TOC JUMP)
+       ======================================================== -->
+  <nav class="bottom-nav-dock" id="bottom-nav-dock" aria-label="Chapter Navigation">
+    <div class="dock-content">
+      <button class="dock-nav-btn" id="btn-dock-prev" title="Previous Chapter">
+        ← Prev
+      </button>
+      
+      <div class="dock-chapter-indicator" id="dock-chapter-indicator" title="Tap to open Table of Contents">
+        <span class="dock-indicator-title" id="dock-indicator-title">Loading...</span>
+        <span class="dock-indicator-sub" id="dock-indicator-sub">Tap for Index</span>
+      </div>
+
+      <button class="dock-nav-btn" id="btn-dock-next" title="Next Chapter">
+        Next →
+      </button>
+    </div>
+  </nav>
+
+  <!-- ========================================================
+       INSTANT SEARCH RESULTS DECK OVERLAY
+       ======================================================== -->
+  <div class="search-deck-overlay" id="search-deck-overlay">
+    <div class="search-deck-panel">
+      <div class="search-deck-header">
+        <h3 class="search-deck-title" id="search-deck-title">Search Results</h3>
+        <button class="icon-btn" id="btn-close-search-deck" title="Close Search">✕</button>
+      </div>
+      <div class="search-deck-body" id="search-deck-body">
+        <!-- Results dynamically inserted here -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       OFF-CANVAS DRAWER: TABLE OF CONTENTS (TOC)
+       ======================================================== -->
+  <div class="drawer-overlay" id="drawer-overlay"></div>
+  
+  <aside class="drawer-panel left" id="toc-drawer" aria-label="Table of Contents">
+    <div class="drawer-header">
+      <div class="drawer-title">
+        <span>📑</span>
+        <span id="toc-book-title">Fehrist-e-Abwaab</span>
+      </div>
+      <button class="icon-btn drawer-close-btn" title="Close" aria-label="Close Drawer">✕</button>
+    </div>
+    <div class="drawer-filter-wrap">
+      <input type="text" id="toc-filter-input" class="drawer-filter-input" placeholder="Filter chapters / topics...">
+    </div>
+    <div class="drawer-body">
+      <ul class="drawer-list" id="toc-list">
+        <!-- Chapters list inserted here -->
+      </ul>
+    </div>
+  </aside>
+
+  <!-- ========================================================
+       OFF-CANVAS DRAWER: SAVED ARTICLES & BOOKMARKS
+       ======================================================== -->
+  <aside class="drawer-panel right" id="bookmarks-drawer" aria-label="Saved Bookmarks">
+    <div class="drawer-header">
+      <div class="drawer-title">
+        <span>⭐</span>
+        <span>Saved Bookmarks</span>
+      </div>
+      <button class="icon-btn drawer-close-btn" title="Close" aria-label="Close Drawer">✕</button>
+    </div>
+    <div class="drawer-body">
+      <ul class="drawer-list" id="bookmarks-list">
+        <!-- Bookmarked items inserted here -->
+      </ul>
+    </div>
+  </aside>
+
+  <!-- ========================================================
+       MODAL: DISPLAY & READER SETTINGS
+       ======================================================== -->
+  <div class="modal-overlay" id="settings-modal" aria-label="Settings Modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">⚙️ Reader Settings</h3>
+        <button class="icon-btn modal-close-btn" title="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        
+        <!-- Theme Selection -->
+        <div class="setting-group">
+          <label class="setting-label">🎨 Reading Theme</label>
+          <div class="theme-options">
+            <button class="theme-btn active" data-theme-val="amoled">
+              <span>⬛</span>
+              <span>AMOLED</span>
+            </button>
+            <button class="theme-btn" data-theme-val="sepia">
+              <span>📜</span>
+              <span>Sepia</span>
+            </button>
+            <button class="theme-btn" data-theme-val="light">
+              <span>☀️</span>
+              <span>Light</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Typography / Font Scale -->
+        <div class="setting-group">
+          <label class="setting-label">🔤 Text Size</label>
+          <div class="font-scale-control">
+            <button class="font-btn" id="btn-font-dec" title="Decrease font size">A-</button>
+            <span class="font-indicator" id="font-size-val">16px</span>
+            <button class="font-btn" id="btn-font-inc" title="Increase font size">A+</button>
+          </div>
+        </div>
+
+        <!-- Audio Feedback SFX (Zero Music Jurisprudence) -->
+        <div class="setting-group">
+          <label class="setting-label">🔊 Acoustic UI Feedback</label>
+          <div class="toggle-row">
+            <div>
+              <div style="font-weight: 600; font-size: 0.9rem;">Tactile Clicks & Chimes</div>
+              <small style="color: var(--text-tertiary);">Functional Web Audio SFX (Zero music)</small>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="sound-fx-toggle" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Library Information -->
+        <div class="setting-group" style="padding-top: 10px; border-top: 1px solid var(--border-color); font-size: 0.8rem; color: var(--text-tertiary);">
+          <p><strong>Roman Urdu Islamic Library (Seamless Editorial Edition)</strong></p>
+          <p>Curated & Compiled by Hamid Gazi (Surat)</p>
+          <p style="margin-top: 4px;">• Bahar-e-Shariat Part 16 (47 Chapters, 850 Hadiths, 568 Masail)</p>
+          <p>• Qareena-e-Zindagi (132 Izdiwaji Chapters)</p>
+          <p>• Ghalat Fehmiyan Aur Unki Islaah (185 Topics)</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       FLOATING ACTION BUTTON (BACK TO TOP)
+       ======================================================== -->
+  <button class="fab-top" id="fab-back-to-top" title="Scroll to top" aria-label="Scroll to top">
+    ↑
+  </button>
+
+  <!-- ========================================================
+       TOAST NOTIFICATION BANNER
+       ======================================================== -->
+  <div class="toast-banner" id="toast-banner" role="status" aria-live="polite">
+    <span class="toast-icon" id="toast-icon">📋</span>
+    <span id="toast-message">Copied to clipboard! Ready to paste into WhatsApp</span>
+  </div>
+
+  <!-- JavaScript Libraries -->
+  <script src="data/library_catalog.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

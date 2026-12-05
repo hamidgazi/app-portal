@@ -1,0 +1,2353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+  <meta name="description" content="Complete Human Nutrition Encyclopedia: ICMR-NIN & NIH RDAs, Indian Veg/Egg/Halal Non-Veg Foods, Functional Lab Interpreter, Synergy Timing Engine, and Supplement UL Guard.">
+  <meta name="theme-color" content="#000000">
+  <title>Human Nutrition Encyclopedia | Clinical Indian & Global PWA</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <style>
+    :root {
+      --bg-canvas: #000000;
+      --bg-surface: #070b12;
+      --bg-card: #0c121e;
+      --bg-elevated: #121c2d;
+      --bg-chip: #162135;
+      --border: #1e293b;
+      --border-hi: #334155;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --cyan: #38bdf8;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+      --violet: #a78bfa;
+      --lime: #a3e635;
+      --radius: 14px;
+      --radius-sm: 10px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg-canvas);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: clamp(14.5px, 1.5vw, 16px);
+      line-height: 1.6;
+      min-height: 100dvh;
+      padding-bottom: calc(92px + env(safe-area-inset-bottom));
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Sticky Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(0, 0, 0, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.25), rgba(56, 189, 248, 0.25));
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      flex-shrink: 0;
+    }
+
+    .brand-text { min-width: 0; }
+
+    .brand-title {
+      font-size: clamp(0.98rem, 2.2vw, 1.15rem);
+      font-weight: 800;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--emerald);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      min-height: 48px;
+      min-width: 48px;
+      padding: 0 12px;
+      border-radius: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      touch-action: manipulation;
+      user-select: none;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .icon-btn:hover, .icon-btn:active {
+      border-color: var(--cyan);
+      background: var(--bg-elevated);
+    }
+
+    /* Multi-Row Desktop/Tablet Top Tabs */
+    .desktop-tabs {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 8px 14px 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-top: 1px solid rgba(30, 41, 59, 0.55);
+    }
+
+    .part-tag {
+      font-size: 0.65rem;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 999px;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+    .part-tag.p1 { background: rgba(56, 189, 248, 0.16); color: var(--cyan); border: 1px solid rgba(56, 189, 248, 0.35); }
+    .part-tag.p2 { background: rgba(16, 185, 129, 0.16); color: var(--emerald); border: 1px solid rgba(16, 185, 129, 0.35); }
+    .hero-part-badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .hero-part-badge.p1 { background: rgba(56, 189, 248, 0.14); color: var(--cyan); border: 1px solid rgba(56, 189, 248, 0.35); }
+    .hero-part-badge.p2 { background: rgba(16, 185, 129, 0.14); color: var(--emerald); border: 1px solid rgba(16, 185, 129, 0.35); }
+
+    .tab-pill {
+      min-height: 48px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      touch-action: manipulation;
+      user-select: none;
+      transition: all 0.15s ease;
+    }
+
+    .tab-pill:hover {
+      border-color: var(--cyan);
+      color: #fff;
+    }
+
+    .tab-pill.active {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(56, 189, 248, 0.22));
+      border-color: var(--cyan);
+      color: #fff;
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.18);
+    }
+
+    @media (max-width: 760px) {
+      .topbar { position: relative; }
+      .topbar-inner { flex-wrap: nowrap; padding: 8px 12px; gap: 8px; }
+      .brand-sub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .icon-btn { padding: 0 10px; font-size: 0.78rem; min-width: 48px; }
+      .desktop-tabs { display: none; }
+    }
+
+    /* Main Container */
+    .app-main {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 16px 14px 28px;
+    }
+
+    .tab-section { display: none; }
+    .tab-section.active { display: block; animation: fadeIn 0.18s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Mobile Bottom Thumb Dock */
+    .mobile-dock {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 80;
+      background: rgba(5, 8, 14, 0.96);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      padding: 4px 6px calc(4px + env(safe-area-inset-bottom));
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .mobile-dock::-webkit-scrollbar { display: none; }
+
+    @media (max-width: 760px) {
+      .mobile-dock {
+        display: flex;
+        justify-content: space-between;
+        gap: 4px;
+      }
+    }
+
+    .dock-btn {
+      flex: 1 1 0;
+      min-width: 0;
+      min-height: 52px;
+      padding: 4px 2px;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.63rem;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+      touch-action: manipulation;
+      user-select: none;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    .dock-btn.active {
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--cyan);
+    }
+
+    .dock-ico { font-size: 1.15rem; line-height: 1; }
+
+    /* Shared UI Components */
+    .hero-banner {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(56, 189, 248, 0.08));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .hero-banner h2 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .hero-banner p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      contain: content;
+    }
+
+    .card-clickable {
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: border-color 0.15s, transform 0.12s;
+    }
+
+    .card-clickable:hover {
+      border-color: var(--cyan);
+      background: var(--bg-elevated);
+    }
+
+    .card-clickable:active { transform: scale(0.99); }
+
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 14px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+    }
+
+    /* Controls & Inputs */
+    .search-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .input-ctrl, .select-ctrl {
+      width: 100%;
+      min-height: 48px;
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-hi);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      color: #fff;
+      font-family: inherit;
+      font-size: 16px; /* Prevents iOS/Android auto-zoom */
+      outline: none;
+    }
+
+    .input-ctrl:focus, .select-ctrl:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+    }
+
+    .chip-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .chip-btn {
+      min-height: 48px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+      user-select: none;
+    }
+
+    .chip-btn.active {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: var(--emerald);
+      color: #fff;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    .badge-crit { background: rgba(244, 63, 94, 0.18); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.45); }
+    .badge-high { background: rgba(245, 158, 11, 0.18); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.45); }
+    .badge-mod { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.4); }
+    .badge-veg { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.4); }
+    .badge-egg { background: rgba(251, 191, 36, 0.18); color: #fde68a; border: 1px solid rgba(251, 191, 36, 0.4); }
+    .badge-nv { background: rgba(244, 63, 94, 0.16); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.38); }
+
+    .kv-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 10px 0;
+      padding: 10px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+    }
+
+    .kv-label { font-size: 0.72rem; color: var(--text-dim); text-transform: uppercase; font-weight: 700; }
+    .kv-val { font-size: 0.88rem; color: #fff; font-weight: 700; }
+
+    .simple-box {
+      background: rgba(56, 189, 248, 0.08);
+      border-left: 3px solid var(--cyan);
+      padding: 10px 12px;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.88rem;
+      color: #e2e8f0;
+      margin: 10px 0;
+    }
+
+    .warn-box {
+      background: rgba(245, 158, 11, 0.1);
+      border-left: 3px solid var(--amber);
+      padding: 10px 12px;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.86rem;
+      color: #fef3c7;
+      margin: 10px 0;
+    }
+
+    .danger-box {
+      background: rgba(244, 63, 94, 0.12);
+      border-left: 3px solid var(--rose);
+      padding: 10px 12px;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.86rem;
+      color: #ffe4e6;
+      margin: 10px 0;
+    }
+
+    .ok-box {
+      background: rgba(16, 185, 129, 0.1);
+      border-left: 3px solid var(--emerald);
+      padding: 10px 12px;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.86rem;
+      color: #d1fae5;
+      margin: 10px 0;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      width: 100%;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      margin: 10px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 540px;
+      font-size: 0.86rem;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: #0a1524;
+      color: var(--cyan);
+      font-weight: 800;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    tr:nth-child(even) td { background: rgba(255, 255, 255, 0.015); }
+
+    /* Form Grid */
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .btn-primary {
+      min-height: 48px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: 1px solid var(--cyan);
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.25), rgba(56, 189, 248, 0.25));
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      touch-action: manipulation;
+      user-select: none;
+    }
+
+    .btn-primary:hover { filter: brightness(1.15); }
+
+    .btn-danger {
+      min-height: 48px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(244, 63, 94, 0.5);
+      background: rgba(244, 63, 94, 0.14);
+      color: #fda4af;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    /* Stat Tiles */
+    .stat-tile {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+    }
+
+    .stat-num {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--cyan);
+      font-family: var(--font-mono);
+    }
+
+    .stat-lbl {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Progress Bar */
+    .prog-track {
+      width: 100%;
+      height: 10px;
+      background: #111827;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 6px 0;
+    }
+
+    .prog-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Modal Sheet for Detailed Monograph */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(0, 0, 0, 0.88);
+      backdrop-filter: blur(8px);
+      overflow-y: auto;
+      padding: 14px;
+    }
+
+    .modal-backdrop.open { display: block; }
+
+    .modal-sheet {
+      max-width: 920px;
+      margin: 10px auto 40px;
+      background: #060a12;
+      border: 1px solid var(--border-hi);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+
+    /* Checkboxes >= 48px Whole Card */
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 54px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      touch-action: manipulation;
+      user-select: none;
+      margin-bottom: 8px;
+    }
+
+    .check-row.checked {
+      border-color: var(--emerald);
+      background: rgba(16, 185, 129, 0.12);
+    }
+
+    .check-box {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 2px solid var(--cyan);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      flex-shrink: 0;
+      color: #000;
+    }
+
+    .check-row.checked .check-box {
+      background: var(--emerald);
+      border-color: var(--emerald);
+    }
+
+    /* Floating Top Button */
+    .float-top {
+      position: fixed;
+      right: 14px;
+      bottom: calc(74px + env(safe-area-inset-bottom));
+      z-index: 70;
+      min-width: 48px;
+      min-height: 48px;
+      border-radius: 999px;
+      background: rgba(12, 18, 30, 0.92);
+      border: 1px solid var(--cyan);
+      color: var(--cyan);
+      font-weight: 800;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      touch-action: manipulation;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+    }
+
+    .toast-banner {
+      position: fixed;
+      bottom: calc(82px + env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      max-width: calc(100vw - 28px);
+      text-align: center;
+      z-index: 150;
+      background: #0f172a;
+      border: 1px solid var(--emerald);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      display: none;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">🧬</div>
+        <div class="brand-text">
+          <div class="brand-title">Human Nutrition Encyclopedia</div>
+          <div class="brand-sub">ICMR-NIN &amp; NIH · Veg / Egg / Halal Non-Veg</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="sfx-toggle-btn" class="icon-btn" type="button" title="Toggle Tactile UI Sound">🔊 SFX</button>
+        <button id="quick-summary-btn" class="icon-btn" type="button" title="Print / Copy Lab Reference">📋 Labs</button>
+      </div>
+    </div>
+
+    <nav class="desktop-tabs" aria-label="Primary sections">
+      <button class="tab-pill active" data-tab="tab-explorer" type="button"><span class="part-tag p1">P1</span>🔍 Explorer (42)</button>
+      <button class="tab-pill" data-tab="tab-calc" type="button"><span class="part-tag p1">P1</span>🧮 RDA Calc</button>
+      <button class="tab-pill" data-tab="tab-labs" type="button"><span class="part-tag p1">P1</span>🩺 Labs &amp; Triage</button>
+      <button class="tab-pill" data-tab="tab-synergy" type="button"><span class="part-tag p2">P2</span>⏱️ Synergy &amp; Timing</button>
+      <button class="tab-pill" data-tab="tab-foods" type="button"><span class="part-tag p2">P2</span>🍲 Ranked Foods</button>
+      <button class="tab-pill" data-tab="tab-gems" type="button"><span class="part-tag p2">P2</span>💎 Levels &amp; Vault</button>
+      <button class="tab-pill" data-tab="tab-tracker" type="button"><span class="part-tag p2">P2</span>✅ Rescue &amp; UL</button>
+    </nav>
+  </header>
+
+  <main class="app-main">
+    <!-- TAB 1: NUTRIENT EXPLORER -->
+    <section id="tab-explorer" class="tab-section active">
+      <div class="hero-banner">
+        <div class="hero-part-badge p1">Part I · Clinical Knowledge &amp; Reference</div>
+        <h2>Master Human Nutrient Encyclopedia (42 Essential Nutrients &amp; Bioactives)</h2>
+        <p>Tap any nutrient card for full 80/20 summary, dual ICMR-NIN &amp; NIH RDAs, Safe Upper Limits (UL), clinical blood &amp; symptom cues, bioavailable supplement forms, and Indian <strong>Veg / Egg / Halal Non-Veg</strong> food rankings.</p>
+      </div>
+
+      <div class="search-row">
+        <input id="explorer-search" class="input-ctrl" type="search" placeholder="Search nutrients, symptoms (hair fall, cramps, fatigue), or Indian foods (sattu, amla, kaleji)..." autocomplete="off">
+      </div>
+
+      <div id="explorer-cat-chips" class="chip-bar">
+        <button class="chip-btn active" data-cat="ALL" type="button">All (42)</button>
+        <button class="chip-btn" data-cat="CRIT_INDIA" type="button">🚨 Critical in India</button>
+        <button class="chip-btn" data-cat="Macronutrient" type="button">Macros &amp; Water</button>
+        <button class="chip-btn" data-cat="Fat-Soluble Vitamin" type="button">Fat Vitamins (A,D,E,K)</button>
+        <button class="chip-btn" data-cat="Water-Soluble Vitamin" type="button">Water Vitamins (C, B1–B12)</button>
+        <button class="chip-btn" data-cat="Macromineral" type="button">Macrominerals</button>
+        <button class="chip-btn" data-cat="Trace Mineral" type="button">Trace Minerals</button>
+        <button class="chip-btn" data-cat="Bioactive / Conditional" type="button">Expert Bioactives</button>
+      </div>
+
+      <div id="explorer-count" style="font-size:0.84rem;color:var(--text-muted);margin-bottom:10px;">Showing 42 nutrients</div>
+      <div id="explorer-grid" class="grid-cards"></div>
+    </section>
+
+    <!-- TAB 2: PERSONAL RDA, MACRO & UL CALCULATOR -->
+    <section id="tab-calc" class="tab-section">
+      <div class="hero-banner">
+        <div class="hero-part-badge p1">Part I · Personalized Requirements &amp; Limits</div>
+        <h2>Personal Daily Requirement, Macro &amp; Upper Limit Calculator</h2>
+        <p>Computes Mifflin-St Jeor BMR/TDEE, clinical protein &amp; fiber targets, hydration, and life-stage calibrated ICMR-NIN &amp; NIH nutrient requirements + Safe Upper Limits.</p>
+      </div>
+
+      <div class="card">
+        <div class="grid-4">
+          <div class="form-group">
+            <label class="form-label" for="calc-age">Age (Years)</label>
+            <input id="calc-age" class="input-ctrl" type="number" min="4" max="100" value="25">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="calc-sex">Sex</label>
+            <select id="calc-sex" class="select-ctrl">
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="calc-weight">Weight (kg)</label>
+            <input id="calc-weight" class="input-ctrl" type="number" min="15" max="220" step="0.5" value="65">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="calc-height">Height (cm)</label>
+            <input id="calc-height" class="input-ctrl" type="number" min="90" max="220" value="173">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="calc-activity">Activity Level</label>
+            <select id="calc-activity" class="select-ctrl">
+              <option value="1.25">Sedentary (Desk Job)</option>
+              <option value="1.45" selected>Moderate (Walks / 3x Gym)</option>
+              <option value="1.65">Active (Daily Training / Labor)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="calc-stage">Life Stage</label>
+            <select id="calc-stage" class="select-ctrl">
+              <option value="standard">Standard Adult / Youth</option>
+              <option value="pregnancy">Pregnancy</option>
+              <option value="lactation">Lactation / Breastfeeding</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="calc-goal">Body Composition Goal</label>
+            <select id="calc-goal" class="select-ctrl">
+              <option value="maintain">Maintenance &amp; Vitality</option>
+              <option value="fatloss">Fat Loss (-400 kcal)</option>
+              <option value="gain">Lean Muscle Gain (+350 kcal)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="calc-diet">Diet Pattern</label>
+            <select id="calc-diet" class="select-ctrl">
+              <option value="veg">Vegetarian / Dairy (Veg)</option>
+              <option value="egg">Eggetarian</option>
+              <option value="nonveg">Halal Non-Veg</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div id="calc-macro-summary" class="grid-4" style="margin-bottom:14px;"></div>
+      <div id="calc-diet-advice" class="simple-box"></div>
+
+      <div class="card">
+        <h3 style="margin-bottom:8px;color:#fff;">Personalized Daily Vitamin, Mineral &amp; Bioactive Requirements vs. Safe Upper Limits</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Nutrient</th>
+                <th>Your ICMR-NIN Target</th>
+                <th>Global NIH Reference</th>
+                <th>Safe Upper Limit (UL)</th>
+                <th>India Risk &amp; Top Food Tip</th>
+              </tr>
+            </thead>
+            <tbody id="calc-rda-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: INDIAN FOOD FINDER & COST OPTIMIZER -->
+    <section id="tab-foods" class="tab-section">
+      <div class="hero-banner">
+        <div class="hero-part-badge p2">Part II · Practical Ranked Food Lists</div>
+        <h2>Indian Kitchen Food Matrix &amp; Cost-Efficiency Explorer</h2>
+        <p>Filter 300+ Indian foods across <strong>Veg</strong>, <strong>Egg</strong>, and <strong>Halal Non-Veg</strong> diets, compare household portions vs. per-100g density, and avoid oxalate/phytate traps.</p>
+      </div>
+
+      <div class="card">
+        <div class="grid-4" style="margin-bottom:10px;">
+          <div class="form-group">
+            <label class="form-label" for="food-nutrient-select">Filter by Nutrient</label>
+            <select id="food-nutrient-select" class="select-ctrl"></select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="food-cost-select">₹ Cost Tier</label>
+            <select id="food-cost-select" class="select-ctrl">
+              <option value="ALL">All Cost Tiers</option>
+              <option value="Budget">₹ Budget Champions</option>
+              <option value="Moderate">₹₹ Moderate</option>
+              <option value="Premium">₹₹₹ Premium</option>
+            </select>
+          </div>
+          <div class="form-group" style="grid-column: span 2;">
+            <label class="form-label" for="food-search-input">Search Food / Vernacular Name</label>
+            <input id="food-search-input" class="input-ctrl" type="search" placeholder="e.g., Sattu, Moringa, Kaleji, Bangda, Til, Ragi, Chaulai, Amla..." autocomplete="off">
+          </div>
+        </div>
+
+        <div id="food-diet-chips" class="chip-bar" style="margin-bottom:4px;">
+          <button class="chip-btn active" data-diet="ALL" type="button">All Diets</button>
+          <button class="chip-btn" data-diet="veg" type="button">🟢 Veg Only</button>
+          <button class="chip-btn" data-diet="egg" type="button">🟡 Egg</button>
+          <button class="chip-btn" data-diet="nonveg" type="button">🔴 Halal Non-Veg</button>
+          <button class="chip-btn" id="food-multi-btn" type="button">⭐ Top 15 Power Foods</button>
+        </div>
+      </div>
+
+      <div id="food-decoy-banner"></div>
+      <div id="food-results-count" style="font-size:0.84rem;color:var(--text-muted);margin-bottom:10px;"></div>
+      <div class="table-wrap">
+        <table>
+          <thead id="food-thead">
+            <tr>
+              <th>Rank &amp; Diet</th>
+              <th>Indian Food (Vernacular)</th>
+              <th>Nutrient</th>
+              <th>Serving &amp; Bio Yield</th>
+              <th>% RDA &amp; Qty for 100%</th>
+              <th>100 g &amp; Cost</th>
+              <th>Bioavailability &amp; Kitchen Prep</th>
+            </tr>
+          </thead>
+          <tbody id="food-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 4: SYMPTOM TRIAGE & BLOOD LAB INTERPRETER -->
+    <section id="tab-labs" class="tab-section">
+      <div class="hero-banner">
+        <div class="hero-part-badge p1">Part I · Clinical Blood Labs &amp; Triage</div>
+        <h2>Symptom Triage &amp; Functional Blood Lab Interpreter</h2>
+        <p>Check physical clues or enter real blood panel values to see <strong>Standard Lab Cutoffs vs. Optimal Functional Targets</strong>. Remember: Stop high-dose Biotin 72h before Thyroid/Cardiac labs!</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="margin-bottom:10px;color:var(--cyan);">1. Multi-Symptom Deficiency Triage</h3>
+          <p style="font-size:0.82rem;color:var(--text-muted);margin-bottom:10px;">Tap any symptoms you experience to reveal overlapping nutrient suspects:</p>
+          <div id="symptom-checklist"></div>
+          <div id="symptom-output" style="margin-top:12px;"></div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-bottom:10px;color:var(--emerald);">2. Blood Lab Optimal Range Evaluator</h3>
+          <p style="font-size:0.82rem;color:var(--text-muted);margin-bottom:10px;">Enter any available values from your latest report (leave blank if untested):</p>
+          <div id="lab-inputs-grid" class="grid-2" style="gap:10px;"></div>
+          <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;">
+            <button id="eval-labs-btn" class="btn-primary" type="button">Analyze Lab Panel</button>
+            <button id="copy-labs-btn" class="icon-btn" type="button">📋 Copy Doctor Summary</button>
+            <button id="clear-labs-btn" class="btn-danger" type="button">Clear</button>
+          </div>
+          <div id="lab-eval-output" style="margin-top:12px;"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-bottom:8px;">Complete Functional Blood Lab Reference Matrix</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Biomarker</th>
+                <th>Standard Lab</th>
+                <th>Optimal Functional Zone</th>
+                <th>Indian Clinical Interpretation</th>
+              </tr>
+            </thead>
+            <tbody id="lab-ref-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: SYNERGY, TIMING & CONFLICT STACK PLANNER -->
+    <section id="tab-synergy" class="tab-section">
+      <div class="hero-banner">
+        <div class="hero-part-badge p2">Part II · Practical 24h Timing &amp; Conflict Guard</div>
+        <h2>24-Hour Nutrient Timing, Synergy &amp; Antagonist Stack Planner</h2>
+        <p>Select your daily beverages, supplements, and medications below to detect live absorption collisions (e.g., Chai + Iron, Thyroid + Calcium, Warfarin + K2) and view optimal time windows.</p>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-bottom:8px;color:var(--cyan);">Select Items in Your Daily Routine</h3>
+        <div id="stack-item-chips" class="chip-bar"></div>
+        <div id="stack-analysis-box"></div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-bottom:8px;color:var(--emerald);">Optimal 24-Hour Separation Clock</h3>
+        <div id="timing-slots-grid" class="grid-cards"></div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-bottom:8px;">The 12 Pharmacokinetic Absorption Synergies</h3>
+        <div id="synergies-grid" class="grid-cards"></div>
+      </div>
+    </section>
+
+    <!-- TAB 6: GEMS, MISTAKES, COOKING, DRUGS & THALI BLUEPRINTS -->
+    <section id="tab-gems" class="tab-section">
+      <div class="hero-banner">
+        <div class="hero-part-badge p2">Part II &amp; I · Levels, Chains, Thali Plans &amp; Vault</div>
+        <h2>Expert Vault: Levels, Dependency Chains, Hidden Gems, Mistakes &amp; Thali Plans</h2>
+        <p>Practical Indian kitchen science, drug-nutrient depletions, adulteration traps, condition playbooks, and Budget vs. Optimal meal blueprints.</p>
+      </div>
+
+      <div id="gems-sub-chips" class="chip-bar">
+        <button class="chip-btn active" data-sub="levels" type="button">🎯 Levels &amp; Chains</button>
+        <button class="chip-btn" data-sub="gems" type="button">💎 20 Hidden Gems</button>
+        <button class="chip-btn" data-sub="mistakes" type="button">⚠️ 20 Fatal Mistakes</button>
+        <button class="chip-btn" data-sub="facts" type="button">💡 25 Surprising Facts</button>
+        <button class="chip-btn" data-sub="cooking" type="button">🍳 Cooking &amp; Adulteration</button>
+        <button class="chip-btn" data-sub="drugs" type="button">💊 Drug Depletions</button>
+        <button class="chip-btn" data-sub="thali" type="button">🍽️ Conditions &amp; Thali Plans</button>
+      </div>
+
+      <div id="gems-content-host"></div>
+    </section>
+
+    <!-- TAB 7: SUPPLEMENT UL GUARD & PERSONAL TRACKER -->
+    <section id="tab-tracker" class="tab-section">
+      <div class="hero-banner">
+        <div class="hero-part-badge p2">Part II · 3-Tier Supplement Side Effects &amp; UL Guard</div>
+        <h2>Daily Nutrition Tracker &amp; Supplement Upper-Limit (UL) Overdose Guard</h2>
+        <p>Log your daily pills/powders to prevent silent duplicate toxicity (Zinc/Copper depletion, Vit A/D overload, B6 neuropathy) and check off your daily nutrition anchors. Saved offline locally.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="margin-bottom:10px;color:var(--amber);">1. Supplement Stack UL Overdose Guard</h3>
+          <div class="grid-2" style="gap:10px;margin-bottom:10px;">
+            <div class="form-group">
+              <label class="form-label" for="supp-nutrient-select">Nutrient</label>
+              <select id="supp-nutrient-select" class="select-ctrl"></select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="supp-dose-input">Daily Elemental Dose</label>
+              <input id="supp-dose-input" class="input-ctrl" type="number" min="0" step="0.1" placeholder="e.g., 50">
+            </div>
+          </div>
+          <div class="form-group" style="margin-bottom:10px;">
+            <label class="form-label" for="supp-label-input">Product / Form Note (Optional)</label>
+            <input id="supp-label-input" class="input-ctrl" type="text" placeholder="e.g., Multivitamin + Zincovit, D3 2000 IU">
+          </div>
+          <button id="add-supp-btn" class="btn-primary" type="button">+ Add to Daily Stack</button>
+          <div id="supp-stack-list" style="margin-top:14px;"></div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-bottom:10px;color:var(--emerald);">2. Daily 6-Pillar Habit Check &amp; Hydration</h3>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;padding:10px;background:var(--bg-surface);border-radius:10px;border:1px solid var(--border);">
+            <div>
+              <div style="font-size:0.78rem;color:var(--text-muted);font-weight:700;">TODAY'S HYDRATION</div>
+              <div id="water-readout" style="font-size:1.3rem;font-weight:800;color:var(--cyan);">0.00 L / 3.0 L</div>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button id="water-add-btn" class="btn-primary" type="button">+250 mL</button>
+              <button id="water-reset-btn" class="icon-btn" type="button">↺</button>
+            </div>
+          </div>
+          <div id="daily-habits-list"></div>
+          <button id="reset-habits-btn" class="btn-danger" type="button" style="margin-top:10px;">Reset Today's Checks</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-bottom:6px;">3. Supplement Rescue Matrix: 3-Tier Safety Gate, Dosages, Timing &amp; Side Effects (All 42)</h3>
+        <p style="font-size:0.84rem;color:var(--text-muted);margin-bottom:10px;">Foods come first. Use supplements strictly by Safety Tier—never guess doses for Lab-Guided or Food-Only minerals.</p>
+        <div id="supp-tier-chips" class="chip-bar" style="margin-bottom:10px;">
+          <button class="chip-btn active" data-stier="ALL" type="button">All 42 Nutrients</button>
+          <button class="chip-btn" data-stier="🟢" type="button">🟢 Safe Maintenance</button>
+          <button class="chip-btn" data-stier="🟡" type="button">🟡 Lab-Guided Only</button>
+          <button class="chip-btn" data-stier="⚪" type="button">⚪ Food-Only (No Pill)</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Nutrient, Level &amp; Safety Tier</th>
+                <th>Maintenance / Repletion &amp; Safe UL</th>
+                <th>Best vs Avoid Form &amp; Timing</th>
+                <th>Side Effects &amp; Stop Red Flags</th>
+              </tr>
+            </thead>
+            <tbody id="supp-forms-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mobile Bottom Navigation Dock -->
+  <nav class="mobile-dock" aria-label="Mobile quick tabs">
+    <button class="dock-btn active" data-tab="tab-explorer" type="button"><span class="dock-ico">🔍</span><span>Explore</span></button>
+    <button class="dock-btn" data-tab="tab-calc" type="button"><span class="dock-ico">🧮</span><span>Calc</span></button>
+    <button class="dock-btn" data-tab="tab-foods" type="button"><span class="dock-ico">🍲</span><span>Foods</span></button>
+    <button class="dock-btn" data-tab="tab-labs" type="button"><span class="dock-ico">🩺</span><span>Labs</span></button>
+    <button class="dock-btn" data-tab="tab-synergy" type="button"><span class="dock-ico">⏱️</span><span>Stack</span></button>
+    <button class="dock-btn" data-tab="tab-gems" type="button"><span class="dock-ico">💎</span><span>Vault</span></button>
+    <button class="dock-btn" data-tab="tab-tracker" type="button"><span class="dock-ico">✅</span><span>Track</span></button>
+  </nav>
+
+  <!-- Nutrient Full Monograph Modal -->
+  <div id="nutrient-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div>
+          <h2 id="modal-title" style="color:#fff;font-size:1.25rem;">Nutrient Name</h2>
+          <div id="modal-sub" style="font-size:0.8rem;color:var(--cyan);font-weight:700;"></div>
+        </div>
+        <button id="modal-close-btn" class="icon-btn" type="button" aria-label="Close details">✕ Close</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <button id="float-top-btn" class="float-top" type="button" aria-label="Scroll to top">↑</button>
+  <div id="toast-banner" class="toast-banner"></div>
+
+  <!-- Zero-CORS Canonical Database -->
+  <script src="data/nutrition_db.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      // ---------- Safe Storage & Procedural Web Audio SFX (Zero Music) ----------
+      const SFX_KEY = "ne_sfx_enabled_v1";
+      const LABS_KEY = "ne_labs_v1";
+      const STACK_KEY = "ne_supp_stack_v1";
+      const WATER_KEY = "ne_water_ml_v1";
+      const HABITS_KEY = "ne_daily_habits_v1";
+      const SYMPTOMS_KEY = "ne_symptoms_v1";
+      const ROUTINE_KEY = "ne_routine_items_v1";
+
+      let sfxEnabled = true;
+      try {
+        const storedSfx = localStorage.getItem(SFX_KEY);
+        if (storedSfx !== null) sfxEnabled = storedSfx === "1";
+      } catch (e) {}
+
+      let audioCtx = null;
+      function playTone(freq, dur, type, vol) {
+        if (!sfxEnabled) return;
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          if (!audioCtx) audioCtx = new AC();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = type || "sine";
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+          gain.gain.setValueAtTime(vol || 0.04, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + (dur || 0.06));
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + (dur || 0.06));
+        } catch (err) {}
+      }
+
+      function clickSfx() { playTone(620, 0.045, "triangle", 0.035); }
+      function successSfx() {
+        playTone(523.25, 0.08, "sine", 0.04);
+        setTimeout(() => playTone(659.25, 0.1, "sine", 0.04), 55);
+      }
+      function warnSfx() { playTone(220, 0.12, "sawtooth", 0.03); }
+
+      function showToast(msg) {
+        const t = document.getElementById("toast-banner");
+        if (!t) return;
+        t.textContent = msg;
+        t.style.display = "block";
+        clearTimeout(t._timer);
+        t._timer = setTimeout(() => { t.style.display = "none"; }, 2600);
+      }
+
+      function escHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function riskBadgeClass(riskStr) {
+        const s = (riskStr || "").toLowerCase();
+        if (s.includes("critical") || s.includes("excess")) return "badge-crit";
+        if (s.includes("high")) return "badge-high";
+        return "badge-mod";
+      }
+
+      function safeReadJSON(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (e) { return fallback; }
+      }
+
+      function safeWriteJSON(key, val) {
+        try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+      }
+
+      document.addEventListener("DOMContentLoaded", function () {
+        const DB = window.NUTRITION_DB;
+        if (!DB || !Array.isArray(DB.nutrients)) {
+          const grid = document.getElementById("explorer-grid");
+          if (grid) grid.innerHTML = '<div class="danger-box">Failed to load data/nutrition_db.js. Ensure data folder accompanies index.html.</div>';
+          return;
+        }
+        let bridgeSwitchTab = function () {};
+        let bridgeFilterFood = function () {};
+        let bridgeFilterSuppTier = function () {};
+
+        // ---------- MODULE 0: Global Tabs, SFX Button, Scroll Top, Service Worker ----------
+        try {
+          const sfxBtn = document.getElementById("sfx-toggle-btn");
+          const quickLabBtn = document.getElementById("quick-summary-btn");
+          const floatTop = document.getElementById("float-top-btn");
+          const tabBtns = document.querySelectorAll("[data-tab]");
+          const sections = document.querySelectorAll(".tab-section");
+
+          function updateSfxUI() {
+            if (sfxBtn) sfxBtn.textContent = sfxEnabled ? "🔊 SFX" : "🔇 Muted";
+          }
+          updateSfxUI();
+
+          if (sfxBtn) {
+            sfxBtn.addEventListener("click", function () {
+              sfxEnabled = !sfxEnabled;
+              try { localStorage.setItem(SFX_KEY, sfxEnabled ? "1" : "0"); } catch (e) {}
+              updateSfxUI();
+              if (sfxEnabled) clickSfx();
+              showToast(sfxEnabled ? "Tactile UI SFX enabled" : "UI SFX muted");
+            });
+          }
+
+          function switchTab(targetId) {
+            clickSfx();
+            sections.forEach(s => s.classList.toggle("active", s.id === targetId));
+            tabBtns.forEach(b => b.classList.toggle("active", b.getAttribute("data-tab") === targetId));
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }
+          bridgeSwitchTab = switchTab;
+
+          tabBtns.forEach(btn => {
+            btn.addEventListener("click", function () {
+              const t = this.getAttribute("data-tab");
+              if (t) switchTab(t);
+            });
+          });
+
+          if (quickLabBtn) {
+            quickLabBtn.addEventListener("click", function () {
+              switchTab("tab-labs");
+            });
+          }
+
+          window.addEventListener("scroll", function () {
+            if (floatTop) floatTop.style.display = window.scrollY > 380 ? "flex" : "none";
+          }, { passive: true });
+
+          if (floatTop) {
+            floatTop.addEventListener("click", function () {
+              clickSfx();
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            });
+          }
+
+          if ("serviceWorker" in navigator && (location.protocol === "https:" || location.protocol === "http:")) {
+            navigator.serviceWorker.register("sw.js").catch(function () {});
+          }
+        } catch (err) {
+          console.error("Bootloader navigation init error:", err);
+        }
+
+        // ---------- MODULE 1: Master Nutrient Explorer & Monograph Modal ----------
+        try {
+          const searchEl = document.getElementById("explorer-search");
+          const catBar = document.getElementById("explorer-cat-chips");
+          const countEl = document.getElementById("explorer-count");
+          const gridEl = document.getElementById("explorer-grid");
+          const modalEl = document.getElementById("nutrient-modal");
+          const modalTitle = document.getElementById("modal-title");
+          const modalSub = document.getElementById("modal-sub");
+          const modalBody = document.getElementById("modal-body");
+          const modalClose = document.getElementById("modal-close-btn");
+
+          let activeCat = "ALL";
+          let modalDietFilter = "ALL";
+
+          function renderFoodRowsHTML(n, filterTier) {
+            const tiers = [["veg", "🟢 Veg", "badge-veg"], ["egg", "🟡 Egg", "badge-egg"], ["nonveg", "🔴 Halal Non-Veg", "badge-nv"]];
+            let rows = "";
+            tiers.forEach(([key, lbl, cls]) => {
+              if (filterTier !== "ALL" && filterTier !== key) return;
+              (n.top_indian_foods[key] || []).forEach(item => {
+                rows += `<tr>
+                  <td><span class="badge ${cls}">${lbl}</span></td>
+                  <td><strong>${escHtml(item.food)}</strong><br><span style="color:var(--text-muted);font-size:0.78rem;">${escHtml(item.vernacular)}</span></td>
+                  <td>${escHtml(item.serving)}</td>
+                  <td><strong>${escHtml(item.amount)}</strong><br><span style="color:var(--text-dim);font-size:0.75rem;">100g: ${escHtml(item.per_100g)}</span></td>
+                  <td>${escHtml(item.cost)}</td>
+                  <td style="font-size:0.82rem;color:#cbd5e1;">${escHtml(item.prep)}</td>
+                </tr>`;
+              });
+            });
+            return rows;
+          }
+
+          function openNutrientModal(nid) {
+            const n = DB.nutrients.find(x => x.id === nid);
+            if (!n || !modalEl || !modalBody) return;
+            clickSfx();
+            modalDietFilter = "ALL";
+            if (modalTitle) modalTitle.textContent = n.name;
+            if (modalSub) modalSub.textContent = `${n.category} · ${n.alias} · India Risk: ${n.india_deficiency_risk}`;
+
+            const bestVeg = n.top_indian_foods.veg[0];
+            const bestNv = n.top_indian_foods.nonveg[0];
+            const sr = (DB.playbook && DB.playbook.supplement_rescue && DB.playbook.supplement_rescue[nid]) || null;
+            const srTierEmoji = sr ? (sr.tier.includes("🟢") ? "🟢" : (sr.tier.includes("🟡") ? "🟡" : "⚪")) : "ALL";
+            const srTierLabel = sr ? sr.tier : "Supplement Guide";
+
+            modalBody.innerHTML = `
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+                <button id="modal-jump-foods" class="btn-primary" type="button" style="flex:1;min-width:200px;">🍲 Open Part II Ranked Foods →</button>
+                <button id="modal-jump-rescue" class="icon-btn" type="button" style="flex:1;min-width:200px;border-color:var(--amber);color:var(--amber);padding:0 14px;">💊 Part II Side Effects (${escHtml(srTierLabel)}) →</button>
+              </div>
+              <div class="ok-box" style="margin-top:0;">
+                <strong>80/20 High-Yield Capsule</strong><br>
+                • <strong>ICMR-NIN Daily Target:</strong> Male ${escHtml(n.rda.icmr_male)} · Female ${escHtml(n.rda.icmr_female)}<br>
+                • <strong>Safe Limit (UL):</strong> ${escHtml(n.ul_and_toxicity.ul_display)}<br>
+                • <strong>Top Picks:</strong> Veg: ${escHtml(bestVeg.food)} (${escHtml(bestVeg.amount)}) | Halal Non-Veg: ${escHtml(bestNv.food)} (${escHtml(bestNv.amount)})<br>
+                • <strong>Mistake to Avoid:</strong> ${escHtml(n.tips_gems_mistakes.mistake)}
+              </div>
+
+              <div class="simple-box"><strong>💡 In Simple Words:</strong> ${escHtml(n.simple_words)}</div>
+
+              <p style="font-size:0.88rem;color:#cbd5e1;margin-bottom:8px;"><strong>Indian Epidemiology:</strong> ${escHtml(n.india_context)}</p>
+              <p style="font-size:0.88rem;color:#cbd5e1;margin-bottom:12px;"><strong>Biochemistry &amp; Mechanism:</strong> ${escHtml(n.biochem_roles)}</p>
+
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Clinical Standard</th><th>Requirement / Protocol</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>ICMR-NIN Adult Male / Female</strong></td><td>Male: ${escHtml(n.rda.icmr_male)} · Female: ${escHtml(n.rda.icmr_female)}</td></tr>
+                    <tr><td><strong>Pregnancy / Lactation</strong></td><td>Preg: ${escHtml(n.rda.icmr_preg)} · Lact: ${escHtml(n.rda.icmr_lact)}</td></tr>
+                    <tr><td><strong>Child (7–9y) / Teen / Senior (60+)</strong></td><td>Child: ${escHtml(n.rda.icmr_child_7_9)} · Teen: ${escHtml(n.rda.icmr_teen_13_15)} · Senior: ${escHtml(n.rda.icmr_senior_60)}</td></tr>
+                    <tr><td><strong>NIH / EFSA Global Ref</strong></td><td>Male: ${escHtml(n.rda.nih_male)} · Female: ${escHtml(n.rda.nih_female)}</td></tr>
+                    <tr><td><strong>Upper Limit (UL) &amp; Toxicity</strong></td><td><strong>${escHtml(n.ul_and_toxicity.ul_display)}</strong> — ${escHtml(n.ul_and_toxicity.toxicity_risk)}</td></tr>
+                    <tr><td><strong>Repletion ${escHtml(n.ul_and_toxicity.repletion_badge)}</strong></td><td>${escHtml(n.ul_and_toxicity.repletion_protocol)}</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="grid-2" style="margin:12px 0;">
+                <div class="card" style="margin:0;">
+                  <h4 style="color:var(--rose);margin-bottom:6px;">Deficiency Clues</h4>
+                  <p style="font-size:0.85rem;"><strong>Early:</strong> ${escHtml(n.deficiency_signs.early)}</p>
+                  <p style="font-size:0.85rem;margin-top:6px;"><strong>Severe:</strong> ${escHtml(n.deficiency_signs.severe)}</p>
+                </div>
+                <div class="card" style="margin:0;">
+                  <h4 style="color:var(--emerald);margin-bottom:6px;">Supplement Forms &amp; Timing</h4>
+                  <p style="font-size:0.85rem;"><strong>Best:</strong> ${escHtml(n.supplement_forms.best_bioavailable)}</p>
+                  <p style="font-size:0.85rem;margin-top:4px;"><strong>Avoid:</strong> ${escHtml(n.supplement_forms.avoid_poor)}</p>
+                  <p style="font-size:0.85rem;margin-top:4px;color:var(--cyan);"><strong>Timing:</strong> ${escHtml(n.supplement_forms.timing_rule)}</p>
+                </div>
+              </div>
+
+              <div class="warn-box">
+                <strong>Synergy Boosters:</strong> ${escHtml(n.synergies.boosters.join(" · "))}<br>
+                <strong>Blockers / Antagonists:</strong> ${escHtml(n.synergies.antagonists.join(" · "))}
+              </div>
+
+              <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:14px;">
+                <h4 style="color:#fff;">Top Indian Foods for ${escHtml(n.name)}</h4>
+                <div id="modal-diet-bar" class="chip-bar" style="margin:0;">
+                  <button class="chip-btn active" data-mdiet="ALL" type="button">All</button>
+                  <button class="chip-btn" data-mdiet="veg" type="button">Veg</button>
+                  <button class="chip-btn" data-mdiet="egg" type="button">Egg</button>
+                  <button class="chip-btn" data-mdiet="nonveg" type="button">Halal Non-Veg</button>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Diet</th><th>Food</th><th>Serving</th><th>Yield</th><th>Cost</th><th>Prep Tip</th></tr></thead>
+                  <tbody id="modal-foods-tbody">${renderFoodRowsHTML(n, "ALL")}</tbody>
+                </table>
+              </div>
+
+              <div class="simple-box" style="margin-top:10px;">
+                <strong>💎 Hidden Gem:</strong> ${escHtml(n.tips_gems_mistakes.hidden_gem)}<br>
+                <strong>💡 Tips:</strong> ${escHtml(n.tips_gems_mistakes.tips.join(" "))}
+              </div>
+            `;
+
+            const mBar = document.getElementById("modal-diet-bar");
+            const mTbody = document.getElementById("modal-foods-tbody");
+            if (mBar && mTbody) {
+              mBar.querySelectorAll("[data-mdiet]").forEach(btn => {
+                btn.addEventListener("click", function () {
+                  clickSfx();
+                  modalDietFilter = this.getAttribute("data-mdiet");
+                  mBar.querySelectorAll("[data-mdiet]").forEach(b => b.classList.toggle("active", b === this));
+                  mTbody.innerHTML = renderFoodRowsHTML(n, modalDietFilter);
+                });
+              });
+            }
+
+            const mJumpFoods = document.getElementById("modal-jump-foods");
+            const mJumpRescue = document.getElementById("modal-jump-rescue");
+            if (mJumpFoods) {
+              mJumpFoods.addEventListener("click", function () {
+                closeModal();
+                bridgeFilterFood(n.id);
+                bridgeSwitchTab("tab-foods");
+              });
+            }
+            if (mJumpRescue) {
+              mJumpRescue.addEventListener("click", function () {
+                closeModal();
+                bridgeFilterSuppTier(srTierEmoji);
+                bridgeSwitchTab("tab-tracker");
+              });
+            }
+
+            modalEl.classList.add("open");
+            document.body.style.overflow = "hidden";
+          }
+
+          function closeModal() {
+            if (!modalEl) return;
+            modalEl.classList.remove("open");
+            document.body.style.overflow = "";
+          }
+
+          if (modalClose) modalClose.addEventListener("click", function () { clickSfx(); closeModal(); });
+          if (modalEl) {
+            modalEl.addEventListener("click", function (e) {
+              if (e.target === modalEl) closeModal();
+            });
+            document.addEventListener("keydown", function (e) {
+              if (e.key === "Escape" && modalEl.classList.contains("open")) closeModal();
+            });
+          }
+
+          function renderExplorer() {
+            if (!gridEl) return;
+            const q = (searchEl ? searchEl.value : "").trim().toLowerCase();
+            const list = DB.nutrients.filter(n => {
+              if (activeCat === "CRIT_INDIA") {
+                if (!n.india_deficiency_risk.toLowerCase().includes("critical") && !n.india_deficiency_risk.toLowerCase().includes("high")) return false;
+              } else if (activeCat !== "ALL" && n.category !== activeCat) {
+                return false;
+              }
+              if (!q) return true;
+              const blob = [
+                n.name, n.alias, n.category, n.simple_words, n.biochem_roles,
+                n.india_context, n.deficiency_signs.early, n.deficiency_signs.severe,
+                JSON.stringify(n.top_indian_foods)
+              ].join(" ").toLowerCase();
+              return blob.includes(q);
+            });
+
+            if (countEl) countEl.textContent = `Showing ${list.length} of ${DB.nutrients.length} clinical nutrients (tap any card for complete monograph)`;
+
+            gridEl.innerHTML = list.map(n => {
+              const bestVeg = n.top_indian_foods.veg[0];
+              const bestNv = n.top_indian_foods.nonveg[0];
+              return `
+                <article class="card card-clickable" data-nid="${escHtml(n.id)}" tabindex="0" role="button">
+                  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px;">
+                    <div>
+                      <div style="font-size:0.74rem;color:var(--cyan);font-weight:800;text-transform:uppercase;">${escHtml(n.category)}</div>
+                      <h3 style="font-size:1.05rem;font-weight:800;color:#fff;">${escHtml(n.name)}</h3>
+                    </div>
+                    <span class="badge ${riskBadgeClass(n.india_deficiency_risk)}">${escHtml(n.india_deficiency_risk)}</span>
+                  </div>
+                  <div style="font-size:0.78rem;color:var(--text-dim);margin-bottom:8px;">${escHtml(n.alias)}</div>
+                  <div class="kv-strip">
+                    <div><div class="kv-label">ICMR Male / Female</div><div class="kv-val">${escHtml(n.rda.icmr_male)} / ${escHtml(n.rda.icmr_female)}</div></div>
+                    <div><div class="kv-label">Safe Limit (UL)</div><div class="kv-val" style="color:var(--amber);font-size:0.8rem;">${escHtml(n.ul_and_toxicity.ul_display.split("(")[0].trim())}</div></div>
+                  </div>
+                  <p style="font-size:0.84rem;color:#cbd5e1;margin-bottom:10px;">${escHtml(n.simple_words)}</p>
+                  <div style="font-size:0.8rem;color:var(--emerald);"><strong>Veg #1:</strong> ${escHtml(bestVeg.food)} (${escHtml(bestVeg.amount)})</div>
+                  <div style="font-size:0.8rem;color:#fda4af;margin-top:2px;"><strong>Halal NV #1:</strong> ${escHtml(bestNv.food)} (${escHtml(bestNv.amount)})</div>
+                </article>
+              `;
+            }).join("");
+
+            gridEl.querySelectorAll("[data-nid]").forEach(card => {
+              card.addEventListener("click", function () {
+                openNutrientModal(this.getAttribute("data-nid"));
+              });
+              card.addEventListener("keydown", function (e) {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  openNutrientModal(this.getAttribute("data-nid"));
+                }
+              });
+            });
+          }
+
+          if (catBar) {
+            catBar.querySelectorAll("[data-cat]").forEach(btn => {
+              btn.addEventListener("click", function () {
+                clickSfx();
+                activeCat = this.getAttribute("data-cat");
+                catBar.querySelectorAll("[data-cat]").forEach(b => b.classList.toggle("active", b === this));
+                renderExplorer();
+              });
+            });
+          }
+          if (searchEl) searchEl.addEventListener("input", renderExplorer);
+          renderExplorer();
+        } catch (err) {
+          console.error("Explorer init error:", err);
+        }
+
+        // ---------- MODULE 2: Personal RDA, Macro & UL Calculator ----------
+        try {
+          const ids = ["calc-age", "calc-sex", "calc-weight", "calc-height", "calc-activity", "calc-stage", "calc-goal", "calc-diet"];
+          const inputs = {};
+          ids.forEach(id => { inputs[id] = document.getElementById(id); });
+          const macroBox = document.getElementById("calc-macro-summary");
+          const adviceBox = document.getElementById("calc-diet-advice");
+          const rdaTbody = document.getElementById("calc-rda-tbody");
+
+          function runCalculator() {
+            const age = Math.max(4, Math.min(100, Number(inputs["calc-age"]?.value || 25)));
+            const sex = inputs["calc-sex"]?.value || "male";
+            const wt = Math.max(15, Math.min(220, Number(inputs["calc-weight"]?.value || 65)));
+            const ht = Math.max(90, Math.min(220, Number(inputs["calc-height"]?.value || 173)));
+            const act = Number(inputs["calc-activity"]?.value || 1.45);
+            const stage = inputs["calc-stage"]?.value || "standard";
+            const goal = inputs["calc-goal"]?.value || "maintain";
+            const diet = inputs["calc-diet"]?.value || "veg";
+
+            // Mifflin-St Jeor BMR
+            let bmr = (10 * wt) + (6.25 * ht) - (5 * age) + (sex === "male" ? 5 : -161);
+            let tdee = Math.round(bmr * act);
+            if (stage === "pregnancy") tdee += 350;
+            if (stage === "lactation") tdee += 520;
+            if (goal === "fatloss") tdee = Math.max(1200, tdee - 400);
+            if (goal === "gain") tdee += 350;
+
+            let protFactor = act >= 1.6 ? 1.4 : (act >= 1.4 ? 1.15 : 0.9);
+            if (age >= 60) protFactor = Math.max(protFactor, 1.15);
+            if (goal !== "maintain") protFactor = Math.max(protFactor, 1.4);
+            let protG = Math.round(wt * protFactor);
+            if (stage === "pregnancy") protG += 18;
+            if (stage === "lactation") protG += 17;
+
+            const fatG = Math.round((tdee * 0.27) / 9);
+            const carbG = Math.max(100, Math.round((tdee - protG * 4 - fatG * 9) / 4));
+            const fiberG = Math.max(20, Math.round((tdee / 1000) * 18));
+            const waterL = ((wt * (act >= 1.6 ? 0.04 : 0.034)) + (stage === "lactation" ? 0.8 : 0)).toFixed(1);
+
+            if (macroBox) {
+              macroBox.innerHTML = `
+                <div class="stat-tile"><div class="stat-num">${tdee} kcal</div><div class="stat-lbl">Daily Calorie Target (BMR ${Math.round(bmr)})</div></div>
+                <div class="stat-tile"><div class="stat-num" style="color:var(--emerald);">${protG} g/day</div><div class="stat-lbl">Protein (${protFactor.toFixed(2)} g/kg · ~${Math.round(protG/3)}g/meal)</div></div>
+                <div class="stat-tile"><div class="stat-num" style="color:var(--amber);">${carbG} g · ${fiberG} g</div><div class="stat-lbl">Slow Carbs · Dietary Fiber</div></div>
+                <div class="stat-tile"><div class="stat-num" style="color:var(--violet);">${fatG} g · ${waterL} L</div><div class="stat-lbl">Healthy Fats · Total Fluid</div></div>
+              `;
+            }
+
+            if (adviceBox) {
+              const dietMsg = diet === "veg"
+                ? "Vegetarian Priority: Monitor Vitamin B12, Microalgae DHA+EPA, Ferritin (pair soaked chana/chaulai + lemon), Zinc (soaked seeds), Choline (soy lecithin/milk), and Creatine (3g)."
+                : diet === "egg"
+                ? "Eggetarian Priority: 2–3 soft-yolk whole eggs unlock Choline, Biotin, and Lutein. Still watch Iron + Vitamin C, Magnesium, Vitamin D, and Marine/Algae Omega-3."
+                : "Halal Non-Veg Priority: Include small oily fish (Tarli/Bangda 2×/wk) for Omega-3 + D3, occasional Kaleji (50g) for B12/Copper/Heme Iron, and keep 50% plate colorful veg/fiber.";
+              adviceBox.innerHTML = `<strong>Clinical Diet Profile Note:</strong> ${escHtml(dietMsg)} ${age >= 60 ? " <strong>Senior (60+) Alert:</strong> Crystalline/sublingual B12 + 800–2,000 IU D3 + 1.15 g/kg protein + 3g Creatine preserve muscle and cognition." : ""}`;
+            }
+
+            if (rdaTbody) {
+              rdaTbody.innerHTML = DB.nutrients.slice(6).map(n => {
+                const r = n.rda;
+                let yourRda = sex === "male" ? r.icmr_male : r.icmr_female;
+                if (stage === "pregnancy") yourRda = r.icmr_preg;
+                else if (stage === "lactation") yourRda = r.icmr_lact;
+                else if (age <= 10) yourRda = r.icmr_child_7_9;
+                else if (age <= 17) yourRda = r.icmr_teen_13_15;
+                else if (age >= 60) yourRda = r.icmr_senior_60;
+
+                const nihRef = sex === "male" ? r.nih_male : r.nih_female;
+                const bestFood = diet === "veg" ? n.top_indian_foods.veg[0] : (diet === "egg" ? n.top_indian_foods.egg[0] : n.top_indian_foods.nonveg[0]);
+                return `<tr>
+                  <td><strong>${escHtml(n.name)}</strong><br><span style="font-size:0.75rem;color:var(--text-dim);">${escHtml(n.category)}</span></td>
+                  <td style="color:var(--emerald);font-weight:700;">${escHtml(yourRda)}</td>
+                  <td>${escHtml(nihRef)}</td>
+                  <td style="color:var(--amber);font-size:0.82rem;">${escHtml(n.ul_and_toxicity.ul_display)}</td>
+                  <td style="font-size:0.82rem;"><span class="badge ${riskBadgeClass(n.india_deficiency_risk)}">${escHtml(n.india_deficiency_risk)}</span><br><strong>Top:</strong> ${escHtml(bestFood.food)} (${escHtml(bestFood.amount)})</td>
+                </tr>`;
+              }).join("");
+            }
+          }
+
+          ids.forEach(id => {
+            if (inputs[id]) inputs[id].addEventListener("input", runCalculator);
+            if (inputs[id]) inputs[id].addEventListener("change", function () { clickSfx(); runCalculator(); });
+          });
+          runCalculator();
+        } catch (err) {
+          console.error("Calculator init error:", err);
+        }
+
+        // ---------- MODULE 3: Indian Kitchen Food Finder (Bioavailable Ranked Engine) ----------
+        try {
+          const nutSel = document.getElementById("food-nutrient-select");
+          const costSel = document.getElementById("food-cost-select");
+          const foodSearch = document.getElementById("food-search-input");
+          const dietChips = document.getElementById("food-diet-chips");
+          const multiBtn = document.getElementById("food-multi-btn");
+          const decoyBanner = document.getElementById("food-decoy-banner");
+          const foodCount = document.getElementById("food-results-count");
+          const foodThead = document.getElementById("food-thead");
+          const foodTbody = document.getElementById("food-tbody");
+
+          let activeDiet = "ALL";
+          let showMulti = false;
+          if (nutSel) {
+            nutSel.innerHTML = '<option value="ALL">All 42 Nutrients (Ranked Highest First)</option>' +
+              DB.nutrients.map(n => `<option value="${escHtml(n.id)}">${escHtml(n.name)}</option>`).join("");
+          }
+
+          function renderFoodFinder() {
+            if (!foodTbody) return;
+            const nid = nutSel ? nutSel.value : "ALL";
+            const costFilter = costSel ? costSel.value : "ALL";
+            const q = (foodSearch ? foodSearch.value : "").trim().toLowerCase();
+            const playbook = DB.playbook || {};
+            const rankedMap = playbook.ranked_foods || {};
+
+            if (showMulti) {
+              if (decoyBanner) {
+                decoyBanner.innerHTML = '<div class="ok-box" style="margin-bottom:10px;"><strong>⭐ Top 15 Multi-Nutrient Indian Power Foods Shortcut:</strong> Just 6–8 of these daily staples solve ~75–85% of human vitamin &amp; mineral needs before touching a pill!</div>';
+              }
+              if (foodThead) {
+                foodThead.innerHTML = '<tr><th>#</th><th>Diet</th><th>Power Food &amp; Realistic Serving</th><th>Key Nutrients Covered Simultaneously</th><th>Cost</th></tr>';
+              }
+              const list = (playbook.multi_nutrient_shortcut || []).filter(item => {
+                const dk = item.diet === "Veg" ? "veg" : (item.diet === "Egg" ? "egg" : "nonveg");
+                if (activeDiet !== "ALL" && activeDiet !== dk) return false;
+                if (q && !`${item.food} ${item.nutrients} ${item.diet}`.toLowerCase().includes(q)) return false;
+                return true;
+              });
+              if (foodCount) foodCount.textContent = `Showing ${list.length} Multi-Nutrient Power Foods`;
+              foodTbody.innerHTML = list.map((item, idx) => {
+                const cls = item.diet === "Veg" ? "badge-veg" : (item.diet === "Egg" ? "badge-egg" : "badge-nv");
+                const lbl = item.diet === "Veg" ? "🟢 Veg" : (item.diet === "Egg" ? "🟡 Egg" : "🔴 Halal Non-Veg");
+                return `
+                  <tr>
+                    <td><strong>#${idx + 1}</strong></td>
+                    <td><span class="badge ${cls}">${lbl}</span></td>
+                    <td><strong>${escHtml(item.food)}</strong></td>
+                    <td style="font-size:0.84rem;color:#cbd5e1;">${escHtml(item.nutrients)}</td>
+                    <td>${escHtml(item.cost)}</td>
+                  </tr>`;
+              }).join("");
+              return;
+            }
+
+            if (foodThead) {
+              foodThead.innerHTML = `
+                <tr>
+                  <th>Rank &amp; Diet</th>
+                  <th>Indian Food (Vernacular)</th>
+                  <th>Nutrient</th>
+                  <th>Serving &amp; Bio Yield</th>
+                  <th>% RDA &amp; Qty for 100%</th>
+                  <th>100 g &amp; Cost</th>
+                  <th>Bioavailability &amp; Kitchen Prep</th>
+                </tr>`;
+            }
+
+            if (decoyBanner) {
+              if (nid !== "ALL" && rankedMap[nid] && rankedMap[nid].meta) {
+                const meta = rankedMap[nid].meta;
+                decoyBanner.innerHTML = `
+                  <div class="danger-box" style="margin-bottom:10px;">
+                    <strong>[${escHtml(meta.level)}] Decoy &amp; Absorption Trap:</strong> ${escHtml(meta.decoy)}
+                    <div style="color:#a7f3d0;margin-top:4px;"><strong>Ranking Logic:</strong> ${escHtml(meta.bio_note)}</div>
+                  </div>`;
+              } else {
+                decoyBanner.innerHTML = '<div class="simple-box" style="margin-bottom:10px;">Ranked #1 → Lowest by <strong>Effective Bioavailable Yield per Realistic Daily Serving</strong> (not oxalate-trapped Spinach or dry spice per-100g illusions). Select a single nutrient to reveal its <strong>Decoy Food Trap</strong> and exact 100% RDA quantities.</div>';
+              }
+            }
+
+            const matches = [];
+            DB.nutrients.forEach(n => {
+              if (nid !== "ALL" && n.id !== nid) return;
+              const rankedFoods = (rankedMap[n.id] && rankedMap[n.id].foods) || [];
+              rankedFoods.forEach(item => {
+                if (activeDiet !== "ALL" && activeDiet !== item.diet_key) return;
+                if (costFilter === "Budget" && !item.cost.includes("Budget")) return;
+                if (costFilter === "Moderate" && !item.cost.includes("₹₹ Moderate")) return;
+                if (costFilter === "Premium" && !item.cost.includes("₹₹₹")) return;
+                const blob = `${item.food} ${item.vernacular} ${n.name} ${item.prep}`.toLowerCase();
+                if (q && !blob.includes(q)) return;
+                const cls = item.diet_key === "veg" ? "badge-veg" : (item.diet_key === "egg" ? "badge-egg" : "badge-nv");
+                const lbl = item.diet_key === "veg" ? "🟢 Veg" : (item.diet_key === "egg" ? "🟡 Egg" : "🔴 Halal NV");
+                matches.push({ n, lbl, cls, item });
+              });
+            });
+
+            if (foodCount) foodCount.textContent = `Showing ${matches.length} bioavailable-ranked Indian food entries`;
+            foodTbody.innerHTML = matches.slice(0, 160).map(m => `
+              <tr>
+                <td><strong style="color:var(--amber);">#${m.item.rank}</strong><br><span class="badge ${m.cls}">${m.lbl}</span></td>
+                <td><strong>${escHtml(m.item.food)}</strong><br><span style="font-size:0.78rem;color:var(--text-muted);">${escHtml(m.item.vernacular)}</span></td>
+                <td style="color:var(--cyan);font-weight:700;">${escHtml(m.n.name)}</td>
+                <td>${escHtml(m.item.serving)}<br><strong style="color:var(--emerald);">${escHtml(m.item.amount)}</strong></td>
+                <td><strong style="color:#fff;">${m.item.eff_pct_rda ? m.item.eff_pct_rda + "% RDA" : "Culinary"}</strong><br><span style="font-size:0.76rem;color:var(--text-muted);">${escHtml(m.item.qty_for_100pct)}</span></td>
+                <td><span style="font-size:0.78rem;color:var(--text-dim);">${escHtml(m.item.per_100g)}</span><br>${escHtml(m.item.cost)}</td>
+                <td style="font-size:0.82rem;color:#cbd5e1;">${escHtml(m.item.prep)}</td>
+              </tr>
+            `).join("") + (matches.length > 160 ? `<tr><td colspan="7" style="text-align:center;color:var(--amber);">Showing first 160 of ${matches.length} results — narrow by nutrient or search term!</td></tr>` : "");
+          }
+
+          if (dietChips) {
+            dietChips.querySelectorAll("[data-diet]").forEach(btn => {
+              btn.addEventListener("click", function () {
+                clickSfx();
+                activeDiet = this.getAttribute("data-diet");
+                dietChips.querySelectorAll("[data-diet]").forEach(b => b.classList.toggle("active", b === this));
+                renderFoodFinder();
+              });
+            });
+          }
+          if (multiBtn) {
+            multiBtn.addEventListener("click", function () {
+              clickSfx();
+              showMulti = !showMulti;
+              this.classList.toggle("active", showMulti);
+              renderFoodFinder();
+            });
+          }
+          if (nutSel) nutSel.addEventListener("change", function () { clickSfx(); if (showMulti) { showMulti = false; if (multiBtn) multiBtn.classList.remove("active"); } renderFoodFinder(); });
+          if (costSel) costSel.addEventListener("change", function () { clickSfx(); renderFoodFinder(); });
+          if (foodSearch) foodSearch.addEventListener("input", renderFoodFinder);
+          bridgeFilterFood = function (nid) {
+            if (nutSel) nutSel.value = nid || "ALL";
+            if (showMulti) {
+              showMulti = false;
+              if (multiBtn) multiBtn.classList.remove("active");
+            }
+            renderFoodFinder();
+          };
+          renderFoodFinder();
+        } catch (err) {
+          console.error("Food Finder init error:", err);
+        }
+
+        // ---------- MODULE 4: Symptom Triage & Blood Lab Interpreter ----------
+        try {
+          const symHost = document.getElementById("symptom-checklist");
+          const symOut = document.getElementById("symptom-output");
+          const labInputsHost = document.getElementById("lab-inputs-grid");
+          const evalBtn = document.getElementById("eval-labs-btn");
+          const copyLabBtn = document.getElementById("copy-labs-btn");
+          const clearLabBtn = document.getElementById("clear-labs-btn");
+          const labEvalOut = document.getElementById("lab-eval-output");
+          const labRefTbody = document.getElementById("lab-ref-tbody");
+
+          let selectedSym = new Set(safeReadJSON(SYMPTOMS_KEY, []));
+
+          function renderSymptomOutput() {
+            if (!symOut) return;
+            if (selectedSym.size === 0) {
+              symOut.innerHTML = '<div class="simple-box">Check 1 or more symptom patterns above to identify top suspect deficiencies &amp; suggested blood panels.</div>';
+              return;
+            }
+            const counts = {};
+            const actions = [];
+            DB.symptoms.forEach(s => {
+              if (!selectedSym.has(s.id)) return;
+              actions.push(s.action);
+              s.nutrients.forEach(nid => { counts[nid] = (counts[nid] || 0) + 1; });
+            });
+            const ranked = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+            const badges = ranked.map(([nid, hits]) => {
+              const nu = DB.nutrients.find(x => x.id === nid);
+              const name = nu ? nu.name : nid;
+              return `<span class="badge ${hits > 1 ? "badge-crit" : "badge-high"}" style="margin:3px;">${escHtml(name)} (${hits}× match)</span>`;
+            }).join("");
+            symOut.innerHTML = `
+              <div class="warn-box">
+                <strong>Ranked Suspect Nutrient Gaps:</strong><br><div style="margin-top:6px;">${badges}</div>
+                <div style="margin-top:8px;font-size:0.83rem;"><strong>Recommended Evaluation:</strong><br>• ${actions.map(escHtml).join("<br>• ")}</div>
+              </div>`;
+          }
+
+          if (symHost) {
+            symHost.innerHTML = DB.symptoms.map(s => `
+              <div class="check-row ${selectedSym.has(s.id) ? "checked" : ""}" data-sym="${escHtml(s.id)}" role="checkbox" tabindex="0">
+                <div class="check-box">${selectedSym.has(s.id) ? "✓" : ""}</div>
+                <div style="font-size:0.86rem;font-weight:600;">${escHtml(s.symptom)}</div>
+              </div>
+            `).join("");
+            symHost.querySelectorAll("[data-sym]").forEach(row => {
+              row.addEventListener("click", function () {
+                const sid = this.getAttribute("data-sym");
+                if (selectedSym.has(sid)) { selectedSym.delete(sid); clickSfx(); }
+                else { selectedSym.add(sid); successSfx(); }
+                this.classList.toggle("checked", selectedSym.has(sid));
+                const box = this.querySelector(".check-box");
+                if (box) box.textContent = selectedSym.has(sid) ? "✓" : "";
+                safeWriteJSON(SYMPTOMS_KEY, Array.from(selectedSym));
+                renderSymptomOutput();
+              });
+            });
+            renderSymptomOutput();
+          }
+
+          const savedLabs = safeReadJSON(LABS_KEY, {});
+          if (labInputsHost) {
+            labInputsHost.innerHTML = DB.labs.map(l => {
+              const cleanLbl = l.name.replace(/\s*\[[^\]]*\]|\s*\([^)]*\)/g, "").trim();
+              const cleanPh = l.optimal_range.replace(/\s*\([^)]*\)/g, "").trim();
+              return `
+              <div class="form-group">
+                <label class="form-label" for="lab_in_${escHtml(l.id)}">${escHtml(cleanLbl)} (${escHtml(l.unit)})</label>
+                <input id="lab_in_${escHtml(l.id)}" class="input-ctrl" type="number" step="0.01" value="${escHtml(savedLabs[l.id] || "")}" placeholder="${escHtml(cleanPh)}">
+              </div>`;
+            }).join("");
+          }
+
+          function evaluateLabs() {
+            if (!labEvalOut) return;
+            const current = {};
+            const findings = [];
+            DB.labs.forEach(l => {
+              const inp = document.getElementById("lab_in_" + l.id);
+              const valStr = inp ? inp.value.trim() : "";
+              if (!valStr) return;
+              const val = Number(valStr);
+              if (Number.isNaN(val)) return;
+              current[l.id] = valStr;
+
+              let status = "OPTIMAL";
+              let cls = "ok-box";
+              if (val < l.low_cutoff) { status = "LOW / DEFICIENT"; cls = "danger-box"; }
+              else if (val < l.optimal_low) { status = "GREY ZONE (SUBOPTIMAL)"; cls = "warn-box"; }
+              else if (val > l.high_cutoff) { status = "ELEVATED / EXCESS ALERT"; cls = "danger-box"; }
+              else if (val > l.optimal_high) { status = "BORDERLINE HIGH"; cls = "warn-box"; }
+
+              findings.push(`<div class="${cls}"><strong>${escHtml(l.name)}: ${val} ${escHtml(l.unit)} → ${status}</strong><br><span style="font-size:0.82rem;">Optimal: ${escHtml(l.optimal_range)}. ${escHtml(l.clinical_note)}</span></div>`);
+            });
+
+            // Auto-compute HOMA-IR if glucose + insulin present
+            if (current.fasting_glucose && current.fasting_insulin) {
+              const homa = ((Number(current.fasting_glucose) * Number(current.fasting_insulin)) / 405).toFixed(2);
+              const hStatus = homa < 1.5 ? "Optimal Insulin Sensitivity" : (homa <= 2.0 ? "Early Borderline" : "Insulin Resistance (> 2.0)");
+              const hCls = homa < 1.5 ? "ok-box" : (homa <= 2.0 ? "warn-box" : "danger-box");
+              findings.unshift(`<div class="${hCls}"><strong>Calculated HOMA-IR: ${homa} → ${hStatus}</strong><br><span style="font-size:0.82rem;">Formula: [Glucose × Insulin] ÷ 405. Target &lt; 1.5; &gt; 2.0 calls for Food Sequencing, post-meal walks, and Myo-Inositol review.</span></div>`);
+            }
+
+            safeWriteJSON(LABS_KEY, current);
+            if (findings.length === 0) {
+              labEvalOut.innerHTML = '<div class="simple-box">Enter at least one lab value above and tap <strong>Analyze Lab Panel</strong>.</div>';
+            } else {
+              labEvalOut.innerHTML = findings.join("");
+            }
+          }
+
+          if (evalBtn) evalBtn.addEventListener("click", function () { successSfx(); evaluateLabs(); });
+          if (clearLabBtn) {
+            clearLabBtn.addEventListener("click", function () {
+              clickSfx();
+              DB.labs.forEach(l => {
+                const inp = document.getElementById("lab_in_" + l.id);
+                if (inp) inp.value = "";
+              });
+              safeWriteJSON(LABS_KEY, {});
+              evaluateLabs();
+            });
+          }
+          if (copyLabBtn) {
+            copyLabBtn.addEventListener("click", function () {
+              clickSfx();
+              const lines = ["NUTRITION LAB SUMMARY (For Physician Review)"];
+              DB.labs.forEach(l => {
+                const inp = document.getElementById("lab_in_" + l.id);
+                if (inp && inp.value.trim()) lines.push(`- ${l.name}: ${inp.value.trim()} ${l.unit} (Optimal: ${l.optimal_range})`);
+              });
+              if (lines.length === 1) lines.push("- Annual Preventive Panel Requested: CBC, Ferritin, 25(OH) Vit D, Serum B12, Homocysteine, Fasting Glucose + Fasting Insulin (HOMA-IR), HbA1c, TSH, Lipids.");
+              navigator.clipboard?.writeText(lines.join("\n")).then(() => showToast("Lab summary copied to clipboard!")).catch(() => showToast("Copy ready!"));
+            });
+          }
+          evaluateLabs();
+
+          if (labRefTbody) {
+            labRefTbody.innerHTML = DB.labs.map(l => `
+              <tr>
+                <td><strong>${escHtml(l.name)}</strong><br><span style="font-size:0.75rem;color:var(--text-dim);">Unit: ${escHtml(l.unit)}</span></td>
+                <td>${escHtml(l.standard_lab)}</td>
+                <td style="color:var(--emerald);font-weight:700;">${escHtml(l.optimal_range)}</td>
+                <td style="font-size:0.83rem;color:#cbd5e1;">${escHtml(l.clinical_note)}</td>
+              </tr>
+            `).join("");
+          }
+        } catch (err) {
+          console.error("Labs & Triage init error:", err);
+        }
+
+        // ---------- MODULE 5: 24-Hour Synergy, Timing & Antagonist Planner ----------
+        try {
+          const chipHost = document.getElementById("stack-item-chips");
+          const analysisBox = document.getElementById("stack-analysis-box");
+          const slotsGrid = document.getElementById("timing-slots-grid");
+          const synGrid = document.getElementById("synergies-grid");
+
+          const STACK_OPTIONS = [
+            ["chai_coffee", "☕ Chai / Coffee"],
+            ["iron", "🩸 Iron Supplement"],
+            ["vit_c", "🍋 Vitamin C / Lemon"],
+            ["calcium", "🥛 Calcium / Heavy Dairy"],
+            ["vit_d3", "☀️ Vitamin D3"],
+            ["vit_k2", "🦴 Vitamin K2-MK7"],
+            ["magnesium", "🌙 Magnesium"],
+            ["zinc", "🛡️ Zinc"],
+            ["copper", "🪙 Copper"],
+            ["b12", "⚡ B12 / B-Complex"],
+            ["folate", "🌿 Methylfolate (B9)"],
+            ["omega3", "🐟 Omega-3"],
+            ["curcumin", "✨ Curcumin Pill"],
+            ["thyroid_pill", "🦋 Thyroid Pill (Levothyroxine)"],
+            ["warfarin", "💊 Warfarin / Acitrom"]
+          ];
+
+          let activeRoutine = new Set(safeReadJSON(ROUTINE_KEY, ["chai_coffee", "vit_d3", "magnesium"]));
+
+          function renderStackAnalysis() {
+            if (!analysisBox) return;
+            const alerts = [];
+            const boosts = [];
+            DB.interaction_rules.forEach(rule => {
+              if (activeRoutine.has(rule.a) && activeRoutine.has(rule.b)) {
+                if (rule.type === "SYNERGY") boosts.push(rule.msg);
+                else alerts.push({ type: rule.type, msg: rule.msg });
+              }
+            });
+
+            let html = "";
+            if (alerts.length) {
+              html += alerts.map(a => `<div class="${a.type === "CONFLICT" ? "danger-box" : "warn-box"}"><strong>${escHtml(a.type)}:</strong> ${escHtml(a.msg)}</div>`).join("");
+            } else {
+              html += '<div class="ok-box">No direct supplement/drug collisions detected among your selected items!</div>';
+            }
+            if (boosts.length) {
+              html += boosts.map(b => `<div class="ok-box"><strong>✅ ${escHtml(b)}</strong></div>`).join("");
+            }
+            analysisBox.innerHTML = html;
+          }
+
+          if (chipHost) {
+            chipHost.innerHTML = STACK_OPTIONS.map(([id, lbl]) => `
+              <button class="chip-btn ${activeRoutine.has(id) ? "active" : ""}" data-ritem="${id}" type="button">${escHtml(lbl)}</button>
+            `).join("");
+            chipHost.querySelectorAll("[data-ritem]").forEach(btn => {
+              btn.addEventListener("click", function () {
+                const id = this.getAttribute("data-ritem");
+                if (activeRoutine.has(id)) { activeRoutine.delete(id); clickSfx(); }
+                else { activeRoutine.add(id); successSfx(); }
+                this.classList.toggle("active", activeRoutine.has(id));
+                safeWriteJSON(ROUTINE_KEY, Array.from(activeRoutine));
+                renderStackAnalysis();
+              });
+            });
+            renderStackAnalysis();
+          }
+
+          if (slotsGrid) {
+            slotsGrid.innerHTML = DB.timing_slots.map(t => `
+              <div class="card" style="margin:0;">
+                <div style="font-size:0.78rem;color:var(--cyan);font-weight:800;text-transform:uppercase;">TIMING WINDOW</div>
+                <h4 style="color:#fff;margin-bottom:8px;">${escHtml(t.label)}</h4>
+                <p style="font-size:0.84rem;color:var(--emerald);"><strong>Ideal For:</strong> ${escHtml(t.best_for.join(" · "))}</p>
+                <p style="font-size:0.84rem;color:#fda4af;margin-top:6px;"><strong>Separate From:</strong> ${escHtml(t.avoid_with.join(" · "))}</p>
+              </div>
+            `).join("");
+          }
+
+          if (synGrid) {
+            synGrid.innerHTML = DB.synergies.map(s => `
+              <div class="card" style="margin:0;">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+                  <h4 style="color:#fff;">${escHtml(s.title)}</h4>
+                  <span class="badge badge-veg">${escHtml(s.boost)}</span>
+                </div>
+                <p style="font-size:0.84rem;color:#cbd5e1;margin-bottom:6px;">${escHtml(s.mechanism)}</p>
+                <p style="font-size:0.82rem;color:var(--cyan);"><strong>Kitchen Action:</strong> ${escHtml(s.practice)}</p>
+              </div>
+            `).join("");
+          }
+        } catch (err) {
+          console.error("Synergy & Timing init error:", err);
+        }
+
+        // ---------- MODULE 6: Levels, Chains, Gems, Mistakes, Facts, Cooking, Drugs & Thali Plans ----------
+        try {
+          const subBar = document.getElementById("gems-sub-chips");
+          const host = document.getElementById("gems-content-host");
+          let activeSub = "levels";
+
+          function renderGemsSub() {
+            if (!host) return;
+            const playbook = DB.playbook || {};
+            if (activeSub === "levels") {
+              const mythsHtml = (playbook.myths_corrected || []).map(m => `
+                <div class="danger-box" style="margin-bottom:8px;">
+                  <strong>Myth:</strong> ${escHtml(m.myth)}<br>
+                  <span style="color:#a7f3d0;"><strong>Correction:</strong> ${escHtml(m.correction)}</span>
+                </div>`).join("");
+              const levelsHtml = (playbook.levels || []).map(lv => `
+                <div class="card" style="margin:0;border-color:rgba(6,182,212,0.35);">
+                  <div style="font-size:0.74rem;color:var(--cyan);font-weight:800;">${escHtml(lv.level.toUpperCase())} · ${escHtml(lv.timeline)}</div>
+                  <h4 style="color:#fff;margin:4px 0 6px;">${escHtml(lv.title)}</h4>
+                  <p style="font-size:0.82rem;color:var(--amber);margin-bottom:6px;"><strong>Focus:</strong> ${escHtml(lv.focus)}</p>
+                  <p style="font-size:0.82rem;color:#cbd5e1;margin-bottom:8px;"><strong>Why First:</strong> ${escHtml(lv.why_first)}</p>
+                  <ul style="padding-left:18px;font-size:0.81rem;color:var(--emerald);line-height:1.45;">
+                    ${lv.actions.map(a => `<li>${escHtml(a)}</li>`).join("")}
+                  </ul>
+                </div>`).join("");
+              const rampHtml = (playbook.four_week_ramp || []).map(r => `
+                <tr>
+                  <td><strong>${escHtml(r.phase)}</strong></td>
+                  <td style="color:var(--cyan);font-weight:600;">${escHtml(r.goal)}</td>
+                  <td style="font-size:0.83rem;color:#cbd5e1;">${escHtml(r.protocol)}</td>
+                </tr>`).join("");
+              const chainsHtml = (playbook.dependency_chains || []).map(ch => `
+                <div class="card" style="margin:0;">
+                  <h4 style="color:var(--emerald);margin-bottom:6px;">${escHtml(ch.title)}</h4>
+                  <pre style="background:#070d1a;border:1px solid var(--border);border-radius:8px;padding:10px;font-size:0.76rem;color:#7dd3fc;overflow-x:auto;margin-bottom:8px;line-height:1.35;">${escHtml((ch.ascii || []).join("\n"))}</pre>
+                  <div class="danger-box" style="margin-bottom:6px;font-size:0.8rem;"><strong>Wrong Order:</strong> ${escHtml(ch.wrong_order)}</div>
+                  <div class="ok-box" style="margin:0;font-size:0.8rem;"><strong>Right Sequence:</strong> ${escHtml(ch.right_order)}</div>
+                </div>`).join("");
+              host.innerHTML = `
+                <h3 style="color:var(--amber);margin-bottom:8px;">Common Sequencing Myths Corrected</h3>
+                ${mythsHtml}
+                <h3 style="color:var(--cyan);margin:14px 0 8px;">What to Focus First: 4-Level Biochemical Waterfall</h3>
+                <div class="grid-2">${levelsHtml}</div>
+                <h3 style="color:#fff;margin:16px 0 8px;">4-Week Safe Onboarding Ramp (Zero Pill Shock)</h3>
+                <div class="table-wrap"><table><thead><tr><th>Phase</th><th>Clinical Goal</th><th>Exact Indian Action Protocol</th></tr></thead><tbody>${rampHtml}</tbody></table></div>
+                <h3 style="color:var(--emerald);margin:16px 0 8px;">6 Reverse-Order Biochemical Dependency Chains</h3>
+                <div class="grid-2">${chainsHtml}</div>`;
+            } else if (activeSub === "gems") {
+              host.innerHTML = '<div class="grid-cards">' + DB.hidden_gems.map((g, i) => `
+                <div class="card" style="margin:0;">
+                  <div style="font-size:0.74rem;color:var(--emerald);font-weight:800;">HIDDEN GEM #${i + 1}</div>
+                  <h4 style="color:#fff;margin:4px 0 6px;">${escHtml(g.name)}</h4>
+                  <p style="font-size:0.85rem;color:#cbd5e1;">${escHtml(g.benefit)}</p>
+                </div>`).join("") + '</div>';
+            } else if (activeSub === "mistakes") {
+              host.innerHTML = '<div class="grid-cards">' + DB.fatal_mistakes.map((m, i) => `
+                <div class="card" style="margin:0;border-color:rgba(244,63,94,0.35);">
+                  <div style="font-size:0.74rem;color:var(--rose);font-weight:800;">MISTAKE #${i + 1}</div>
+                  <h4 style="color:#fff;margin:4px 0 6px;">${escHtml(m.mistake)}</h4>
+                  <p style="font-size:0.85rem;color:var(--emerald);"><strong>Fix:</strong> ${escHtml(m.fix)}</p>
+                </div>`).join("") + '</div>';
+            } else if (activeSub === "facts") {
+              host.innerHTML = '<div class="grid-cards">' + DB.facts.map((f, i) => `
+                <div class="card" style="margin:0;">
+                  <div style="font-size:0.74rem;color:var(--cyan);font-weight:800;">CLINICAL FACT #${i + 1}</div>
+                  <p style="font-size:0.87rem;color:#f1f5f9;margin-top:4px;">${escHtml(f)}</p>
+                </div>`).join("") + '</div>';
+            } else if (activeSub === "cooking") {
+              host.innerHTML = '<div class="grid-cards">' + DB.cooking_and_adulteration.map(c => `
+                <div class="card" style="margin:0;">
+                  <h4 style="color:var(--amber);margin-bottom:6px;">${escHtml(c.topic)}</h4>
+                  <p style="font-size:0.86rem;font-weight:700;color:#fff;margin-bottom:6px;">${escHtml(c.rule)}</p>
+                  <p style="font-size:0.84rem;color:#cbd5e1;">${escHtml(c.detail)}</p>
+                </div>`).join("") + '</div>';
+            } else if (activeSub === "drugs") {
+              host.innerHTML = `<div class="warn-box"><strong>Never stop prescription medicines on your own.</strong> Use this guide to monitor and replenish depleted nutrients with your doctor.</div>
+                <div class="table-wrap"><table>
+                  <thead><tr><th>Drug Class</th><th>Nutrients Depleted / Blocked</th><th>Mechanism</th><th>Action</th></tr></thead>
+                  <tbody>${DB.drug_depletions.map(d => `
+                    <tr>
+                      <td><strong>${escHtml(d.drug)}</strong></td>
+                      <td style="color:var(--amber);font-weight:700;">${escHtml(d.depleted)}</td>
+                      <td style="font-size:0.83rem;">${escHtml(d.mechanism)}</td>
+                      <td style="font-size:0.83rem;color:var(--emerald);">${escHtml(d.action)}</td>
+                    </tr>`).join("")}</tbody>
+                </table></div>`;
+            } else if (activeSub === "thali") {
+              const pf = DB.thali_blueprints.plate_formula;
+              host.innerHTML = `
+                <div class="card">
+                  <h3 style="color:var(--cyan);margin-bottom:8px;">The Universal 1-Plate Balanced Indian Thali Formula</h3>
+                  <div class="grid-2">
+                    <div class="ok-box" style="margin:0;"><strong>50% Colorful Produce:</strong> ${escHtml(pf.half_plate)}</div>
+                    <div class="simple-box" style="margin:0;"><strong>25% Protein:</strong> ${escHtml(pf.quarter_plate)}</div>
+                    <div class="warn-box" style="margin:0;"><strong>25% Slow Carbs:</strong> ${escHtml(pf.quarter_plate_carbs)}</div>
+                    <div class="card" style="margin:0;background:var(--bg-surface);"><strong>Bio-Finishers:</strong> ${escHtml(pf.finishers)}</div>
+                  </div>
+                </div>
+                <h3 style="margin:12px 0 8px;color:#fff;">Budget vs. Optimal Indian Meal Blueprints</h3>
+                <div class="grid-2">
+                  ${DB.thali_blueprints.plans.map(p => `
+                    <div class="card" style="margin:0;">
+                      <h4 style="color:var(--emerald);margin-bottom:4px;">${escHtml(p.title)}</h4>
+                      <div style="font-size:0.78rem;color:var(--cyan);font-weight:700;margin-bottom:8px;">${escHtml(p.macros_approx)}</div>
+                      <p style="font-size:0.84rem;margin-bottom:6px;"><strong>Breakfast:</strong> ${escHtml(p.breakfast)}</p>
+                      <p style="font-size:0.84rem;margin-bottom:6px;"><strong>Lunch:</strong> ${escHtml(p.lunch)}</p>
+                      <p style="font-size:0.84rem;margin-bottom:6px;"><strong>Snack:</strong> ${escHtml(p.snack)}</p>
+                      <p style="font-size:0.84rem;"><strong>Dinner:</strong> ${escHtml(p.dinner)}</p>
+                    </div>`).join("")}
+                </div>
+                <h3 style="margin:16px 0 8px;color:#fff;">Clinical Condition Nutrition Playbooks</h3>
+                <div class="grid-cards">
+                  ${DB.condition_protocols.map(c => `
+                    <div class="card" style="margin:0;">
+                      <h4 style="color:var(--cyan);margin-bottom:6px;">${escHtml(c.condition)}</h4>
+                      <p style="font-size:0.82rem;color:var(--amber);margin-bottom:4px;"><strong>Key Labs:</strong> ${escHtml(c.key_labs)}</p>
+                      <p style="font-size:0.82rem;color:var(--emerald);margin-bottom:6px;"><strong>Core Nutrients:</strong> ${escHtml(c.core_nutrients.join(" · "))}</p>
+                      <p style="font-size:0.83rem;color:#cbd5e1;">${escHtml(c.indian_action)}</p>
+                    </div>`).join("")}
+                </div>`;
+            }
+          }
+
+          if (subBar) {
+            subBar.querySelectorAll("[data-sub]").forEach(btn => {
+              btn.addEventListener("click", function () {
+                clickSfx();
+                activeSub = this.getAttribute("data-sub");
+                subBar.querySelectorAll("[data-sub]").forEach(b => b.classList.toggle("active", b === this));
+                renderGemsSub();
+              });
+            });
+          }
+          renderGemsSub();
+        } catch (err) {
+          console.error("Gems & Thali init error:", err);
+        }
+
+        // ---------- MODULE 7: UL Overdose Guard, Daily Habits & Bioavailable Forms ----------
+        try {
+          const suppSel = document.getElementById("supp-nutrient-select");
+          const doseInp = document.getElementById("supp-dose-input");
+          const labelInp = document.getElementById("supp-label-input");
+          const addSuppBtn = document.getElementById("add-supp-btn");
+          const stackListEl = document.getElementById("supp-stack-list");
+          const waterReadout = document.getElementById("water-readout");
+          const waterAddBtn = document.getElementById("water-add-btn");
+          const waterResetBtn = document.getElementById("water-reset-btn");
+          const habitsListEl = document.getElementById("daily-habits-list");
+          const resetHabitsBtn = document.getElementById("reset-habits-btn");
+          const formsTbody = document.getElementById("supp-forms-tbody");
+
+          const trackableNutrients = DB.nutrients.filter(n => n.rda && (n.rda.ul_num || n.rda.male_num));
+          if (suppSel) {
+            suppSel.innerHTML = trackableNutrients.map(n =>
+              `<option value="${escHtml(n.id)}">${escHtml(n.name)} (${escHtml(n.rda.unit)})</option>`
+            ).join("");
+          }
+
+          let suppStack = safeReadJSON(STACK_KEY, []);
+
+          function renderSuppStack() {
+            if (!stackListEl) return;
+            if (!suppStack.length) {
+              stackListEl.innerHTML = '<div class="simple-box">No supplements logged yet. Add any multivitamins, Vitamin D, Zinc, Iron, or B-vitamins above to audit against Safe Upper Limits (UL).</div>';
+              return;
+            }
+            // Aggregate totals by nutrient ID
+            const totals = {};
+            suppStack.forEach(item => {
+              totals[item.nid] = (totals[item.nid] || 0) + Number(item.dose || 0);
+            });
+
+            let html = '<h4 style="color:#fff;margin-bottom:8px;">UL Overdose Safety Totals</h4>';
+            Object.entries(totals).forEach(([nid, totalDose]) => {
+              const nu = DB.nutrients.find(x => x.id === nid);
+              if (!nu) return;
+              const ul = nu.rda.ul_num;
+              const unit = nu.rda.unit;
+              let pct = ul ? Math.min(100, Math.round((totalDose / ul) * 100)) : 35;
+              let barCol = "var(--emerald)";
+              let msg = "Within safe maintenance range.";
+              if (ul && totalDose > ul) {
+                barCol = "var(--rose)";
+                msg = `⚠️ EXCEEDS SAFE UL (${ul} ${unit})! ${nu.ul_and_toxicity.toxicity_risk}`;
+              } else if (ul && totalDose >= ul * 0.75) {
+                barCol = "var(--amber)";
+                msg = `Approaching Safe UL (${ul} ${unit}) — watch stacked multis/foods.`;
+              } else if (!ul) {
+                msg = `Reference UL: ${nu.ul_and_toxicity.ul_display}`;
+              }
+              html += `
+                <div class="stat-tile" style="margin-bottom:8px;">
+                  <div style="display:flex;justify-content:space-between;font-size:0.86rem;font-weight:700;">
+                    <span>${escHtml(nu.name)}</span>
+                    <span style="color:${barCol};">${totalDose} ${escHtml(unit)}${ul ? " / " + ul + " UL" : ""}</span>
+                  </div>
+                  <div class="prog-track"><div class="prog-fill" style="width:${pct}%;background:${barCol};"></div></div>
+                  <div style="font-size:0.77rem;color:#cbd5e1;">${escHtml(msg)}</div>
+                </div>`;
+            });
+
+            html += '<h4 style="color:#fff;margin:12px 0 6px;">Logged Items</h4>';
+            html += suppStack.map((item, idx) => {
+              const nu = DB.nutrients.find(x => x.id === item.nid);
+              return `
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;background:var(--bg-surface);border:1px solid var(--border);border-radius:8px;margin-bottom:6px;">
+                  <div style="font-size:0.84rem;">
+                    <strong>${escHtml(nu ? nu.name : item.nid)}: ${item.dose} ${escHtml(nu ? nu.rda.unit : "")}</strong>
+                    ${item.note ? `<div style="font-size:0.76rem;color:var(--text-muted);">${escHtml(item.note)}</div>` : ""}
+                  </div>
+                  <button class="btn-danger" data-rm-idx="${idx}" type="button" style="min-height:42px;padding:6px 12px;">✕</button>
+                </div>`;
+            }).join("");
+
+            stackListEl.innerHTML = html;
+            stackListEl.querySelectorAll("[data-rm-idx]").forEach(btn => {
+              btn.addEventListener("click", function () {
+                clickSfx();
+                const i = Number(this.getAttribute("data-rm-idx"));
+                suppStack.splice(i, 1);
+                safeWriteJSON(STACK_KEY, suppStack);
+                renderSuppStack();
+              });
+            });
+          }
+
+          if (addSuppBtn) {
+            addSuppBtn.addEventListener("click", function () {
+              const nid = suppSel ? suppSel.value : "";
+              const dose = Number(doseInp ? doseInp.value : 0);
+              const note = labelInp ? labelInp.value.trim() : "";
+              if (!nid || !dose || dose <= 0) {
+                warnSfx();
+                showToast("Enter a valid positive daily dose!");
+                return;
+              }
+              suppStack.push({ nid, dose, note });
+              safeWriteJSON(STACK_KEY, suppStack);
+              if (doseInp) doseInp.value = "";
+              if (labelInp) labelInp.value = "";
+              const nu = DB.nutrients.find(x => x.id === nid);
+              if (nu && nu.rda.ul_num && dose > nu.rda.ul_num) {
+                warnSfx();
+                showToast(`UL Warning: exceeds ${nu.rda.ul_num} limit!`);
+              } else {
+                successSfx();
+                showToast("Added to UL safety tracker");
+              }
+              renderSuppStack();
+            });
+          }
+          renderSuppStack();
+
+          let waterMl = Number(safeReadJSON(WATER_KEY, 0));
+          function renderWater() {
+            if (waterReadout) waterReadout.textContent = `${(waterMl / 1000).toFixed(2)} L / 3.0 L`;
+          }
+          if (waterAddBtn) {
+            waterAddBtn.addEventListener("click", function () {
+              waterMl += 250;
+              safeWriteJSON(WATER_KEY, waterMl);
+              successSfx();
+              renderWater();
+            });
+          }
+          if (waterResetBtn) {
+            waterResetBtn.addEventListener("click", function () {
+              waterMl = 0;
+              safeWriteJSON(WATER_KEY, 0);
+              clickSfx();
+              renderWater();
+            });
+          }
+          renderWater();
+
+          const HABITS = [
+            ["h_protein", "🥩 Protein Anchor (25–35 g complete protein per meal)"],
+            ["h_colors", "🥗 50% Colorful Sabzi + Raw Amla/Guava + Fresh Lemon"],
+            ["h_seeds", "🌻 Seeds & Good Fats (Pumpkin/Til/Flax + 1 Brazil Nut + Ghee)"],
+            ["h_gut", "🥛 Probiotic Dahi/Chaas + Soaked Dal / RS3 Cooled Rice"],
+            ["h_gap", "☕ Chai/Coffee Kept ≥ 60–90m Away from Iron/Thyroid Pills"],
+            ["h_sun", "☀️ Midday Sun (20m) or Lab-Guided D3 + Evening Magnesium"]
+          ];
+          let checkedHabits = new Set(safeReadJSON(HABITS_KEY, []));
+
+          function renderHabits() {
+            if (!habitsListEl) return;
+            habitsListEl.innerHTML = HABITS.map(([id, lbl]) => `
+              <div class="check-row ${checkedHabits.has(id) ? "checked" : ""}" data-hid="${id}" role="checkbox" tabindex="0">
+                <div class="check-box">${checkedHabits.has(id) ? "✓" : ""}</div>
+                <div style="font-size:0.86rem;font-weight:600;">${escHtml(lbl)}</div>
+              </div>`).join("");
+            habitsListEl.querySelectorAll("[data-hid]").forEach(row => {
+              row.addEventListener("click", function () {
+                const hid = this.getAttribute("data-hid");
+                if (checkedHabits.has(hid)) { checkedHabits.delete(hid); clickSfx(); }
+                else { checkedHabits.add(hid); successSfx(); }
+                safeWriteJSON(HABITS_KEY, Array.from(checkedHabits));
+                renderHabits();
+              });
+            });
+          }
+          if (resetHabitsBtn) {
+            resetHabitsBtn.addEventListener("click", function () {
+              clickSfx();
+              checkedHabits = new Set();
+              safeWriteJSON(HABITS_KEY, []);
+              renderHabits();
+            });
+          }
+          renderHabits();
+
+          const tierChips = document.getElementById("supp-tier-chips");
+          let activeSuppTier = "ALL";
+
+          function renderSuppRescueTable() {
+            if (!formsTbody) return;
+            const rescueMap = (DB.playbook && DB.playbook.supplement_rescue) || {};
+            const rows = [];
+            DB.nutrients.forEach(n => {
+              const sr = rescueMap[n.id];
+              if (!sr) return;
+              if (activeSuppTier !== "ALL" && !sr.tier.includes(activeSuppTier)) return;
+              const tierCol = sr.tier.includes("🟢") ? "var(--emerald)" : (sr.tier.includes("🟡") ? "var(--amber)" : "#cbd5e1");
+              rows.push(`
+                <tr>
+                  <td>
+                    <strong style="color:#fff;">${escHtml(n.name)}</strong><br>
+                    <span style="font-size:0.75rem;color:var(--cyan);font-weight:700;">${escHtml(sr.level)}</span> ·
+                    <span style="font-size:0.76rem;color:${tierCol};font-weight:700;">${escHtml(sr.tier)}</span>
+                  </td>
+                  <td style="font-size:0.82rem;">
+                    <strong>Maint:</strong> ${escHtml(sr.maint)}<br>
+                    <strong style="color:var(--amber);">Replete:</strong> ${escHtml(sr.replete)}<br>
+                    <strong style="color:#fda4af;">Safe UL:</strong> ${escHtml(sr.ul)}
+                  </td>
+                  <td style="font-size:0.82rem;">
+                    <strong style="color:var(--emerald);">Best:</strong> ${escHtml(sr.form)}<br>
+                    <strong style="color:#fda4af;">Avoid:</strong> ${escHtml(sr.avoid)}<br>
+                    <strong style="color:var(--cyan);">Timing:</strong> ${escHtml(sr.timing)}
+                  </td>
+                  <td style="font-size:0.81rem;">
+                    <strong>Mild GI:</strong> ${escHtml(sr.mild_se)}<br>
+                    <strong style="color:#fda4af;">Serious Risk:</strong> ${escHtml(sr.serious_se)}<br>
+                    <strong style="color:var(--amber);">Stop If:</strong> ${escHtml(sr.stop_flag)}
+                  </td>
+                </tr>`);
+            });
+            formsTbody.innerHTML = rows.join("") || '<tr><td colspan="4" style="text-align:center;color:var(--text-muted);">No matching nutrients in this tier.</td></tr>';
+          }
+
+          if (tierChips) {
+            tierChips.querySelectorAll("[data-stier]").forEach(btn => {
+              btn.addEventListener("click", function () {
+                clickSfx();
+                activeSuppTier = this.getAttribute("data-stier");
+                tierChips.querySelectorAll("[data-stier]").forEach(b => b.classList.toggle("active", b === this));
+                renderSuppRescueTable();
+              });
+            });
+          }
+          bridgeFilterSuppTier = function (stier) {
+            activeSuppTier = stier || "ALL";
+            if (tierChips) {
+              tierChips.querySelectorAll("[data-stier]").forEach(b => b.classList.toggle("active", b.getAttribute("data-stier") === activeSuppTier));
+            }
+            renderSuppRescueTable();
+          };
+          renderSuppRescueTable();
+        } catch (err) {
+          console.error("Tracker init error:", err);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

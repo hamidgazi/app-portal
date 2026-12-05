@@ -1,0 +1,6 @@
+{
+  "version": "2.0.0",
+  "name": "Namaz Times",
+  "updated": "2026-11-26",
+  "changelog": "v2.0.0: Iterated event-hour JD & elevation horizon dip astronomy; Hanafi 2x / Shafi 1x Asr & multi-convention twilight toggles; auto city/GPS timezone & high-latitude fallback; Midnight-to-Fajr Isha window with Makruh alert; singleton non-musical acoustic alerts, Pre-Makruh warnings & 1-tap .ics Calendar export; offline Masnoon Duas & Azkar modal, Almanac CSV/WhatsApp exports, offline Bahar Guide Matrix, Daily Tasbih & Undo Reset; 125+ cities and full widget/Windows exe parity."
+}

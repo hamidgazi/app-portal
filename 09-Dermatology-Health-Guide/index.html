@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+  <title>Clinical Dermatology, Trichology &amp; ENT Suite v2.0</title>
+  <meta name="description" content="Unified offline clinical suite for dermatology, facial formulary, isotretinoin, trichology, ENT rhinosinusitis, halitosis, and evidence-tiered vitality.">
+  <meta name="theme-color" content="#06090f">
+  <link rel="manifest" href="manifest.json">
+  <style>
+    :root {
+      --bg: #06090f;
+      --surface: #0f1623;
+      --surface-2: #162033;
+      --border: #22304a;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56,189,248,0.14);
+      --green: #10b981;
+      --green-soft: rgba(16,185,129,0.12);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245,158,11,0.14);
+      --red: #ef4444;
+      --red-soft: rgba(239,68,68,0.14);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-top: env(safe-area-inset-top, 0px);
+    }
+    body[data-theme="light"] {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #e2e8f0;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --accent-soft: rgba(2,132,199,0.12);
+      --green: #059669;
+      --green-soft: rgba(5,150,105,0.10);
+      --amber: #d97706;
+      --amber-soft: rgba(217,119,6,0.12);
+      --red: #dc2626;
+      --red-soft: rgba(220,38,38,0.10);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body { max-width: 100%; overflow-x: clip; scroll-behavior: smooth; }
+    body {
+      background: var(--bg); color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.62; padding-bottom: calc(82px + var(--safe-bottom));
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 80;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      padding: max(8px, var(--safe-top)) 14px 8px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .brand-title { font-weight: 800; font-size: 0.98rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-sub { font-size: 0.68rem; color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+    .top-actions { display: flex; gap: 6px; align-items: center; flex-shrink: 0; }
+    .btn-mini, .btn-primary {
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+      border-radius: 8px; padding: 8px 12px; min-height: 44px; font-size: 0.8rem; font-weight: 700;
+      cursor: pointer; touch-action: manipulation; display: inline-flex; align-items: center; gap: 5px;
+    }
+    .btn-primary { background: var(--accent); color: #04101a; border-color: var(--accent); }
+    .btn-mini:hover { border-color: var(--accent); }
+    .search-shell { max-width: 1200px; margin: 10px auto 0; padding: 0 14px; position: relative; }
+    .search-bar {
+      display: flex; align-items: center; background: var(--surface); border: 1.5px solid var(--border);
+      border-radius: 10px; padding: 0 12px; gap: 8px;
+    }
+    .search-bar:focus-within { border-color: var(--accent); }
+    .search-bar input {
+      flex: 1; background: transparent; border: none; color: var(--text); font-size: 0.9rem;
+      min-height: 44px; outline: none;
+    }
+    .search-results {
+      margin-top: 6px; background: var(--surface); border: 1px solid var(--accent);
+      border-radius: 10px; max-height: 320px; overflow-y: auto; display: none; padding: 6px;
+    }
+    .search-hit {
+      padding: 10px 12px; border-radius: 8px; cursor: pointer; display: flex; flex-direction: column; gap: 2px;
+      border-bottom: 1px solid var(--border);
+    }
+    .search-hit:hover { background: var(--accent-soft); }
+    .search-hit:last-child { border-bottom: none; }
+    .desktop-rail {
+      max-width: 1200px; margin: 10px auto 0; padding: 0 14px;
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .rail-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .rail-tag { font-size: 0.7rem; font-weight: 800; color: var(--muted); text-transform: uppercase; min-width: 82px; }
+    .nav-tab {
+      background: var(--surface); border: 1px solid var(--border); color: var(--muted);
+      padding: 8px 12px; min-height: 42px; border-radius: 9999px; font-size: 0.8rem; font-weight: 700;
+      cursor: pointer; touch-action: manipulation;
+    }
+    .nav-tab.active { background: var(--accent); color: #04101a; border-color: var(--accent); }
+    .main { max-width: 1200px; margin: 14px auto; padding: 0 14px; }
+    .tab-view { display: none; }
+    .tab-view.active { display: block; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 20px; margin-bottom: 20px;
+    }
+    .sub-card {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px;
+      padding: 16px; margin-top: 16px;
+    }
+    .title-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+    h2 { font-size: 1.25rem; line-height: 1.3; }
+    h3 { font-size: 1.02rem; margin: 14px 0 8px; color: var(--accent); }
+    .lead, .muted { color: var(--muted); font-size: 0.9rem; margin-bottom: 12px; }
+    .pill-badge { padding: 4px 10px; border-radius: 6px; font-size: 0.72rem; font-weight: 800; }
+    .badge-blackbox { background: var(--red-soft); color: var(--red); border: 1px solid var(--red); }
+    .badge-active { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent); }
+    .badge-safe { background: var(--green-soft); color: var(--green); border: 1px solid var(--green); }
+    .capsule {
+      border: 1px solid var(--border); border-left: 5px solid var(--accent); border-radius: 12px;
+      padding: 14px; margin: 14px 0; background: var(--surface-2);
+    }
+    .capsule-head { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 0.78rem; font-weight: 800; color: var(--accent); flex-wrap: wrap; gap: 6px; }
+    .capsule-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .cap-box { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 10px; font-size: 0.84rem; }
+    .cap-gold { border-left: 4px solid var(--green); }
+    .cap-rx { border-left: 4px solid var(--accent); }
+    .cap-trap { border-left: 4px solid var(--red); }
+    .cap-time { border-left: 4px solid var(--amber); }
+    .cap-lbl { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; margin-bottom: 4px; }
+    .plain-box {
+      background: var(--green-soft); border: 1px solid var(--green); border-left-width: 4px;
+      border-radius: 10px; padding: 14px 18px; margin: 14px 0; font-size: 0.88rem;
+    }
+    .plain-box ul { margin: 8px 0 0 18px; }
+    .plain-box li { margin-bottom: 5px; }
+    .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 10px; }
+    .step-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 6px; }
+    .step-badge { font-size: 0.7rem; font-weight: 800; text-transform: uppercase; padding: 3px 8px; border-radius: 6px; width: max-content; background: var(--accent-soft); color: var(--accent); }
+    .step-title { font-weight: 800; font-size: 0.94rem; }
+    .step-body { font-size: 0.84rem; }
+    .step-tip { font-size: 0.78rem; color: var(--accent); }
+    .alert { padding: 12px 14px; border-radius: 10px; margin: 14px 0; font-size: 0.86rem; border: 1px solid; }
+    .alert-danger { background: var(--red-soft); border-color: var(--red); }
+    .alert-warning { background: var(--amber-soft); border-color: var(--amber); }
+    .table-scroll-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--border); border-radius: 10px; margin: 10px 0; }
+    table.clinical-table { width: 100%; border-collapse: collapse; font-size: 0.83rem; min-width: 580px; text-align: left; }
+    table.clinical-table th { background: var(--surface-2); color: var(--accent); padding: 10px 12px; border-bottom: 1.5px solid var(--border); font-size: 0.76rem; text-transform: uppercase; }
+    table.clinical-table td { padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    .science-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-top: 16px; }
+    .sci-sub ul, .gem-list { margin: 8px 0 12px 18px; font-size: 0.86rem; }
+    .sci-sub li, .gem-list li { margin-bottom: 5px; }
+    .flow-pre { background: var(--bg); border: 1px solid var(--border); border-left: 3px solid var(--accent); padding: 12px; border-radius: 8px; font-size: 0.78rem; overflow-x: auto; line-height: 1.45; margin-bottom: 10px; }
+    .script-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 10px; }
+    .script-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; flex-wrap: wrap; }
+    .script-quote { font-size: 0.85rem; color: var(--muted); font-style: italic; }
+    /* Tracker & Calculators */
+    .otrivin-guard { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--amber); background: var(--amber-soft); margin-bottom: 14px; }
+    .otrivin-guard.danger-lock { border-color: var(--red); background: var(--red-soft); }
+    .og-left { display: flex; flex-direction: column; gap: 2px; font-size: 0.84rem; }
+    .og-actions { display: flex; gap: 6px; }
+    .tracker-controls { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+    .day-bar, .filter-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .ctrl-lbl { font-size: 0.74rem; font-weight: 800; text-transform: uppercase; color: var(--muted); }
+    .day-pill, .scope-btn, .time-btn {
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--muted);
+      border-radius: 8px; padding: 7px 11px; min-height: 40px; font-size: 0.78rem; font-weight: 700; cursor: pointer;
+    }
+    .day-pill.active, .scope-btn.active, .time-btn.active { background: var(--accent); color: #04101a; border-color: var(--accent); }
+    .progress-wrap { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 12px; }
+    .progress-top { display: flex; justify-content: space-between; font-weight: 800; font-size: 0.86rem; margin-bottom: 6px; }
+    .pct-num { color: var(--green); }
+    .progress-rail { height: 10px; background: var(--bg); border-radius: 9999px; overflow: hidden; margin-bottom: 8px; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--green)); transition: width 0.25s; }
+    .checklist-stack { display: flex; flex-direction: column; gap: 8px; }
+    .chk-card {
+      display: flex; gap: 12px; align-items: flex-start; padding: 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface-2); cursor: pointer; min-height: 48px;
+    }
+    .chk-card input { width: 22px; height: 22px; margin-top: 2px; accent-color: var(--green); flex-shrink: 0; }
+    .chk-card.done { border-color: var(--green); background: var(--green-soft); }
+    .chk-card.done .chk-title { text-decoration: line-through; color: var(--green); }
+    .chk-body { flex: 1; }
+    .chk-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .chk-title { font-weight: 700; font-size: 0.9rem; }
+    .chk-desc { font-size: 0.8rem; color: var(--muted); margin-top: 3px; }
+    .chk-pill { font-size: 0.66rem; font-weight: 800; padding: 2px 6px; border-radius: 5px; }
+    .cat-core { background: var(--green-soft); color: var(--green); }
+    .cat-rotating { background: var(--accent-soft); color: var(--accent); }
+    .cat-acute { background: var(--red-soft); color: var(--red); }
+    .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
+    .calc-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+    .calc-inputs { display: flex; flex-direction: column; gap: 8px; }
+    .calc-inputs label { font-size: 0.8rem; font-weight: 700; display: flex; flex-direction: column; gap: 4px; }
+    .calc-inputs input, .calc-inputs select, textarea {
+      background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 8px;
+      padding: 8px 10px; font-size: 0.9rem; width: 100%;
+    }
+    .calc-result { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 10px; font-size: 0.84rem; }
+    .elasticity-btns { display: flex; flex-direction: column; gap: 6px; }
+    .el-btn { border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 8px; padding: 10px; min-height: 44px; text-align: left; font-weight: 700; font-size: 0.8rem; cursor: pointer; }
+    .el-btn:hover { border-color: var(--accent); }
+    /* Doctor Print Handover Card */
+    .print-handover-card { background: var(--surface-2); border: 2px solid var(--accent); border-radius: 12px; padding: 16px; margin-bottom: 18px; }
+    .print-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+    .handover-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .ho-chk { display: flex; gap: 8px; align-items: flex-start; font-size: 0.84rem; margin-bottom: 6px; cursor: pointer; }
+    .ho-list { margin-left: 18px; font-size: 0.83rem; }
+    .ho-list li { margin-bottom: 4px; }
+    .ho-notes-box { margin-top: 8px; }
+    /* Mobile Bottom Dock & Drawer */
+    .mobile-dock { display: none; }
+    .drawer-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 120; }
+    .drawer-backdrop.open { display: block; }
+    .topic-drawer {
+      position: fixed; left: 0; right: 0; bottom: 0; background: var(--surface); border-top: 2px solid var(--accent);
+      border-radius: 18px 18px 0 0; max-height: 78dvh; overflow-y: auto; z-index: 130;
+      padding: 16px 16px calc(20px + var(--safe-bottom)); transform: translateY(105%); transition: transform 0.22s ease;
+    }
+    .topic-drawer.open { transform: translateY(0); }
+    .drawer-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .drawer-group { font-size: 0.74rem; text-transform: uppercase; font-weight: 800; color: var(--accent); margin: 12px 0 6px; }
+    .drawer-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .drawer-item { border: 1px solid var(--border); background: var(--surface-2); color: var(--text); border-radius: 10px; padding: 10px; min-height: 48px; text-align: left; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
+    .toast {
+      position: fixed; top: 68px; left: 50%; transform: translateX(-50%); background: var(--green); color: #04101a;
+      font-weight: 800; padding: 8px 16px; border-radius: 8px; z-index: 200; display: none; font-size: 0.82rem;
+    }
+    .spotlight { outline: 2px solid var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+    @media (max-width: 767px) {
+      .desktop-rail { display: none; }
+      .capsule-grid { grid-template-columns: 1fr; }
+      .mobile-dock {
+        display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px;
+        position: fixed; bottom: 0; left: 0; right: 0; z-index: 100;
+        background: var(--surface); border-top: 1px solid var(--border);
+        padding: 6px 6px calc(6px + var(--safe-bottom));
+      }
+      .dock-btn {
+        background: transparent; border: none; color: var(--muted); border-radius: 8px;
+        min-height: 48px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+        font-size: 0.66rem; font-weight: 700; cursor: pointer; gap: 2px;
+      }
+      .dock-btn.active { background: var(--accent-soft); color: var(--accent); }
+      .dock-ico { font-size: 1.05rem; line-height: 1; }
+    }
+    @media print {
+      body { background: #fff !important; color: #000 !important; padding: 0 !important; }
+      .topbar, .search-shell, .desktop-rail, .mobile-dock, .topic-drawer, .drawer-backdrop, .toast { display: none !important; }
+      .tab-view { display: none !important; }
+      #tab-doctor { display: block !important; }
+      #tab-doctor .card > *:not(#doctor-print-sheet):not(#doc-rx-anchor) { display: none !important; }
+      .card, .print-handover-card, .sub-card { border: 1px solid #999 !important; background: #fff !important; color: #000 !important; padding: 10px !important; }
+      #btn-print-handover { display: none !important; }
+      textarea { border: 1px solid #999 !important; color: #000 !important; background: #fff !important; }
+      .clinical-table { min-width: 0 !important; font-size: 9pt !important; }
+      .clinical-table th { background: #eee !important; color: #000 !important; }
+      .clinical-table td { color: #111 !important; border-color: #ccc !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span style="font-size:1.4rem;">🩺</span>
+      <div>
+        <div class="brand-title">Dermatology &amp; ENT Clinical Suite</div>
+        <div class="brand-sub">v2.0 • Dual India/Global • Offline PWA</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button type="button" id="btn-theme" class="btn-mini" title="Switch Dark / Clinical Light">🌓 Theme</button>
+      <button type="button" id="btn-top-calc" class="btn-mini">🧮 Calc</button>
+      <button type="button" id="btn-top-doc" class="btn-primary">🩺 MD Sheet</button>
+    </div>
+  </header>
+
+  <div class="search-shell">
+    <div class="search-bar">
+      <span>🔍</span>
+      <input type="search" id="global-search" placeholder="Search symptoms, actives, or rules (e.g. bad breath, peeling lips, HOMA-IR, isotretinoin, dark circles)...">
+      <button type="button" id="btn-search-clear" class="btn-mini" style="min-height:36px; display:none;">✕</button>
+    </div>
+    <div id="search-results" class="search-results"></div>
+  </div>
+
+  <nav class="desktop-rail" aria-label="Primary Clinical Navigation">
+    <div class="rail-row"><span class="rail-tag">Personal</span><button type="button" class="nav-tab active" data-tab="tab-lips">👄 Lips</button><button type="button" class="nav-tab " data-tab="tab-bacne">🚿 Bacne</button><button type="button" class="nav-tab " data-tab="tab-joints">🌟 Joints &amp; AN</button><button type="button" class="nav-tab " data-tab="tab-perianal">🍑 Perianal Cleft</button><button type="button" class="nav-tab " data-tab="tab-hair">💇 Hair &amp; Spa</button><button type="button" class="nav-tab " data-tab="tab-cough">👃 Sinus &amp; Breath</button><button type="button" class="nav-tab " data-tab="tab-vitality">⚡ Vitality</button><button type="button" class="nav-tab " data-tab="tab-doctor">🩺 Doctor &amp; Labs</button></div>
+    <div class="rail-row"><span class="rail-tag">Compendia</span><button type="button" class="nav-tab" data-tab="tab-facial">✨ Facial Formulary</button><button type="button" class="nav-tab" data-tab="tab-isotretinoin">💊 Isotretinoin</button><button type="button" class="nav-tab" data-tab="tab-comparative">⚖️ Systems Audit</button><span class="rail-tag" style="margin-left:10px;">Tools</span><button type="button" class="nav-tab" data-tab="tab-daily">📅 Today Tracker</button><button type="button" class="nav-tab" data-tab="tab-calculators">🧮 Calculators</button></div>
+  </nav>
+
+  <main class="main" id="main-content">
+    
+    <section class="tab-view active" id="tab-lips" data-hub="personal" data-search-title="Lips &amp; Cheilitis">
+      <div class="card">
+        <div class="title-row">
+          <h2>👄 1. Exfoliative Cheilitis &amp; Lip-Licker&#x27;s Dermatitis</h2>
+          <span class="pill-badge badge-blackbox">Strict Anti-Trauma Protocol</span>
+        </div>
+        <p class="lead">Chronic peeling, hardening, and crusting of the vermilion lip border broken through strict zero-peeling occlusion and non-steroidal immune control.</p>
+        
+        
+    <div class="capsule">
+      <div class="capsule-head">
+        <span class="capsule-kicker">⭐ 80/20 EXECUTIVE CAPSULE</span>
+        <span class="capsule-sub">80% Outcome • Zero Bloat</span>
+      </div>
+      <div class="capsule-grid">
+        <div class="cap-box cap-gold"><div class="cap-lbl">🎯 Golden Action</div><div class="cap-txt">Zero peeling, biting, or licking. Snip lifting flakes flush with clean cuticle scissors; coat with protective occlusive every 2–3 hours.</div></div>
+        <div class="cap-box cap-rx"><div class="cap-lbl">💊 Primary Actives</div><div class="cap-txt">100% Pure White Petrolatum (Vaseline) or Medical-Grade Lanolin USP (Lansinoh) [OTC] q2–3h; short 5–7 day max pulse Hydrocortisone 1% Ointment [Rx/OTC]; steroid-free Tacrolimus 0.03%–0.1% Ointment (Protopic / Tacroz) [Rx] twice daily if refractory &gt;3 weeks.</div></div>
+        <div class="cap-box cap-trap"><div class="cap-lbl">🚫 Fatal Trap</div><div class="cap-txt">Licking lips or pulling dry crusts. Salivary amylase and lipase digest thin vermilion lipids, while tearing immature keratinocytes triggers emergency hyperkeratotic crusting.</div></div>
+        <div class="cap-box cap-time"><div class="cap-lbl">⏱️ Timeline</div><div class="cap-txt">48–72h: Raw burning settles | 10–14 days: Thick crust cycle halts | 3–4 weeks: Normal barrier maturation.</div></div>
+      </div>
+    </div>
+        <div class="plain-box">
+          <h4>💡 Plain-English Explanation</h4>
+          <ul><li>Lips have zero oil glands and only 3–5 thin cell layers (facial skin has 15+ layers). Pulling off dry skin tears unripe baby cells underneath, forcing an emergency rigid crust within 48 hours.</li><li>Licking to wet your lips makes dryness worse: saliva carries digestive enzymes (amylase, lipase) that dissolve lip lipids as water evaporates.</li><li>Breaking the 21-day cycle requires strict scissor-only trimming (never pull or bite) plus an airtight Petrolatum or Lanolin seal every 2–3 hours.</li></ul>
+        </div>
+        <div class="block-section">
+          <h3>⚡ 3-Step Execution Plan</h3>
+          <div class="steps-grid"><div class="step-card" data-time="am"><span class="step-badge badge-am">Step 01 • Morning (AM)</span><div class="step-title">Dampen &amp; Repair Base</div><p class="step-body">Tap lips with clean water, apply panthenol Cica lip balm (La Roche-Posay Cicaplast Levres / Aquaphor Lip). If acutely raw, apply thin Hydrocortisone 1% ointment (strictly 5–7 days max, then stop).</p><div class="step-tip">💡 Never use flavored, camphor, menthol, or salicylic lip balms.</div></div><div class="step-card" data-time="midday"><span class="step-badge badge-midday">Step 02 • Daytime &amp; Post-Meal</span><div class="step-title">Flush Snip &amp; q2–3h Occlusion</div><p class="step-body">If a dead flake catches your teeth, snip the free edge flush using alcohol-wiped cuticle scissors—zero tearing. Reapply 100% Pure White Petrolatum (Vaseline) or Lansinoh USP every 2–3 hours.</p><div class="step-tip">💡 Scissors remove loose keratin without injuring living basal tissue.</div></div><div class="step-card" data-time="pm"><span class="step-badge badge-pm">Step 03 • Night (PM)</span><div class="step-title">Overnight Slugging Dome</div><p class="step-body">Coat vermilion and 1 mm past the lip margin thickly in Vaseline or Lanolin. Brush first with SLS-free toothpaste (Sensodyne Pronamel / Biotene) and sleep on silk/satin so fabric does not wick ointment off.</p><div class="step-tip">💡 Seals &gt;98% transepidermal water loss while you sleep.</div></div></div>
+        </div>
+        <div class="alert alert-danger">
+          <strong>⚠️ Inviolable Anti-Trauma &amp; Lanolin Allergy Rule:</strong> Never peel, pick, or bite lip flakes, and never apply potent topical steroids beyond a 5–7 day acute pulse (risk of steroid atrophy &amp; perioral rebound). If redness worsens under Lanolin, switch 100% to inert White Petrolatum (rare wool-alcohol contact sensitivity).
+        </div>
+        <div class="block-section">
+          <h3>📊 Ranked Clinical Interventions for Exfoliative Cheilitis</h3>
+          <div class="table-scroll-wrap"><table class="clinical-table"><thead><tr><th>Rank</th><th>Intervention Tier</th><th>Mechanism</th><th>Verified Products (Generic -&gt; India / Global)</th><th>Exact Regimen</th></tr></thead><tbody><tr><td>1</td><td>Strict Anti-Trauma &amp; Occlusive Shield [OTC]</td><td>Cuts transepidermal water loss (TEWL) by &gt;98% (Petrolatum CₙH₂ₙ₊₂) or emulsifies moisture into stiff plaques (Lanolin).</td><td>100% Pure White Petrolatum (Vaseline Pure Petroleum Jelly / Boroline-free plain jelly) OR Medical Lanolin USP (Lansinoh).</td><td>Apply every 2–3 hours &amp; thickly at bedtime. Trim lifting flakes flush with sterile cuticle scissors only.</td></tr><tr><td>2</td><td>Cica Epidermal Barrier Balm [OTC]</td><td>Supplies Panthenol (B5) + Madecassoside + Zinc/Copper/Manganese to speed basal keratinocyte repair.</td><td>La Roche-Posay Cicaplast Lèvres, Avène Cicalfate+ Lip Balm, or Aquaphor Healing Ointment.</td><td>Apply pea-sized drop onto slightly damp lips, then seal over with White Petrolatum.</td></tr><tr><td>3</td><td>Short Anti-Inflammatory Pulse [Rx/OTC]</td><td>Halts acute eczematous inflammation driving accelerated crust production.</td><td>Hydrocortisone 1% Ointment (Cort-S / generic 1% hydrocortisone ointment; ointment base only, avoid stinging creams).</td><td>Thin film twice daily for 5–7 days maximum, then discontinue completely.</td></tr><tr><td>4</td><td>Non-Steroidal Calcineurin Inhibitor [Rx]</td><td>Inhibits FKBP-12 / calcineurin &amp; T-cell IL-2 transcription without causing mucosal atrophy or thinning.</td><td>Tacrolimus 0.03%–0.1% Ointment (Tacroz / Protopic) OR Pimecrolimus 1% Cream (Elidel) [Prescription Based].</td><td>Twice daily under dermatologist guidance if peeling persists past 3 weeks.</td></tr><tr><td>5</td><td>Oral Care Irritant Elimination [OTC]</td><td>Removes Sodium Lauryl Sulfate (SLS), cinnamaldehyde, and strong menthol/peppermint contact allergens.</td><td>Sensodyne Pronamel Gentle Whitening/Daily, Biotene Fresh Mint SLS-Free, Colgate Kids/mild SLS-free.</td><td>Switch toothpaste permanently. Avoid flavored/tinted balms &amp; spiced toothpowders.</td></tr></tbody></table></div>
+        </div>
+        
+        
+        <div class="science-card">
+          <h3>🔬 Pathophysiology &amp; Mechanism (Exfoliative Cheilitis Trauma Loop)</h3>
+          <pre class="flow-pre">Pick / Bite / Lick Lips
+  │
+  ▼ Strip 3–5 Layer Barrier + Enzymes
+Raw Basal Cells + High TEWL
+  │
+  ▼ Emergency Hyperkeratosis
+Hard Rigid Crust Splits &amp; Lifts
+  │
+  └──► Urge to Peel Repeats</pre>
+          <div class="sci-sub"><h4>1.1 Lanolin USP vs. Petrolatum Lipid Biochemistry</h4><ul><li>100% White Petrolatum (saturated hydrocarbons CₙH₂ₙ₊₂) stays on the surface to reduce TEWL by &gt;98%—zero sting, zero allergenic risk, ideal overnight seal.</li><li>Medical-Grade Lanolin USP mimics endogenous stratum corneum cholesterol/sterol esters and absorbs up to 200% weight in water, keeping rigid plaques flexible during speech (avoid only if wool-alcohol allergic).</li></ul></div><div class="sci-sub"><h4>1.2 Systemic Deficiency Workup for Chronic Cheilitis</h4><ul><li>Rule out hidden deficits via lab work: Vitamin B2 (Riboflavin), Vitamin B6, Vitamin B12, Folate, Serum Ferritin (iron stores), and Serum Zinc/Copper before labeling cheilitis idiopathic.</li><li>If painful red fissuring sits specifically at mouth corners (Angular Cheilitis), secondary Candida albicans or S. aureus colonization often responds to clinician-guided Clotrimazole 1% + short 3-day Hydrocortisone 1%.</li></ul></div>
+        </div>
+      </div>
+    </section>
+    <section class="tab-view" id="tab-bacne" data-hub="personal" data-search-title="Bacne &amp; Sweat">
+      <div class="card">
+        <div class="title-row">
+          <h2>🚿 2. Malassezia Folliculitis, Truncal Hyperhidrosis &amp; Retention Hyperkeratosis</h2>
+          <span class="pill-badge badge-blackbox">Zero-Scrub Mandate</span>
+        </div>
+        <p class="lead">Sweat-triggered chest/back breakouts, excess truncal sweating, and rolled greyish dead-skin sheets cleared via medicated dwell therapy—never scrubbing.</p>
+        
+        
+    <div class="capsule">
+      <div class="capsule-head">
+        <span class="capsule-kicker">⭐ 80/20 EXECUTIVE CAPSULE</span>
+        <span class="capsule-sub">80% Outcome • Zero Bloat</span>
+      </div>
+      <div class="capsule-grid">
+        <div class="cap-box cap-gold"><div class="cap-lbl">🎯 Golden Action</div><div class="cap-txt">3 to 5 minute medicated lather dwell time in the shower + discard every loofah/bath brush + zero forceful finger rubbing of wet skin.</div></div>
+        <div class="cap-box cap-rx"><div class="cap-lbl">💊 Primary Actives</div><div class="cap-txt">Ketoconazole 2% Wash (Nizoral / Kenz / Scalpe Pro) [Rx/OTC] Mon/Wed/Fri alternating with Benzoyl Peroxide 2.5%–5% Wash (or 10% short-contact if tolerant: Benzac AC / Perobar / PanOxyl) [OTC] Tue/Thu/Sat + Urea 10–15% / AmLactin 12% [OTC] + Trifarotene 0.005% (Aklief) [Rx] PM.</div></div>
+        <div class="cap-box cap-trap"><div class="cap-lbl">🚫 Fatal Trap</div><div class="cap-txt">Scrubbing wet skin with fingers or loofahs to strip greyish &#x27;dirt&#x27; rolls. Those are glued dead corneocytes + hard-water Ca²⁺/Mg²⁺ soap scum; scrubbing triggers worse frictional thickening and spreads follicular yeast.</div></div>
+        <div class="cap-box cap-time"><div class="cap-lbl">⏱️ Timeline</div><div class="cap-txt">3–5 days: Itch drops | 2 weeks: New itchy pustules slow | 4–6 weeks: Dead keratin rolls disappear | 8–12 weeks: Marks fade.</div></div>
+      </div>
+    </div>
+        <div class="plain-box">
+          <h4>💡 Plain-English Explanation</h4>
+          <ul><li>The greyish rolls when rubbing soap off your arms/back are NOT dirt—they are dead surface cells bonded with sweat, oil, and hard-water soap residue (Retention Hyperkeratosis). Rubbing tears live skin underneath and makes your body build an even thicker armor.</li><li>Small itchy uniform red bumps on the chest and back that worsen with sweating are usually fungal Malassezia Folliculitis rather than regular bacterial acne—oral antibiotics make it flare worse.</li><li>Applying medicated washes and waiting a full 3 to 5 minutes before rinsing lets actives soak down into oily sweat glands.</li></ul>
+        </div>
+        <div class="block-section">
+          <h3>⚡ 3-Step Execution Plan</h3>
+          <div class="steps-grid"><div class="step-card" data-time="shower"><span class="step-badge badge-shower">Step 01 • Shower Contact Dwell</span><div class="step-title">5-Minute Antifungal / BPO Wash</div><p class="step-body">Lather chest/back gently with flat palms: Ketoconazole 2% (Mon/Wed/Fri) or Benzoyl Peroxide 2.5–10% wash (Tue/Thu/Sat). Step out of water stream for 3–5 minutes by timer, then rinse thoroughly so BPO does not bleach towels/clothes.</p><div class="step-tip">💡 Quick 15-second lather-and-rinse fails to penetrate follicular canals.</div></div><div class="step-card" data-time="am"><span class="step-badge badge-am">Step 02 • Post-Shower Hydration</span><div class="step-title">Blot Dry &amp; Leave-On AHA/Urea</div><p class="step-body">Pat gently with clean microfiber towel (never rub). Apply Urea 10–15% lotion (Moisturex / Eucerin) or Lactic Acid 10–12% (AmLactin / Suganda) over back/arms to dissolve dead keratin sheets invisibly.</p><div class="step-tip">💡 Use mild syndet cleanser (Cetaphil / CeraVe) on non-acne days; avoid alkaline bar soaps with hard water.</div></div><div class="step-card" data-time="pm"><span class="step-badge badge-pm">Step 03 • Evening Targeted Therapy</span><div class="step-title">Truncal Retinoid &amp; Sweat Plug</div><p class="step-body">Mon/Thu/Sat PM: Pea-sized Adapalene 0.1% or Trifarotene 0.005% [Rx] over dry back. Sun &amp; Wed PM ONLY: Apply Aluminum Chloride 12–20% (Certain Dri / Aldry / Driclor) onto 100% bone-dry back before bed; rinse AM.</p><div class="step-tip">💡 Water on skin reacts with Aluminum Chloride to form HCl sting—ensure skin is completely dry.</div></div></div>
+        </div>
+        <div class="alert alert-danger">
+          <strong>⚠️ Antibiotic Warning &amp; Fabric Bleaching Guard:</strong> Avoid oral antibacterial cyclines (Doxycycline, Minocycline) or standalone Clindamycin for itchy yeast folliculitis: wiping out skin bacteria causes explosive Malassezia overgrowth. Always use white towels/undershirts after Benzoyl Peroxide washes to avoid peroxide bleaching.
+        </div>
+        <div class="block-section">
+          <h3>📊 Ranked Clinical Interventions for Truncal Folliculitis &amp; Sweating</h3>
+          <div class="table-scroll-wrap"><table class="clinical-table"><thead><tr><th>Rank</th><th>Intervention Tier</th><th>Mechanism</th><th>Verified Products (Generic -&gt; India / Global)</th><th>Exact Regimen</th></tr></thead><tbody><tr><td>1</td><td>Antifungal &amp; Keratolytic Dwell Washes [Rx/OTC]</td><td>Ketoconazole 2% disrupts fungal ergosterol synthesis; BPO releases free oxygen radicals against mixed C. acnes + exfoliates.</td><td>Ketoconazole 2% Wash (Nizoral 2% / Kenz / Scalpe Pro) + Benzoyl Peroxide 2.5–5% Wash (Benzac AC Wash / Perobar 2.5–5%; 10% PanOxyl if back-tolerant).</td><td>Mon/Wed/Fri Keto 2%; Tue/Thu/Sat BPO. Leave lather 3–5 minutes before rinsing thoroughly.</td></tr><tr><td>2</td><td>Leave-On Chemical Desquamation [OTC]</td><td>Urea &amp; AHAs weaken corneodesmosome junctions gently so stacked dead keratin sheds invisibly without scrubbing.</td><td>Lactic Acid 10–12% (AmLactin Daily / Suganda) OR Urea 10–15% Cream (Moisturex / Eucerin Roughness Relief).</td><td>Apply AM after blotting damp skin. Stop all loofahs and forceful hand rubbing.</td></tr><tr><td>3</td><td>Eccrine Sweat Gland Suppression [OTC/Rx]</td><td>Aluminum Chloride Hexahydrate precipitates inside eccrine sweat ducts with mucopolysaccharides to form a temporary mechanical plug.</td><td>Aluminum Chloride 12–20% Solution/Roll-On (Aldry / Certain Dri / Driclor / Perspirex).</td><td>Sun &amp; Wed nights ONLY on 100% bone-dry upper/mid back before sleep. Wash off in morning.</td></tr><tr><td>4</td><td>Truncal Selective Retinoid [Rx/OTC]</td><td>Trifarotene selectively targets RAR-gamma across broad torso zones to prevent microcomedones and fade post-inflammatory spots.</td><td>Trifarotene 0.005% Cream (Aklief) [Rx] OR Adapalene 0.1% Gel (Adaferin / Differin).</td><td>Thin layer over dry back Mon/Thu/Sat nights. Buffer with bland lotion if peeling.</td></tr><tr><td>5</td><td>Systemic Antifungal Pulse [Rx]</td><td>Excreted through eccrine sweat and sebum to clear deep follicular Malassezia unresponsive to 14 days of topical washes.</td><td>Oral Fluconazole 150–200 mg weekly × 2–4 wk OR Oral Itraconazole 200 mg daily × 7 days [Prescription Based].</td><td>Physician-prescribed only. Check baseline liver enzymes (LFTs) &amp; drug interactions first.</td></tr></tbody></table></div>
+        </div>
+        
+        
+        <div class="science-card">
+          <h3>🔬 Pathophysiology &amp; Mechanism (Malassezia &amp; Retention Keratosis Cycle)</h3>
+          <pre class="flow-pre">Heavy Back Sweat + Hard Water Soap
+  │
+  ├──► Ca2+ Scum + Dead Keratin Rolls
+  │      └─► Scrubbing Thickens Skin
+  │
+  └──► Malassezia Spills Fatty Acids
+         └─► Follicular Pustules</pre>
+          <div class="sci-sub"><h4>2.1 Hard Water Soap Scum vs. True Hygiene</h4><ul><li>Alkaline fatty-acid bar soaps react with calcium (Ca²⁺) and magnesium (Mg²⁺) ions in tap water to leave insoluble grey soap precipitates clinging to compacted hyperkeratotic scales.</li><li>Switching to pH 5.0–5.5 synthetic detergents (syndets) plus leave-on Lactic Acid/Urea dissolves compacted dead keratin cleanly without mechanical shear.</li></ul></div>
+        </div>
+      </div>
+    </section>
+    <section class="tab-view" id="tab-joints" data-hub="personal" data-search-title="Dark Joints &amp; AN">
+      <div class="card">
+        <div class="title-row">
+          <h2>🌟 3. Acanthosis Nigricans &amp; Frictional Melanosis (Neck, Back, Elbows, Knees, Hips, Groin)</h2>
+          <span class="pill-badge badge-active">Body-Type-Safe Metabolic Protocol</span>
+        </div>
+        <p class="lead">Velvety hyperpigmented plaques driven by systemic insulin spillover onto keratinocyte IGF-1 receptors and mechanical pressure—addressed via weight-neutral glycemic sequencing.</p>
+        
+        
+    <div class="capsule">
+      <div class="capsule-head">
+        <span class="capsule-kicker">⭐ 80/20 EXECUTIVE CAPSULE</span>
+        <span class="capsule-sub">80% Outcome • Zero Bloat</span>
+      </div>
+      <div class="capsule-grid">
+        <div class="cap-box cap-gold"><div class="cap-lbl">🎯 Golden Action</div><div class="cap-txt">Weight-neutral Glycemic Sequencing (fiber/protein first, zero liquid sugar) + 15-min post-meal GLUT4 walks + zero pumice scrubbing or hard elbow leaning.</div></div>
+        <div class="cap-box cap-rx"><div class="cap-lbl">💊 Primary Actives</div><div class="cap-txt">HOMA-IR Lab Screen -&gt; Metformin XR 500–1000 mg [Rx] (if insulin-resistant) OR Myo-Inositol 2,000 mg [OTC] (OR supervised Berberine 500 mg 2×/day [OTC] — NEVER stack Berberine + Metformin blindly!) + Urea 10–20% [OTC] &amp; Azelaic Acid 10–15% [Rx/OTC].</div></div>
+        <div class="cap-box cap-trap"><div class="cap-lbl">🚫 Fatal Trap</div><div class="cap-txt">Scrubbing darkened joints with pumice/bleach OR forcing starvation fasting if underweight/reflux-prone. Scrubbing worsens pigment; extreme fasting triggers muscle loss &amp; reflux without being necessary to lower glucose spikes.</div></div>
+        <div class="cap-box cap-time"><div class="cap-lbl">⏱️ Timeline</div><div class="cap-txt">2–3 weeks: Rough texture softens | 6–8 weeks: Tone brightens | 12–16 weeks: Sustained fading alongside HOMA-IR &lt; 1.5.</div></div>
+      </div>
+    </div>
+        <div class="plain-box">
+          <h4>💡 Plain-English Explanation</h4>
+          <ul><li>Velvety dark thickening on folds, back, elbows, knees, or neck is NOT surface dirt—it is an internal hormone signal (high insulin binding IGF-1 skin growth receptors) combined with mechanical pressure/chafing.</li><li>You do NOT need starvation fasting to calm insulin spikes: eating vegetables/protein before starch, cutting sweet drinks, walking 10–15 minutes after lunch &amp; dinner, and lifting light/bodyweight resistance keeps muscles soaking up sugar smoothly.</li><li>Externally, Urea 10–20% dissolves rough plaque buildup softly while Azelaic Acid calms pigment without chemical burns.</li></ul>
+        </div>
+        <div class="block-section">
+          <h3>⚡ 3-Step Execution Plan</h3>
+          <div class="steps-grid"><div class="step-card" data-time="am"><span class="step-badge badge-am">Step 01 • Morning Skin Prep</span><div class="step-title">Azelaic Pigment &amp; Non-Rubbing Care</div><p class="step-body">Apply Azelaic Acid 10–15% gel (Aziderm 10/15% / Finacea 15%) to clean dry joint folds/groin creases/back patches. Use padded armrests for elbows and seamless underwear to eliminate pressure shear.</p><div class="step-tip">💡 Avoid bleaching Hydroquinone on thin body creases without dermatologist oversight.</div></div><div class="step-card" data-time="midday"><span class="step-badge badge-midday">Step 02 • Metabolic Post-Meal Window</span><div class="step-title">Fiber-First Sequencing &amp; 15-Min Walk</div><p class="step-body">Eat salad/fiber and protein before white rice/bread/rotis. Take a brisk 10–15 minute walk immediately after lunch and dinner so skeletal muscle GLUT4 channels clear glucose without large insulin spikes.</p><div class="step-tip">💡 Works cleanly for both lean/weight-gain bodies and fat-loss goals.</div></div><div class="step-card" data-time="pm"><span class="step-badge badge-pm">Step 03 • Evening Keratolysis</span><div class="step-title">Urea 10–20% Smooth Dissolution</div><p class="step-body">Over damp post-shower skin on back/hips/joints, massage Urea 10–20% lotion (Eucerin Roughness Relief / Cotaryl / Moisturex) or AmLactin 12%. Keep 40% Urea strictly for thick localized heels/calloused elbows—never broad back or groin.</p><div class="step-tip">💡 Consistency over 8–12 weeks outperforms harsh scrubbing.</div></div></div>
+        </div>
+        <div class="alert alert-warning">
+          <strong>⚠️ CRITICAL Metformin + Berberine Interaction &amp; BMI Guardrail:</strong> NEVER combine Oral Berberine HCl with prescription Metformin XR simultaneously without direct physician supervision (risk of additive hypoglycemia, severe GI distress, and CYP3A4/P-gp drug interaction). Metformin also requires baseline kidney eGFR and periodic Vitamin B12 checks. If underweight (BMI &lt; 18.5) or reflux-prone, do NOT skip breakfast with strict 16:8 fasting—use Glycemic Sequencing instead.
+        </div>
+        <div class="block-section">
+          <h3>📊 Ranked Clinical Interventions for Acanthosis Nigricans &amp; Dark Joints</h3>
+          <div class="table-scroll-wrap"><table class="clinical-table"><thead><tr><th>Rank</th><th>Intervention Tier</th><th>Mechanism</th><th>Verified Products (Generic -&gt; India / Global)</th><th>Exact Regimen</th></tr></thead><tbody><tr><td>1</td><td>Glycemic Sequencing &amp; Post-Meal GLUT4 Motion [Lifestyle]</td><td>Lowers insulin excursion via meal order (fiber -&gt; protein -&gt; carbs) and contraction-induced AMPK/GLUT4 translocation.</td><td>Zero liquid sugar; 10–15 min post-meal walk; resistance training 3–4× weekly. (Optional deficit ONLY if overweight).</td><td>Daily after major meals. Safe for lean/weight-gain nutrition without meal skipping.</td></tr><tr><td>2</td><td>Endocrine Insulin Sensitizers [Rx / OTC]</td><td>Suppresses hepatic gluconeogenesis &amp; improves peripheral tyrosine-kinase signaling (Metformin/Myo-Inositol).</td><td>Metformin XR 500–1000 mg [Rx] (first-line if HOMA-IR &gt;= 2.0) OR Myo-Inositol 2,000 mg [OTC] OR standalone Berberine 500 mg 2×/day [OTC].</td><td>Order Fasting Insulin + FPG -&gt; calculate HOMA-IR first. Choose ONE primary pathway with MD; monitor B12 &amp; eGFR on Metformin.</td></tr><tr><td>3</td><td>Controlled Urea &amp; Lactic Keratolysis [OTC]</td><td>Breaks hydrogen bonds in dense keratin while pulling water into stratum corneum cleanly.</td><td>Urea 10%–20% Cream/Lotion (Eucerin Roughness Relief / Cotaryl / Logifeel) OR Lactic Acid 12% (AmLactin). (40% urea: elbows/knees ONLY).</td><td>Massage onto damp elbows, knees, hips, and back AM or PM after bathing.</td></tr><tr><td>4</td><td>Non-Irritating Tyrosinase Blockade [Rx/OTC]</td><td>Selectively slows hyperactive melanocytes safely in thinner flexural skin folds without steroid atrophy.</td><td>Azelaic Acid 10%–20% Gel/Cream (Aziderm 10/15/20% / Finacea 15% / The Ordinary 10%) + Niacinamide 4–5%.</td><td>Thin layer once daily on folds/groin/back patches. Expect slight 10-min tingle week 1.</td></tr><tr><td>5</td><td>Mechanical Shear Protection [Lifestyle]</td><td>Removes frictional trauma driving melanocyte defense.</td><td>Desk elbow gel pads, relaxed waistbands, padded kneeling mat.</td><td>Eliminate bare-elbow desk leaning and tight waistbands.</td></tr></tbody></table></div>
+        </div>
+        
+        
+        <div class="science-card">
+          <h3>🔬 Pathophysiology &amp; Mechanism (Endocrine IGF-1 &amp; Friction Pathway)</h3>
+          <pre class="flow-pre">Liquid Sugars + Sedentary Post-Meal
+  │
+  ▼ Compensatory Hyperinsulinemia
+Insulin Cross-Binds Skin IGF-1R
+  │
+  ├──► Keratinocyte Growth (Velvet)
+  └──► Joint Friction -&gt; Darker PIH</pre>
+          <div class="sci-sub"><h4>3.1 HOMA-IR Formula &amp; Clinical Cutoffs</h4><ul><li>Formula: HOMA-IR = [Fasting Blood Glucose (mg/dL) × Fasting Serum Insulin (µU/mL)] / 405</li><li>Targets: &lt; 1.5 Optimal insulin sensitivity | 1.5–1.9 Early borderline | ≥ 2.0 Confirmed insulin resistance | &gt; 2.9 Marked hyperinsulinemic AN risk.</li><li>Rapid-onset darkening involving palms (&#x27;tripe palms&#x27;), soles, or lips is a rare paraneoplastic red flag (Malignant AN) requiring urgent gastroenterology evaluation.</li></ul></div>
+        </div>
+      </div>
+    </section>
+    <section class="tab-view" id="tab-perianal" data-hub="personal" data-search-title="Perianal / Cleft">
+      <div class="card">
+        <div class="title-row">
+          <h2>🍑 4. Perianal &amp; Intergluteal Cleft Fold Hyperpigmentation</h2>
+          <span class="pill-badge badge-blackbox">Strict Mucosal Warnings</span>
+        </div>
+        <p class="lead">Gentle fecal protease neutralization, moisture-wicking Lyocell micro-mechanics, and cautious outer-fold brightening—zero caustic peels on anoderm.</p>
+        
+        
+    <div class="capsule">
+      <div class="capsule-head">
+        <span class="capsule-kicker">⭐ 80/20 EXECUTIVE CAPSULE</span>
+        <span class="capsule-sub">80% Outcome • Zero Bloat</span>
+      </div>
+      <div class="capsule-grid">
+        <div class="cap-box cap-gold"><div class="cap-lbl">🎯 Golden Action</div><div class="cap-txt">Post-defecation lukewarm water rinse (bidet/health faucet) + gentle dab/pat dry + immediate fragrance-free barrier paste + seamless 100% Lyocell underwear.</div></div>
+        <div class="cap-box cap-rx"><div class="cap-lbl">💊 Primary Actives</div><div class="cap-txt">Unscented Zinc Oxide 15%–40% Paste (Desitin Max 40% / Boudreaux Max 40% / Fragrance-free Zinc Cream — NOTE: Sudocrem is ~15.25% ZnO + fragrance) [OTC] + Azelaic Acid 10%–15% Gel (Aziderm / Finacea) [OTC/Rx] on outer fold ONLY.</div></div>
+        <div class="cap-box cap-trap"><div class="cap-lbl">🚫 Fatal Trap</div><div class="cap-txt">Dry-wiping with rough toilet paper, scrubbing with alkaline bar soap, or putting Glycolic/Lactic acids, Hydroquinone, or Tri-Luma near the anal opening—fecal proteases and chemicals burn thin anoderm and worsen dark PIH.</div></div>
+        <div class="cap-box cap-time"><div class="cap-lbl">⏱️ Timeline</div><div class="cap-txt">24–48h: Stinging &amp; chafing ease | 2–3 weeks: Subclinical irritation settles | 8–12 weeks: Progressive outer-fold lightening.</div></div>
+      </div>
+    </div>
+        <div class="plain-box">
+          <h4>💡 Plain-English Explanation</h4>
+          <ul><li>Digestive enzymes left behind in microscopic stool traces (trypsin, elastase) chemically irritate thin fold skin if you only dry-wipe, while trapped heat and skin-on-skin rubbing trigger defensive brown pigment.</li><li>Water rinsing after every bowel movement plus a thin, unscented Zinc Oxide or Petrolatum shield stops enzyme contact and thigh/buttock chafing overnight.</li><li>Stay strictly away from fragrance-heavy diaper pastes on broken mucosa, and NEVER put strong facial acids/bleaches anywhere near the anal verge.</li></ul>
+        </div>
+        <div class="block-section">
+          <h3>⚡ 3-Step Execution Plan</h3>
+          <div class="steps-grid"><div class="step-card" data-time="shower"><span class="step-badge badge-shower">Step 01 • Toilet Hygiene</span><div class="step-title">Water Rinse &amp; Zero-Rub Blot</div><p class="step-body">After every bowel movement, rinse gently with lukewarm bidet/health-faucet water (skip soap in the cleft). Blot/pat completely dry using soft tissue—never scrub dry paper.</p><div class="step-tip">💡 Residual moisture under barrier ointment causes yeast maceration—pat dry first.</div></div><div class="step-card" data-time="pm"><span class="step-badge badge-pm">Step 02 • Outer Fold Brightening</span><div class="step-title">Azelaic 10–15% (3× Weekly)</div><p class="step-body">Mon/Thu/Sat PM on clean dry skin: Dab a pea-sized film of Azelaic Acid 10–15% over outer darkened fold skin ONLY, keeping 1–2 cm clear of the mucosal anal canal.</p><div class="step-tip">💡 Safe non-cytotoxic pigment regulator; stop if persistent burning occurs.</div></div><div class="step-card" data-time="pm"><span class="step-badge badge-pm">Step 03 • Nightly Barrier &amp; Fabric</span><div class="step-title">Unscented Zinc Shield &amp; Lyocell</div><p class="step-body">Apply thin layer of unscented Zinc Oxide 15–40% paste (Desitin Max / pure Petrolatum) nightly and post-defecation. Wear seamless 100% Lyocell (Tencel) or Micro-Modal boxers day and night.</p><div class="step-tip">💡 Lyocell cuts skin friction by &gt;60% vs coarse cotton seams.</div></div></div>
+        </div>
+        <div class="alert alert-danger">
+          <strong>⚠️ Absolute Anoderm Contraindications &amp; Sudocrem Nuance:</strong> NEVER apply AHAs (Glycolic/Lactic), BHA &gt;2%, Hydroquinone 4%, Tri-Luma/Skinlite, or potent steroids near the anal verge—risk of chemical fissures, atrophy, and permanent ochronosis. Avoid scented pastes (e.g., standard Sudocrem contains ~15.25% Zinc Oxide plus lavender fragrance/benzyl benzoate, NOT 40% ZnO) if irritation occurs; prefer unscented Desitin Max 40% or pure White Petrolatum.
+        </div>
+        <div class="block-section">
+          <h3>📊 Ranked Interventions for Perianal &amp; Intergluteal Fold Darkening</h3>
+          <div class="table-scroll-wrap"><table class="clinical-table"><thead><tr><th>Rank</th><th>Intervention Tier</th><th>Mechanism</th><th>Verified Products (Generic -&gt; India / Global)</th><th>Exact Regimen</th></tr></thead><tbody><tr><td>1</td><td>Bidet Rinse + Unscented Zinc Barrier [OTC]</td><td>Flushes pancreatic trypsin/elastase mechanically without shear; zinc oxide &amp; petrolatum form an inert enzymatic/friction buffer.</td><td>Water Bidet + Unscented Zinc Oxide 40% (Desitin Max / Boudreaux Max) OR Fragrance-Free Zinc 15–20% / White Petrolatum (Vaseline).</td><td>Rinse after every bowel movement, pat bone-dry, apply thin barrier layer. Daily at bedtime.</td></tr><tr><td>2</td><td>100% Lyocell / Micro-Modal Underwear [Lifestyle]</td><td>Smooth cylindrical eucalyptus fibers drop kinetic friction &gt;60% and wick moisture 50% faster than coarse cotton weaves.</td><td>Seamless 100% Tencel Lyocell / Micro-Modal boxer briefs (Jockey Modal / Uniqlo AIRism Modal / Boody / Mack Weldon).</td><td>Switch permanently; avoid synthetic tight polyester or rough stitched seams.</td></tr><tr><td>3</td><td>Outer-Fold Non-Irritating Tyrosinase Block [Rx/OTC]</td><td>Azelaic acid calms hyperactive fold melanocytes without barrier thinning or steroid rebound.</td><td>Azelaic Acid 10% Gel (Aziderm 10% / The Ordinary 10%) [OTC] or 15% Gel (Aziderm 15% / Finacea) [Rx].</td><td>Outer cleft skin ONLY Mon/Thu/Sat PM. Stay 1–2 cm away from anal opening.</td></tr><tr><td>4</td><td>Gentle Outer-Cleft Hydration [OTC]</td><td>Low-dose 5%–10% Urea softens outer fold texture gently without mucosal stinging.</td><td>Urea 5%–10% Lotion (Sebamed 5% Urea / Eucerin Advanced Repair). NEVER use 20–40% urea here.</td><td>Apply 1× daily on outer buttock folds after drying.</td></tr><tr><td>5</td><td>Occult Yeast Clearance (If Itchy/Red) [Rx/OTC]</td><td>Eradicates warm-fold Candida/Malassezia perpetuating silent pigment flares.</td><td>Clotrimazole 1% Cream (Candid / Lotrimin) [OTC] OR Ketoconazole 2% Cream (Nizoral) [Rx].</td><td>Twice daily for 7–10 days ONLY if itchiness, burning, or satellite redness exists.</td></tr></tbody></table></div>
+        </div>
+        
+        
+        <div class="science-card">
+          <h3>🔬 Pathophysiology &amp; Mechanism (Perianal Friction &amp; Enzyme Cascade)</h3>
+          <pre class="flow-pre">Dry Wiping / Coarse Seams / Heat
+  │
+  ▼ Fecal Trypsin + Moist Shear
+Micro-Irritation + Candida Risk
+  │
+  ▼ Defensive Melanogenesis
+Chronic Intergluteal Hyperpigmentation</pre>
+          <div class="sci-sub"><h4>4.1 Anatomical Reason Cleft Skin Darkens Faster</h4><ul><li>Perianal skin naturally holds 1.5–2× higher baseline melanocyte sensitivity plus trapped moisture and opposing cheek compression during walking.</li><li>Any bleeding, severe pain with defecation, palpable lump, or purulent drainage requires prompt in-person proctological evaluation to rule out hemorrhoids, fissure, abscess, or fistula.</li></ul></div>
+        </div>
+      </div>
+    </section>
+    <section class="tab-view" id="tab-hair" data-hub="personal" data-search-title="Hair &amp; Spa">
+      <div class="card">
+        <div class="title-row">
+          <h2>💇 5. Clinical Trichology: Sticky Roots, Hard Water Buildup &amp; Frizzy Ends</h2>
+          <span class="pill-badge badge-blackbox">Elasticity-Gated Care</span>
+        </div>
+        <p class="lead">Restores coarse, waxy-rooted yet straw-dry strands via hard-water chelation, scalp Malassezia control, and elasticity-matched thermal masks—zero raw scalp oils.</p>
+        
+        
+    <div class="capsule">
+      <div class="capsule-head">
+        <span class="capsule-kicker">⭐ 80/20 EXECUTIVE CAPSULE</span>
+        <span class="capsule-sub">80% Outcome • Zero Bloat</span>
+      </div>
+      <div class="capsule-grid">
+        <div class="cap-box cap-gold"><div class="cap-lbl">🎯 Golden Action</div><div class="cap-txt">Test wet hair elasticity BEFORE choosing a mask (&lt;5% snap = Protein-Free Moisture Mask; &gt;40% mushy = Keratin/Protein Mask) + weekly chelating wash + zero raw coconut/castor scalp oils.</div></div>
+        <div class="cap-box cap-rx"><div class="cap-lbl">💊 Primary Actives</div><div class="cap-txt">Hard Water Chelating Shampoo (Disodium EDTA + Citric Acid) [OTC] + Ketoconazole 2% Shampoo [Rx/OTC] (2×/wk) + pre-wash BHA 2% scalp decongestant + 8-Sec Lamellar Water (L&#x27;Oréal Wonder Water) [OTC].</div></div>
+        <div class="cap-box cap-trap"><div class="cap-lbl">🚫 Fatal Trap</div><div class="cap-txt">Slathering coconut/castor/mustard oil on sticky roots OR forcing protein masks onto stiff, snapping hair. Oils feed yeast and form glue; excess protein worsens brittle breakage.</div></div>
+        <div class="cap-box cap-time"><div class="cap-lbl">⏱️ Timeline</div><div class="cap-txt">1 Wash: Mineral/wax root stickiness lifts | 8 Sec: Instant slip with Lamellar water | 3–4 Weeks: Soft, flexible length.</div></div>
+      </div>
+    </div>
+        <div class="plain-box">
+          <h4>💡 Plain-English Explanation</h4>
+          <ul><li>Hard tap water minerals (Ca²⁺/Mg²⁺) plus oxidized scalp oil form a stiff waxy jacket near your roots, while your thick hair tips stay starved of protective 18-MEA lipids and flare open like pinecones.</li><li>Applying raw vegetable oil traps more dust and feeds scalp Malassezia yeast. Putting strong keratin protein masks on hair that already snaps sharply makes it MORE brittle—always run the 5-second wet-strand stretch test first!</li></ul>
+        </div>
+        <div class="block-section">
+          <h3>⚡ 3-Step Execution Plan</h3>
+          <div class="steps-grid"><div class="step-card" data-time="shower"><span class="step-badge badge-shower">Step 01 • Scalp De-Sticking</span><div class="step-title">Pre-Wash BHA &amp; Chelating / Keto</div><p class="step-body">On Mon/Thu or Fri wash days: massage Salicylic Acid 2% liquid (Minimalist SA / CeraVe SA diluted) onto dry roots 3 min pre-wash. Rotate Ketoconazole 2% shampoo (3–5 min dwell) and Hard Water Chelating Shampoo (EDTA + Citric Acid).</p><div class="step-tip">💡 Shampoo scalp only; let suds glide passively over ends.</div></div><div class="step-card" data-time="shower"><span class="step-badge badge-shower">Step 02 • Elasticity-Gated Conditioning</span><div class="step-title">Match Mask to Stretch Test</div><p class="step-body">Wet strand snaps immediately (&lt;5%) -&gt; Protein-Free rich fatty-alcohol moisture mask (SheaMoisture Raw Shea / Garnier Hair Food). Stretches gummy (&gt;40%) -&gt; Hydrolyzed protein mask (L&#x27;Oréal Absolut Repair / Olaplex No. 8). Wrap ears-down 15 min under warm damp towel Sunday; use 8-Sec Lamellar Water mid-week; rinse cool.</p><div class="step-tip">💡 Never put thick masks within 2 inches of oily scalp.</div></div><div class="step-card" data-time="pm"><span class="step-badge badge-pm">Step 03 • Frictionless Finish</span><div class="step-title">Weightless Serum &amp; Silk Pillow</div><p class="step-body">Blot gently with microfiber (no towel rubbing). Smooth 2–3 drops weightless dimethicone/squalane serum (Streax Pro / L&#x27;Oréal Extraordinary) over damp ends. Sleep on 22-momme Silk/Satin.</p><div class="step-tip">💡 Locks humidity out without waxy buildup.</div></div></div>
+        </div>
+        <div class="alert alert-warning">
+          <strong>⚠️ Protein Overload vs. Moisture Overload Trap:</strong> Always run the Wet Strand Stretch Test every 2–3 weeks. Blindly stacking Olaplex/Keratin masks + ACV + raw oils causes either wire-stiff snapping breakage (Protein Overload) or limp gummy stretching (Hygral Fatigue).
+        </div>
+        <div class="block-section">
+          <h3>📊 Ranked Clinical Trichology Protocol</h3>
+          <div class="table-scroll-wrap"><table class="clinical-table"><thead><tr><th>Rank</th><th>Intervention Tier</th><th>Mechanism</th><th>Verified Products (Generic -&gt; India / Global)</th><th>Exact Regimen</th></tr></thead><tbody><tr><td>1</td><td>Chelating + Malassezia Scalp Reset [Rx/OTC]</td><td>Disodium EDTA &amp; Citric Acid chelate hard-water Ca²⁺/Mg²⁺ mineral crusts; Ketoconazole clears root yeast feeding on oxidized sebum.</td><td>EDTA/Citric Chelating (L&#x27;Oréal Metal Detox / Malibu C / Pantene Charcoal-Citric) + Ketoconazole 2% (Nizoral / Scalpe Pro).</td><td>Keto 2% (3–5 min dwell) 1–2×/wk + Chelating wash once every 7–10 days.</td></tr><tr><td>2</td><td>Elasticity-Matched Thermal Mask [OTC]</td><td>Warm steam (~42°C) swells hair fiber ~15% so fatty alcohols OR hydrolyzed micro-proteins enter the coarse cortex cleanly.</td><td>Moisture (&lt;5% snap): Garnier Hair Food / SheaMoisture Shea / Re&#x27;equil Babassu.<br>Protein (&gt;40% gummy): L&#x27;Oréal Absolut Repair / Olaplex No. 8.</td><td>Sunday Spa: Apply ears-down under warm damp towel 15–20 min; cool rinse.</td></tr><tr><td>3</td><td>8-Second Lamellar Water [OTC]</td><td>Liquid propylene-glycol lamellar micro-sheets target rough lifted cuticle sites cleanly with zero wax weight.</td><td>L&#x27;Oréal Elvive/Dream Lengths 8 Second Wonder Water / Redken Acidic Bonding Rinse.</td><td>Wednesday wash: 10–20 mL on wet lengths, massage 8 sec until mild warmth, rinse cool.</td></tr><tr><td>4</td><td>Cationic Conditioner &amp; Serum [OTC]</td><td>Positive behentrimonium ions flatten negative lifted scales; micro-silicones seal out frizz humidity.</td><td>Re&#x27;equil Murumuru / Tresemmé Keratin Smooth Conditioner (if balanced) + Streax Pro / L&#x27;Oréal Extraordinary Serum.</td><td>Condition every wash day; 2–3 drops serum on damp mid-lengths/ends only.</td></tr><tr><td>5</td><td>Pre-Wash 2% BHA Root De-Greasing [OTC]</td><td>Lipophilic Salicylic Acid penetrates sticky oxidized squalene plugs at the follicular ostium before shampoo.</td><td>Minimalist Salicylic Acid 2% Scalp/Body Wash or diluted 2% BHA solution.</td><td>Apply to dry/damp roots 2–5 minutes before shampooing every 7–10 days.</td></tr></tbody></table></div>
+        </div>
+        
+        
+        <div class="science-card">
+          <h3>🔬 Pathophysiology &amp; Mechanism (Wet Hair Elasticity Decision Logic)</h3>
+          <pre class="flow-pre">Stretch Clean Wet Hair Strand
+  ├── &lt;5% Snap (Wire-Stiff)
+  │  └─► Skip Protein: Moisture Mask
+  ├── 20–30% Bounce
+  │  └─► Balanced: Lamellar + Silk
+  └── &gt;40% Gummy Stretchy
+     └─► Hydrolyzed Protein Mask</pre>
+          <div class="sci-sub"><h4>5.1 Why 18-MEA Loss Creates Velcro Frizz</h4><ul><li>Healthy fibers carry an outer 18-Methyleicosanoic Acid (18-MEA) waterproof coat. Alkaline water, friction, and harsh heat strip it, lifting cuticles outward like pinecones that snag neighboring hairs.</li><li>Cool-water final rinses and a mild acidic pH 4.0 rinse (diluted 1 tbsp Apple Cider Vinegar in 500 mL water once every 14 days) snap cuticles flat.</li></ul></div>
+        </div>
+      </div>
+    </section>
+    <section class="tab-view" id="tab-cough" data-hub="personal" data-search-title="Sinus, Breath &amp; Cough">
+      <div class="card">
+        <div class="title-row">
+          <h2>👃 6. ENT Protocol: Rhinosinusitis, 60% Blockage, Cough &amp; Oral Halitosis</h2>
+          <span class="pill-badge badge-blackbox">Posture &amp; Safety Fixed</span>
+        </div>
+        <p class="lead">Clear 60% nasal obstruction, neutrophil MPO green phlegm, vagal post-nasal cough, and anaerobic sulfur bad breath without decongestant rebound addiction or ear barotrauma.</p>
+        
+        
+    <div class="capsule">
+      <div class="capsule-head">
+        <span class="capsule-kicker">⭐ 80/20 EXECUTIVE CAPSULE</span>
+        <span class="capsule-sub">80% Outcome • Zero Bloat</span>
+      </div>
+      <div class="capsule-grid">
+        <div class="cap-box cap-gold"><div class="cap-lbl">🎯 Golden Action</div><div class="cap-txt">45° forward-leaning sterile saline rinse (NEVER squeeze 240 mL inverted!) + medical-grade 304/316 stainless steel tongue scrape + tonsil-crypt &amp; floss hygiene.</div></div>
+        <div class="cap-box cap-rx"><div class="cap-lbl">💊 Primary Actives</div><div class="cap-txt">Fluticasone / Mometasone spray [Rx/OTC] (Mygind&#x27;s drops ONLY for small-volume Budesonide 0.5 mg [Rx]) + ClO₂ / Zinc Lactate rinse + acute 5–7d NAC 600 mg + Guaifenesin ER; Xylometazoline 0.1% (Otrivin) or Oxymetazoline 0.05% capped &lt;= 3–4 nights.</div></div>
+        <div class="cap-box cap-trap"><div class="cap-lbl">🚫 Fatal Trap</div><div class="cap-txt">Taking antibiotics for yellow-green mucus without fever (green = harmless neutrophil MPO enzyme), using Otrivin &gt;4 nights (severe rebound blockage), or squeezing high-volume saline upside down into Eustachian tubes.</div></div>
+        <div class="cap-box cap-time"><div class="cap-lbl">⏱️ Timeline</div><div class="cap-txt">10 Min: Halitosis &amp; congestion ease | 12–24h: Acute phlegm thins | 3–7 Days: Airway &amp; breath stabilize.</div></div>
+      </div>
+    </div>
+        <div class="plain-box">
+          <h4>💡 Plain-English Explanation</h4>
+          <ul><li>Yellow-green mucus does NOT automatically prove bacteria require antibiotics—your defender white blood cells release a green iron enzyme (myeloperoxidase / MPO) that tints normal post-viral mucus.</li><li>Blocked sinuses force mouth breathing at night, drying out protective oxygen-rich saliva while thick protein mucus pools on the back &#x27;shag-carpet&#x27; of your tongue (plus silent tonsil stones and between-tooth pockets). Anaerobic bacteria digest that mucus into rotten-egg sulfur gases (H₂S, CH₃SH).</li><li>To clear both breathing and bad breath: flush sinuses forward over a sink with boiled-cooled/distilled water, scrape your tongue smoothly with stainless steel, floss daily, gargle ClO₂/Zinc or alkaline baking soda, and NEVER exceed 3–4 nights of Otrivin.</li></ul>
+        </div>
+        <div class="block-section">
+          <h3>⚡ 3-Step Execution Plan</h3>
+          <div class="steps-grid"><div class="step-card" data-time="am"><span class="step-badge badge-am">Step 01 • Morning ENT &amp; Tongue Reset</span><div class="step-title">Sinus Flush, Scrape, Floss &amp; ClO₂</div><p class="step-body">Scrape back-to-front 4–6× with stainless steel tongue scraper; floss interdental pockets; rinse sinuses 45° forward over sink with NeilMed lukewarm boiled/distilled water (zero ear pressure); apply Fluticasone AM outward toward outer eye corner. Swish/deep-gargle ClO₂ or Zinc rinse 60s.</p><div class="step-tip">💡 Separate Chlorhexidine &gt;= 30 min from SLS toothpaste, and avoid brushing tongue with toothbrush bristles.</div></div><div class="step-card" data-time="midday"><span class="step-badge badge-midday">Step 02 • Acute Flare Rescue (5–7d Only)</span><div class="step-title">NAC Mucolytic &amp; Tonsil / LPR Care</div><p class="step-body">ONLY during active thick phlegm flares (5–7 days): NAC 600 mg (Mucinac 600 / Fluimucil) + Guaifenesin 600 mg ER + 2.5–3 L warm hydration. Gargle 1/2 tsp Sodium Bicarbonate in 200 mL warm water mid-day to denature reflux pepsin &amp; flush tonsil crypts; dissolve 100% Xylitol mints for saliva flow.</p><div class="step-tip">💡 NAC + Guaifenesin are short rescue aids—not lifelong daily supplements.</div></div><div class="step-card" data-time="pm"><span class="step-badge badge-pm">Step 03 • Night Airway &amp; Mouth Defense</span><div class="step-title">30° Sleep Wedge &amp; Max 3–4d Spray</div><p class="step-body">Evening saline steam (10 min) + optional forward rinse. Emergency Xylometazoline 0.1% (Otrivin) or Oxymetazoline 0.05% (Afrin/Nasivion) for MAX 3–4 nights ONLY. Sleep 30° head-elevated to stop nocturnal post-nasal drip pooling onto vocal cords.</p><div class="step-tip">💡 Budesonide 0.5 mg drops [Rx] go AFTER gentle rinsing using brief Mygind&#x27;s head-tilt—not 240 mL squeeze force.</div></div></div>
+        </div>
+        <div class="alert alert-danger">
+          <strong>⚠️ Water Safety, Ear Barotrauma &amp; Bacterial Red Flags:</strong> Use ONLY distilled, sterile, or boiled-and-cooled lukewarm water for nasal rinses (never tap water — fatal Naegleria fowleri protection). Lean 45° forward when squeezing 240 mL bottles and stop immediately if ears pop/ache. Consult an MD urgently if symptoms exceed 10 full days unimproved, or &#x27;double sickening&#x27; occurs (fever &gt; 38.3°C / 101°F, severe unilateral facial/tooth pain, swollen eyelid).
+        </div>
+        <div class="block-section">
+          <h3>📊 Ranked ENT &amp; Oral Halitosis Clinical Interventions</h3>
+          <div class="table-scroll-wrap"><table class="clinical-table"><thead><tr><th>Rank</th><th>Intervention Tier</th><th>Mechanism</th><th>Verified Products (Generic -&gt; India / Global)</th><th>Exact Regimen</th></tr></thead><tbody><tr><td>1</td><td>Sterile Forward Saline Rinse [OTC]</td><td>Physically clears thick MPO plugs, cytokines &amp; VSC mucus fuel; hypertonic 2.7% osmolarity draws edema out of swollen turbinates.</td><td>NeilMed Sinus Rinse Kit / Nasowash (sterile, distilled, or boiled-cooled ~37°C water ONLY).</td><td>Lean 45° forward over sink, mouth open, gentle squeeze 1–2× daily. NEVER squeeze inverted.</td></tr><tr><td>2</td><td>Stainless Scraper + Interdental Care [OTC]</td><td>Medical 304/316 steel lifts &gt;75% sulfur-producing tongue biofilm without bristle micro-tears or copper tarnish; flossing clears subgingival anaerobes.</td><td>Medical Stainless Steel Tongue Scraper + Waxed Floss / Water Flosser.</td><td>4–6 gentle back-to-front glides AM &amp; PM; wash hot water. Floss nightly.</td></tr><tr><td>3</td><td>Stabilized ClO₂ / Zinc Rinse + Xylitol [OTC]</td><td>ClO₂ oxidizes H₂S / CH₃SH / (CH₃)₂S into odorless sulfates; Zn²⁺ binds sulfur as insoluble ZnS; Xylitol boosts oxygen-rich saliva.</td><td>ClO₂ (TheraBreath / CloSYS) OR Zinc (SmartMouth / GUM HaliControl) + Spry 100% Xylitol Mints.</td><td>60s swish + deep gargle AM/PM (zero alcohol!). 6–8 g xylitol divided post-meals.</td></tr><tr><td>4</td><td>Intranasal Steroid Spray / Drops [Rx/OTC]</td><td>Turns off eosinophil/histamine turbinate swelling sustainably without rebound congestion.</td><td>Fluticasone Furoate (Avamys / Flonase) OR Mometasone (Nasonex / Metaspray). Severe cases: Budesonide respule 0.5 mg [Rx].</td><td>2 sprays/nostril AM pointed outward toward ear/outer eye corner (never septum). Drops ONLY for Mygind&#x27;s position.</td></tr><tr><td>5</td><td>Acute Mucus / Cough / Decongestant Rescue [OTC/Rx]</td><td>NAC sulfhydryl (-SH) cleaves mucin -S-S- bridges; Guaifenesin hydrates secretions; alkaline NaHCO₃ denatures throat LPR pepsin.</td><td>NAC 600 mg (Mucinac 600 / Fluimucil) + Guaifenesin 600 ER + Xylometazoline 0.1% (Otrivin) or Oxymetazoline 0.05% (Afrin/Nasivion) + CHX 0.12% (Rexidin/Peridex [Rx]).</td><td>NAC 5–7d flare ONLY. Decongestant spray MAX 3–4 nights ONLY! If using CHX 0.12% (5–7d max), wait &gt;= 30 min after SLS toothpaste.</td></tr></tbody></table></div>
+        </div>
+        
+        
+        <div class="science-card">
+          <h3>🔬 Pathophysiology &amp; Mechanism (Sinus Block to Halitosis Chain)</h3>
+          <pre class="flow-pre">Turbinates 60% Blocked + Mouth Breath
+  │
+  ├──► MPO Green Post-Nasal Drip
+  │    └─► Laryngeal Tickle Cough
+  │
+  └──► Dry Tongue + Tonsil Stones
+       └─► Anaerobic H2S/CH3SH Odor</pre>
+          <div class="sci-sub"><h4>6.1 Volatile Sulfur Compounds (VSCs) &amp; Hidden Sources</h4><ul><li>Key odor gases: Hydrogen Sulfide (H₂S — rotten egg), Methyl Mercaptan (CH₃SH — cabbage/fecal, cytotoxic even at trace ppb), and Dimethyl Sulfide ((CH₃)₂S — often digestive/systemic).</li><li>Persistent bad breath despite clean tongue &amp; open nose requires checking cryptic tonsilloliths (gentle warm saline gargles—never sharp objects), periodontal pockets (dentist cleaning), and silent reflux / H. pylori.</li></ul></div>
+        </div>
+      </div>
+    </section>
+    <section class="tab-view" id="tab-vitality" data-hub="personal" data-search-title="Vitality &amp; Gems">
+      <div class="card">
+        <div class="title-row">
+          <h2>⚡ 7. Evidence-Tiered Vitality, Sleep Architecture, Hidden Gems &amp; Fatal Mistakes</h2>
+          <span class="pill-badge badge-safe">Pruned Evidence Tiers</span>
+        </div>
+        <p class="lead">Replaces 24-pill supplement overload with high-return foundational physiology, selective evidence-graded adjuncts, 10 high-leverage habits, and 8 critical errors to avoid.</p>
+        
+        
+    <div class="capsule">
+      <div class="capsule-head">
+        <span class="capsule-kicker">⭐ 80/20 EXECUTIVE CAPSULE</span>
+        <span class="capsule-sub">80% Outcome • Zero Bloat</span>
+      </div>
+      <div class="capsule-grid">
+        <div class="cap-box cap-gold"><div class="cap-lbl">🎯 Golden Action</div><div class="cap-txt">Tier 1 Free Anchors First: 10–15 min morning daylight, 150 min/wk Zone 2 nasal cardio, cool 18–20°C sleep, 30-plant weekly fiber, Physiological Sigh stress brake.</div></div>
+        <div class="cap-box cap-rx"><div class="cap-lbl">💊 Primary Actives</div><div class="cap-txt">Selective Tier 2 Adjuncts ONLY if goal-matched: Creatine 5 g + Omega-3 1.5–2 g EPA/DHA + Magnesium Bisglycinate 200–350 mg PM. Screen TSH &amp; LFTs before Ashwagandha; cap Melatonin at 0.3–0.5 mg.</div></div>
+        <div class="cap-box cap-trap"><div class="cap-lbl">🚫 Fatal Trap</div><div class="cap-txt">Taking 20+ daily pills/powders indiscriminately (risking herb-induced liver/thyroid stress or drug overlap) instead of fixing light, sleep temperature, Zone 2 fitness, and meal sequencing.</div></div>
+        <div class="cap-box cap-time"><div class="cap-lbl">⏱️ Timeline</div><div class="cap-txt">30 Sec: Vagal sigh lowers HR | 3–7 Days: Cooler room deepens NREM sleep | 3–4 Weeks: Mitochondrial &amp; lipid biomarkers shift.</div></div>
+      </div>
+    </div>
+        <div class="plain-box">
+          <h4>💡 Plain-English Explanation</h4>
+          <ul><li>You do NOT need 20 supplement bottles to fix daytime energy, focus, and gut health. 80% of energy comes from four zero-cost switches: bright outdoor morning light, keeping your room cool at night, moderate Zone 2 movement, and protein/fiber-first lunches.</li><li>Instead of taking every biohacker powder daily, pick only 2–3 high-evidence helpers (like Creatine 5 g, Omega-3, or Magnesium Bisglycinate) and keep acute herbs/nootropics strictly seasonal or physician-monitored.</li></ul>
+        </div>
+        <div class="block-section">
+          <h3>⚡ 3-Step Execution Plan</h3>
+          <div class="steps-grid"><div class="step-card" data-time="am"><span class="step-badge badge-am">Step 01 • Circadian Anchor</span><div class="step-title">Outdoor Daylight &amp; Caffeine Timing</div><p class="step-body">Get 10–15 min direct outdoor light within 30 min of waking + 500 mL water. Wait 60–90 min before morning tea/coffee if you experience mid-afternoon crashes or reflux on an empty stomach, and cut off caffeine 10h before bed.</p><div class="step-tip">💡 Personal crash prevention &amp; stomach safety without exaggerated adenosine myths.</div></div><div class="step-card" data-time="midday"><span class="step-badge badge-midday">Step 02 • Autonomic &amp; Glycemic Reset</span><div class="step-title">Physiological Sigh &amp; Zone 2</div><p class="step-body">For sudden stress/racing pulse: 2 quick nasal inhales (inflate alveoli) + 1 slow mouth sigh × 3–5 cycles. Accumulate 150 min/week Zone 2 cardio (nasal conversational pace) + 30 diverse plant foods/week for SCFA butyrate.</p><div class="step-tip">💡 No-pill vagal &amp; mitochondrial upgrade.</div></div><div class="step-card" data-time="pm"><span class="step-badge badge-pm">Step 03 • Sleep Thermal Drop &amp; Tier 2</span><div class="step-title">18–20°C Dark Room + Clean Night Stack</div><p class="step-body">No large meals 3h before sleep (prevents LPR pepsin reflux); cool room 18–20°C; zero bright blue screens 1h pre-bed. Optional Tier 2: Magnesium Bisglycinate 200–350 mg +/- Glycine 3 g or L-Theanine 200 mg (0.3–0.5 mg Melatonin ONLY for jet lag/phase shift).</p><div class="step-tip">💡 Stop daily antiseptic alcohol/CHX mouthwash so oral Veillonella maintain nitric oxide BP health.</div></div></div>
+        </div>
+        <div class="alert alert-warning">
+          <strong>⚠️ Mandatory Safety Screening Before Herbs &amp; Nootropics:</strong> Ashwagandha KSM-66 has documented case reports of herb-induced liver injury (DILI) and thyrotoxicosis—check baseline TSH &amp; LFTs and cycle off periodically. Avoid chronic Alpha-GPC (observational TMAO/stroke concerns) if not needed, and keep 5–10 mg melatonin out of your nightstand.
+        </div>
+        <div class="block-section">
+          <h3>📊 Evidence-Tiered Vitality Modules (Core vs. Optional)</h3>
+          <div class="table-scroll-wrap"><table class="clinical-table"><thead><tr><th>Tier &amp; Role</th><th>Intervention / Agent</th><th>Physiological Mechanism</th><th>Verified Dose &amp; Safety Rule</th></tr></thead><tbody><tr><td>Tier 1 Core</td><td>Morning Sunlight + 30-Min Wake Movement</td><td>Anchors SCN suprachiasmatic clock, diurnal cortisol slope, and nocturnal melatonin onset (~14h later).</td><td>10–15 min outdoors morning; 150 min/wk Zone 2 nasal cardio.</td></tr><tr><td>Tier 1 Core</td><td>3-2-1 Sleep Thermal Hygiene &amp; Sigh</td><td>1°C core drop promotes slow-wave glymphatic repair; double-inhale physiological sigh stimulates vagal brake.</td><td>Cool bedroom 18–20°C; no heavy food &lt;= 3h pre-sleep; 3–5 sighs PRN.</td></tr><tr><td>Tier 1 Core</td><td>Oral Nitrate Microbiome Preservation</td><td>Commensal Veillonella reduce dietary leaf nitrates into vasodilating Nitric Oxide (NO).</td><td>Skip daily alcohol/chlorhexidine rinses; eat beets/arugula/spinach + 30 plants/wk.</td></tr><tr><td>Tier 2 Core [OTC]</td><td>Creatine Monohydrate + Omega-3 EPA/DHA</td><td>Phosphocreatine rapidly buffers cellular ATP; EPA/DHA supports cell membranes &amp; triglycerides.</td><td>Creatine 3–5 g/day + IFOS Omega-3 1,500–2,000 mg/day with meal.</td></tr><tr><td>Tier 2 Sleep/Stress [OTC]</td><td>Magnesium Bisglycinate +/- Glycine / L-Theanine</td><td>Supports GABAergic calming and peripheral vasodilation core-temp drop without cheap Mg-Oxide diarrhea.</td><td>Mg Bisglycinate 200–350 mg PM (+/- Glycine 3 g or L-Theanine 100–200 mg).</td></tr><tr><td>Tier 3 Lab-Gated [OTC]</td><td>Ashwagandha KSM-66 / Rhodiola / Focus Aids</td><td>Modulates HPA cortisol axis gently; avoid continuous blind stacking of unscreened stimulants/adaptogens.</td><td>Screen baseline TSH &amp; LFTs before Ashwagandha (300–600 mg); stop if jaundice/fatigue.</td></tr></tbody></table></div>
+        </div>
+        
+        
+        <div class="science-card">
+          <h3>🔬 Pathophysiology &amp; Mechanism (Evidence Pyramid for Vitality)</h3>
+          <pre class="flow-pre">Tier 1 (80% Yield - Zero Pills)
+  └─ Light + 18C Sleep + Zone 2 + Walk
+Tier 2 (Targeted Core Adjuncts)
+  └─ Creatine 5g + Omega-3 + Mag Bis
+Tier 3 (Optional / Lab-Gated Only)
+  └─ Ashwagandha (TSH/LFT), Rhodiola</pre>
+          <div class="sci-sub"><h4>7.1 The 10 High-Leverage Hidden Gems</h4><ul><li>1. Sterile Scissors Not Teeth: Snipping lifted lip flakes ends exfoliative cheilitis without tearing basal skin.</li><li>2. 5-Minute Medicated Shower Dwell: Ketoconazole/BPO need 180–300s contact to reach deep follicular yeast.</li><li>3. Wet-Strand Elasticity Gate: Test &lt;5% snap vs &gt;40% gummy BEFORE picking moisture vs protein hair masks.</li><li>4. Unscented Zinc + Lyocell Fold Shield: Neutralizes fecal proteases and drops friction &gt;60% without caustic acids.</li><li>5. Forward 45° Sterile Rinse vs Drops-Only Mygind&#x27;s: Protects ears while emptying blocked sinus ostia.</li><li>6. Meal Sequencing + 15-Min GLUT4 Walk: Cuts insulin spikes up to 30% without unsafe fasting if lean.</li><li>7. Stainless Steel Scraper + Floss + ClO₂: Strips 75%+ sulfur tongue biomass without bristle trauma or alcohol dryness.</li><li>8. 30-Minute SLS-vs-Chlorhexidine Buffer: Keeps SLS toothpaste from neutralizing antiseptic mouthwashes.</li><li>9. Oral Veillonella Protection: Preserves dietary nitrate-&gt;NO blood pressure defense.</li><li>10. Physiological Sigh &amp; 18°C Room: Fastest vagal heart-rate reset and deepest slow-wave sleep.</li></ul></div><div class="sci-sub"><h4>7.2 The 8 Fatal Health Mistakes to Avoid</h4><ul><li>1. Scrubbing retention hyperkeratosis (&#x27;dirt rolls&#x27;) or dark AN joints—stimulates rebound thickening &amp; melanosis.</li><li>2. Licking/biting peeling lips or abusing lip steroids past 7 days.</li><li>3. Taking oral antibiotics (Doxycycline) for itchy sweat-flared yeast folliculitis.</li><li>4. Applying AHAs, Hydroquinone, Tri-Luma, or fragranced creams near the anal verge.</li><li>5. Using Xylometazoline/Oxymetazoline nasal sprays &gt;3–4 consecutive nights (Rhinitis Medicamentosa).</li><li>6. Stacking Berberine + Metformin XR without physician monitoring or unscreened Ashwagandha.</li><li>7. Putting raw coconut/castor oil on sticky roots OR protein masks on stiff &lt;5%-stretch hair.</li><li>8. Daily high-alcohol mouthwash or megadose 5–10 mg melatonin.</li></ul></div>
+        </div>
+      </div>
+    </section>
+    <section class="tab-view" id="tab-doctor" data-hub="personal" data-search-title="Doctor &amp; Labs">
+      <div class="card">
+        <div class="title-row">
+          <h2>🩺 8. Physician Diagnostics, Lab Targets, Consultation Scripts &amp; Prescription Formulary</h2>
+          <span class="pill-badge badge-safe">1-Click Clinical Print</span>
+        </div>
+        <p class="lead">Objective blood panels, verbatim consultation scripts, emergency red-flag symptoms, and [Prescription Based] formulations prepared for an efficient 10-minute clinic visit.</p>
+        
+        <div id="doctor-print-sheet" class="print-handover-card">
+          <div class="print-header">
+            <div>
+              <h2>🩺 Physician Clinical Handover Sheet</h2>
+              <p class="muted">Prepared via Antigravity Dermatology &amp; ENT Suite v2.0 — Check active concerns below before printing (prints 1–2 crisp pages only).</p>
+            </div>
+            <button type="button" id="btn-print-handover" class="btn-primary">🖨️ Print Handover Sheet</button>
+          </div>
+          <div class="handover-grid">
+            <div class="handover-col">
+              <h4>1. Active Chief Complaints (Tick Relevant)</h4>
+              <label class="ho-chk"><input type="checkbox" checked> Chronic Exfoliative Cheilitis (no steroid past 7d; seek Ferritin/B12/Tacrolimus review)</label>
+              <label class="ho-chk"><input type="checkbox" checked> Sweat-Flared Truncal Folliculitis / Hyperhidrosis / Retention Hyperkeratosis</label>
+              <label class="ho-chk"><input type="checkbox"> Velvety Joint/Fold Darkening (Evaluate Fasting Insulin + HOMA-IR for AN)</label>
+              <label class="ho-chk"><input type="checkbox"> Nasal Obstruction / Yellow-Green Drip / Halitosis (Fluticasone/Budesonide review)</label>
+              <label class="ho-chk"><input type="checkbox"> Facial Acne / PIH / Rosacea / Steroid Rebound (TSDF)</label>
+              <div class="ho-notes-box">
+                <label for="ho-patient-notes"><strong>Patient Allergies / Current Supplements / Notes:</strong></label>
+                <textarea id="ho-patient-notes" rows="3" placeholder="e.g., Lanolin-tolerant; zero current Rx antibiotics; using OTC Urea 10% + Azelaic 10%; no drug allergies..."></textarea>
+              </div>
+            </div>
+            <div class="handover-col">
+              <h4>2. Ordered Lab Panel &amp; Guardrails</h4>
+              <ul class="ho-list">
+                <li><strong>Metabolic:</strong> FPG + Fasting Insulin (HOMA-IR), HbA1c, Fasting Lipids / ApoB</li>
+                <li><strong>Nutrient / Blood:</strong> CBC, Ferritin, Vitamin B2/B6/B12, Folate, Zinc &amp; Copper, Vitamin D3</li>
+                <li><strong>Organ Safety Screen:</strong> TSH, Serum Creatinine / eGFR, LFTs (ALT/AST)</li>
+                <li><strong>Safety Notes:</strong> Screen TSH/LFTs before Ashwagandha; eGFR/B12 for Metformin; never stack Berberine + Metformin blindly; never mix Tetracyclines + Isotretinoin.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        
+    <div class="capsule">
+      <div class="capsule-head">
+        <span class="capsule-kicker">⭐ 80/20 EXECUTIVE CAPSULE</span>
+        <span class="capsule-sub">80% Outcome • Zero Bloat</span>
+      </div>
+      <div class="capsule-grid">
+        <div class="cap-box cap-gold"><div class="cap-lbl">🎯 Golden Action</div><div class="cap-txt">Bring objective fasting metabolic &amp; micronutrient labs (FPG, Fasting Insulin + HOMA-IR, HbA1c, Ferritin, B2/B6/B12, Zinc/Copper, TSH, eGFR/LFTs) + clean 1-page Doctor Print Sheet.</div></div>
+        <div class="cap-box cap-rx"><div class="cap-lbl">💊 Primary Actives</div><div class="cap-txt">Clinical options for physician review: Tacrolimus 0.03% [Rx] (cheilitis), Trifarotene/Fluconazole [Rx] (truncal yeast/acne), Metformin XR [Rx] (insulin-resistant AN), Fluticasone/Budesonide 0.5 mg [Rx] (ENT).</div></div>
+        <div class="cap-box cap-trap"><div class="cap-lbl">🚫 Fatal Trap</div><div class="cap-txt">Walking into a 5-minute consult unprepared and leaving with unspecific oral antibiotics (worsens yeast folliculitis) or potent lip/cleft steroids (atrophy/rebound).</div></div>
+        <div class="cap-box cap-time"><div class="cap-lbl">⏱️ Timeline</div><div class="cap-txt">24–48h: Lab results ready | Visit 1: Clear diagnosis &amp; Rx alignment | 4–12 Weeks: Objective biomarker + skin resolution.</div></div>
+      </div>
+    </div>
+        <div class="plain-box">
+          <h4>💡 Plain-English Explanation</h4>
+          <ul><li>Doctors work best with concrete data: asking specifically for Fasting Serum Insulin alongside Fasting Glucose lets you compute HOMA-IR early, years before HbA1c turns diabetic.</li><li>Use the 1-Tap Copy Scripts below to describe symptoms accurately, or click Print Doctor Handover Sheet to generate ONLY a clean 1–2 page medical summary for your physician.</li></ul>
+        </div>
+        <div class="block-section">
+          <h3>⚡ 3-Step Execution Plan</h3>
+          <div class="steps-grid"><div class="step-card" data-time="am"><span class="step-badge badge-am">Step 01 • Fasting Morning Labs</span><div class="step-title">8–12h Water-Fast Morning Draw</div><p class="step-body">Schedule blood draw between 7:00–9:00 AM after a 10–12 hour water-only fast (rest from extreme heavy weightlifting 48h prior if checking CPK/LFTs).</p><div class="step-tip">💡 Always ask for both Glucose &amp; Fasting Insulin in the same tube draw.</div></div><div class="step-card" data-time="midday"><span class="step-badge badge-midday">Step 02 • Clinic Preparation</span><div class="step-title">Copy Scripts &amp; Print 1-Page Sheet</div><p class="step-body">Review your active symptoms, allergies, and current OTC topicals/supplements so your physician avoids drug interactions (e.g., Berberine + Metformin, Fluconazole CYP3A4, Isotretinoin + Doxycycline).</p><div class="step-tip">💡 Printing outputs ONLY the dedicated Doctor Handover sheet—zero extra pages.</div></div><div class="step-card" data-time="pm"><span class="step-badge badge-pm">Step 03 • Follow-Up &amp; Red Flags</span><div class="step-title">Track Labs &amp; Escalate Red Flags</div><p class="step-body">Repeat metabolic labs (HOMA-IR, HbA1c, B12, LFTs/Lipids if on systemic Rx) at 8–12 weeks. Escalate immediately for non-healing lip ulcers, perianal bleeding, fever &gt; 38.3°C, or sudden palmar AN.</p><div class="step-tip">💡 Objective biomarkers prove real root-cause progress.</div></div></div>
+        </div>
+        <div class="alert alert-danger">
+          <strong>⚠️ Immediate In-Person Red Flags (Do Not Self-Treat):</strong> Seek urgent evaluation if you experience: (1) Non-healing lip ulcer, indurated bump, or leukoplakia plaque (biopsy to rule out SCC/actinic cheilitis); (2) Fever &gt; 38.3°C/101°F, severe unilateral facial/tooth pain, or orbital swelling (complicated sinusitis); (3) Anal bleeding, deep pain, or pus-draining tract (fistula/abscess); (4) Rapid velvety darkening on palms/soles/lips (rule out malignant AN).
+        </div>
+        <div class="block-section">
+          <h3>📊 Diagnostic Blood Panel &amp; Clinical Targets</h3>
+          <div class="table-scroll-wrap"><table class="clinical-table"><thead><tr><th>Diagnostic Test</th><th>Healthy Reference</th><th>Prep</th><th>Clinical Purpose</th></tr></thead><tbody><tr><td>Fasting Plasma Glucose + Fasting Insulin</td><td>FPG 70–85 mg/dL; Insulin 2–5 µU/mL; HOMA-IR &lt; 1.5</td><td>10–12h water fast AM</td><td>Calculates HOMA-IR ([Glucose × Insulin] / 405) for early insulin resistance.</td></tr><tr><td>HbA1c + Fasting Lipid Profile (ApoB)</td><td>HbA1c &lt; 5.3%; Trigs/HDL &lt; 1.5; ApoB &lt; 80 mg/dL</td><td>12h fasting AM</td><td>90-day glycemic average &amp; baseline before systemic retinoids/sensitizers.</td></tr><tr><td>CBC, Ferritin, Vitamin B2/B6/B12, Folate</td><td>Ferritin 50–100 ng/mL; B12 &gt; 500 pg/mL</td><td>Morning sample</td><td>Identifies mucosal repair deficits in chronic cheilitis &amp; baseline B12 pre-Metformin.</td></tr><tr><td>Serum Zinc, Copper &amp; Vitamin D3</td><td>Zinc 80–120 µg/dL; Copper balanced; Vit D 50–70 ng/mL</td><td>Fasting AM sample</td><td>Guides wound healing &amp; avoids copper depletion if supplementing Zinc.</td></tr><tr><td>Thyroid TSH + Renal (eGFR) + LFTs (ALT/AST)</td><td>TSH 0.5–2.5 mIU/L; LFTs normal; eGFR &gt; 60</td><td>Baseline pre-Rx</td><td>Mandatory safety screen before Metformin, Fluconazole, Isotretinoin, or Ashwagandha.</td></tr></tbody></table></div>
+        </div>
+        <div class="block-section" id="doc-scripts-anchor"><h3>📋 Copy-Ready Physician Scripts</h3><div class="script-card"><div class="script-top"><strong>Lips (Exfoliative Cheilitis)</strong><button type="button" class="btn-mini copy-btn" data-copy="I have had chronic lip peeling and crusting unresponsive to plain balms. I stopped all picking/licking, switched to SLS-free toothpaste, and am sealing with pure Petrolatum/Lanolin. Can we screen Ferritin/B12/Zinc and consider a short Hydrocortisone 1% pulse or steroid-free Tacrolimus 0.03% ointment if refractory?">📋 Copy Script</button></div><p class="script-quote">"I have had chronic lip peeling and crusting unresponsive to plain balms. I stopped all picking/licking, switched to SLS-free toothpaste, and am sealing with pure Petrolatum/Lanolin. Can we screen Ferritin/B12/Zinc and consider a short Hydrocortisone 1% pulse or steroid-free Tacrolimus 0.03% ointment if refractory?"</p></div><div class="script-card"><div class="script-top"><strong>Truncal Folliculitis &amp; Sweating</strong><button type="button" class="btn-mini copy-btn" data-copy="My chest and back develop itchy uniform sweat-flared pustules plus retention hyperkeratosis. I am doing 5-minute Ketoconazole 2% &amp; BPO contact washes without loofah scrubbing. Please advise whether Trifarotene 0.005%, Aluminum Chloride, or a brief Fluconazole pulse is appropriate—avoiding oral antibiotics if fungal.">📋 Copy Script</button></div><p class="script-quote">"My chest and back develop itchy uniform sweat-flared pustules plus retention hyperkeratosis. I am doing 5-minute Ketoconazole 2% &amp; BPO contact washes without loofah scrubbing. Please advise whether Trifarotene 0.005%, Aluminum Chloride, or a brief Fluconazole pulse is appropriate—avoiding oral antibiotics if fungal."</p></div><div class="script-card"><div class="script-top"><strong>Dark Joints &amp; Acanthosis Nigricans</strong><button type="button" class="btn-mini copy-btn" data-copy="I have velvety hyperpigmentation across flexural folds and joints. Could we order Fasting Glucose + Fasting Insulin (HOMA-IR), HbA1c, eGFR, and B12 to assess hyperinsulinemia and discuss whether Metformin XR is indicated? (I am not stacking Berberine without guidance.)">📋 Copy Script</button></div><p class="script-quote">"I have velvety hyperpigmentation across flexural folds and joints. Could we order Fasting Glucose + Fasting Insulin (HOMA-IR), HbA1c, eGFR, and B12 to assess hyperinsulinemia and discuss whether Metformin XR is indicated? (I am not stacking Berberine without guidance.)"</p></div><div class="script-card"><div class="script-top"><strong>ENT Sinus Block, Phlegm &amp; Halitosis</strong><button type="button" class="btn-mini copy-btn" data-copy="I experience ~60% nasal obstruction with yellow-green post-nasal drip, throat-clearing, and morning halitosis from mouth breathing. I am rinsing gently forward with sterile saline, scraping with steel, and capping decongestant sprays at &lt;=3 days. Would you approve Fluticasone or Budesonide 0.5 mg respule drops, and check for LPR/tonsil issues?">📋 Copy Script</button></div><p class="script-quote">"I experience ~60% nasal obstruction with yellow-green post-nasal drip, throat-clearing, and morning halitosis from mouth breathing. I am rinsing gently forward with sterile saline, scraping with steel, and capping decongestant sprays at &lt;=3 days. Would you approve Fluticasone or Budesonide 0.5 mg respule drops, and check for LPR/tonsil issues?"</p></div><div class="script-card"><div class="script-top"><strong>Metabolic, Thyroid &amp; Liver Baseline Screen</strong><button type="button" class="btn-mini copy-btn" data-copy="I would like a preventive panel before adjusting therapies: Fasting Glucose, Fasting Insulin (for HOMA-IR), HbA1c, Lipids/ApoB, CBC, Ferritin, B12, Folate, Vitamin D3, Zinc/Copper, TSH, Serum Creatinine/eGFR, and LFTs (ALT/AST).">📋 Copy Script</button></div><p class="script-quote">"I would like a preventive panel before adjusting therapies: Fasting Glucose, Fasting Insulin (for HOMA-IR), HbA1c, Lipids/ApoB, CBC, Ferritin, B12, Folate, Vitamin D3, Zinc/Copper, TSH, Serum Creatinine/eGFR, and LFTs (ALT/AST)."</p></div></div>
+        <div class="block-section" id="doc-rx-anchor"><h3>💊 Prescription Formulary Quick Reference</h3><div class="table-scroll-wrap"><table class="clinical-table"><thead><tr><th>Agent &amp; Brand</th><th>Status</th><th>Mechanism</th><th>Clinical Rule</th></tr></thead><tbody><tr><td>Tacrolimus 0.03%–0.1% Ointment (Protopic / Tacroz)</td><td>[Prescription Based]</td><td>Non-steroidal calcineurin inhibitor; resolves chronic cheilitis without mucosal atrophy.</td><td>Twice daily thinly under MD oversight if unresponsive after 3 weeks of Petrolatum/Lanolin.</td></tr><tr><td>Hydrocortisone 1% Ointment</td><td>[Rx / Mild OTC]</td><td>Mild anti-inflammatory corticosteroid ointment to break acute vermilion flaring.</td><td>5 to 7 days maximum, twice daily, then stop strictly.</td></tr><tr><td>Trifarotene 0.005% Cream (Aklief)</td><td>[Prescription Based]</td><td>4th-generation RAR-gamma selective retinoid engineered for large truncal acne surface areas.</td><td>Thin coat on dry back/shoulders Mon/Thu/Sat PM.</td></tr><tr><td>Ketoconazole 2% Wash / Oral Fluconazole 150 mg</td><td>[Prescription Based]</td><td>Imidazole/triazole antifungal clearing Malassezia folliculitis topically and systemically.</td><td>Wash 3–5 min dwell M/W/F; Fluconazole 150 mg weekly × 2–4 wk only under MD LFT/interaction review.</td></tr><tr><td>Metformin XR 500–1000 mg</td><td>[Prescription Based]</td><td>Reduces hepatic glucose &amp; circulating hyperinsulinemia driving IGF-1 Acanthosis Nigricans.</td><td>Take with evening meal per endocrinologist; check baseline eGFR &amp; annual B12; do NOT stack Berberine blindly.</td></tr><tr><td>Fluticasone Furoate / Mometasone / Budesonide 0.5 mg Respules</td><td>[Prescription Based]</td><td>Topical intranasal corticosteroids shrinking engorged inferior turbinates safely long-term.</td><td>Spray AM directed laterally toward ear; Budesonide respule drops via brief Mygind&#x27;s tilt post-rinse.</td></tr><tr><td>Azelaic Acid 15%–20% Gel/Cream (Aziderm / Finacea)</td><td>[Rx in US / Pharmacy in India]</td><td>Non-cytotoxic tyrosinase + inflammatory ROS inhibitor safe for sensitive folds, PIE, and rosacea.</td><td>Thin film 1–2× daily; outer cleft folds 3×/wk PM staying 1–2 cm off anal mucosa.</td></tr><tr><td>Chlorhexidine Gluconate 0.12% Oral Rinse (Rexidin / Peridex)</td><td>[Rx / Pharmacy]</td><td>Short-course cationic antiseptic reset for refractory anaerobic tongue/gingival halitosis.</td><td>5–7 days MAX, &gt;=30 min away from SLS toothpaste; do not use daily long-term (stains teeth &amp; lowers NO).</td></tr></tbody></table></div></div>
+        <div class="science-card">
+          <h3>🔬 Pathophysiology &amp; Mechanism (10-Minute Clinical Consult Flow)</h3>
+          <pre class="flow-pre">10-Hour Fast Morning Lab Panel
+  │ (HOMA-IR, HbA1c, Ferritin,
+  │  B12, TSH, LFT, eGFR)
+  ▼
+Present Clean 1-Page Handover Sheet
+  │ (Complaints + Current OTCs)
+  ▼
+Verify Diagnosis + Rx + Stop Rules</pre>
+          
+        </div>
+      </div>
+    </section>
+    
+    <section class="tab-view" id="tab-facial" data-hub="compendia" data-search-title="Facial Formulary & Dark Circles">
+      <div class="card">
+        <div class="title-row">
+          <h2>✨ Master Facial Remedies, Dark Circles &amp; Clash Matrix</h2>
+          <span class="pill-badge badge-active">Dual India + Global Formulary</span>
+        </div>
+        <p class="lead">Problem-to-solution medical tubes (no lasers/surgery required), Level-10 4-Phenotype Dark Circle algorithm, and ingredient incompatibility guardrails.</p>
+        <div class="alert alert-danger"><strong>⚠️ OTC Triple-Cream Steroid Warning:</strong> Never abuse OTC triple combinations (e.g., Skinlite / Panderm) beyond an MD-supervised 8–12 week Melasma/PIH pulse—causes steroid-damaged face rebound (TSDF) &amp; permanent blue-black ochronosis.</div>
+        <div class="sub-card"><h3>1. Blackheads (Open Comedones), Whiteheads &amp; Sebaceous Filaments</h3><p class="muted">Infundibular retention hyperkeratosis where corneocytes adhere excessively under squalene peroxidation and reduced linoleic acid. Air exposure oxidizes lipid/melanin plugs black; closed domes form anaerobic whiteheads.</p><div class="table-scroll-wrap"><table class="clinical-table"><thead><tr><th>Tier</th><th>Active Molecule &amp; %</th><th>India / Global Brands</th><th>Mechanism &amp; Instructions</th></tr></thead><tbody><tr><td>Tier 1 (Gold) [Rx/OTC]</td><td>Adapalene 0.1%–0.3% Gel OR Tretinoin 0.025%–0.05% Gel</td><td>India: Adaferin / Deriva-CMS, A-Ret Gel, Retino-A | Global: Differin 0.1% [OTC], Retin-A</td><td>Binds nuclear RAR-beta/gamma to normalize follicular desquamation &amp; expel microcomedones. PM pea-sized 13-dot spread on dry skin; build slowly.</td></tr><tr><td>Tier 2 (High) [OTC]</td><td>Salicylic Acid 1.5%–2.0% (pH 3.0–3.5)</td><td>India: Sebogel (2% SA + 6% Niacinamide), Minimalist 2% BHA | Global: Paula&#x27;s Choice 2% BHA</td><td>Lipophilic BHA partitions into sebum canals and dissolves corneocyte desmosomes. Apply 2–3×/wk AM or PM on non-retinoid days.</td></tr><tr><td>Tier 3 (Gentle) [Rx/OTC]</td><td>Azelaic Acid 10%–20% Gel/Cream</td><td>India: Aziderm 10%/15%/20% [Pharmacy/Rx] | Global: Finacea 15% [Rx], The Ordinary 10% [OTC]</td><td>Mild anti-keratinizing &amp; sebostatic dicarboxylic acid safe in pregnancy and sensitive/rosacea-prone skin.</td></tr><tr><td>Tier 4 (Surface) [OTC]</td><td>Glycolic Acid 5%–7% OR Mandelic Acid 10%</td><td>India: Minimalist/The Ordinary Glycolic 7%, Glyco-6 | Global: The Ordinary Mandelic 10%</td><td>Water-soluble AHA removes superficial dull dead squames 1–2 non-retinoid nights/week.</td></tr></tbody></table></div></div><div class="sub-card"><h3>2. Mild-to-Moderate Inflammatory Acne (Papules &amp; Pustules)</h3><p class="muted">Cutibacterium acnes overgrowth triggers monocyte TLR-2/4 -&gt; NF-kappaB &amp; NLRP3 inflammasome activation, recruiting neutrophils and pus.</p><div class="table-scroll-wrap"><table class="clinical-table"><thead><tr><th>Tier</th><th>Active Molecule &amp; %</th><th>India / Global Brands</th><th>Mechanism &amp; Instructions</th></tr></thead><tbody><tr><td>Tier 1 (Gold Dual) [Rx/OTC]</td><td>Adapalene 0.1% + Benzoyl Peroxide 2.5% Fixed Gel</td><td>India: Epiduo / Deriva-BPO Gel | Global: Epiduo / Adapalene-BPO</td><td>Dual synergy: Adapalene unblocks follicles while BPO releases oxygen radicals killing C. acnes without resistance. PM thin coat; avoid colored pillow bleaching.</td></tr><tr><td>Tier 1 (OTC Single) [OTC]</td><td>Micronized Benzoyl Peroxide 2.5%–5% Gel/Wash</td><td>India: Benzac AC 2.5% / Persol AC / Perobar Wash | Global: Neutrogena / La Roche-Posay 2.5–5%</td><td>2.5% achieves bactericidal parity with 10% while slashing irritation ~70%. Optimal as 5-min Short-Contact Therapy (SCT) before rinsing.</td></tr><tr><td>Tier 2 (Dual Tone) [Rx/OTC]</td><td>Azelaic Acid 15%–20% Gel/Cream</td><td>India: Aziderm 15%/20% | Global: Finacea 15% Foam/Gel</td><td>Dampens neutrophil ROS and treats both red papules and post-acne brown/red marks simultaneously.</td></tr><tr><td>Tier 3 (Short Pulse) [Rx]</td><td>Clindamycin 1% + BPO 2.5%/5% (Max 8–12 Wk)</td><td>India: Clindac-A BPO / Clindoxyl | Global: Duac / BenzaClin [Prescription Based]</td><td>NEVER use Clindamycin alone without BPO (rapid C. acnes antibiotic resistance). Cap pulse at 8–12 weeks.</td></tr></tbody></table></div></div><div class="sub-card"><h3>3. Severe Nodulocystic &amp; Hormonal Acne</h3><p class="muted">Ruptured follicular wall spills sebum &amp; keratin into the deep reticular dermis, activating destructive collagenases (MMPs) with high permanent atrophic/keloidal scarring risk.</p><div class="table-scroll-wrap"><table class="clinical-table"><thead><tr><th>Tier</th><th>Active Molecule &amp; %</th><th>India / Global Brands</th><th>Mechanism &amp; Instructions</th></tr></thead><tbody><tr><td>Tier 1 (Curative) [Rx]</td><td>Oral Isotretinoin (0.5–1.0 mg/kg/day -&gt; 120–150 mg/kg total)</td><td>India: Sotret / Tretiva / Isotroin | Global: Accutane / Claravis / Absorica [Strict Rx]</td><td>Induces sebocyte apoptosis (&gt;90% gland shrinkage). Requires baseline + peak labs &amp; strict pregnancy prevention.</td></tr><tr><td>Tier 1 (Hormonal Female) [Rx]</td><td>Oral Spironolactone 50–100 mg/day</td><td>India: Aldactone [Rx] | Global: Aldactone [Rx]</td><td>Competitively blocks peripheral sebocyte androgen/DHT receptors in adult female jawline/chin acne (monitor BP/potassium; avoid pregnancy).</td></tr><tr><td>Tier 2 (Topical Rx) [Rx]</td><td>Tazarotene 0.05%–0.1% Cream/Gel</td><td>India: Tazret Gel/Cream [Rx] | Global: Tazorac / Arazlo [Rx]</td><td>Potent 3rd-gen RAR-beta/gamma retinoid buffered over 3:1:1 ceramide moisturizer 2–3 nights/wk.</td></tr><tr><td>Tier 2 (Antibiotic) [Rx]</td><td>Doxycycline 100 mg OR Minocycline 50–100 mg (Max 8–12 Wk)</td><td>India: Doxicip / Minoz [Rx] | Global: Doryx / Solodyn [Rx]</td><td>Always pair with topical BPO; take upright with full glass of water to avoid pill esophagitis. Never mix with Isotretinoin!</td></tr><tr><td>Tier 3 (Nutrition Adjunct) [OTC]</td><td>Elemental Zinc 30 mg (&lt;=8–12 Wk or +1–2 mg Copper) + Omega-3 EPA 1,500 mg</td><td>Zinc Picolinate / Zinc Gluconate + IFOS Fish Oil</td><td>Zinc inhibits 5-alpha-reductase and TLR-2; take after dinner (prevents nausea) and limit chronic 30 mg zinc or balance Copper to prevent anemia.</td></tr></tbody></table></div></div><div class="sub-card"><h3>4. Post-Inflammatory Erythema (PIE — Red Vascular Marks)</h3><p class="muted">Dilated superficial capillaries &amp; thin healing epidermis allowing red hemoglobin to show through. Diagnostic test: Blanches under glass-slide pressure (diascopy).</p><div class="table-scroll-wrap"><table class="clinical-table"><thead><tr><th>Tier</th><th>Active Molecule &amp; %</th><th>India / Global Brands</th><th>Mechanism &amp; Instructions</th></tr></thead><tbody><tr><td>Tier 1 (Gold) [Rx/OTC]</td><td>Azelaic Acid 15%–20% Gel</td><td>India: Aziderm 15%/20% | Global: Finacea 15%</td><td>Reduces microvascular inflammation &amp; VEGF angiogenesis cleanly; safe for daytime under SPF.</td></tr><tr><td>Tier 2 (High) [OTC]</td><td>Tranexamic Acid 3%–5% + Niacinamide 4%–5%</td><td>India: Minimalist TXA 3% + Niacinamide 5% | Global: SkinCeuticals Discoloration Defense</td><td>Plasminogen blockade calms vascular signaling; 4–5% Niacinamide restores ceramide barrier without 10%-serum flushing.</td></tr><tr><td>Tier 3 (Event Rescue) [Rx]</td><td>Oxymetazoline 1% Cream OR Brimonidine 0.33% Gel</td><td>Global: Rhofade 1% / Mirvaso [Prescription Based]</td><td>Alpha-agonist capillary constriction clears flushing 8–12h. Intermittent use only (rebound risk).</td></tr><tr><td>Tier 4 (Soothing) [OTC]</td><td>Centella (Madecassoside) + Panthenol 5%</td><td>La Roche-Posay Cicaplast Baume B5+ / Avène Cicalfate+</td><td>Accelerates epidermal barrier healing overnight over red macules.</td></tr></tbody></table></div></div><div class="sub-card"><h3>5. Post-Inflammatory Hyperpigmentation (PIH — Brown Melanin Marks)</h3><p class="muted">Cytokine-driven excess melanin production + keratino-transfer (or dermal melanophages). Diagnostic test: Does NOT blanch under glass pressure; worsened by UV + HEV Blue Light (Fitzpatrick III–VI).</p><div class="table-scroll-wrap"><table class="clinical-table"><thead><tr><th>Tier</th><th>Active Molecule &amp; %</th><th>India / Global Brands</th><th>Mechanism &amp; Instructions</th></tr></thead><tbody><tr><td>Tier 1 (Daily Guard) [OTC]</td><td>Tinted Mineral Iron Oxide SPF 50+ PA++++</td><td>India: La Shield Fisico Tinted / Bioderma Photoderm M / UV Doux Tinted | Global: LRP Anthelios Mineral Tinted</td><td>Mandatory: Iron Oxides (FeOOH/Fe₂O₃/Fe₃O₄) are the ONLY filters blocking 400–500 nm HEV Blue Light that triggers Opsin-3 melanogenesis.</td></tr><tr><td>Tier 1 (Safe Long-Term) [Rx/OTC]</td><td>Azelaic Acid 15%–20% + Retinoid (PM)</td><td>Aziderm 20% / Finacea 15% + Adapalene/Tretinoin</td><td>Selectively suppresses overactive tyrosinase without blue-black ochronosis risk; safe indefinitely.</td></tr><tr><td>Tier 2 (Targeted Rx) [Rx]</td><td>Modified Kligman&#x27;s Triple Cream (Hydroquinone 2–4% + Tretinoin + Mild Steroid — Strict 8–12 Wk Max)</td><td>India: Tri-Luma / Melaglow Prime [STRICT Rx ONLY] | Global: Tri-Luma [Rx]</td><td>CRITICAL WARNING: Never self-medicate OTC Indian triple creams (e.g. Skinlite / Panderm) beyond 8–12 weeks or across whole face -&gt; severe steroid-damaged face (TSDF) &amp; irreversible ochronosis!</td></tr><tr><td>Tier 3 (Daylight Bright) [OTC]</td><td>Stable 3-O-Ethyl Ascorbic Acid 10–15% + Alpha-Arbutin 2% + Kojic 1%</td><td>India: Minimalist 16% Vit C / Demelan | Global: Alpha Arbutin 2%</td><td>Antioxidant photoprotection + gentle tyrosinase inhibition under morning tinted SPF.</td></tr></tbody></table></div></div><div class="sub-card"><h3>6. Damaged Barrier, Facial Redness, Rosacea &amp; Steroid Damage (TSDF)</h3><p class="muted">Depleted ceramide-cholesterol lamellar mortar, elevated pH (&gt;6.0) activating KLK5/KLK7 proteases, and Demodex mite / LL-37 cathelicidin neurovascular inflammation.</p><div class="table-scroll-wrap"><table class="clinical-table"><thead><tr><th>Tier</th><th>Active Molecule &amp; %</th><th>India / Global Brands</th><th>Mechanism &amp; Instructions</th></tr></thead><tbody><tr><td>Tier 1 (Rosacea / TSDF) [Rx]</td><td>Topical Ivermectin 1% Cream</td><td>India: Ivrea 1% Cream [Rx] | Global: Soolantra 1% [Rx]</td><td>Paralyzes Demodex mites &amp; dampens cathelicidin flares cleanly in TSDF steroid-withdrawal rebound; PM full face 4–8 wk.</td></tr><tr><td>Tier 1 (Lipid Mortar) [OTC]</td><td>Equimolar 3:1:1 Ceramide : Cholesterol : Fatty Acid Cream</td><td>India: Oryza / Venusia Max / CeraVe Moisturizing Cream / Bioderma Atoderm Intensive Baume | Global: CeraVe / Triple Lipid Restore</td><td>Matches exact physiological stratum corneum lamellar ratio to repair TEWL ~3× faster than plain oils.</td></tr><tr><td>Tier 2 (Oral Anti-Inflam) [Rx]</td><td>Sub-Antimicrobial Doxycycline 40 mg Modified-Release</td><td>Oracea 40 mg [Rx]</td><td>Inhibits MMP-8/9 &amp; IL-6 inflammation with zero antibiotic selection pressure on gut/skin flora.</td></tr><tr><td>Tier 3 (Calming) [OTC]</td><td>Stabilized Hypochlorous Acid (HOCl 0.01–0.02%) + Colloidal Oat / Centella</td><td>Briotech / Tower 28 SOS Spray + Aveeno Calm + Restore Oat Gel</td><td>Quenches post-sweat microbes &amp; neurogenic stinging in 30s without acid-mantle disruption.</td></tr></tbody></table></div></div><div class="sub-card"><h3>7. Periorbital Dark Circles (Level 10 — 4-Phenotype Diagnostic Algorithm)</h3><p class="muted">Generic eye creams fail &gt;80% of cases because under-eye darkness spans 4 distinct anatomical mechanisms (melanin pigment, thin-skin vascular pooling, bony structural tear-trough shadowing, or morning fluid edema).</p><div class="table-scroll-wrap"><table class="clinical-table"><thead><tr><th>Tier</th><th>Active Molecule &amp; %</th><th>India / Global Brands</th><th>Mechanism &amp; Instructions</th></tr></thead><tbody><tr><td>Phenotype 1: Pigmentary (Brown/Gray)</td><td>Skin Stretch Test: Color moves with pulled skin &amp; stays dark brown.</td><td>Morning: Tinted Iron Oxide SPF 50+ (sunglasses UV/HEV guard).<br>Evening: Micro-Retinaldehyde 0.025% or Azelaic 10% / Tranexamic 3% + Niacinamide 4%.</td><td>Refractory dermal melanin responds in-clinic to Q-switched/picosecond 755/1064 nm lasers or gentle lactic/mandelic peels.</td></tr><tr><td>Phenotype 2: Vascular (Blue/Violet)</td><td>Translucent 0.5 mm eyelid reveals deoxygenated orbicularis venous plexus (accentuated on gentle lift/cold/fatigue).</td><td>Morning: Chilled (4°C) Caffeine 3–5% + Vitamin K Oxide 1–2% + Haloxyl peptide serum (temporary alpha-1 vasoconstriction).</td><td>Avoid rubbing itchy allergic eyes; treat allergic rhinitis. Clinic: 595 nm PDL or 1064 nm Nd:YAG for prominent veins.</td></tr><tr><td>Phenotype 3: Structural Tear-Trough (Shadow)</td><td>45° Flashlight Test: Direct light eliminates the darkness completely (true anatomical shadow hollow).</td><td>Topical creams CANNOT rebuild missing bone or infraorbital fat pad volume (save your money!).</td><td>In-clinic only: micro-cannula deep periosteal HA filler, autologous PRF matrix, or transconjunctival blepharoplasty.</td></tr><tr><td>Phenotype 4: Allergic / Lymphatic Edema (Puffy AM)</td><td>Worse right upon waking (fluid retention / salt / rhinitis congestion); fades mid-day upright.</td><td>Oral non-sedating antihistamine if allergic, treat nasal block, low-sodium dinner, sleep 30° head elevated + light medial-to-preauricular drainage.</td><td>Chilled EGCG green-tea compress 5 min AM constricts transient fluid swelling.</td></tr></tbody></table></div></div><div class="sub-card"><h3>8. Superficial Textural Scars, Enlarged Pores, Sebum &amp; Dehydration</h3><p class="muted">Combines shallow dermal collagen loss, sebum-distended pore canals (androgens + mTORC1/SREBP-1c driven by bovine skim milk / whey leucine &amp; high GI), and depleted NMF humectants.</p><div class="table-scroll-wrap"><table class="clinical-table"><thead><tr><th>Tier</th><th>Active Molecule &amp; %</th><th>India / Global Brands</th><th>Mechanism &amp; Instructions</th></tr></thead><tbody><tr><td>Superficial Texture &amp; Raised Edges [Rx/OTC]</td><td>Tazarotene 0.1% / Tretinoin 0.05% + 100% Medical Silicone Gel + Copper GHK-Cu 1–2%</td><td>India: Tazret / Kelo-Cote / NIOD CAIS | Global: Tazorac / Kelo-Cote / TO Buffet+Copper</td><td>Retinoids boost Type I/III procollagen (~20–30% superficial smoothing 6–12 mo); silicone suppresses TGF-beta1 on raised scars. Deep icepick/rolling scars need clinic subcision/TCA CROSS.</td></tr><tr><td>Enlarged Pores &amp; Oily T-Zone [Rx/OTC]</td><td>Adapalene/Tretinoin + Niacinamide 4–5% + Salicylic 2% BHA + EGCG 2%</td><td>A-Ret 0.025% / Minimalist Niacinamide 5% / Sebogel</td><td>Sweeps sebum filaments &amp; drops sebocyte lipogenesis ~25–35% in 4 weeks; cutting whey protein isolates &amp; skim milk blunts leucine-driven mTORC1 spikes.</td></tr><tr><td>Dehydration &amp; UV/HEV Photoaging [OTC]</td><td>L-Ascorbic Acid 15% + Ferulic + Tocopherol (pH &lt; 3.2) + Multi-MW HA + Squalane</td><td>India: Cipla VCX / Minimalist 16% / Minimalist Squalane | Global: SkinCeuticals CEF / Biossance Squalane</td><td>Photoprotective morning antioxidant + water-binding NMF + non-comedogenic biomimetic squalane seal.</td></tr></tbody></table></div></div>
+        <div class="sub-card"><h3>⚡ Active Incompatibility &amp; Conflict Matrix</h3><div class="table-scroll-wrap"><table class="clinical-table"><thead><tr><th>Combination</th><th>Risk Level</th><th>Chemical Conflict</th><th>Dermatologist Fix</th></tr></thead><tbody><tr><td>Benzoyl Peroxide (BPO) + Tretinoin</td><td>Class 1: Chemical Inactivation</td><td>BPO oxygen radicals oxidize all-trans retinoic acid (~80% loss in 2h).</td><td>Separate: BPO as 5-min AM wash; Tretinoin PM. (Adapalene is stable with BPO).</td></tr><tr><td>Copper Peptide (GHK-Cu) + Direct Acids (AHA/BHA/L-AA)</td><td>Class 1: Chelation Breakdown</td><td>Acids &lt; pH 3.5 sever Cu²⁺ ions from tripeptide, triggering free-radical irritation.</td><td>Alternate nights or AM Acid / PM neutral-pH Copper Peptide.</td></tr><tr><td>Retinoid + Strong AHA/BHA (Same Night)</td><td>Class 2: Barrier Disruption</td><td>Double keratolysis overwhelms stratum corneum 3:1:1 lipids.</td><td>Skin Cycling: Night 1 Retinoid -&gt; Night 2 Acid -&gt; Nights 3–4 3:1:1 Lipid Recovery.</td></tr><tr><td>Pure L-Ascorbic Acid (pH 3) + Niacinamide (pH 6)</td><td>Class 3: pH Buffer / Flushing</td><td>Immediate pH neutralization drops free-acid L-AA penetration &amp; risks nicotinic flushing.</td><td>Wait 10–15 min after Vitamin C before neutral moisturizer, or use Ethyl Ascorbic Acid.</td></tr><tr><td>True Acne Purge vs. Contact Dermatitis vs. Barrier Failure</td><td>Clinical Troubleshooting</td><td>Purge = historical acne zones resolving 4–6 wk. Breakdown = water stings everywhere.</td><td>Barrier Failure -&gt; STOP ALL actives 14 days; use 3:1:1 ceramide + squalane + zinc SPF only.</td></tr></tbody></table></div></div>
+        <div class="sub-card"><h3>☀️ UV &amp; HEV Blue-Light Photoprotection Filters</h3><div class="table-scroll-wrap"><table class="clinical-table"><thead><tr><th>Filter Class</th><th>Spectrum</th><th>Clinical Reality</th></tr></thead><tbody><tr><td>Modern Organics (Tinosorb S/M, Uvinul A Plus)</td><td>290–380+ nm (UVB + UVA2 + UVA1)</td><td>Ultra-photostable EU/India/Asia gold standard; zero endocrine concern, non-stinging.</td></tr><tr><td>Non-Nano Zinc Oxide 15–20%</td><td>290–380 nm Continuous</td><td>100% photostable mineral shield; naturally calming for rosacea, post-Isotretinoin, TSDF.</td></tr><tr><td>Tinted Iron Oxides (FeOOH / Fe₂O₃ / Fe₃O₄)</td><td>400–500 nm (HEV Blue Light)</td><td>Mandatory 2–3%+ tint to block Opsin-3 hyperpigmentation &amp; periorbital pigment in Fitzpatrick III–VI.</td></tr><tr><td>Legacy UV Filters (Avobenzone + Octinoxate)</td><td>Narrow / Unstable unless stabilized</td><td>Uncoated Avobenzone + Octinoxate photo-degrade rapidly &amp; can sting ocular skin.</td></tr></tbody></table></div></div>
+        <div class="science-card"><h3>💎 15 Formulation &amp; Layering Secrets</h3><ul class="gem-list"><li><strong>💎 Gem #1:</strong> 5-Minute Short-Contact BPO (2.5%): Kills 99% follicular C. acnes with 70% less dryness and zero bleached sheets.</li><li><strong>💎 Gem #2:</strong> Lipophilic Sieve Order: Apply oil-soluble BHA or retinoids to clean dry skin 3–5 min BEFORE watery hyaluronic serums.</li><li><strong>💎 Gem #3:</strong> Sandwich Kinetics for Sensitive Skin: 3:1:1 moisturizer -&gt; wait dry -&gt; retinoid -&gt; moisturizer cuts sting while keeping receptor binding.</li><li><strong>💎 Gem #4:</strong> Tinted Iron Oxide Shield: Clear SPFs fail to block 400–500 nm Blue Light (OPN3); tint is essential for stubborn PIH.</li><li><strong>💎 Gem #5:</strong> 15-Minute Low-pH Wait Rule: Wait 10–15 min after pH 3.0 L-Ascorbic Acid before applying neutral pH 6–7 creams.</li><li><strong>💎 Gem #6:</strong> 20-Min Short-Contact Retinoid: Ultra-reactive rosacea/sensitive faces can rinse Tretinoin after 20–30 min PM with strong remodeling.</li><li><strong>💎 Gem #7:</strong> Post-Gym Hypochlorous Acid (HOCl 0.01%–0.02%): Mist sweat clean in 30s without stripping skin lipids via extra detergent washes.</li><li><strong>💎 Gem #8:</strong> Chilled 4°C Caffeine + Vitamin K Eye Serum: Cold shock + alpha-1 constriction relieves vascular under-eye pooling cleanly.</li><li><strong>💎 Gem #9:</strong> Pea-Sized 13-Dot Retinoid Map: 3 forehead, 3 per cheek, 2 nose, 2 chin prevents toxic crease pooling around nose/mouth.</li><li><strong>💎 Gem #10:</strong> Topical Ivermectin 1% (Ivrea/Soolantra) for TSDF: Eradicates Demodex blooms triggered by OTC topical steroid cream abuse.</li><li><strong>💎 Gem #11:</strong> Potassium Azeloyl Diglycinate (PAD 5%–10%): Water-soluble soothing azelaic derivative without gritty 20% sting.</li><li><strong>💎 Gem #12:</strong> Low-and-Slow Escalation Ladder: Retinoid every 3rd night (W1–2) -&gt; alternate nights (W3–8) -&gt; nightly (W9+).</li><li><strong>💎 Gem #13:</strong> Zinc 30 mg Dinner Timing + Copper Guard: Post-dinner dosing stops gastric nausea; cap chronic &gt;25 mg courses or balance 1–2 mg Copper.</li><li><strong>💎 Gem #14:</strong> Circadian Pillowcase &amp; Phone Hygiene: Wash silk/cotton cases twice weekly at 60°C fragrance-free; wipe smartphone screens daily with 70% IPA.</li><li><strong>💎 Gem #15:</strong> Tri-Luma / Skinlite 8–12 Wk Hard Cap: Transition promptly to Azelaic 20% or Tranexamic Acid; never abuse triple-steroid tubes indefinitely.</li></ul></div>
+      </div>
+    </section>
+    <section class="tab-view" id="tab-isotretinoin" data-hub="compendia" data-search-title="Oral Isotretinoin Monograph">
+      <div class="card">
+        <div class="title-row">
+          <h2>💊 Oral Isotretinoin (13-cis-Retinoic Acid) Clinical Guide</h2>
+          <span class="pill-badge badge-blackbox">Teratogen • Strict MD Control</span>
+        </div>
+        <p class="lead">Cumulative weight-based dosing, 20 g dietary fat absorption mechanics, AAD 2024 monitoring schedule, and post-course relapse prevention.</p>
+        <div class="plain-box"><h4>Four Simultaneous Curative Pillars</h4><ul><li><strong>1. Sebocyte Apoptosis (&gt;90% Gland Atrophy):</strong> Downregulates FoxO1 phosphorylation in sebocytes, inducing programmed apoptosis and slashing sebum excretion by ~80% in 4–6 weeks.</li><li><strong>2. Comedolytic Normalization:</strong> Reverses infundibular retention hyperkeratosis, permanently preventing microcomedone plugging.</li><li><strong>3. Collapse of C. acnes Flora:</strong> Starves lipid-dependent anaerobic Cutibacterium acnes of squalene without inducing antibiotic resistance.</li><li><strong>4. TLR-2 &amp; NF-kappaB Quenching:</strong> Rapidly turns off monocyte Toll-Like Receptor 2 and neutrophil chemotaxis to halt scar formation.</li></ul></div>
+        <div class="sub-card"><h3>⚖️ Weight-Based Dosing Table (Plus 60 Clear-Days Exit Rule)</h3><div class="table-scroll-wrap"><table class="clinical-table"><thead><tr><th>Weight</th><th>120 mg/kg</th><th>150 mg/kg</th><th>220 mg/kg (Truncal)</th><th>Duration</th><th>Titration</th></tr></thead><tbody><tr><td>40 kg</td><td>4,800 mg</td><td>6,000 mg</td><td>8,800 mg</td><td>~4.0 mo @ 40 mg/d</td><td>M1: 10–20 mg -&gt; M2–5: 30–40 mg</td></tr><tr><td>50 kg</td><td>6,000 mg</td><td>7,500 mg</td><td>11,000 mg</td><td>~4.2 mo @ 50 mg/d</td><td>M1: 20 mg -&gt; M2–5: 40–50 mg</td></tr><tr><td>60 kg</td><td>7,200 mg</td><td>9,000 mg</td><td>13,200 mg</td><td>~4.2 mo @ 60 mg/d</td><td>M1: 20–30 mg -&gt; M2–6: 50–60 mg</td></tr><tr><td>70 kg</td><td>8,400 mg</td><td>10,500 mg</td><td>15,400 mg</td><td>~4.2 mo @ 70 mg/d</td><td>M1: 30–35 mg -&gt; M2–6: 60–70 mg</td></tr><tr><td>80 kg</td><td>9,600 mg</td><td>12,000 mg</td><td>17,600 mg</td><td>~4.2 mo @ 80 mg/d</td><td>M1: 40 mg -&gt; M2–6: 70–80 mg</td></tr><tr><td>90 kg</td><td>10,800 mg</td><td>13,500 mg</td><td>19,800 mg</td><td>~4.2 mo @ 90 mg/d</td><td>M1: 40–45 mg -&gt; M2–6: 80–90 mg</td></tr></tbody></table></div></div>
+        <div class="sub-card"><h3>🩸 Laboratory &amp; Pregnancy Safety Schedule</h3><div class="table-scroll-wrap"><table class="clinical-table"><thead><tr><th>Window</th><th>Tests</th><th>Targets</th><th>Clinical Rule</th></tr></thead><tbody><tr><td>Baseline (Pre-Start)</td><td>CBC, Fasting Lipid Panel (TG, LDL/HDL), LFTs (ALT, AST, Bilirubin), Serum Creatinine + Pregnancy hCG (2 tests 30d apart if childbearing potential).</td><td>LFTs &lt; 1.5× ULN; TG &lt; 150 mg/dL; Negative hCG.</td><td>Treat pre-existing hypertriglyceridemia (&gt;400 mg/dL) first; check dual contraception consent (India CDSCO / US iPLEDGE).</td></tr><tr><td>Month 2 / Peak Stable Dose (AAD 2024)</td><td>LFTs (ALT, AST) + Fasting Triglycerides + Monthly hCG (mandatory for childbearing potential).</td><td>LFTs &lt; 2.5× ULN; TG &lt; 300–400 mg/dL.</td><td>AAD 2024 Consensus: If healthy patient labs stay normal after reaching peak daily dose, frequent repeat blood draws are unnecessary unless symptomatic; monthly hCG stays mandatory where applicable.</td></tr><tr><td>Symptomatic / Urgent Triggers</td><td>Serum CPK (if severe myalgia), Ophthalmologic/Papilledema exam (severe headache + blurry vision), PHQ-9 Mood Screen.</td><td>CPK &lt; 3× ULN; Zero intracranial pressure signs.</td><td>Rest 48h pre-lab from heavy lifting. STOP IMMEDIATELY for severe morning headache + visual disturbance (Pseudotumor Cerebri) or severe depression/suicidal ideation.</td></tr></tbody></table></div></div>
+        <div class="alert alert-danger"><strong>🚫 Absolute Contraindications &amp; Post-Course Delays:</strong><ul><li>Tetracyclines (Doxycycline / Minocycline): ABSOLUTE CONTRAINDICATION — additive risk of Pseudotumor Cerebri (intracranial hypertension &amp; vision loss). Enforce a strict &gt;= 7-day washout before switching.</li><li>Vitamin A / High-Dose Retinol Supplements: ABSOLUTE CONTRAINDICATION — risks systemic hypervitaminosis A hepatotoxicity.</li><li>Alcohol &amp; Hepatotoxic Herbs: Avoid binge drinking or concurrent unscreened herbal blends while hepatic enzymes process retinoid load.</li><li>Procedural &amp; Hair-Removal Blacklist: ZERO facial waxing/threading (epidermal sheet tearing), chemical peels, tattoos/piercings, or ablative lasers during therapy + 6 months post-course (AAD permits light non-ablative vascular laser 1–3 mo post-stop in stable skin).</li></ul></div>
+        <div class="science-card"><h3>💎 15 Clinical Secrets for Zero-Relapse Courses</h3><ul class="gem-list"><li><strong>💎 Secret #1:</strong> The 20g Dietary Fat Imperative: Standard soybean-oil softgels (Sotret, Tretiva, Roaccutane) lose &gt;50% bioavailability fasting! Always swallow with ~20 g fat (2 whole eggs, avocado, or 2 tbsp peanut butter)—or ask MD for pre-solubilized Lidose (Absorica).</li><li><strong>💎 Secret #2:</strong> Medical-Grade Lanolin USP + Petrolatum q2h: Prevents cracked vermilion bleeding in &gt;95% of patients; add Hydrocortisone 1% max 3 days only for acute fissures.</li><li><strong>💎 Secret #3:</strong> Angular Cheilitis Rescue: Painful lip-corner splits are frequently Candida/bacterial co-infection—Clotrimazole 1% + Hydrocortisone 1% bid × 3–5d resolves fast.</li><li><strong>💎 Secret #4:</strong> Dinner Administration + 250 mL Water Upright: Sleep through T_max (3.5h) mild tension headaches and prevent painful pill esophagitis.</li><li><strong>💎 Secret #5:</strong> The &#x27;Zero Active Lesions × 60 Days&#x27; Exit Rule: Never stop early just because the math target (120 mg/kg) hits while fresh pimples still erupt.</li><li><strong>💎 Secret #6:</strong> Pre-Emptive Desloratadine 5 mg/day Month 1: Clinical RCTs confirm daily non-sedating antihistamine slashes initial purge severity ~50%.</li><li><strong>💎 Secret #7:</strong> Nighttime Saline Nasal Gel / Petrolatum Dot: Prevents dry septal cracking &amp; nosebleeds in dry bedrooms.</li><li><strong>💎 Secret #8:</strong> Zero Foaming SLS Cleansers &amp; Zero Active Acids: Use CeraVe Hydrating / Cetaphil Gentle + 3:1:1 Ceramide Cream + Mineral Tinted Zinc SPF 50+ only.</li><li><strong>💎 Secret #9:</strong> 48-Hour Pre-Lab Lifting Pause: Heavy eccentric gym work spikes false CPK (&gt;1,000 U/L) causing needless drug holds.</li><li><strong>💎 Secret #10:</strong> IFOS Omega-3 (2,000 mg/day): Blunts retinoid-induced VLDL triglyceride rises 20–30% while lubricating stiff joints.</li><li><strong>💎 Secret #11:</strong> 7-Day Mandatory Tetracycline Washout: Always wait one full week after stopping Doxycycline/Minocycline.</li><li><strong>💎 Secret #12:</strong> Preservative-Free Lipid Eye Drops PM (Systane Balance / Refresh): Prevents nocturnal corneal erosion from dry Meibomian glands; skip contact lenses.</li><li><strong>💎 Secret #13:</strong> Stop Low-Grade Irritants: Even &#x27;mild&#x27; vitamin C, BHA, or scented toners burn hyper-permeable retinoid skin.</li><li><strong>💎 Secret #14:</strong> No Facial Waxing for 6 Months Post-Course: Use tweezers or trimmers only.</li><li><strong>💎 Secret #15:</strong> 6-Week Post-Course Maintenance Transition: Reintroduce Adapalene 0.1% gel 2–3×/wk 6 weeks post-completion to keep relapse &lt;5% long-term.</li></ul></div>
+      </div>
+    </section>
+    <section class="tab-view" id="tab-comparative" data-hub="compendia" data-search-title="Allopathy vs Ayurveda vs Homeopathy">
+      <div class="card">
+        <div class="title-row">
+          <h2>⚖️ Allopathy vs. Ayurveda vs. Homeopathy &amp; Toxicology Audit</h2>
+          <span class="pill-badge badge-safe">Evidence Grades A–F</span>
+        </div>
+        <p class="lead">Unbiased evidence comparison across acne, PIE, PIH, and pitted scars—exposing heavy-metal ICP-MS thresholds and steroid adulteration traps.</p>
+        <div class="sub-card"><h3>📊 Head-to-Head Clinical Scorecard</h3><div class="table-scroll-wrap"><table class="clinical-table"><thead><tr><th>Condition</th><th>Allopathy</th><th>Ayurveda</th><th>Homeopathy</th><th>Verdict</th></tr></thead><tbody><tr><td>Comedones (Blackheads / Whiteheads)</td><td>9.5 / 10 (2–4 wk) — Topical Retinoids / BHA</td><td>6.0 / 10 (8–12 wk) — Diet + Botanicals</td><td>2.0 / 10 (Placebo)</td><td>Allopathy first (Adapalene/BHA).</td></tr><tr><td>Inflammatory Acne (Papules/Pustules)</td><td>9.8 / 10 (2–4 wk) — BPO 2.5% + Adapalene</td><td>5.5 / 10 (8–16 wk) — Berberine / Diet</td><td>2.0 / 10 (Placebo)</td><td>Allopathy first + optional low-GI anti-inflammatory diet.</td></tr><tr><td>Severe Nodulocystic Acne</td><td>9.9 / 10 (1–3 wk) — Isotretinoin / Steroid Inj</td><td>1.0 / 10 (Dangerous scar delay)</td><td>0.5 / 10 (Dangerous delay)</td><td>100% Allopathy IMMEDIATELY to stop collagen liquefaction &amp; scars.</td></tr><tr><td>Post-Inflammatory Erythema (PIE)</td><td>9.5 / 10 — Azelaic 15–20% / TXA / 595 nm PDL</td><td>4.5 / 10 — Mild soothing extracts</td><td>1.5 / 10 (Inert)</td><td>Allopathy topicals or vascular laser.</td></tr><tr><td>Post-Inflammatory Hyperpigmentation</td><td>9.2 / 10 (4–12 wk) — Azelaic / Retinoid / Iron Oxide SPF</td><td>6.0 / 10 (12–20 wk) — Licorice Glabridin / Saffron</td><td>2.0 / 10 (Inert)</td><td>Allopathy core; standardized Licorice/Glabridin adjunct if gentle.</td></tr><tr><td>Atrophic / Pitted Scars (Icepick/Boxcar)</td><td>9.0 / 10 — Subcision, TCA CROSS, Fractional Lasers</td><td>0.5 / 10 (Oils CANNOT fill holes)</td><td>0.0 / 10 (Biologically impossible)</td><td>100% Procedural Dermatology ONLY.</td></tr><tr><td>Systemic Gut-Skin Prevention</td><td>7.5 / 10 — Glycemic Sequencing / Retinoid Maint.</td><td>8.5 / 10 — Whole-food fiber &amp; spice regulation</td><td>2.0 / 10 (Arbitrary bans)</td><td>Synergy: Nightly Retinoid/SPF + Anti-inflammatory Fiber Diet.</td></tr></tbody></table></div></div>
+        <div class="sub-card"><h4>Ayurveda Heavy Metal Crisis (Rasashastra Bhasmas)</h4><p>Peer-reviewed studies in JAMA and Lancet Oncology demonstrated &gt;20% of uncertified commercial Ayurvedic herbal-mineral products tested contained hazardous Lead, Mercury, and Arsenic.</p><div class="alert alert-warning" style="margin-top:8px;"><strong>Rule:</strong> STRICT RULE: Use 100% plant-based standardized extracts ONLY with third-party ICP-MS heavy-metal batch clearance (Lead &lt; 10 ppm, Arsenic &lt; 3 ppm, Cadmium &lt; 0.3 ppm, Mercury &lt; 1 ppm). Never ingest classical heavy-metal Bhasmas for acne.</div></div><div class="sub-card"><h4>Illegal Clobetasol / Betamethasone Steroid Adulteration</h4><p>Unregulated OTC &#x27;herbal fairness &amp; miracle acne creams&#x27; (including loose clinic tubs and abused triple creams) secretly spike super-potent Class I synthetic steroids (Clobetasol 0.05%). They bleach redness in 48h, then cause thin skin, spider veins, and explosive Topical Steroid-Damaged Face (TSDF) rebound.</p><div class="alert alert-warning" style="margin-top:8px;"><strong>Rule:</strong> RULE: Any unbranded herbal cream claiming &#x27;overnight acne cure in 48 hours&#x27; is presumed steroid-spiked. Dispose immediately and seek MD guidance (often Topical Ivermectin 1% + 3:1:1 Ceramide taper).</div></div><div class="sub-card"><h4>Homeopathy Physical Chemistry &amp; Omission Risk</h4><p>Standard 30C dilution (10⁻⁶⁰ Molar) exceeds Avogadro&#x27;s limit (6.022 × 10²³), leaving statistically zero molecules of active substrate. NHMRC, UK Commons, and Cochrane reviews show outcomes indistinguishable from placebo.</p><div class="alert alert-warning" style="margin-top:8px;"><strong>Rule:</strong> RULE: Do NOT treat severe cystic acne, bacterial sinus fever, or chronic scarring with homeopathic sugar globules—every lost month creates permanent dermal tissue destruction.</div></div>
+        <div class="science-card"><h3>💎 12 Evidence-Graded Clinical Pearls</h3><ul class="gem-list"><li><strong>💎 Pearl #1:</strong> Allopathy #1 — Short-Contact BPO (2.5%): Complete follicular kill in 2–5 min rinse-off with minimal irritation.</li><li><strong>💎 Pearl #2:</strong> Allopathy #2 — Subcision + PRF Biological Spacer: Autologous PRF prevents severed rolling-scar tethers from re-attaching within 72 hours.</li><li><strong>💎 Pearl #3:</strong> Allopathy #3 — Tinted Iron Oxide SPF: Blocks HEV 400–500 nm Blue Light Opsin-3 pigmentation.</li><li><strong>💎 Pearl #4:</strong> Allopathy #4 — Ceramide Sandwich Retinoid Buffer: Stops irritation surges while preserving 100% overnight receptor binding.</li><li><strong>💎 Pearl #5:</strong> Ayurveda #5 — Standardized Berberine 500 mg (Standalone Only): Activates AMPK &amp; suppresses sebocyte SREBP-1c lipogenesis (~45% sebum drop; never stack blindly with Metformin).</li><li><strong>💎 Pearl #6:</strong> Ayurveda #6 — Standardized Licorice Root (Glabridin 0.5%): Non-cytotoxic natural tyrosinase inhibitor soothing both PIE &amp; PIH safely.</li><li><strong>💎 Pearl #7:</strong> Ayurveda #7 — Genuine Crocus sativus (Crocin Fraction): Antioxidant lipid-peroxide scavenger supporting mild brightening when cold-patch-tested.</li><li><strong>💎 Pearl #8:</strong> Ayurveda #8 — Triphala Prebiotic Fiber (2–3 g PM): Feeds colon Bifidobacteria to raise butyrate SCFAs calmly supporting systemic inflammation.</li><li><strong>💎 Pearl #9:</strong> Ayurveda #9 — Purified Neem Extracts: Azadirachtin fractions mildly disrupt biofilms topically (avoid raw comedogenic oil on acne-prone skin!).</li><li><strong>💎 Pearl #10:</strong> Homeopathy Context #10 — The Psychoneuroimmunology (PNI) Empathy Effect: Lowering stress CRH reduces sebocyte CRH-R1 signaling, explaining perceived placebo gains in mild stress acne.</li><li><strong>💎 Pearl #11:</strong> Integrative Synergy #11 — Adapalene PM + Oral Standardized Curcumin/Omega-3: Attenuates initial retinoid inflammatory erythema ~35%.</li><li><strong>💎 Pearl #12:</strong> Integrative Synergy #12 — Sterile Post-Ablative Emollient Barrier Discipline: Strict sterile petrolatum/3:1:1 ceramides slash laser recovery downtime safely.</li></ul></div>
+      </div>
+    </section>
+    
+    <section class="tab-view" id="tab-daily" data-hub="tools" data-search-title="Today's Smart Tracker & Weekly Cadence">
+      <div class="card">
+        <div class="title-row">
+          <h2>📅 Day-Aware Smart Action Tracker &amp; Weekly Cadence</h2>
+          <span class="pill-badge badge-safe">Auto-Saved Offline</span>
+        </div>
+        <p class="lead">Automatically filters today's scheduled rotating actives separately from Core Daily basics and Acute ENT flare rescue meds.</p>
+
+        <div class="otrivin-guard" id="otrivin-guard">
+          <div class="og-left">
+            <strong>👃 Nasal Decongestant (Otrivin / Afrin) 3-Night Safety Guard</strong>
+            <span id="og-status" class="muted">Safe Window: 0 / 3 consecutive nights logged.</span>
+          </div>
+          <div class="og-actions">
+            <button type="button" id="btn-og-inc" class="btn-mini">+ Log Night Use</button>
+            <button type="button" id="btn-og-reset" class="btn-mini">Reset Counter</button>
+          </div>
+        </div>
+
+        <div class="tracker-controls">
+          <div class="day-bar" id="weekday-pills">
+            <span class="ctrl-lbl">Schedule Day:</span>
+            <button type="button" class="day-pill" data-day="Monday">Mon</button>
+            <button type="button" class="day-pill" data-day="Tuesday">Tue</button>
+            <button type="button" class="day-pill" data-day="Wednesday">Wed</button>
+            <button type="button" class="day-pill" data-day="Thursday">Thu</button>
+            <button type="button" class="day-pill" data-day="Friday">Fri</button>
+            <button type="button" class="day-pill" data-day="Saturday">Sat</button>
+            <button type="button" class="day-pill" data-day="Sunday">Sun</button>
+            <button type="button" class="day-pill" data-day="all">All Days</button>
+          </div>
+          <div class="filter-bar">
+            <span class="ctrl-lbl">Scope:</span>
+            <button type="button" class="scope-btn active" data-scope="daily">Core + Today</button>
+            <button type="button" class="scope-btn" data-scope="all">Everything</button>
+            <button type="button" class="scope-btn" data-scope="acute">Include Acute ENT</button>
+            <span class="ctrl-lbl" style="margin-left:8px;">Time:</span>
+            <button type="button" class="time-btn active" data-time="all">All</button>
+            <button type="button" class="time-btn" data-time="am">AM</button>
+            <button type="button" class="time-btn" data-time="shower">Shower</button>
+            <button type="button" class="time-btn" data-time="midday">Day</button>
+            <button type="button" class="time-btn" data-time="pm">PM</button>
+          </div>
+        </div>
+
+        <div id="today-brief-box" class="plain-box"></div>
+
+        <div class="progress-wrap">
+          <div class="progress-top">
+            <span>Active Tasks Progress (<span id="tracker-day-label">Today</span>)</span>
+            <span id="tracker-pct" class="pct-num">0%</span>
+          </div>
+          <div class="progress-rail"><div id="tracker-fill" class="progress-fill"></div></div>
+          <div class="progress-foot"><button type="button" id="btn-reset-checks" class="btn-mini">🔄 Reset Checks</button></div>
+        </div>
+
+        <div class="checklist-stack" id="checklist-stack"><label class="chk-card" data-time="am" data-cat="core" data-days="all"><input type="checkbox" id="chk-am-sunlight"><div class="chk-body"><div class="chk-top"><span class="chk-title">10–15 Min Morning Daylight &amp; 500 mL Hydration</span><span class="chk-pill cat-core">CORE</span></div><div class="chk-desc">Direct outdoor daylight within 30 min of waking + room-temp water; delay coffee 60–90 min if sensitive.</div></div></label><label class="chk-card" data-time="am" data-cat="core" data-days="all"><input type="checkbox" id="chk-am-oral"><div class="chk-body"><div class="chk-top"><span class="chk-title">SLS-Free Toothpaste + Stainless Tongue Scrape + ClO₂/Zinc</span><span class="chk-pill cat-core">CORE</span></div><div class="chk-desc">4–6 smooth glides back-to-front on tongue; 60s alcohol-free ClO₂ or Zinc rinse.</div></div></label><label class="chk-card" data-time="am" data-cat="rotating" data-days="Monday,Tuesday,Wednesday,Thursday,Friday,Saturday"><input type="checkbox" id="chk-sh-medwash"><div class="chk-body"><div class="chk-top"><span class="chk-title">AM/Shower Medicated Contact Wash (3–5 Min Dwell)</span><span class="chk-pill cat-rotating">ROTATING</span></div><div class="chk-desc">M/W/F: Ketoconazole 2% | T/Th/S: BPO 2.5–10% wash | Sun: Mild Syndet rest. Zero loofah or rubbing.</div></div></label><label class="chk-card" data-time="shower" data-cat="rotating" data-days="Monday,Wednesday,Friday,Sunday"><input type="checkbox" id="chk-sh-hairwash"><div class="chk-body"><div class="chk-top"><span class="chk-title">Trichology Scalp/Length Scheduled Session</span><span class="chk-pill cat-rotating">ROTATING</span></div><div class="chk-desc">M/F: Keto 2% or EDTA Chelating + BHA 2% roots | Wed: 8-Sec Lamellar Water | Sun: 15-min Elasticity-Matched Steam Mask.</div></div></label><label class="chk-card" data-time="am" data-cat="core" data-days="all"><input type="checkbox" id="chk-am-lotion"><div class="chk-body"><div class="chk-top"><span class="chk-title">Post-Shower Urea 10–20% / AmLactin + Azelaic Fold Application</span><span class="chk-pill cat-core">CORE</span></div><div class="chk-desc">Damp torso/elbows/knees: Urea 10–20% or Lactic Acid 12%. Flexural creases: thin Azelaic 10–15%. Zero scrubbing.</div></div></label><label class="chk-card" data-time="am" data-cat="core" data-days="all"><input type="checkbox" id="chk-am-lips"><div class="chk-body"><div class="chk-top"><span class="chk-title">Lip Anti-Trauma Seal (Zero Peeling + q2–3h Occlusive)</span><span class="chk-pill cat-core">CORE</span></div><div class="chk-desc">Dab water + Cica balm + Petrolatum/Lanolin every 2–3h. Snip lifting edges flush with clean cuticle scissors only.</div></div></label><label class="chk-card" data-time="midday" data-cat="core" data-days="all"><input type="checkbox" id="chk-md-walk"><div class="chk-body"><div class="chk-top"><span class="chk-title">Fiber/Protein-First Meals + 10–15 Min Post-Meal Walk</span><span class="chk-pill cat-core">CORE</span></div><div class="chk-desc">Skip liquid sugar; walk briskly after lunch &amp; dinner for GLUT4 glucose clearance (weight-neutral glycemic control).</div></div></label><label class="chk-card" data-time="midday" data-cat="core" data-days="all"><input type="checkbox" id="chk-md-toilet"><div class="chk-body"><div class="chk-top"><span class="chk-title">Post-Defecation Bidet Rinse, Gentle Pat Dry &amp; Zinc Barrier</span><span class="chk-pill cat-core">CORE</span></div><div class="chk-desc">Water wash only (no abrasive wiping), pat bone-dry, dab unscented Zinc Oxide 15–40% / Petrolatum; wear seamless 100% Lyocell.</div></div></label><label class="chk-card" data-time="midday" data-cat="core" data-days="all"><input type="checkbox" id="chk-md-sigh"><div class="chk-body"><div class="chk-top"><span class="chk-title">Physiological Sigh / Xylitol Saliva Support</span><span class="chk-pill cat-core">CORE</span></div><div class="chk-desc">3–5 double-inhale sighs when stressed; 100% Xylitol lozenge post-meals if oral dryness persists.</div></div></label><label class="chk-card" data-time="pm" data-cat="rotating" data-days="Monday,Thursday,Saturday"><input type="checkbox" id="chk-pm-retinoid"><div class="chk-body"><div class="chk-top"><span class="chk-title">PM Truncal Retinoid (M/Th/S)</span><span class="chk-pill cat-rotating">ROTATING</span></div><div class="chk-desc">Thin layer of Trifarotene 0.005% [Rx] or Adapalene 0.1% over completely dry back/shoulders/joints.</div></div></label><label class="chk-card" data-time="pm" data-cat="rotating" data-days="Wednesday,Sunday"><input type="checkbox" id="chk-pm-alcl"><div class="chk-body"><div class="chk-top"><span class="chk-title">PM Eccrine Sweat Plug — Aluminum Chloride (Wed/Sun)</span><span class="chk-pill cat-rotating">ROTATING</span></div><div class="chk-desc">Ensure upper/mid back is 100% bone-dry before applying Aluminum Chloride 12–20% at bedtime; rinse in morning.</div></div></label><label class="chk-card" data-time="pm" data-cat="core" data-days="all"><input type="checkbox" id="chk-pm-cleft"><div class="chk-body"><div class="chk-top"><span class="chk-title">PM Perianal Night Barrier (+ M/Th/S Outer Azelaic)</span><span class="chk-pill cat-core">CORE</span></div><div class="chk-desc">Apply unscented Zinc Oxide 15–40% / Petrolatum nightly; thin Azelaic 10–15% on outer cleft M/Th/S avoiding anal mucosa.</div></div></label><label class="chk-card" data-time="pm" data-cat="core" data-days="all"><input type="checkbox" id="chk-pm-lipslug"><div class="chk-body"><div class="chk-top"><span class="chk-title">Heavy Bedtime Lip Slugging &amp; Oral Scrape/Floss</span><span class="chk-pill cat-core">CORE</span></div><div class="chk-desc">Floss interdentally, scrape tongue, coat lips thickly past border in Petrolatum/Lanolin, sleep on silk/satin in 18–20°C room.</div></div></label><label class="chk-card" data-time="pm" data-cat="core" data-days="all"><input type="checkbox" id="chk-pm-vitality"><div class="chk-body"><div class="chk-top"><span class="chk-title">Core Daily Micronutrients &amp; 3-2-1 Sleep Boundary</span><span class="chk-pill cat-core">CORE</span></div><div class="chk-desc">Selective Tier 2 (Creatine 5 g / Omega-3 / Mag Bisglycinate if used). Stop heavy food 3h &amp; bright screens 1h pre-sleep.</div></div></label><label class="chk-card" data-time="am" data-cat="acute" data-days="all"><input type="checkbox" id="chk-ac-rinse"><div class="chk-body"><div class="chk-top"><span class="chk-title">[Acute Flare] Forward 45° Sterile Saline Rinse + Fluticasone</span><span class="chk-pill cat-acute">ACUTE</span></div><div class="chk-desc">Boiled-cooled/distilled lukewarm water forward over sink (mouth open; stop if ears pop), then lateral Fluticasone sprays.</div></div></label><label class="chk-card" data-time="midday" data-cat="acute" data-days="all"><input type="checkbox" id="chk-ac-mucolytic"><div class="chk-body"><div class="chk-top"><span class="chk-title">[Acute Flare 5–7d] NAC 600 mg + Guaifenesin + NaHCO₃ Gargle</span><span class="chk-pill cat-acute">ACUTE</span></div><div class="chk-desc">Cleaves sticky phlegm disulfide bridges; 1/2 tsp baking soda warm gargle calms reflux pepsin &amp; flushes tonsil crypts.</div></div></label><label class="chk-card" data-time="pm" data-cat="acute" data-days="all"><input type="checkbox" id="chk-ac-otrivin"><div class="chk-body"><div class="chk-top"><span class="chk-title">[Acute Bedtime MAX 3–4 Nights] Otrivin/Afrin + 30° Head Wedge</span><span class="chk-pill cat-acute">ACUTE</span></div><div class="chk-desc">Log each night carefully and STOP strictly after Night 3–4 to prevent rhinitis medicamentosa rebound.</div></div></label></div>
+
+        <div class="sub-card"><h3>📆 Synchronized Monday–Sunday Therapeutic Calendar</h3><div class="table-scroll-wrap"><table class="clinical-table"><thead><tr><th>Day</th><th>Shower &amp; Hair Care</th><th>Morning (AM)</th><th>Evening (PM)</th></tr></thead><tbody><tr><td>Monday</td><td>Ketoconazole 2% Wash (3–5 min dwell) + Scalp BHA 2% / Keto (wash day)</td><td>Urea 10–15% / AmLactin 12% + Azelaic 10–15% (folds) + Tongue Scrape + Sunlight/Walk</td><td>Trifarotene 0.005% [Rx] or Adapalene 0.1% (dry back/joints) + Zinc Fold Shield + Lip Slug</td></tr><tr><td>Tuesday</td><td>Benzoyl Peroxide 2.5–5% (or 10%) Wash (3–5 min dwell; rinse cleanly)</td><td>Urea 10–15% / AmLactin 12% + Azelaic 10–15% (folds) + Tongue Scrape + Sunlight/Walk</td><td>Bland Ceramide Moisturizer (back/joints) + Zinc Fold Shield + Lip Slug</td></tr><tr><td>Wednesday</td><td>Ketoconazole 2% Wash (3–5 min) + Mid-Week 8-Sec Lamellar Hair Water</td><td>Urea 10–15% / AmLactin 12% + Azelaic 10–15% (folds) + Tongue Scrape + Sunlight/Walk</td><td>Aluminum Chloride 12–20% (100% bone-dry back) + Zinc Fold Shield + Lip Slug</td></tr><tr><td>Thursday</td><td>Benzoyl Peroxide 2.5–5% (or 10%) Wash (3–5 min dwell; rinse cleanly)</td><td>Urea 10–15% / AmLactin 12% + Azelaic 10–15% (folds) + Tongue Scrape + Sunlight/Walk</td><td>Trifarotene 0.005% [Rx] or Adapalene 0.1% (back/joints) + Azelaic outer cleft + Lip Slug</td></tr><tr><td>Friday</td><td>Ketoconazole 2% Wash (3–5 min dwell) + Hair Hard-Water Chelating Shampoo</td><td>Urea 10–15% / AmLactin 12% + Azelaic 10–15% (folds) + Tongue Scrape + Sunlight/Walk</td><td>Bland Ceramide Moisturizer (back/joints) + Zinc Fold Shield + Lip Slug</td></tr><tr><td>Saturday</td><td>Benzoyl Peroxide 2.5–5% (or 10%) Wash (3–5 min dwell; rinse cleanly)</td><td>Urea 10–15% / AmLactin 12% + Azelaic 10–15% (folds) + Tongue Scrape + Sunlight/Walk</td><td>Trifarotene 0.005% [Rx] or Adapalene 0.1% + Azelaic outer cleft + Lip Slug</td></tr><tr><td>Sunday</td><td>Mild Syndet Rest (body) + Hair Spa (Elasticity-Matched Steam Mask + cool rinse)</td><td>Urea 10–15% / AmLactin 12% + Azelaic 10–15% + 45-min Zone 2 Walk + Silk Pillow Reset</td><td>Aluminum Chloride 12–20% (100% bone-dry back) + Zinc Fold Shield + Lip Slug</td></tr></tbody></table></div></div>
+        <div class="sub-card"><h3>🏆 12-Week Milestone Recovery Map</h3><div class="table-scroll-wrap"><table class="clinical-table"><thead><tr><th>Phase</th><th>Lips</th><th>Bacne &amp; Sweating</th><th>AN, Joints &amp; Cleft</th><th>Hair, Sinus &amp; Breath</th></tr></thead><tbody><tr><td>Weeks 1–2 (Acute Reset)</td><td>Picking/licking broken; raw cracking &amp; bleeding stop.</td><td>Sweat itch drops &gt;50%; zero loofah scrubbing.</td><td>Perianal stinging ends; hard elbow skin begins softening.</td><td>Sticky root scum lifts; acute sinus phlegm thins &amp; drains.</td></tr><tr><td>Weeks 3–4 (Keratin Renewal)</td><td>First full mucosal turnover; hard rigid crusts soften.</td><td>New yeast pustules halt; dead &#x27;dirt rolls&#x27; fade.</td><td>Friction inflammation cools; joint texture smooths out.</td><td>Cuticle frizz drops ~50%; normal nasal breathing &amp; fresh AM breath.</td></tr><tr><td>Weeks 5–8 (Pigment Shift)</td><td>Pliable barrier with just routine petrolatum care.</td><td>Smooth clear chest/back; marks lighten via retinoids.</td><td>Velvety plaques thin visibly as HOMA-IR trends &lt; 1.5.</td><td>Sustained gloss &amp; slip; Zone 2 aerobic base feels easier.</td></tr><tr><td>Weeks 9–12 (Consolidation)</td><td>Full mucosal resilience in dry air &amp; winter wind.</td><td>Clear torso under exercise/sweat with light maintenance.</td><td>Deep tone parity across folds &amp; joints; labs re-verified.</td><td>Low-effort maintenance hygiene &amp; consistent sleep energy.</td></tr></tbody></table></div></div>
+      </div>
+    </section>
+    
+    <section class="tab-view" id="tab-calculators" data-hub="tools" data-search-title="Clinical Calculators HOMA-IR Isotretinoin Hair">
+      <div class="card">
+        <div class="title-row">
+          <h2>🧮 Interactive Clinical Calculators &amp; Diagnostics</h2>
+          <span class="pill-badge badge-active">Instant Offline Math</span>
+        </div>
+        <p class="lead">Compute insulin resistance (HOMA-IR), Isotretinoin cumulative treatment duration, and Wet-Strand Hair Elasticity conditioning prescriptions.</p>
+
+        <div class="calc-grid">
+          <div class="calc-box">
+            <h3>🩸 HOMA-IR Insulin Resistance Calculator</h3>
+            <p class="muted">Formula: [Fasting Glucose (mg/dL) × Fasting Insulin (µU/mL)] / 405</p>
+            <div class="calc-inputs">
+              <label>Fasting Glucose (mg/dL)<input type="number" id="calc-fpg" value="90" min="40" max="400"></label>
+              <label>Fasting Insulin (µU/mL)<input type="number" id="calc-ins" value="10" min="1" max="200" step="0.1"></label>
+            </div>
+            <button type="button" id="btn-calc-homa" class="btn-primary">Calculate HOMA-IR</button>
+            <div id="homa-result" class="calc-result">Enter your fasting morning lab values above.</div>
+          </div>
+
+          <div class="calc-box">
+            <h3>💊 Isotretinoin Cumulative Dose Planner</h3>
+            <p class="muted">Standard target: 120–150 mg/kg (facial) • Truncal high-risk: 220 mg/kg.</p>
+            <div class="calc-inputs">
+              <label>Body Weight (kg)<input type="number" id="calc-wt" value="60" min="30" max="150"></label>
+              <label>Avg Daily Dose (mg/day)<input type="number" id="calc-iso-dose" value="40" min="5" max="120"></label>
+              <label>Target Protocol
+                <select id="calc-iso-target">
+                  <option value="120">120 mg/kg (Minimum Facial)</option>
+                  <option value="150" selected>150 mg/kg (Optimal Remission)</option>
+                  <option value="220">220 mg/kg (Severe Truncal)</option>
+                </select>
+              </label>
+            </div>
+            <button type="button" id="btn-calc-iso" class="btn-primary">Compute Course Plan</button>
+            <div id="iso-result" class="calc-result">Take every generic softgel with >= 20g dietary fat.</div>
+          </div>
+
+          <div class="calc-box">
+            <h3>💇 Wet-Strand Hair Elasticity Diagnostic</h3>
+            <p class="muted">Test a clean damp hair strand gently between two fingers and pick what happens:</p>
+            <div class="elasticity-btns">
+              <button type="button" class="el-btn" data-el="overload">&lt;5% Stretch -> Immediate Snap (Wire-Stiff)</button>
+              <button type="button" class="el-btn" data-el="balanced">20%–30% Stretch &amp; Clean Bounce Back</button>
+              <button type="button" class="el-btn" data-el="deficient">&gt;40% Stretch -> Limp / Gummy / Mushy</button>
+            </div>
+            <div id="el-result" class="calc-result">Select an observation to match your Sunday Hair Spa mask.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="mobile-dock" aria-label="Mobile Bottom Navigation">
+    <button type="button" class="dock-btn active" id="dock-topics"><span class="dock-ico">📋</span><span>Topics</span></button>
+    <button type="button" class="dock-btn" data-tab="tab-facial"><span class="dock-ico">✨</span><span>Facial</span></button>
+    <button type="button" class="dock-btn" data-tab="tab-cough"><span class="dock-ico">👃</span><span>Breath</span></button>
+    <button type="button" class="dock-btn" data-tab="tab-daily"><span class="dock-ico">✅</span><span>Today</span></button>
+    <button type="button" class="dock-btn" data-tab="tab-doctor"><span class="dock-ico">🩺</span><span>Doctor</span></button>
+  </nav>
+
+  <div id="drawer-backdrop" class="drawer-backdrop"></div>
+  <div id="topic-drawer" class="topic-drawer" role="dialog" aria-modal="true" aria-label="All Clinical Topics">
+    <div class="drawer-head">
+      <strong>All Clinical Sections &amp; Reference Guides</strong>
+      <button type="button" id="btn-close-drawer" class="btn-mini">✕ Close</button>
+    </div>
+    <div class="drawer-group">Personal Protocols (Sections 1–8)</div>
+    <div class="drawer-grid">
+      <button type="button" class="drawer-item" data-tab="tab-lips">👄 1. Lips &amp; Cheilitis</button>
+      <button type="button" class="drawer-item" data-tab="tab-bacne">🚿 2. Bacne &amp; Sweat</button>
+      <button type="button" class="drawer-item" data-tab="tab-joints">🌟 3. Joints &amp; AN</button>
+      <button type="button" class="drawer-item" data-tab="tab-perianal">🍑 4. Perianal Cleft</button>
+      <button type="button" class="drawer-item" data-tab="tab-hair">💇 5. Hair &amp; Spa</button>
+      <button type="button" class="drawer-item" data-tab="tab-cough">👃 6. Sinus &amp; Breath</button>
+      <button type="button" class="drawer-item" data-tab="tab-vitality">⚡ 7. Vitality &amp; Gems</button>
+      <button type="button" class="drawer-item" data-tab="tab-doctor">🩺 8. Doctor &amp; Labs</button>
+    </div>
+    <div class="drawer-group">Reference Compendia &amp; Tools</div>
+    <div class="drawer-grid">
+      <button type="button" class="drawer-item" data-tab="tab-facial">✨ Facial &amp; Dark Circles</button>
+      <button type="button" class="drawer-item" data-tab="tab-isotretinoin">💊 Isotretinoin Guide</button>
+      <button type="button" class="drawer-item" data-tab="tab-comparative">⚖️ Allopathy/Ayurveda</button>
+      <button type="button" class="drawer-item" data-tab="tab-daily">📅 Today Smart Tracker</button>
+      <button type="button" class="drawer-item" data-tab="tab-calculators">🧮 HOMA-IR &amp; Dose Calc</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast">Saved</div>
+
+  <script>
+    const WEEKLY_SCHEDULE = [{"day": "Monday", "shower": "Ketoconazole 2% Wash (3–5 min dwell) + Scalp BHA 2% / Keto (wash day)", "am": "Urea 10–15% / AmLactin 12% + Azelaic 10–15% (folds) + Tongue Scrape + Sunlight/Walk", "pm": "Trifarotene 0.005% [Rx] or Adapalene 0.1% (dry back/joints) + Zinc Fold Shield + Lip Slug"}, {"day": "Tuesday", "shower": "Benzoyl Peroxide 2.5–5% (or 10%) Wash (3–5 min dwell; rinse cleanly)", "am": "Urea 10–15% / AmLactin 12% + Azelaic 10–15% (folds) + Tongue Scrape + Sunlight/Walk", "pm": "Bland Ceramide Moisturizer (back/joints) + Zinc Fold Shield + Lip Slug"}, {"day": "Wednesday", "shower": "Ketoconazole 2% Wash (3–5 min) + Mid-Week 8-Sec Lamellar Hair Water", "am": "Urea 10–15% / AmLactin 12% + Azelaic 10–15% (folds) + Tongue Scrape + Sunlight/Walk", "pm": "Aluminum Chloride 12–20% (100% bone-dry back) + Zinc Fold Shield + Lip Slug"}, {"day": "Thursday", "shower": "Benzoyl Peroxide 2.5–5% (or 10%) Wash (3–5 min dwell; rinse cleanly)", "am": "Urea 10–15% / AmLactin 12% + Azelaic 10–15% (folds) + Tongue Scrape + Sunlight/Walk", "pm": "Trifarotene 0.005% [Rx] or Adapalene 0.1% (back/joints) + Azelaic outer cleft + Lip Slug"}, {"day": "Friday", "shower": "Ketoconazole 2% Wash (3–5 min dwell) + Hair Hard-Water Chelating Shampoo", "am": "Urea 10–15% / AmLactin 12% + Azelaic 10–15% (folds) + Tongue Scrape + Sunlight/Walk", "pm": "Bland Ceramide Moisturizer (back/joints) + Zinc Fold Shield + Lip Slug"}, {"day": "Saturday", "shower": "Benzoyl Peroxide 2.5–5% (or 10%) Wash (3–5 min dwell; rinse cleanly)", "am": "Urea 10–15% / AmLactin 12% + Azelaic 10–15% (folds) + Tongue Scrape + Sunlight/Walk", "pm": "Trifarotene 0.005% [Rx] or Adapalene 0.1% + Azelaic outer cleft + Lip Slug"}, {"day": "Sunday", "shower": "Mild Syndet Rest (body) + Hair Spa (Elasticity-Matched Steam Mask + cool rinse)", "am": "Urea 10–15% / AmLactin 12% + Azelaic 10–15% + 45-min Zone 2 Walk + Silk Pillow Reset", "pm": "Aluminum Chloride 12–20% (100% bone-dry back) + Zinc Fold Shield + Lip Slug"}];
+    const SYNONYMS = {
+      "bad breath": "halitosis", "odor": "halitosis", "tongue": "halitosis",
+      "peeling lips": "cheilitis", "chapped": "cheilitis", "cracked lips": "cheilitis",
+      "dark neck": "acanthosis", "dark elbow": "acanthosis", "insulin": "homa-ir",
+      "oily face": "sebum", "accutane": "isotretinoin", "dark circles": "periorbital",
+      "pitted scars": "subcision", "sweat": "hyperhidrosis", "butt": "perianal", "poop": "perianal"
+    };
+
+    document.addEventListener("DOMContentLoaded", function() {
+      const memStore = {};
+      function safeGet(k) {
+        try { return localStorage.getItem(k); } catch (e) {}
+        try { return sessionStorage.getItem(k); } catch (e) {}
+        return memStore[k] || null;
+      }
+      function safeSet(k, v) {
+        memStore[k] = v;
+        try { localStorage.setItem(k, v); } catch (e) {}
+        try { sessionStorage.setItem(k, v); } catch (e) {}
+      }
+      const toastEl = document.getElementById("toast");
+      function showToast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.style.display = "block";
+        clearTimeout(toastEl._t);
+        toastEl._t = setTimeout(() => { toastEl.style.display = "none"; }, 2200);
+      }
+
+      // Tactile Web Audio SFX (Directive 7: zero music)
+      let actx = null;
+      function clickSfx() {
+        try {
+          if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+          if (actx.state === "suspended") actx.resume();
+          const o = actx.createOscillator(), g = actx.createGain();
+          o.type = "sine"; o.frequency.setValueAtTime(720, actx.currentTime);
+          o.frequency.exponentialRampToValueAtTime(380, actx.currentTime + 0.03);
+          g.gain.setValueAtTime(0.05, actx.currentTime);
+          g.gain.exponentialRampToValueAtTime(0.001, actx.currentTime + 0.03);
+          o.connect(g); g.connect(actx.destination); o.start(); o.stop(actx.currentTime + 0.03);
+        } catch (_) {}
+      }
+
+      // 1. Theme Boot
+      try {
+        const savedTheme = safeGet("derm_theme_v2");
+        if (savedTheme === "light") document.body.setAttribute("data-theme", "light");
+        document.getElementById("btn-theme")?.addEventListener("click", () => {
+          const isLight = document.body.getAttribute("data-theme") === "light";
+          if (isLight) document.body.removeAttribute("data-theme");
+          else document.body.setAttribute("data-theme", "light");
+          safeSet("derm_theme_v2", isLight ? "dark" : "light");
+          clickSfx();
+        });
+      } catch (e) { console.error(e); }
+
+      // 2. Unified Tab Navigation + Drawer
+      let openTab = function() {};
+      try {
+        const drawer = document.getElementById("topic-drawer");
+        const backdrop = document.getElementById("drawer-backdrop");
+        function closeDrawer() {
+          drawer?.classList.remove("open");
+          backdrop?.classList.remove("open");
+        }
+        openTab = function(tabId) {
+          const target = document.getElementById(tabId);
+          if (!target) return;
+          document.querySelectorAll(".tab-view").forEach(v => v.classList.toggle("active", v.id === tabId));
+          document.querySelectorAll(".nav-tab, .dock-btn[data-tab]").forEach(b => b.classList.toggle("active", b.getAttribute("data-tab") === tabId));
+          safeSet("derm_last_tab_v2", tabId);
+          closeDrawer();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          clickSfx();
+        };
+        document.querySelectorAll("[data-tab]").forEach(btn => {
+          btn.addEventListener("click", () => openTab(btn.getAttribute("data-tab")));
+        });
+        document.getElementById("dock-topics")?.addEventListener("click", () => {
+          drawer?.classList.add("open");
+          backdrop?.classList.add("open");
+          clickSfx();
+        });
+        document.getElementById("btn-close-drawer")?.addEventListener("click", closeDrawer);
+        backdrop?.addEventListener("click", closeDrawer);
+        document.getElementById("btn-top-calc")?.addEventListener("click", () => openTab("tab-calculators"));
+        document.getElementById("btn-top-doc")?.addEventListener("click", () => openTab("tab-doctor"));
+        const last = safeGet("derm_last_tab_v2");
+        if (last && document.getElementById(last)) openTab(last);
+      } catch (e) { console.error(e); }
+
+      // 3. Full-Text Jump Search with Synonym Mapping
+      try {
+        const inp = document.getElementById("global-search");
+        const resBox = document.getElementById("search-results");
+        const clr = document.getElementById("btn-search-clear");
+        function doSearch(raw) {
+          let q = (raw || "").trim().toLowerCase();
+          if (q.length < 2) {
+            if (resBox) resBox.style.display = "none";
+            if (clr) clr.style.display = "none";
+            return;
+          }
+          if (clr) clr.style.display = "inline-flex";
+          const mapped = SYNONYMS[q] || q;
+          const terms = [q];
+          if (mapped !== q) terms.push(mapped);
+
+          const hits = [];
+          document.querySelectorAll(".tab-view").forEach(sec => {
+            const tabTitle = sec.getAttribute("data-search-title") || sec.id;
+            sec.querySelectorAll("tr, .sub-card, .step-card, .plain-box, .cap-box, .alert, .science-card li").forEach(node => {
+              const txt = (node.textContent || "").replace(/\s+/g, " ").trim();
+              const low = txt.toLowerCase();
+              if (terms.some(t => low.includes(t)) && txt.length > 12) {
+                hits.push({ tabId: sec.id, tabTitle, txt: txt.slice(0, 140), node });
+              }
+            });
+          });
+          resBox.innerHTML = "";
+          if (!hits.length) {
+            resBox.innerHTML = '<div class="search-hit"><strong>No exact match</strong><span class="muted">Try Lip, Ketoconazole, Urea, HOMA-IR, ClO2, Isotretinoin, Aziderm</span></div>';
+          } else {
+            hits.slice(0, 12).forEach(h => {
+              const el = document.createElement("div");
+              el.className = "search-hit";
+              el.innerHTML = `<strong>${h.tabTitle}</strong><span class="muted">${h.txt}...</span>`;
+              el.addEventListener("click", () => {
+                openTab(h.tabId);
+                resBox.style.display = "none";
+                setTimeout(() => {
+                  h.node.scrollIntoView({ behavior: "smooth", block: "center" });
+                  h.node.classList.add("spotlight");
+                  setTimeout(() => h.node.classList.remove("spotlight"), 1800);
+                }, 120);
+              });
+              resBox.appendChild(el);
+            });
+          }
+          resBox.style.display = "block";
+        }
+        inp?.addEventListener("input", e => doSearch(e.target.value));
+        clr?.addEventListener("click", () => { if (inp) inp.value = ""; doSearch(""); });
+      } catch (e) { console.error(e); }
+
+      // 4. Smart Day-of-Week Tracker + Otrivin Safety Counter
+      try {
+        const daysOrder = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+        let activeDay = daysOrder[new Date().getDay()];
+        let activeScope = "daily";
+        let activeTime = "all";
+        const cards = Array.from(document.querySelectorAll(".chk-card"));
+        const savedChecks = JSON.parse(safeGet("derm_checks_v2") || "{}");
+
+        cards.forEach(c => {
+          const cb = c.querySelector("input");
+          if (cb && savedChecks[cb.id]) cb.checked = true;
+          cb?.addEventListener("change", () => {
+            savedChecks[cb.id] = cb.checked;
+            safeSet("derm_checks_v2", JSON.stringify(savedChecks));
+            refreshTracker();
+            clickSfx();
+          });
+        });
+
+        function refreshTracker() {
+          document.querySelectorAll(".day-pill").forEach(b => b.classList.toggle("active", b.getAttribute("data-day") === activeDay));
+          const sch = WEEKLY_SCHEDULE.find(w => w.day === activeDay);
+          const brief = document.getElementById("today-brief-box");
+          if (brief) {
+            brief.innerHTML = sch
+              ? `<strong>📌 ${sch.day} Plan:</strong> 🚿 ${sch.shower} | 🌅 ${sch.am} | 🌙 ${sch.pm}`
+              : "<strong>📌 Full 7-Day Master Checklist View</strong>";
+          }
+          let vis = 0, done = 0;
+          cards.forEach(c => {
+            const cb = c.querySelector("input");
+            const cat = c.getAttribute("data-cat");
+            const cDays = c.getAttribute("data-days");
+            const cTime = c.getAttribute("data-time");
+            let scopeOk = true;
+            if (activeScope === "daily") {
+              scopeOk = (cat === "core") || (cat === "rotating" && (activeDay === "all" || cDays === "all" || cDays.split(",").includes(activeDay)));
+            } else if (activeScope === "acute") {
+              scopeOk = (cat === "acute") || (cat === "core") || (cat === "rotating" && (activeDay === "all" || cDays === "all" || cDays.split(",").includes(activeDay)));
+            }
+            const timeOk = (activeTime === "all") || (cTime === activeTime) || (activeTime === "am" && c.id === "chk-sh-medwash");
+            const show = scopeOk && timeOk;
+            c.style.display = show ? "flex" : "none";
+            if (show) {
+              vis++;
+              if (cb?.checked) done++;
+            }
+            c.classList.toggle("done", !!(cb && cb.checked));
+          });
+          const pct = vis ? Math.round((done / vis) * 100) : 0;
+          document.getElementById("tracker-day-label").textContent = `${activeDay === "all" ? "All Days" : activeDay} (${done}/${vis})`;
+          document.getElementById("tracker-pct").textContent = pct + "%";
+          document.getElementById("tracker-fill").style.width = pct + "%";
+        }
+
+        document.querySelectorAll(".day-pill").forEach(b => b.addEventListener("click", () => { activeDay = b.getAttribute("data-day"); refreshTracker(); clickSfx(); }));
+        document.querySelectorAll(".scope-btn").forEach(b => b.addEventListener("click", () => {
+          document.querySelectorAll(".scope-btn").forEach(x => x.classList.remove("active"));
+          b.classList.add("active");
+          activeScope = b.getAttribute("data-scope");
+          refreshTracker();
+        }));
+        document.querySelectorAll(".time-btn").forEach(b => b.addEventListener("click", () => {
+          document.querySelectorAll(".time-btn").forEach(x => x.classList.remove("active"));
+          b.classList.add("active");
+          activeTime = b.getAttribute("data-time");
+          refreshTracker();
+        }));
+        document.getElementById("btn-reset-checks")?.addEventListener("click", () => {
+          if (confirm("Reset all checklist checkboxes?")) {
+            cards.forEach(c => { const cb = c.querySelector("input"); if (cb) { cb.checked = false; savedChecks[cb.id] = false; } });
+            safeSet("derm_checks_v2", JSON.stringify(savedChecks));
+            refreshTracker();
+          }
+        });
+        refreshTracker();
+
+        // Otrivin 3-Night Safety Guard
+        let ogCount = parseInt(safeGet("otrivin_nights_v2") || "0", 10);
+        const ogCard = document.getElementById("otrivin-guard");
+        const ogStatus = document.getElementById("og-status");
+        function renderOg() {
+          if (!ogCard || !ogStatus) return;
+          if (ogCount >= 3) {
+            ogCard.classList.add("danger-lock");
+            ogStatus.innerHTML = `<strong>🛑 HARD STOP (${ogCount} nights used):</strong> Stop Xylometazoline/Oxymetazoline immediately to avoid permanent rebound swelling! Use saline + Fluticasone only.`;
+          } else {
+            ogCard.classList.remove("danger-lock");
+            ogStatus.textContent = `Safe Window: ${ogCount} / 3 consecutive nights logged (stop strictly after Night 3).`;
+          }
+        }
+        document.getElementById("btn-og-inc")?.addEventListener("click", () => { ogCount++; safeSet("otrivin_nights_v2", String(ogCount)); renderOg(); clickSfx(); });
+        document.getElementById("btn-og-reset")?.addEventListener("click", () => { ogCount = 0; safeSet("otrivin_nights_v2", "0"); renderOg(); clickSfx(); });
+        renderOg();
+      } catch (e) { console.error(e); }
+
+      // 5. Clinical Calculators
+      try {
+        document.getElementById("btn-calc-homa")?.addEventListener("click", () => {
+          const g = parseFloat(document.getElementById("calc-fpg").value || "0");
+          const i = parseFloat(document.getElementById("calc-ins").value || "0");
+          const res = document.getElementById("homa-result");
+          if (!(g > 0 && i > 0)) { res.textContent = "Enter valid positive numbers."; return; }
+          const score = (g * i) / 405;
+          let tier = "Optimal Insulin Sensitivity (< 1.5)";
+          if (score >= 2.9) tier = "Severe Insulin Resistance (> 2.9 — High AN driver)";
+          else if (score >= 2.0) tier = "Confirmed Insulin Resistance (>= 2.0 — Share with MD)";
+          else if (score >= 1.5) tier = "Early / Borderline Resistance (1.5–1.9)";
+          res.innerHTML = `<strong>HOMA-IR = ${score.toFixed(2)}</strong> -> ${tier}`;
+          clickSfx();
+        });
+
+        document.getElementById("btn-calc-iso")?.addEventListener("click", () => {
+          const wt = parseFloat(document.getElementById("calc-wt").value || "0");
+          const dose = parseFloat(document.getElementById("calc-iso-dose").value || "0");
+          const tgt = parseFloat(document.getElementById("calc-iso-target").value || "150");
+          const res = document.getElementById("iso-result");
+          if (!(wt > 0 && dose > 0)) { res.textContent = "Enter positive weight & daily dose."; return; }
+          const totalMg = wt * tgt;
+          const days = Math.round(totalMg / dose);
+          const months = (days / 30.4).toFixed(1);
+          res.innerHTML = `<strong>Total Target: ${totalMg.toLocaleString()} mg</strong> (~${months} months / ${days} days at ${dose} mg/d).<br>Mandatory rules: >=20g fat per dose + 60 consecutive clear days before stopping.`;
+          clickSfx();
+        });
+
+        document.querySelectorAll(".el-btn").forEach(b => b.addEventListener("click", () => {
+          const mode = b.getAttribute("data-el");
+          const res = document.getElementById("el-result");
+          if (mode === "overload") res.innerHTML = "<strong>Diagnosis: Protein Overload.</strong> Pause ALL Keratin/Olaplex protein masks. Use <strong>Protein-Free Thermal Moisture Mask</strong> (Garnier Hair Food / SheaMoisture) 15–20 min Sunday.";
+          else if (mode === "deficient") res.innerHTML = "<strong>Diagnosis: Protein Deficient (Hygral Fatigue).</strong> Use <strong>Hydrolyzed Protein Bond Mask</strong> (L'Oréal Absolut Repair / Olaplex No. 8) under Sunday warm steam.";
+          else res.innerHTML = "<strong>Diagnosis: Balanced Elasticity.</strong> Alternate weekly gentle conditioner + Wednesday 8-Second Lamellar Water + lightweight serum.";
+          clickSfx();
+        }));
+      } catch (e) { console.error(e); }
+
+      // 6. Copy Scripts & Print Handover
+      try {
+        document.querySelectorAll(".copy-btn").forEach(b => b.addEventListener("click", () => {
+          const txt = b.getAttribute("data-copy");
+          if (txt && navigator.clipboard) {
+            navigator.clipboard.writeText(txt).then(() => showToast("📋 Script copied to clipboard"));
+          }
+        }));
+        document.getElementById("btn-print-handover")?.addEventListener("click", () => { window.print(); });
+      } catch (e) { console.error(e); }
+
+      // 7. Service Worker Registration
+      try {
+        if ("serviceWorker" in navigator) {
+          navigator.serviceWorker.register("sw.js").catch(() => {});
+        }
+      } catch (_) {}
+    });
+  </script>
+</body>
+</html>

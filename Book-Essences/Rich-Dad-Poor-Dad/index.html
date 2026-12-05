@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <title>Rich Dad Poor Dad — Master Essence &amp; India-2026 Playbook</title>
+  <style>
+    :root {
+      --bg-amoled: #000000;
+      --bg-surface: #0b0d14;
+      --bg-elevated: #131724;
+      --bg-hover: #1b2133;
+      --border: rgba(255, 255, 255, 0.10);
+      --purple: #a855f7;
+      --emerald: #10b981;
+      --gold: #f59e0b;
+      --cyan: #38bdf8;
+      --rose: #f43f5e;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --nav-height: 64px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { background: var(--bg-amoled); color: var(--text); font-family: var(--font-sans); scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+    body {
+      background: var(--bg-amoled); color: var(--text); line-height: 1.62;
+      padding: 12px 14px calc(var(--nav-height) + env(safe-area-inset-bottom, 16px) + 24px);
+      min-height: 100dvh;
+    }
+    .app-shell { max-width: 1040px; margin: 0 auto; }
+
+    .hero {
+      background: linear-gradient(145deg, rgba(168, 85, 247, 0.16), rgba(16, 185, 129, 0.09) 60%, rgba(245, 158, 11, 0.08));
+      border: 1px solid rgba(168, 85, 247, 0.35); border-radius: 18px; padding: 20px 18px; margin-bottom: 14px;
+    }
+    .hero-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+    .pill-badge {
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px;
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+      background: rgba(168, 85, 247, 0.18); color: #d8b4fe; border: 1px solid rgba(168, 85, 247, 0.42);
+    }
+    .sfx-btn {
+      background: var(--bg-elevated); color: var(--text-muted); border: 1px solid var(--border);
+      border-radius: 10px; padding: 8px 12px; min-height: 44px; font-size: 0.82rem; font-weight: 600;
+      cursor: pointer; touch-action: manipulation; user-select: none;
+    }
+    .sfx-btn.active { color: var(--emerald); border-color: rgba(16, 185, 129, 0.45); }
+
+    h1 {
+      font-size: clamp(1.45rem, 3.6vw, 2.15rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.2;
+      background: linear-gradient(90deg, #c084fc, #10b981, #f59e0b);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 6px;
+    }
+    .hero-sub { color: var(--text-muted); font-size: 0.92rem; }
+
+    .toolbar {
+      position: sticky; top: 0; z-index: 40; background: rgba(0, 0, 0, 0.92); backdrop-filter: blur(12px);
+      padding: 10px 0; margin-bottom: 12px; border-bottom: 1px solid var(--border);
+    }
+    .search-row { display: flex; gap: 8px; align-items: center; }
+    .search-input {
+      flex: 1; min-width: 0; background: var(--bg-surface); border: 1px solid var(--border); border-radius: 12px;
+      color: var(--text); padding: 12px 14px; font-size: 16px; min-height: 48px; outline: none;
+    }
+    .search-input:focus { border-color: var(--purple); }
+    .clear-btn {
+      background: var(--bg-elevated); border: 1px solid var(--border); color: var(--text-muted);
+      border-radius: 12px; padding: 0 14px; min-height: 48px; font-weight: 600; cursor: pointer; touch-action: manipulation;
+    }
+
+    .desktop-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .nav-tab {
+      background: var(--bg-surface); border: 1px solid var(--border); color: var(--text-muted);
+      padding: 10px 14px; min-height: 48px; border-radius: 12px; font-weight: 600; font-size: 0.88rem;
+      cursor: pointer; touch-action: manipulation; user-select: none; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .nav-tab:hover { background: var(--bg-hover); color: var(--text); }
+    .nav-tab.active { background: rgba(168, 85, 247, 0.18); color: #e9d5ff; border-color: var(--purple); }
+
+    .view-panel { display: none; }
+    .view-panel.active { display: block; }
+
+    .playbook-controls { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .btn-ghost {
+      background: var(--bg-surface); border: 1px solid var(--border); color: var(--text);
+      border-radius: 10px; padding: 8px 14px; min-height: 44px; font-size: 0.85rem; font-weight: 600;
+      cursor: pointer; touch-action: manipulation;
+    }
+    .btn-ghost:hover { border-color: var(--purple); color: #d8b4fe; }
+    .search-status { font-size: 0.85rem; color: var(--gold); font-weight: 600; }
+
+    .module-card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 16px; margin-bottom: 12px; overflow: hidden; }
+    .module-card.hidden-by-search { display: none; }
+    .module-header {
+      width: 100%; background: transparent; border: none; color: var(--text); padding: 16px; min-height: 58px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left;
+      cursor: pointer; user-select: none; touch-action: manipulation;
+    }
+    .module-header:hover { background: rgba(255, 255, 255, 0.03); }
+    .module-title-wrap { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .mod-tag {
+      flex-shrink: 0; font-family: var(--font-mono); font-size: 0.74rem; font-weight: 700; padding: 4px 8px;
+      border-radius: 8px; background: rgba(168, 85, 247, 0.16); color: #d8b4fe; border: 1px solid rgba(168, 85, 247, 0.35);
+    }
+    .mod-title { font-size: 1.03rem; font-weight: 700; line-height: 1.3; }
+    .chevron { flex-shrink: 0; font-size: 0.9rem; color: var(--text-muted); transition: transform 0.2s ease; }
+    .module-card.open .chevron { transform: rotate(180deg); color: var(--purple); }
+    .module-body { display: none; padding: 0 16px 18px; border-top: 1px solid var(--border); }
+    .module-card.open .module-body { display: block; }
+    .module-body h3 { color: #d8b4fe; font-size: 0.98rem; margin: 16px 0 8px; font-weight: 700; }
+    .module-body p { margin-bottom: 10px; color: #e2e8f0; font-size: 0.94rem; }
+    .module-body ul, .module-body ol { padding-left: 20px; margin-bottom: 12px; color: #e2e8f0; font-size: 0.93rem; }
+    .module-body li { margin-bottom: 6px; }
+
+    .callout {
+      background: rgba(168, 85, 247, 0.09); border-left: 3px solid var(--purple);
+      border-radius: 0 10px 10px 0; padding: 11px 14px; margin: 12px 0; font-size: 0.92rem;
+    }
+    .callout.emerald { background: rgba(16, 185, 129, 0.08); border-left-color: var(--emerald); }
+
+    .table-wrap { overflow-x: auto; width: 100%; margin: 12px 0; border: 1px solid var(--border); border-radius: 12px; -webkit-overflow-scrolling: touch; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; min-width: 520px; }
+    th { background: #141826; color: #d8b4fe; text-align: left; padding: 10px 12px; font-weight: 700; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    td { padding: 9px 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.06); vertical-align: top; color: #e2e8f0; }
+    tr:last-child td { border-bottom: none; }
+    tr:nth-child(even) td { background: rgba(255, 255, 255, 0.015); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+    .calc-card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px; }
+    .calc-card h2 { font-size: 1.06rem; color: #d8b4fe; margin-bottom: 4px; }
+    .calc-desc { font-size: 0.84rem; color: var(--text-muted); margin-bottom: 14px; }
+
+    .field-row { margin-bottom: 12px; }
+    .field-row label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--text-muted); margin-bottom: 4px; }
+    .field-row input, .field-row select {
+      width: 100%; background: var(--bg-elevated); border: 1px solid var(--border); color: var(--text);
+      border-radius: 10px; padding: 11px 12px; font-size: 16px; min-height: 46px; outline: none;
+    }
+    .field-row input:focus, .field-row select:focus { border-color: var(--purple); }
+
+    .result-box { background: #05070b; border: 1px solid rgba(168, 85, 247, 0.35); border-radius: 12px; padding: 12px 14px; margin-top: 12px; font-size: 0.9rem; }
+    .result-stat { display: flex; justify-content: space-between; gap: 8px; padding: 5px 0; border-bottom: 1px dashed rgba(255, 255, 255, 0.08); }
+    .result-stat:last-child { border-bottom: none; }
+    .result-val { font-weight: 700; color: var(--emerald); font-family: var(--font-mono); text-align: right; }
+    .result-val.gold { color: var(--gold); }
+    .result-val.cyan { color: var(--cyan); }
+    .result-val.rose { color: var(--rose); }
+
+    .quad-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    .quad-btn {
+      background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 14px; padding: 16px 12px;
+      color: var(--text); cursor: pointer; text-align: left; touch-action: manipulation; min-height: 82px;
+    }
+    .quad-btn.active { border-color: var(--purple); background: rgba(168, 85, 247, 0.16); }
+    .quad-letter { font-size: 1.4rem; font-weight: 900; color: #d8b4fe; display: block; }
+    .quad-label { font-size: 0.85rem; color: var(--text-muted); }
+
+    .meter-wrap { background: var(--bg-elevated); border-radius: 999px; height: 14px; overflow: hidden; margin: 10px 0; border: 1px solid var(--border); }
+    .meter-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--purple), var(--emerald)); transition: width 0.25s ease; }
+
+    .progress-bar-wrap { background: var(--bg-elevated); border-radius: 999px; height: 12px; overflow: hidden; margin: 10px 0 16px; border: 1px solid var(--border); }
+    .progress-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--purple), var(--emerald)); transition: width 0.25s ease; }
+    .check-item {
+      display: flex; align-items: flex-start; gap: 12px; padding: 14px; background: var(--bg-surface);
+      border: 1px solid var(--border); border-radius: 12px; margin-bottom: 10px; cursor: pointer; user-select: none; touch-action: manipulation; min-height: 52px;
+    }
+    .check-item.done { border-color: rgba(16, 185, 129, 0.45); background: rgba(16, 185, 129, 0.07); }
+    .check-box {
+      width: 24px; height: 24px; flex-shrink: 0; border-radius: 7px; border: 2px solid var(--text-muted);
+      display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.9rem; margin-top: 2px;
+    }
+    .check-item.done .check-box { background: var(--emerald); border-color: var(--emerald); color: #000; }
+    .check-text strong { display: block; font-size: 0.94rem; }
+    .check-text span { font-size: 0.84rem; color: var(--text-muted); }
+
+    .mobile-dock {
+      display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+      background: rgba(8, 10, 15, 0.97); backdrop-filter: blur(14px); border-top: 1px solid var(--border);
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px)); justify-content: space-around; gap: 4px;
+    }
+    .dock-btn {
+      flex: 1; background: transparent; border: none; color: var(--text-muted); padding: 6px 4px; min-height: 48px;
+      border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+      font-size: 0.72rem; font-weight: 600; cursor: pointer; touch-action: manipulation;
+    }
+    .dock-btn.active { color: #d8b4fe; background: rgba(168, 85, 247, 0.14); }
+
+    @media (max-width: 720px) {
+      .desktop-tabs { display: none; }
+      .mobile-dock { display: flex; }
+      body { padding: 10px 10px calc(76px + env(safe-area-inset-bottom, 16px)); }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div class="hero-top">
+        <span class="pill-badge">💎 20th Anniversary Ed. • India 2026</span>
+        <button id="sfxToggleBtn" class="sfx-btn active" type="button">🔊 Tactile SFX: ON</button>
+      </div>
+      <h1>Rich Dad Poor Dad — Master Playbook</h1>
+      <p class="hero-sub">86,138 words distilled into pure cashflow mechanics, the 6 Lessons, 5 Obstacles, 10 Awakening Steps, E-S-B-I Quadrant, and full India FY 2025–26 / 2026–27 tax &amp; real-estate equivalents.</p>
+    </header>
+
+    <div class="toolbar">
+      <div class="search-row">
+        <input id="searchInput" class="search-input" type="search" placeholder="Search lessons, e.g. asset, liability, 115BAA, 44ADA, Sec 54, fear, quadrant..." autocomplete="off">
+        <button id="clearSearchBtn" class="clear-btn" type="button">Clear</button>
+      </div>
+      <div id="desktopTabs" class="desktop-tabs">
+        <button class="nav-tab active" data-tab="playbook" type="button">📖 Playbook</button>
+        <button class="nav-tab" data-tab="cashflow" type="button">📊 Cashflow &amp; Tax</button>
+        <button class="nav-tab" data-tab="quadrant" type="button">🧭 E-S-B-I Quadrant</button>
+        <button class="nav-tab" data-tab="checklist" type="button">✅ Action Steps</button>
+      </div>
+    </div>
+
+    <!-- VIEW 1: PLAYBOOK -->
+    <section id="viewPlaybook" class="view-panel active">
+      <div class="playbook-controls">
+        <span id="searchStatus" class="search-status">Showing all 7 modules</span>
+        <div style="display:flex; gap:8px;">
+          <button id="expandAllBtn" class="btn-ghost" type="button">Expand All</button>
+          <button id="collapseAllBtn" class="btn-ghost" type="button">Collapse All</button>
+        </div>
+      </div>
+
+      <article class="module-card open" data-search="cheat sheet asset liability buckminster fuller earned passive 115baa 44ada sec 54">
+        <button class="module-header" type="button">
+          <div class="module-title-wrap"><span class="mod-tag">M0</span><span class="mod-title">1-Page Master Rules &amp; India-2026 Cheat Sheet</span></div>
+          <span class="chevron">▼</span>
+        </button>
+        <div class="module-body">
+          <div class="callout"><strong>20-Year Core Lesson:</strong> Savers of idle bank cash lose to inflation and money printing. True security is building an Asset Column whose passive cashflow covers 100% of your monthly expenses.</div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Principle</th><th>Core Law</th><th>India 2026 Equivalent</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Rule #1</strong></td><td>Asset puts ₹ in; Liability takes ₹ out</td><td>Buy Index/Equity MFs, REITs, Bonds, Rentals before luxury cars/houses</td></tr>
+                <tr><td><strong>Wealth Ratio</strong></td><td><code>Asset Cashflow ÷ Monthly Expenses</code></td><td>You exit the Rat Race at <strong>≥ 100%</strong></td></tr>
+                <tr><td><strong>Pay Yourself First</strong></td><td>Fund Assets <em>before</em> lifestyle bills</td><td>Automate payday sweep; never raid Fort Assets</td></tr>
+                <tr><td><strong>Entity Tax Edge</strong></td><td>Earn → Spend → Tax (vs Earn → Tax → Spend)</td><td><strong>Pvt Ltd (115BAA 25.17%)</strong> / <strong>Prop (44ADA 50%, 44AD 6%)</strong></td></tr>
+                <tr><td><strong>Tax Rollover</strong></td><td>Defer real estate gains legally</td><td><strong>Section 54 / 54F</strong> (up to ₹10 Cr cap; 2–3 yr window; CGAS)</td></tr>
+                <tr><td><strong>4 Financial IQs</strong></td><td>Accounting + Investing + Markets + Law</td><td>Read P&amp;L/Balance sheets, supply-demand cycles, &amp; Indian tax law</td></tr>
+                <tr><td><strong>Indian Giver</strong></td><td>Recover 100% cash fast; own asset free</td><td>Target quick principal payback in deals or equity catalysts</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </article>
+
+      <article class="module-card" data-search="lessons 1 2 3 4 5 6 rat race fear greed financial literacy house liability business tax sales marketing">
+        <button class="module-header" type="button">
+          <div class="module-title-wrap"><span class="mod-tag">M1</span><span class="mod-title">The 6 Core Lessons (Mindset, Literacy, Business &amp; Skills)</span></div>
+          <span class="chevron">▼</span>
+        </button>
+        <div class="module-body">
+          <ol>
+            <li><strong>The Rich Don't Work for Money:</strong> Fear and greed trap workers in the Rat Race. <em>"Use your emotions to think; don't think with your emotions."</em></li>
+            <li><strong>Why Teach Financial Literacy:</strong> It's not how much you make, it's how much you keep. Self-occupied homes trap young capital in 3 losses (time, capital, investing IQ) while serving 3 masters: Employer, Government, Bank.</li>
+            <li><strong>Mind Your Own Business:</strong> Profession ≠ Business. Keep your job, fund the 7 asset classes (absentee businesses, stocks, bonds, rental RE/REITs, notes, IP royalties), and buy luxuries <em>last</em> from asset yield.</li>
+            <li><strong>Taxes &amp; Corporations:</strong> Employees earn, get taxed, and spend; business entities earn, deduct valid expenses, and pay tax on net profit. Master the 4 Pillars: Accounting, Investing, Markets, Law.</li>
+            <li><strong>The Rich Invent Money:</strong> Boldness beats passive waiting. Type-2 investors find missed bargains, raise capital outside retail banks, and organize smart specialists.</li>
+            <li><strong>Work to Learn—Don't Work for Money:</strong> Don't overspecialize ("JOB = Just Over Broke"). Master cashflow, systems, people, and <strong>sales/marketing/communication</strong>.</li>
+          </ol>
+        </div>
+      </article>
+
+      <article class="module-card" data-search="cashflow diagrams poor middle class rich balance sheet income statement">
+        <button class="module-header" type="button">
+          <div class="module-title-wrap"><span class="mod-tag">M2</span><span class="mod-title">Cashflow Statement Architecture (The 4 Diagrams)</span></div>
+          <span class="chevron">▼</span>
+        </button>
+        <div class="module-body">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Profile</th><th>Cashflow Arrow</th><th>Outcome</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Poor</strong></td><td>Job → Income → Expenses → (Out)</td><td>Zero assets, zero liabilities; every rupee leaves</td></tr>
+                <tr><td><strong>Middle Class</strong></td><td>Job → Income → Liabilities → Expenses → (Out)</td><td>Raises fund bigger EMIs &amp; taxes—trapped in Rat Race</td></tr>
+                <tr><td><strong>Home-as-Asset Myth</strong></td><td>Home (Liability) → EMI + Tax + Repairs → (Out)</td><td>Drains cash monthly unless generating net rent</td></tr>
+                <tr><td><strong>Rich</strong></td><td>Assets → Income → Reinvested into Assets</td><td>Rentals, dividends, interest &amp; royalties pay expenses forever</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </article>
+
+      <article class="module-card" data-search="india 2026 tax 115baa 44ad 44ada sec 54 54f cgas reits ltcg 12.5% nps 80ccd2">
+        <button class="module-header" type="button">
+          <div class="module-title-wrap"><span class="mod-tag">M3</span><span class="mod-title">India-2026 Business, Tax &amp; Asset Playbook</span></div>
+          <span class="chevron">▼</span>
+        </button>
+        <div class="module-body">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Vehicle (India FY 2025–26 / 26–27)</th><th>Key Tax &amp; Cashflow Rule</th><th>Best Use</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Salaried (New Regime)</strong></td><td>₹0 tax up to ₹12.75L gross; Employer NPS <code>80CCD(2)</code> up to 14%</td><td>Risk-free savings engine → feed Asset Column</td></tr>
+                <tr><td><strong>Professionals (<code>Sec 44ADA</code>)</strong></td><td>Up to ₹50L (₹75L ≥95% digital); flat <strong>50%</strong> deemed profit</td><td>Consultants, doctors, creators, engineers</td></tr>
+                <tr><td><strong>Small Business (<code>Sec 44AD</code>)</strong></td><td>Up to ₹2 Cr (₹3 Cr ≥95% digital); <strong>6%</strong> digital / <strong>8%</strong> cash profit</td><td>Traders, agencies, retail/e-commerce</td></tr>
+                <tr><td><strong>Private Ltd (<code>Sec 115BAA</code>)</strong></td><td><strong>25.168%</strong> effective flat rate (22%+10%+4%, no MAT); pre-tax expenses</td><td>Scaling ventures &amp; liability ring-fencing</td></tr>
+                <tr><td><strong><code>Sec 54 / 54F</code> Rollover</strong></td><td>Defer LTCG up to <strong>₹10 Cr</strong> cap (buy ≤2 yrs / build ≤3 yrs / CGAS)</td><td>India's clean alternative to US 1031 swaps</td></tr>
+                <tr><td><strong>Paper &amp; REIT Assets</strong></td><td>Equity LTCG 12.5% (&gt;₹1.25L/yr exempt); REIT rent + liquidity</td><td>Hands-off asset column compounding</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </article>
+
+      <article class="module-card" data-search="obstacles fear cynicism laziness bad habits arrogance chicken little alamo">
+        <button class="module-header" type="button">
+          <div class="module-title-wrap"><span class="mod-tag">M4</span><span class="mod-title">Overcoming the 5 Obstacles to Wealth</span></div>
+          <span class="chevron">▼</span>
+        </button>
+        <div class="module-body">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Obstacle</th><th>Trap</th><th>Kiyosaki Remedy</th></tr></thead>
+              <tbody>
+                <tr><td><strong>1. Fear</strong></td><td>Playing *not to lose* in low-yield cash/FDs</td><td>Start early; learn from losses; <strong>FOCUS = Follow One Course Until Successful</strong></td></tr>
+                <tr><td><strong>2. Cynicism</strong></td><td>Listening to scared "Chicken Littles"</td><td><em>"Cynics criticize; winners analyze."</em> Hire managers; use stop-losses</td></tr>
+                <tr><td><strong>3. Laziness</strong></td><td>Hiding behind busyness &amp; *"I can't afford it"*</td><td>Ban *"I can't afford it"* → ask <strong>"How can I afford it?"</strong></td></tr>
+                <tr><td><strong>4. Bad Habits</strong></td><td>Paying bills first, leaving ₹0 for assets</td><td><strong>Pay yourself first;</strong> let tightness push income invention</td></tr>
+                <tr><td><strong>5. Arrogance</strong></td><td>Ego + ignorance in unfamiliar markets</td><td>Immediately read a book or hire a proven expert</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </article>
+
+      <article class="module-card" data-search="10 steps 12 todos awaken genius brokers indian giver heroes give teach offers">
+        <button class="module-header" type="button">
+          <div class="module-title-wrap"><span class="mod-tag">M5</span><span class="mod-title">10 Awakening Steps &amp; 12 Immediate To-Do's</span></div>
+          <span class="chevron">▼</span>
+        </button>
+        <div class="module-body">
+          <h3>10 Awakening Steps</h3>
+          <p>1. Deep emotional "why" · 2. Invest in education before toys · 3. Associate with asset builders (ignore crowd FOMO) · 4. Master one formula then learn faster ones · 5. Pay yourself first · 6. Pay great brokers/CAs well · 7. Recover 100% principal fast ("Indian giver") · 8. Use assets to buy luxuries · 9. Study investing heroes · 10. Give/teach generously first.</p>
+          <h3>Key Action To-Do's</h3>
+          <p>Audit what's broken · Read unfamiliar how-to books · Take successful operators to lunch · Submit multiple rational offers with escape clauses · Walk target neighborhoods 10 min/month for <em>bargain + change</em> · Buy crashes/auctions, never retail hype · Act now.</p>
+        </div>
+      </article>
+
+      <article class="module-card" data-search="cashflow quadrant e s b i employee self employed business owner investor pipeline buckets">
+        <button class="module-header" type="button">
+          <div class="module-title-wrap"><span class="mod-tag">M6</span><span class="mod-title">Bonus: E-S-B-I Cashflow Quadrant (Buckets vs. Pipelines)</span></div>
+          <span class="chevron">▼</span>
+        </button>
+        <div class="module-body">
+          <p><strong>Left Side (E = Employee, S = Self-Employed Specialist):</strong> You haul buckets—stop working and income drops to ₹0. <strong>Right Side (B = System/Business Owner, I = Investor):</strong> You build 24/7 cashflow pipelines using systems, teams, and capital.</p>
+          <p>Crossing from Left to Right requires <strong>Whole-Person Development</strong> (Mental + Physical + Emotional + Spiritual) and overcoming school's mistake-phobia ("A" students freeze; entrepreneurs fail forward safely).</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- VIEW 2: CASHFLOW & INDIA TAX -->
+    <section id="viewCashflow" class="view-panel">
+      <div class="grid-2">
+        <div class="calc-card">
+          <h2>📊 Rat-Race Escape &amp; Wealth Simulator</h2>
+          <p class="calc-desc">Kiyosaki's core test: You exit the Rat Race when Passive Asset Cashflow ≥ Monthly Expenses.</p>
+          <div class="field-row"><label for="rSalary">Monthly Active Salary / Fees (₹)</label><input id="rSalary" type="number" value="80000" min="0"></div>
+          <div class="field-row"><label for="rAsset">Monthly Passive Asset Cashflow (Rent/Dividends/Interest ₹)</label><input id="rAsset" type="number" value="18000" min="0"></div>
+          <div class="field-row"><label for="rExp">Monthly Living + EMI Expenses (₹)</label><input id="rExp" type="number" value="55000" min="1"></div>
+          <div class="meter-wrap"><div id="ratMeter" class="meter-fill"></div></div>
+          <div id="rOut" class="result-box"></div>
+        </div>
+
+        <div class="calc-card">
+          <h2>🏛️ India-2026 Entity Tax Shield Estimator</h2>
+          <p class="calc-desc">Compare Salaried vs. <code>Sec 44ADA</code> Professional vs. <code>Sec 44AD</code> Business vs. <code>115BAA</code> Pvt Ltd.</p>
+          <div class="field-row"><label for="tRev">Annual Gross Revenue / Income (₹)</label><input id="tRev" type="number" value="2400000" min="0"></div>
+          <div class="field-row"><label for="tCost">Legitimate Business Expenses (for Pvt Ltd ₹)</label><input id="tCost" type="number" value="600000" min="0"></div>
+          <div id="tOut" class="result-box"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: E-S-B-I QUADRANT -->
+    <section id="viewQuadrant" class="view-panel">
+      <div class="calc-card">
+        <h2>🧭 Interactive E-S-B-I Quadrant Explorer</h2>
+        <p class="calc-desc">Tap any quadrant to inspect its cashflow engine, India 2026 reality, and transition blueprint.</p>
+        <div class="quad-grid">
+          <button class="quad-btn active" data-q="E" type="button"><span class="quad-letter">E</span><span class="quad-label">Employee (Paycheck Security)</span></button>
+          <button class="quad-btn" data-q="B" type="button"><span class="quad-letter">B</span><span class="quad-label">Business System (Pipeline + Team)</span></button>
+          <button class="quad-btn" data-q="S" type="button"><span class="quad-letter">S</span><span class="quad-label">Self-Employed (Solo Specialist)</span></button>
+          <button class="quad-btn" data-q="I" type="button"><span class="quad-letter">I</span><span class="quad-label">Investor (Money Working 24/7)</span></button>
+        </div>
+        <div id="qOut" class="result-box"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: CHECKLIST -->
+    <section id="viewChecklist" class="view-panel">
+      <div class="calc-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+          <div>
+            <h2>✅ Rich Dad Execution Checklist</h2>
+            <p id="checkProgressLabel" class="calc-desc" style="margin-bottom:0;">0 of 8 steps completed</p>
+          </div>
+          <button id="resetChecklistBtn" class="btn-ghost" type="button">Reset</button>
+        </div>
+        <div class="progress-bar-wrap"><div id="checkProgressBar" class="progress-bar-fill"></div></div>
+        <div id="checklistContainer"></div>
+      </div>
+    </section>
+  </div>
+
+  <nav id="mobileDock" class="mobile-dock">
+    <button class="dock-btn active" data-tab="playbook" type="button"><span>📖</span><span>Playbook</span></button>
+    <button class="dock-btn" data-tab="cashflow" type="button"><span>📊</span><span>Cashflow</span></button>
+    <button class="dock-btn" data-tab="quadrant" type="button"><span>🧭</span><span>E-S-B-I</span></button>
+    <button class="dock-btn" data-tab="checklist" type="button"><span>✅</span><span>Action</span></button>
+  </nav>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var sfxEnabled = true;
+      var audioCtx = null;
+      function playClick(freq, dur) {
+        if (!sfxEnabled) return;
+        try {
+          var Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          if (!audioCtx) audioCtx = new Ctx();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          var osc = audioCtx.createOscillator();
+          var gain = audioCtx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(freq || 520, audioCtx.currentTime);
+          gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + (dur || 0.045));
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + (dur || 0.045));
+        } catch (e) {}
+      }
+
+      function formatINR(n) { return "₹" + Math.round(Number(n) || 0).toLocaleString("en-IN"); }
+      function formatCrL(n) {
+        n = Number(n) || 0;
+        if (n >= 10000000) return "₹" + (n / 10000000).toFixed(2) + " Cr";
+        if (n >= 100000) return "₹" + (n / 100000).toFixed(2) + " L";
+        return formatINR(n);
+      }
+
+      function initTabs() {
+        var map = {
+          playbook: document.getElementById("viewPlaybook"),
+          cashflow: document.getElementById("viewCashflow"),
+          quadrant: document.getElementById("viewQuadrant"),
+          checklist: document.getElementById("viewChecklist")
+        };
+        function switchTab(t) {
+          Object.keys(map).forEach(function (k) { if (map[k]) map[k].classList.toggle("active", k === t); });
+          document.querySelectorAll(".nav-tab, .dock-btn").forEach(function (b) {
+            b.classList.toggle("active", b.getAttribute("data-tab") === t);
+          });
+          playClick(550, 0.04);
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+        document.querySelectorAll(".nav-tab, .dock-btn").forEach(function (b) {
+          b.addEventListener("click", function () { switchTab(b.getAttribute("data-tab")); });
+        });
+        var sfxBtn = document.getElementById("sfxToggleBtn");
+        if (sfxBtn) sfxBtn.addEventListener("click", function () {
+          sfxEnabled = !sfxEnabled;
+          sfxBtn.textContent = sfxEnabled ? "🔊 Tactile SFX: ON" : "🔇 Tactile SFX: OFF";
+          sfxBtn.classList.toggle("active", sfxEnabled);
+          if (sfxEnabled) playClick(650, 0.05);
+        });
+      }
+
+      function initPlaybook() {
+        var cards = Array.from(document.querySelectorAll(".module-card"));
+        var inp = document.getElementById("searchInput");
+        var clr = document.getElementById("clearSearchBtn");
+        var exp = document.getElementById("expandAllBtn");
+        var col = document.getElementById("collapseAllBtn");
+        var st = document.getElementById("searchStatus");
+
+        cards.forEach(function (c) {
+          var h = c.querySelector(".module-header");
+          if (h) h.addEventListener("click", function () {
+            c.classList.toggle("open");
+            playClick(c.classList.contains("open") ? 590 : 410, 0.04);
+          });
+        });
+        if (exp) exp.addEventListener("click", function () { cards.forEach(function (c) { c.classList.add("open"); }); playClick(630, 0.05); });
+        if (col) col.addEventListener("click", function () { cards.forEach(function (c) { c.classList.remove("open"); }); playClick(380, 0.05); });
+
+        function filter() {
+          var q = (inp ? inp.value : "").trim().toLowerCase();
+          if (!q) {
+            cards.forEach(function (c) { c.classList.remove("hidden-by-search"); });
+            if (st) st.textContent = "Showing all " + cards.length + " modules";
+            return;
+          }
+          var toks = q.split(/\s+/);
+          var vis = 0;
+          cards.forEach(function (c) {
+            var hay = ((c.getAttribute("data-search") || "") + " " + c.textContent).toLowerCase();
+            var ok = toks.every(function (t) { return hay.indexOf(t) !== -1; });
+            c.classList.toggle("hidden-by-search", !ok);
+            if (ok) { c.classList.add("open"); vis++; }
+          });
+          if (st) st.textContent = vis + ' module(s) matched "' + q + '"';
+        }
+        if (inp) inp.addEventListener("input", filter);
+        if (clr) clr.addEventListener("click", function () { if (inp) inp.value = ""; filter(); playClick(450, 0.04); });
+      }
+
+      function newRegimeTax(taxable) {
+        if (taxable <= 1200000) return 0;
+        var slabs = [
+          [400000, 0], [400000, 0.05], [400000, 0.10],
+          [400000, 0.15], [400000, 0.20], [400000, 0.25], [Infinity, 0.30]
+        ];
+        var rem = taxable, tax = 0;
+        for (var i = 0; i < slabs.length; i++) {
+          var take = Math.min(rem, slabs[i][0]);
+          tax += take * slabs[i][1];
+          rem -= take;
+          if (rem <= 0) break;
+        }
+        return tax * 1.04;
+      }
+
+      function initCashflow() {
+        var rSal = document.getElementById("rSalary");
+        var rAst = document.getElementById("rAsset");
+        var rExp = document.getElementById("rExp");
+        var rMeter = document.getElementById("ratMeter");
+        var rOut = document.getElementById("rOut");
+
+        function calcRat() {
+          var sal = Math.max(0, Number(rSal.value) || 0);
+          var ast = Math.max(0, Number(rAst.value) || 0);
+          var exp = Math.max(1, Number(rExp.value) || 1);
+          var freedomPct = (ast / exp) * 100;
+          var surplus = (sal + ast) - exp;
+          var pattern = ast >= exp ? "RICH PATTERN (Out of the Rat Race!)" : (surplus > 0 ? "BUILDING PHASE (Route surplus strictly to Assets)" : "RAT RACE DEFICIT (Cut liabilities / grow income)");
+          if (rMeter) rMeter.style.width = Math.min(100, freedomPct).toFixed(1) + "%";
+          rOut.innerHTML =
+            '<div class="result-stat"><span>Rat-Race Freedom Score</span><span class="result-val">' + freedomPct.toFixed(1) + '%</span></div>' +
+            '<div class="result-stat"><span>Monthly Asset Gap to Freedom</span><span class="result-val gold">' + (ast >= exp ? "₹0 (Free!)" : formatINR(exp - ast) + '/mo') + '</span></div>' +
+            '<div class="result-stat"><span>Monthly Investable Surplus</span><span class="result-val cyan">' + formatINR(surplus) + '</span></div>' +
+            '<div class="result-stat"><span>Cashflow Diagnosis</span><span class="result-val ' + (ast >= exp ? "" : "gold") + '">' + pattern + '</span></div>';
+        }
+        [rSal, rAst, rExp].forEach(function (el) { if (el) el.addEventListener("input", calcRat); });
+        calcRat();
+
+        var tRev = document.getElementById("tRev");
+        var tCost = document.getElementById("tCost");
+        var tOut = document.getElementById("tOut");
+        function calcTax() {
+          var rev = Math.max(0, Number(tRev.value) || 0);
+          var cost = Math.max(0, Number(tCost.value) || 0);
+          var salTax = newRegimeTax(Math.max(0, rev - 75000));
+          var tax44ada = rev <= 7500000 ? newRegimeTax(rev * 0.50) : null;
+          var tax44ad = rev <= 30000000 ? newRegimeTax(rev * 0.06) : null;
+          var pvtProfit = Math.max(0, rev - cost);
+          var tax115baa = pvtProfit * 0.25168;
+          tOut.innerHTML =
+            '<div class="result-stat"><span>Salaried New Regime Tax (₹75k Std Ded)</span><span class="result-val rose">' + formatINR(salTax) + '</span></div>' +
+            '<div class="result-stat"><span>Sec 44ADA Professional (50% Presumed)</span><span class="result-val">' + (tax44ada !== null ? formatINR(tax44ada) : "Exceeds ₹75L cap") + '</span></div>' +
+            '<div class="result-stat"><span>Sec 44AD Digital Business (6% Presumed)</span><span class="result-val cyan">' + (tax44ad !== null ? formatINR(tax44ad) : "Exceeds ₹3 Cr cap") + '</span></div>' +
+            '<div class="result-stat"><span>Pvt Ltd Sec 115BAA (25.168% on Net Profit)</span><span class="result-val gold">' + formatINR(tax115baa) + '</span></div>';
+        }
+        [tRev, tCost].forEach(function (el) { if (el) el.addEventListener("input", calcTax); });
+        calcTax();
+      }
+
+      function initQuadrant() {
+        var QDATA = {
+          E: { name: "E — Employee (Left Side • Hauling Buckets)", motive: "Job security, fixed monthly salary, corporate perks.", math: "Highest tax friction (TDS deducted before spending). Income stops if you stop working.", move: "Use your salary as safe fuel + Employer NPS 80CCD(2), keep lifestyle lean, and build I/B assets nights & weekends." },
+          S: { name: "S — Self-Employed / Specialist (Left Side • Solo Bucket)", motive: "Independence & mastery ('If you want it done right, do it yourself').", math: "India 2026: Sec 44ADA (50% deemed profit up to ₹75L digital). Still trapped: 3 months off = ₹0 revenue.", move: "Document SOPs, hire/delegate operations, and transition from solo operator to B-quadrant system owner." },
+          B: { name: "B — Business System Owner (Right Side • Building Pipelines)", motive: "Scale, leverage (Other People's Time & Money), true time freedom.", math: "India 2026: Sec 44AD (6% digital up to ₹3 Cr) or Pvt Ltd Sec 115BAA (25.168% on net profit after valid pre-tax costs).", move: "Build systems that operate 3–6 months without your physical presence, then sweep surplus profits into I-quadrant assets." },
+          I: { name: "I — Investor (Right Side • Money Working 24/7)", motive: "Passive wealth generation—money creates money while you sleep.", math: "India 2026: Equity LTCG 12.5% (>₹1.25L/yr exempt), REIT distributions, Sec 54/54F tax-deferred real estate upgrades.", move: "Reinvest asset cashflows relentlessly; aim for Asset Cashflow ≥ Monthly Expenses." }
+        };
+        var out = document.getElementById("qOut");
+        function renderQ(code) {
+          var d = QDATA[code];
+          if (!out || !d) return;
+          out.innerHTML =
+            '<div style="margin-bottom:8px;"><strong style="color:#d8b4fe;">' + d.name + '</strong></div>' +
+            '<div class="result-stat"><span>Core Driver</span><span class="result-val cyan">' + d.motive + '</span></div>' +
+            '<div class="result-stat"><span>India 2026 Mechanics</span><span class="result-val gold">' + d.math + '</span></div>' +
+            '<div class="result-stat"><span>Next Level Move</span><span class="result-val">' + d.move + '</span></div>';
+        }
+        document.querySelectorAll(".quad-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            document.querySelectorAll(".quad-btn").forEach(function (b) { b.classList.remove("active"); });
+            btn.classList.add("active");
+            renderQ(btn.getAttribute("data-q"));
+            playClick(570, 0.045);
+          });
+        });
+        renderQ("E");
+      }
+
+      function initChecklist() {
+        var KEY = "rich_dad_action_v1";
+        var ITEMS = [
+          { id: "k1", title: "Build Personal Cashflow Statement", desc: "Separate income-producing Assets from cash-draining Liabilities (including house/car)." },
+          { id: "k2", title: "Calculate Rat-Race Freedom %", desc: "Track Monthly Asset Cashflow ÷ Monthly Expenses toward the 100% exit line." },
+          { id: "k3", title: "Automate Pay-Yourself-First Sweep", desc: "Move investment capital on payday before paying consumer bills." },
+          { id: "k4", title: "Optimize India-2026 Tax Wrapper", desc: "Compare New Regime + 80CCD(2) vs. 44ADA / 44AD / 115BAA Pvt Ltd." },
+          { id: "k5", title: "Invest in Financial Education First", desc: "Read/study one target asset formula (Equities, REITs, or Rentals) for 90 days." },
+          { id: "k6", title: "Assemble Specialist Advisors", desc: "Interview a practicing CA and broker who personally invest in your target asset." },
+          { id: "k7", title: "Practice Evaluating 3 Real Deals", desc: "Check rental yields, SARFAESI/resale discounts, or index valuations—profits happen at purchase." },
+          { id: "k8", title: "Stack One High-Leverage Skill", desc: "Sharpen sales, copywriting, negotiation, or systems management over the next 6 months." }
+        ];
+        var saved = {};
+        try { saved = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { saved = {}; }
+        var container = document.getElementById("checklistContainer");
+        var lbl = document.getElementById("checkProgressLabel");
+        var bar = document.getElementById("checkProgressBar");
+        var rst = document.getElementById("resetChecklistBtn");
+
+        function update() {
+          var done = ITEMS.filter(function (i) { return !!saved[i.id]; }).length;
+          var pct = Math.round((done / ITEMS.length) * 100);
+          if (lbl) lbl.textContent = done + " of " + ITEMS.length + " steps completed (" + pct + "%)";
+          if (bar) bar.style.width = pct + "%";
+        }
+        function render() {
+          if (!container) return;
+          container.innerHTML = "";
+          ITEMS.forEach(function (it) {
+            var isDone = !!saved[it.id];
+            var r = document.createElement("div");
+            r.className = "check-item" + (isDone ? " done" : "");
+            r.innerHTML = '<div class="check-box">' + (isDone ? "✓" : "") + '</div><div class="check-text"><strong>' + it.title + '</strong><span>' + it.desc + '</span></div>';
+            r.addEventListener("click", function () {
+              saved[it.id] = !saved[it.id];
+              try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+              playClick(saved[it.id] ? 730 : 400, 0.05);
+              render();
+            });
+            container.appendChild(r);
+          });
+          update();
+        }
+        if (rst) rst.addEventListener("click", function () { saved = {}; try { localStorage.removeItem(KEY); } catch (e) {} playClick(350, 0.05); render(); });
+        render();
+      }
+
+      function bootApp() {
+        [initTabs, initPlaybook, initCashflow, initQuadrant, initChecklist].forEach(function (fn) {
+          try { fn(); } catch (err) { console.error("Init error:", fn.name, err); }
+        });
+      }
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bootApp);
+      else bootApp();
+    })();
+  </script>
+</body>
+</html>

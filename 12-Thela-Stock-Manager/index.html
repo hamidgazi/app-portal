@@ -1,0 +1,4148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Thela Stock — Quick Entry</title>
+
+  <!-- PWA Meta -->
+  <meta name="theme-color" content="#000000">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Thela Stock">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+  <link rel="apple-touch-icon" href="icons/icon.svg">
+
+  <!-- SheetJS for 1-Tap Excel Download -->
+  <script src="vendor/xlsx.full.min.js"></script>
+
+  <style>
+    /* ==========================================================================
+       AMOLED PURE BLACK DESIGN SYSTEM & ERGONOMIC RESILIENCE
+       ========================================================================== */
+    :root {
+      --bg-canvas: #000000;
+      --bg-card: #0b1120;
+      --bg-card-selected: #111827;
+      --border-subtle: rgba(56, 189, 248, 0.18);
+      --border-focus: #38bdf8;
+      
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      
+      --color-out: #ef4444;
+      --color-out-bg: rgba(239, 68, 68, 0.15);
+      --color-in: #10b981;
+      --color-in-bg: rgba(16, 185, 129, 0.15);
+      --color-cyan: #38bdf8;
+      --color-cyan-glow: rgba(56, 189, 248, 0.25);
+
+      --min-hitbox: 48px;
+      --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --touch-action: manipulation;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-canvas);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding: env(safe-area-inset-top, 12px) 14px env(safe-area-inset-bottom, 16px) 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 520px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding-bottom: 180px;
+    }
+
+    /* Top Navigation Header */
+    .header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 4px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+
+    .brand-icon {
+      font-size: 1.4rem;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-subtle);
+      min-height: 36px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 8px #10b981;
+    }
+
+    .btn-icon {
+      min-width: var(--min-hitbox);
+      min-height: var(--min-hitbox);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      font-size: 1.15rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: manipulation;
+      transition: transform 0.12s var(--spring), background 0.15s ease;
+    }
+
+    .btn-icon:active {
+      transform: scale(0.96);
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    /* Section Label */
+    .step-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* STEP 1: Bag Cards Grid */
+    .bag-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .bag-card {
+      min-height: 64px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.12s var(--spring), border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+      position: relative;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .bag-card:active {
+      transform: scale(0.96);
+    }
+
+    /* Distinct Color Coding per Bag */
+    .bag-card[data-item="1 set"] { border-color: rgba(16, 185, 129, 0.28); }
+    .bag-card[data-item="1 set"].selected {
+      border-color: #10b981;
+      background: rgba(16, 185, 129, 0.14);
+      box-shadow: 0 0 18px rgba(16, 185, 129, 0.35);
+    }
+
+    .bag-card[data-item="Kohinoor"] { border-color: rgba(245, 158, 11, 0.28); }
+    .bag-card[data-item="Kohinoor"].selected {
+      border-color: #f59e0b;
+      background: rgba(245, 158, 11, 0.14);
+      box-shadow: 0 0 18px rgba(245, 158, 11, 0.35);
+    }
+
+    .bag-card[data-item="Lining 28"] { border-color: rgba(129, 140, 248, 0.28); }
+    .bag-card[data-item="Lining 28"].selected {
+      border-color: #818cf8;
+      background: rgba(129, 140, 248, 0.14);
+      box-shadow: 0 0 18px rgba(129, 140, 248, 0.35);
+    }
+
+    .bag-card[data-item="Medium 29"] { border-color: rgba(56, 189, 248, 0.28); }
+    .bag-card[data-item="Medium 29"].selected {
+      border-color: #38bdf8;
+      background: rgba(56, 189, 248, 0.14);
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.35);
+    }
+
+    .bag-card[data-item="Pink 30"] { border-color: rgba(244, 63, 94, 0.28); }
+    .bag-card[data-item="Pink 30"].selected {
+      border-color: #f43f5e;
+      background: rgba(244, 63, 94, 0.14);
+      box-shadow: 0 0 18px rgba(244, 63, 94, 0.35);
+    }
+
+    .bag-card[data-item="White (6)"] { border-color: rgba(248, 250, 252, 0.28); }
+    .bag-card[data-item="White (6)"].selected {
+      border-color: #f8fafc;
+      background: rgba(248, 250, 252, 0.14);
+      box-shadow: 0 0 18px rgba(248, 250, 252, 0.35);
+    }
+
+    @keyframes cardSelectionPulse {
+      0% { box-shadow: 0 0 12px rgba(56, 189, 248, 0.25); }
+      50% { box-shadow: 0 0 22px rgba(56, 189, 248, 0.55); }
+      100% { box-shadow: 0 0 12px rgba(56, 189, 248, 0.25); }
+    }
+
+    .bag-card.selected {
+      border-color: #38bdf8;
+      background: var(--bg-card-selected);
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.25);
+      animation: cardSelectionPulse 2.4s infinite ease-in-out;
+    }
+
+    .bag-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .bag-name {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .health-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #94a3b8;
+    }
+
+    .health-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 6px #10b981;
+      flex-shrink: 0;
+    }
+    .health-dot.low {
+      background: #f59e0b;
+      box-shadow: 0 0 6px #f59e0b;
+    }
+    .health-dot.empty {
+      background: #ef4444;
+      box-shadow: 0 0 8px #ef4444;
+      animation: pulseDotAlert 1.5s infinite;
+    }
+
+    @keyframes pulseDotAlert {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.2); }
+    }
+
+    .bag-stock-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-top: 6px;
+    }
+
+    .bag-stock-number {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: #ffffff;
+    }
+
+    .bag-stock-badge {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #38bdf8;
+    }
+
+    .bag-stock-badge.low {
+      color: #f59e0b;
+    }
+
+    .bag-stock-badge.empty {
+      color: #ef4444;
+    }
+
+    /* STEP 2: Large Action Buttons (OUT vs IN) */
+    .action-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .action-btn {
+      min-height: 60px;
+      border-radius: 14px;
+      border: 2px solid var(--border-subtle);
+      background: var(--bg-card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.12s var(--spring), border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+      color: var(--text-muted);
+    }
+
+    .action-btn:active {
+      transform: scale(0.96);
+    }
+
+    .action-btn.btn-out.selected {
+      background: var(--color-out);
+      border-color: #f87171;
+      color: #ffffff;
+      box-shadow: 0 0 20px rgba(239, 68, 68, 0.4);
+    }
+
+    .action-btn.btn-in.selected {
+      background: var(--color-in);
+      border-color: #34d399;
+      color: #ffffff;
+      box-shadow: 0 0 20px rgba(16, 185, 129, 0.4);
+    }
+
+    /* STEP 3: Quantity Chips */
+    .qty-chips {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+
+    .qty-chip {
+      min-height: var(--min-hitbox);
+      border-radius: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: #ffffff;
+      font-size: 1.05rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.12s var(--spring), border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .qty-chip:active {
+      transform: scale(0.96);
+    }
+
+    .qty-chip.selected {
+      border-color: #38bdf8;
+      background: rgba(56, 189, 248, 0.2);
+      color: #ffffff;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.35);
+    }
+
+    /* STEP 3: Quantity Steppers */
+    .qty-stepper-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .btn-stepper {
+      min-height: var(--min-hitbox);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      color: #38bdf8;
+      font-size: 1rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.12s var(--spring), background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-stepper:active {
+      transform: scale(0.94);
+      background: rgba(56, 189, 248, 0.18);
+      border-color: #38bdf8;
+    }
+
+    .custom-qty-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    /* Quantity Display Cockpit Badge (v4.0) */
+    .qty-display-cockpit {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      border-radius: 12px;
+      padding: 6px 12px;
+      margin-top: 8px;
+    }
+
+    .qty-display-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .qty-display-value-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+    }
+
+    .qty-display-val {
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: #38bdf8;
+      letter-spacing: -0.02em;
+    }
+
+    .qty-display-unit {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .btn-toggle-keypad {
+      min-height: 40px;
+      padding: 0 12px;
+      border-radius: 8px;
+      background: rgba(56, 189, 248, 0.15);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: #38bdf8;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      touch-action: manipulation;
+      transition: all 0.15s ease;
+    }
+
+    .btn-toggle-keypad:active {
+      transform: scale(0.95);
+      background: rgba(56, 189, 248, 0.28);
+    }
+
+    /* Collapsible On-Screen Numeric Keypad (v4.0) */
+    .onscreen-numpad {
+      background: rgba(11, 17, 32, 0.96);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 14px;
+      padding: 10px;
+      margin-top: 8px;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .numpad-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .numpad-key {
+      min-height: 50px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      font-size: 1.25rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.1s var(--spring), background 0.12s ease;
+    }
+
+    .numpad-key:active {
+      transform: scale(0.92);
+      background: rgba(56, 189, 248, 0.25);
+      border-color: #38bdf8;
+    }
+
+    .numpad-key.numpad-clear {
+      color: #f87171;
+      background: rgba(239, 68, 68, 0.12);
+      border-color: rgba(239, 68, 68, 0.25);
+    }
+
+    .numpad-key.numpad-backspace {
+      color: #fbbf24;
+      background: rgba(245, 158, 11, 0.12);
+      border-color: rgba(245, 158, 11, 0.25);
+    }
+
+    .numpad-bottom-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr) 1.5fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .numpad-quick-add {
+      min-height: 48px;
+      border-radius: 8px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      color: #38bdf8;
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: all 0.12s ease;
+    }
+
+    .numpad-quick-add:active {
+      transform: scale(0.94);
+      background: rgba(56, 189, 248, 0.25);
+    }
+
+    .numpad-done {
+      min-height: 48px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #0284c7, #38bdf8);
+      border: none;
+      color: #ffffff;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      touch-action: manipulation;
+      box-shadow: 0 2px 10px rgba(56, 189, 248, 0.35);
+      transition: all 0.12s ease;
+    }
+
+    .numpad-done:active {
+      transform: scale(0.94);
+    }
+
+    .note-input-wrap {
+      position: relative;
+      width: 100%;
+    }
+
+    .btn-clear-remark {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: all 0.15s ease;
+    }
+
+    .btn-clear-remark:active {
+      background: rgba(239, 68, 68, 0.3);
+      color: #fca5a5;
+    }
+
+    .custom-qty-input {
+      flex: 1;
+      min-height: var(--min-hitbox);
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 0 14px;
+      color: #ffffff;
+      font-size: 1.1rem;
+      font-weight: 700;
+      outline: none;
+    }
+
+    .custom-qty-input:focus {
+      border-color: #38bdf8;
+    }
+
+    /* STEP 4: Party Chips */
+    .party-chips-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      margin-bottom: 8px;
+      padding-bottom: 4px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .party-chip {
+      min-height: var(--min-hitbox);
+      padding: 0 14px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      font-size: 0.85rem;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      touch-action: manipulation;
+      transition: all 0.15s ease;
+    }
+
+    .party-chip:active {
+      transform: scale(0.95);
+      background: rgba(56, 189, 248, 0.2);
+    }
+
+    .party-chip.selected {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: #38bdf8;
+      color: #38bdf8;
+    }
+
+    .note-input {
+      width: 100%;
+      min-height: 48px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 0 14px;
+      color: #ffffff;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .note-input:focus {
+      border-color: #38bdf8;
+    }
+
+    /* STEP 5: Full-Width Primary Submit Button */
+    .btn-submit {
+      width: 100%;
+      min-height: 60px;
+      background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+      border: none;
+      border-radius: 16px;
+      color: #ffffff;
+      font-size: 1.25rem;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(16, 185, 129, 0.35);
+      touch-action: manipulation;
+      transition: transform 0.12s var(--spring), filter 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-submit:active {
+      transform: scale(0.96);
+      filter: brightness(0.9);
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    /* Fixed Bottom Action Bar (Thumb Zone Optimization) */
+    .sticky-bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 520px;
+      padding: 10px 14px calc(12px + env(safe-area-inset-bottom, 12px)) 14px;
+      background: rgba(11, 17, 32, 0.95);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 20px 20px 0 0;
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.85);
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* Floating Undo Snack-Bar */
+    .undo-snackbar {
+      position: fixed;
+      bottom: calc(152px + env(safe-area-inset-bottom, 12px));
+      left: 50%;
+      transform: translateX(-50%) translateY(30px);
+      width: calc(100% - 24px);
+      max-width: 492px;
+      background: #0f172a;
+      border: 1px solid #10b981;
+      border-radius: 14px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.9), 0 0 16px rgba(16, 185, 129, 0.25);
+      z-index: 95;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .undo-snackbar.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .undo-snackbar-content {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #ffffff;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .btn-snackbar-undo {
+      min-height: var(--min-hitbox);
+      padding: 0 16px;
+      border-radius: 10px;
+      background: rgba(239, 68, 68, 0.2);
+      border: 1px solid rgba(239, 68, 68, 0.5);
+      color: #fca5a5;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      touch-action: manipulation;
+      transition: transform 0.12s var(--spring), background 0.15s ease;
+    }
+
+    .btn-snackbar-undo:active {
+      transform: scale(0.95);
+      background: rgba(239, 68, 68, 0.35);
+    }
+
+    /* Live Summary Glance Card */
+    .summary-glance {
+      background: linear-gradient(135deg, #0b1120 0%, #111827 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .summary-glance.dual-cockpit {
+      background: linear-gradient(135deg, rgba(11, 17, 32, 0.95) 0%, rgba(17, 24, 39, 0.95) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 16px;
+      padding: 12px 16px;
+      gap: 12px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.5), 0 0 16px rgba(56, 189, 248, 0.12);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .cockpit-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .cockpit-left {
+      flex: 1;
+    }
+
+    .cockpit-right {
+      flex: 1.2;
+      align-items: flex-end;
+      text-align: right;
+    }
+
+    .cockpit-divider {
+      width: 1px;
+      height: 44px;
+      background: linear-gradient(to bottom, transparent, rgba(56, 189, 248, 0.35), transparent);
+    }
+
+    .cockpit-activity {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.95rem;
+      font-weight: 800;
+    }
+
+    .activity-out {
+      color: #f87171;
+    }
+
+    .activity-in {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #34d399;
+      margin-top: 1px;
+    }
+
+    .activity-dot {
+      color: var(--text-muted);
+      opacity: 0.5;
+    }
+
+    .activity-txs {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #38bdf8;
+    }
+
+    .glance-left {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .glance-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #38bdf8;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .glance-item {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .glance-stock {
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: #10b981;
+    }
+
+    /* Dynamic Stock Preview Banner */
+    .stock-preview-banner {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: all 0.2s var(--spring);
+    }
+
+    .stock-preview-banner.status-normal {
+      border-color: rgba(56, 189, 248, 0.3);
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.12);
+    }
+
+    .stock-preview-banner.status-low {
+      border-color: rgba(245, 158, 11, 0.5);
+      background: rgba(245, 158, 11, 0.08);
+      box-shadow: 0 0 18px rgba(245, 158, 11, 0.2);
+    }
+
+    .stock-preview-banner.status-deficit {
+      border-color: rgba(239, 68, 68, 0.6);
+      background: rgba(239, 68, 68, 0.1);
+      box-shadow: 0 0 20px rgba(239, 68, 68, 0.25);
+    }
+
+    .preview-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .preview-tag {
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--color-cyan);
+    }
+
+    .preview-delta-tag {
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .preview-delta-tag.out {
+      color: #f87171;
+      background: var(--color-out-bg);
+    }
+
+    .preview-delta-tag.in {
+      color: #34d399;
+      background: var(--color-in-bg);
+    }
+
+    .preview-formula {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: -0.01em;
+      word-break: break-word;
+    }
+
+    .preview-alert {
+      font-size: 0.85rem;
+      font-weight: 800;
+      padding: 6px 10px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .preview-alert.deficit {
+      color: #fca5a5;
+      background: rgba(239, 68, 68, 0.2);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+    }
+
+    .preview-alert.low {
+      color: #fde68a;
+      background: rgba(245, 158, 11, 0.2);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+    }
+
+    /* STEP 6: Recent Transactions with 1-Tap Undo */
+    .recent-section {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 12px 14px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .recent-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .recent-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .recent-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 10px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      font-size: 0.9rem;
+    }
+
+    .recent-item-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .recent-item-title {
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .recent-item-meta {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .recent-item-badge {
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .recent-item-badge.out {
+      color: #f87171;
+      background: rgba(239, 68, 68, 0.15);
+    }
+
+    .recent-item-badge.in {
+      color: #34d399;
+      background: rgba(16, 185, 129, 0.15);
+    }
+
+    .btn-undo {
+      min-height: 48px;
+      padding: 0 14px;
+      border-radius: 10px;
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      color: #f87171;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      touch-action: manipulation;
+      transition: transform 0.12s var(--spring), background 0.15s ease;
+    }
+
+    .btn-undo:active {
+      transform: scale(0.96);
+    }
+
+    .btn-edit {
+      min-height: 48px;
+      padding: 0 12px;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.15);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #38bdf8;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      touch-action: manipulation;
+      transition: transform 0.12s var(--spring), background 0.15s ease;
+    }
+
+    .btn-edit:active {
+      transform: scale(0.96);
+      background: rgba(56, 189, 248, 0.28);
+    }
+
+    #btn-refresh-data {
+      min-height: 48px;
+    }
+
+    /* ==========================================================================
+       IN-PLACE EXPANDER & HISTORY PILLS
+       ========================================================================== */
+    .history-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 9999px;
+      background: rgba(56, 189, 248, 0.15);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: #38bdf8;
+    }
+
+    .btn-action-sm {
+      min-height: 48px;
+      min-width: 48px;
+      padding: 0 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: all 0.15s ease;
+    }
+
+    .btn-action-sm:active {
+      transform: scale(0.94);
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .btn-drawer-trigger {
+      background: rgba(56, 189, 248, 0.15);
+      border-color: rgba(56, 189, 248, 0.35);
+      color: #38bdf8;
+    }
+
+    .expander-bar {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .btn-expander {
+      flex: 1;
+      min-height: 48px;
+      background: #0f172a;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 12px;
+      color: #38bdf8;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: all 0.15s ease;
+    }
+
+    .btn-expander:active {
+      transform: scale(0.96);
+      background: rgba(56, 189, 248, 0.15);
+    }
+
+    .btn-expander-collapse {
+      border-color: rgba(255, 255, 255, 0.2);
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       SLIDING 50-RECORD HISTORY DRAWER (AMOLED CYBER/GLASS)
+       ========================================================================== */
+    .drawer-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      pointer-events: none;
+      visibility: hidden;
+      transition: visibility 0.3s ease;
+    }
+
+    .drawer-overlay.active {
+      pointer-events: auto;
+      visibility: visible;
+    }
+
+    .drawer-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.82);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      opacity: 0;
+      transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .drawer-overlay.active .drawer-backdrop {
+      opacity: 1;
+    }
+
+    .drawer-panel {
+      position: relative;
+      width: 100%;
+      max-width: 520px;
+      height: 88vh;
+      max-height: 92dvh;
+      background: #0b1120;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-bottom: none;
+      border-radius: 24px 24px 0 0;
+      display: flex;
+      flex-direction: column;
+      transform: translateY(100%);
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.9);
+      padding: 8px 16px env(safe-area-inset-bottom, 16px) 16px;
+      z-index: 1001;
+    }
+
+    .drawer-overlay.active .drawer-panel {
+      transform: translateY(0);
+    }
+
+    .drawer-handle-bar {
+      display: flex;
+      justify-content: center;
+      padding: 6px 0;
+      cursor: grab;
+      touch-action: manipulation;
+    }
+
+    .drawer-handle {
+      width: 44px;
+      height: 5px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .drawer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0 10px 0;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .drawer-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .drawer-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .drawer-subtitle {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .drawer-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .drawer-search-row {
+      margin-top: 10px;
+    }
+
+    .search-input-wrapper {
+      position: relative;
+      width: 100%;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-prefix-icon {
+      position: absolute;
+      left: 14px;
+      font-size: 1rem;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .drawer-search-input {
+      width: 100%;
+      min-height: 48px;
+      background: #111827;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 0 48px 0 42px;
+      color: #ffffff;
+      font-size: 0.95rem;
+      outline: none;
+      touch-action: manipulation;
+    }
+
+    .drawer-search-input:focus {
+      border-color: #38bdf8;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.25);
+    }
+
+    .btn-clear-search {
+      position: absolute;
+      right: 2px;
+      min-width: 48px;
+      min-height: 48px;
+      background: transparent;
+      border: none;
+      border-radius: 50%;
+      color: #ffffff;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: manipulation;
+    }
+
+    .filter-pills-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .filter-pill {
+      min-height: 48px;
+      padding: 0 14px;
+      border-radius: 9999px;
+      background: #111827;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: all 0.15s ease;
+    }
+
+    .filter-pill:active {
+      transform: scale(0.95);
+    }
+
+    .filter-pill.selected {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: #38bdf8;
+      color: #38bdf8;
+    }
+
+    .filter-pill-out.selected {
+      background: rgba(239, 68, 68, 0.2);
+      border-color: #ef4444;
+      color: #f87171;
+    }
+
+    .filter-pill-in.selected {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: #10b981;
+      color: #34d399;
+    }
+
+    .bag-filter-select {
+      min-height: 48px;
+      background: #111827;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 9999px;
+      color: var(--text-main);
+      padding: 0 14px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      outline: none;
+      touch-action: manipulation;
+    }
+
+    /* Summary Telemetry Bar */
+    .history-telemetry-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+      padding: 8px 10px;
+      background: #111827;
+      border: 1px solid rgba(56, 189, 248, 0.18);
+      border-radius: 14px;
+    }
+
+    .telemetry-chip {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+    }
+
+    .telemetry-label {
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    .telemetry-val {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+
+    .telemetry-count .telemetry-val { color: #38bdf8; }
+    .telemetry-out .telemetry-val { color: #f87171; }
+    .telemetry-in .telemetry-val { color: #34d399; }
+    .telemetry-net .telemetry-val { color: #e2e8f0; }
+
+    .drawer-list-container {
+      flex: 1;
+      overflow-y: auto;
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-right: 4px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .drawer-footer {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .btn-drawer-export {
+      width: 100%;
+      min-height: 60px;
+      background: linear-gradient(135deg, #0284c7 0%, #38bdf8 100%);
+      border: none;
+      border-radius: 14px;
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(2, 132, 199, 0.35);
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: all 0.15s ease;
+    }
+
+    .btn-drawer-export:active {
+      transform: scale(0.97);
+    }
+
+    /* Date Selection Section */
+    .date-section {
+      margin-bottom: 12px;
+    }
+
+    .selected-date-badge {
+      font-size: 0.8rem;
+      color: #38bdf8;
+      font-weight: 700;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 2px 10px;
+      border-radius: 9999px;
+    }
+
+    .date-chips-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+    }
+
+    .date-chip {
+      min-height: var(--min-hitbox);
+      border-radius: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: #ffffff;
+      font-size: 0.92rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.12s var(--spring), border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .date-chip:active {
+      transform: scale(0.96);
+    }
+
+    .date-chip.selected {
+      border-color: #38bdf8;
+      background: rgba(56, 189, 248, 0.2);
+      color: #38bdf8;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.35);
+    }
+
+    .date-custom-wrapper {
+      position: relative;
+    }
+
+    .custom-date-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 12px;
+      padding: 8px 12px;
+    }
+
+    .custom-date-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #38bdf8;
+      white-space: nowrap;
+    }
+
+    .custom-date-input {
+      flex: 1;
+      min-height: 48px;
+      background: #0b1120;
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 0 12px;
+      color: #ffffff;
+      font-size: 0.95rem;
+      font-weight: 700;
+      outline: none;
+      cursor: pointer;
+      color-scheme: dark;
+    }
+
+    .custom-date-input:focus {
+      border-color: #38bdf8;
+    }
+
+    /* Modal Styling */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.88);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1100;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 480px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #0b1120;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 20px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.9), 0 0 20px rgba(56, 189, 248, 0.2);
+    }
+
+    .modal-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #ffffff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: -6px;
+    }
+
+    .modal-input {
+      width: 100%;
+      min-height: 48px;
+      background: #1e293b;
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 0 12px;
+      color: #ffffff;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .modal-input:focus {
+      border-color: #38bdf8;
+    }
+
+    .modal-select {
+      width: 100%;
+      min-height: 48px;
+      background: #1e293b;
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 0 12px;
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 700;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .modal-select:focus {
+      border-color: #38bdf8;
+    }
+
+    .modal-action-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .modal-action-btn {
+      min-height: 48px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-subtle);
+      color: #ffffff;
+      font-size: 0.95rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.12s var(--spring), background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .modal-action-btn:active {
+      transform: scale(0.96);
+    }
+
+    .modal-action-btn.btn-out.selected {
+      background: rgba(239, 68, 68, 0.25);
+      border-color: #ef4444;
+      color: #f87171;
+      box-shadow: 0 0 14px rgba(239, 68, 68, 0.35);
+    }
+
+    .modal-action-btn.btn-in.selected {
+      background: rgba(16, 185, 129, 0.25);
+      border-color: #10b981;
+      color: #34d399;
+      box-shadow: 0 0 14px rgba(16, 185, 129, 0.35);
+    }
+
+    .modal-steppers {
+      margin-top: -6px;
+      margin-bottom: 4px;
+    }
+
+    .modal-footer {
+      display: flex;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .btn-modal-cancel {
+      flex: 1;
+      min-height: 48px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: all 0.15s ease;
+    }
+
+    .btn-modal-cancel:active {
+      transform: scale(0.96);
+    }
+
+    .btn-modal-save {
+      flex: 2;
+      min-height: 48px;
+      background: linear-gradient(135deg, #0284c7, #38bdf8);
+      border: none;
+      border-radius: 12px;
+      color: #ffffff;
+      font-size: 0.98rem;
+      font-weight: 800;
+      cursor: pointer;
+      touch-action: manipulation;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 4px 16px rgba(56, 189, 248, 0.35);
+      transition: all 0.15s ease;
+    }
+
+    .btn-modal-save:active {
+      transform: scale(0.96);
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: #10b981;
+      color: #ffffff;
+      padding: 12px 20px;
+      border-radius: 9999px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.8);
+      z-index: 999;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    .toast.error {
+      background: #ef4444;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-container">
+
+    <!-- Top Header Bar -->
+    <header class="header-bar">
+      <div class="brand-title">
+        <span class="brand-icon">🛍️</span>
+        <span>Thela Stock</span>
+      </div>
+      <div class="header-actions">
+        <div id="status-pill" class="status-pill">
+          <span id="status-dot" class="status-dot"></span>
+          <span id="status-text">Online</span>
+        </div>
+        <button id="btn-sound-toggle" class="btn-icon" aria-label="Toggle Sound" title="Sound Effects (Mute / Unmute)">
+          🔊
+        </button>
+        <button id="btn-settings" class="btn-icon" aria-label="Settings" title="Google Sheet Webhook Settings">
+          ⚙️
+        </button>
+        <button id="btn-export-excel" class="btn-icon" aria-label="Export Excel" title="Download Excel (.xlsx)">
+          📥
+        </button>
+      </div>
+    </header>
+
+    <!-- Live Selected Glance Banner (v4.0 Dual Cockpit) -->
+    <section class="summary-glance dual-cockpit" id="summary-glance">
+      <div class="cockpit-panel cockpit-left">
+        <span class="glance-title">Active Bag</span>
+        <span id="glance-item-name" class="glance-item">Kohinoor</span>
+        <div id="glance-item-stock" class="glance-stock">500 pcs</div>
+      </div>
+      <div class="cockpit-divider"></div>
+      <div class="cockpit-panel cockpit-right">
+        <span class="glance-title">Today's Pulse</span>
+        <div id="cockpit-today-activity" class="cockpit-activity">
+          <span id="cockpit-today-out" class="activity-out">📤 0 OUT</span>
+          <span class="activity-dot">•</span>
+          <span id="cockpit-today-txs" class="activity-txs">0 entries</span>
+        </div>
+        <div id="cockpit-today-in" class="activity-in">📥 0 IN</div>
+      </div>
+    </section>
+
+    <!-- STEP 0: Transaction Date Selection -->
+    <section class="date-section" id="section-date-picker">
+      <div class="step-label">
+        <span>Transaction Date</span>
+        <span id="label-selected-date" class="selected-date-badge">Today</span>
+      </div>
+      <div class="date-chips-row">
+        <button type="button" id="btn-date-today" class="date-chip selected" data-date="today">
+          <span>⚡</span> Today
+        </button>
+        <button type="button" id="btn-date-yesterday" class="date-chip" data-date="yesterday">
+          <span>⏮️</span> Yesterday
+        </button>
+        <button type="button" id="btn-date-custom" class="date-chip" data-date="custom" title="Choose specific date">
+          <span>📅</span> <span id="custom-date-btn-text">Custom</span>
+        </button>
+      </div>
+
+      <!-- Custom Date Inline Row (revealed on Custom selection) -->
+      <div id="row-custom-date" class="custom-date-row" style="display: none;">
+        <label for="input-custom-date" class="custom-date-label">
+          <span>📅 Select Date:</span>
+        </label>
+        <input type="date" id="input-custom-date" class="custom-date-input">
+      </div>
+    </section>
+
+    <!-- STEP 1: Select Bag Type (6 Big Cards) -->
+    <section>
+      <div class="step-label">
+        <span>Choose Bag</span>
+        <span style="font-size: 0.75rem; color: #38bdf8;">1-Tap Select</span>
+      </div>
+      <div class="bag-grid" id="bag-grid">
+        <!-- Injected via JavaScript -->
+      </div>
+    </section>
+
+    <!-- STEP 2: Choose OUT or IN (Giant Buttons) -->
+    <section>
+      <div class="step-label">
+        <span>Choose Action</span>
+      </div>
+      <div class="action-grid">
+        <button id="btn-action-out" class="action-btn btn-out selected">
+          <span style="font-size: 1.3rem;">📤</span>
+          <span>OUT (Dispatch)</span>
+        </button>
+        <button id="btn-action-in" class="action-btn btn-in">
+          <span style="font-size: 1.3rem;">📥</span>
+          <span>IN (Received)</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- STEP 3: Choose Quantity (Quick Preset Chips & On-Screen Keypad Cockpit) -->
+    <section>
+      <div class="step-label">
+        <span>Quantity (Pieces)</span>
+      </div>
+      <div class="qty-chips" id="qty-chips">
+        <button class="qty-chip selected" data-qty="25">25</button>
+        <button class="qty-chip" data-qty="50">50</button>
+        <button class="qty-chip" data-qty="100">100</button>
+        <button class="qty-chip" data-qty="200">200</button>
+        <button class="qty-chip" data-qty="500">500</button>
+      </div>
+
+      <!-- Quantity Cockpit & On-Screen Numpad (v4.0) -->
+      <div class="qty-display-cockpit" id="qty-display-cockpit">
+        <div class="qty-display-label">Selected Quantity:</div>
+        <div class="qty-display-value-wrap">
+          <span id="qty-display-val" class="qty-display-val">25</span>
+          <span class="qty-display-unit">pcs</span>
+        </div>
+        <button type="button" id="btn-toggle-keypad" class="btn-toggle-keypad" aria-label="Toggle Numeric Keypad">
+          <span>🔢 Custom</span>
+        </button>
+      </div>
+
+      <!-- Collapsible On-Screen Numeric Keypad -->
+      <div id="onscreen-numpad" class="onscreen-numpad" style="display: none;">
+        <div class="numpad-grid">
+          <button type="button" class="numpad-key" data-key="1">1</button>
+          <button type="button" class="numpad-key" data-key="2">2</button>
+          <button type="button" class="numpad-key" data-key="3">3</button>
+          <button type="button" class="numpad-key" data-key="4">4</button>
+          <button type="button" class="numpad-key" data-key="5">5</button>
+          <button type="button" class="numpad-key" data-key="6">6</button>
+          <button type="button" class="numpad-key" data-key="7">7</button>
+          <button type="button" class="numpad-key" data-key="8">8</button>
+          <button type="button" class="numpad-key" data-key="9">9</button>
+          <button type="button" class="numpad-key numpad-clear" data-key="clear" title="Clear">✕</button>
+          <button type="button" class="numpad-key" data-key="0">0</button>
+          <button type="button" class="numpad-key numpad-backspace" data-key="backspace" title="Backspace">⌫</button>
+        </div>
+        <div class="numpad-bottom-row">
+          <button type="button" class="numpad-quick-add" data-add="25">+25</button>
+          <button type="button" class="numpad-quick-add" data-add="50">+50</button>
+          <button type="button" class="numpad-quick-add" data-add="100">+100</button>
+          <button type="button" id="btn-numpad-done" class="numpad-done">✔ Done</button>
+        </div>
+      </div>
+
+      <div class="custom-qty-row" style="display: none;">
+        <input type="number" id="input-custom-qty" class="custom-qty-input" placeholder="Or enter custom number..." min="1" step="1">
+      </div>
+    </section>
+
+    <!-- STEP 5: Recent Transactions with In-Place Expander & Full History Drawer Access -->
+    <section class="recent-section" id="recent-section">
+      <div class="recent-header">
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <span class="step-label" style="margin-bottom: 0;">Recent Entries</span>
+          <span id="recent-count-pill" class="history-pill">5 loaded</span>
+        </div>
+        <div style="display: flex; gap: 8px; align-items: center;">
+          <button id="btn-refresh-data" class="btn-action-sm" aria-label="Refresh Data" title="Sync live stock from Google Sheet">
+            🔄 Refresh
+          </button>
+          <button id="btn-open-history-drawer" class="btn-action-sm btn-drawer-trigger" aria-label="Open Full History Drawer" title="Open full 50-record history drawer">
+            📜 History (50) ↗
+          </button>
+        </div>
+      </div>
+
+      <div id="recent-list" class="recent-list">
+        <!-- Rendered via JavaScript -->
+      </div>
+
+      <!-- In-Place Expander Bar -->
+      <div class="expander-bar" id="expander-bar">
+        <button id="btn-show-more-10" class="btn-expander" aria-label="Show 10 More Entries">
+          <span>➕ +10 More</span>
+        </button>
+        <button id="btn-show-more-25" class="btn-expander" aria-label="Show 25 More Entries">
+          <span>➕ +25 More</span>
+        </button>
+        <button id="btn-collapse-history" class="btn-expander btn-expander-collapse" aria-label="Collapse History to 5" style="display: none;">
+          <span>▲ Show 5 Only</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Instant Floating Undo Snack-Bar -->
+    <div id="undo-snackbar" class="undo-snackbar" aria-live="polite">
+      <div class="undo-snackbar-content">
+        <span class="undo-snackbar-icon">✅</span>
+        <span id="undo-snackbar-text" class="undo-snackbar-text">Recorded: 50 Kohinoor OUT</span>
+      </div>
+      <button id="btn-snackbar-undo" class="btn-snackbar-undo" aria-label="Undo Transaction">
+        <span>↩️</span>
+        <span id="snackbar-undo-label">Undo (5s)</span>
+      </button>
+    </div>
+
+    <!-- Fixed Bottom Action Bar (Thumb Zone Optimization) -->
+    <div id="sticky-bottom-bar" class="sticky-bottom-bar">
+      <!-- Dynamic Stock Preview Banner -->
+      <div id="stock-preview-banner" class="stock-preview-banner">
+        <!-- Injected reactively via updateStockPreviewBanner() -->
+      </div>
+
+      <!-- STEP 5: Big Vibrant SAVE ENTRY Button -->
+      <button id="btn-submit-entry" class="btn-submit">
+        <span>💾</span>
+        <span id="submit-btn-text">RECORD TRANSACTION</span>
+      </button>
+    </div>
+
+  </div>
+
+  <!-- ========================================================================
+       SLIDING 50-RECORD HISTORY DRAWER (SEARCH, FILTERS, TELEMETRY, UNDO, EXCEL)
+       ======================================================================== -->
+  <div id="drawer-history" class="drawer-overlay" aria-hidden="true">
+    <div class="drawer-backdrop" id="drawer-backdrop"></div>
+    <div class="drawer-panel" id="drawer-panel">
+      
+      <!-- Drawer Grab Handle -->
+      <div class="drawer-handle-bar" id="drawer-handle-bar">
+        <div class="drawer-handle"></div>
+      </div>
+
+      <!-- Drawer Header -->
+      <div class="drawer-header">
+        <div class="drawer-title-group">
+          <h2 class="drawer-title">
+            <span>📜</span>
+            <span>Transaction History</span>
+          </h2>
+          <span class="drawer-subtitle">Up to 50 live records synced from Google Sheet</span>
+        </div>
+        <div class="drawer-header-actions">
+          <button id="btn-drawer-export-excel" class="btn-icon" aria-label="Export Filtered Excel" title="Export Filtered to Excel (.xlsx)">
+            📥
+          </button>
+          <button id="btn-close-drawer" class="btn-icon" aria-label="Close Drawer" title="Close Drawer">
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- Instant Real-Time Search Bar -->
+      <div class="drawer-search-row">
+        <div class="search-input-wrapper">
+          <span class="search-prefix-icon">🔍</span>
+          <input type="text" id="input-history-search" class="drawer-search-input" placeholder="Search bag name, date, party note, SR#..." autocomplete="off">
+          <button id="btn-clear-search" class="btn-clear-search" aria-label="Clear Search" style="display: none;">✕</button>
+        </div>
+      </div>
+
+      <!-- Quick Filter Pills -->
+      <div class="filter-pills-row">
+        <button class="filter-pill selected" data-type="ALL" id="pill-filter-all">
+          All (<span id="pill-all-count">0</span>)
+        </button>
+        <button class="filter-pill filter-pill-out" data-type="OUT" id="pill-filter-out">
+          📤 OUT Only
+        </button>
+        <button class="filter-pill filter-pill-in" data-type="IN" id="pill-filter-in">
+          📥 IN Only
+        </button>
+        
+        <!-- Bag Selector Filter Dropdown -->
+        <select id="select-history-bag" class="bag-filter-select" aria-label="Filter by Bag Name">
+          <option value="ALL">All Bags (6 Items)</option>
+          <option value="1 set">1 set</option>
+          <option value="Kohinoor">Kohinoor</option>
+          <option value="Lining 28">Lining 28</option>
+          <option value="Medium 29">Medium 29</option>
+          <option value="Pink 30">Pink 30</option>
+          <option value="White (6)">White (6)</option>
+        </select>
+      </div>
+
+      <!-- Summary Telemetry Bar -->
+      <div class="history-telemetry-bar" id="history-telemetry-bar">
+        <div class="telemetry-chip telemetry-count">
+          <span class="telemetry-label">Records</span>
+          <span id="telemetry-count-val" class="telemetry-val">0</span>
+        </div>
+        <div class="telemetry-chip telemetry-out">
+          <span class="telemetry-label">Total OUT</span>
+          <span id="telemetry-out-val" class="telemetry-val">0 pcs</span>
+        </div>
+        <div class="telemetry-chip telemetry-in">
+          <span class="telemetry-label">Total IN</span>
+          <span id="telemetry-in-val" class="telemetry-val">0 pcs</span>
+        </div>
+        <div class="telemetry-chip telemetry-net">
+          <span class="telemetry-label">Net Flux</span>
+          <span id="telemetry-net-val" class="telemetry-val">0 pcs</span>
+        </div>
+      </div>
+
+      <!-- Scrollable History Transaction Cards List -->
+      <div class="drawer-list-container" id="drawer-transactions-list">
+        <!-- Injected dynamically via JavaScript -->
+      </div>
+
+      <!-- Drawer Footer Actions -->
+      <div class="drawer-footer">
+        <button id="btn-drawer-export-bottom" class="btn-drawer-export">
+          <span>📊 Export Filtered View to Excel (.xlsx)</span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Settings Modal (Google Apps Script Webhook URL) -->
+  <div id="settings-modal" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-title">
+        <span>⚙️ Google Sheet Webhook</span>
+        <button id="btn-close-settings" class="btn-icon" style="min-width: 48px; min-height: 48px;">✕</button>
+      </div>
+      <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.4;">
+        Paste your Google Apps Script Web App URL below. Every mobile entry will automatically appear in your live Google Sheet!
+      </p>
+      <input type="url" id="input-webhook-url" class="modal-input" placeholder="https://script.google.com/macros/s/.../exec">
+      <div style="display: flex; gap: 8px;">
+        <button id="btn-test-connection" class="btn-submit" style="min-height: 48px; font-size: 0.95rem; background: #0284c7;">
+          🔌 Test Connection
+        </button>
+        <button id="btn-save-settings" class="btn-submit" style="min-height: 48px; font-size: 0.95rem;">
+          💾 Save URL
+        </button>
+      </div>
+      <div id="settings-status-msg" style="font-size: 0.8rem; min-height: 18px; color: #38bdf8; text-align: center;"></div>
+    </div>
+  </div>
+
+  <!-- Edit Transaction Modal (v3.1) -->
+  <div id="modal-edit-tx" class="modal-overlay" aria-hidden="true">
+    <div class="modal-box">
+      <div class="modal-title">
+        <span>✏️ Edit Transaction #<span id="edit-tx-sr"></span></span>
+        <button id="btn-close-edit-modal" class="btn-icon" style="min-width: 48px; min-height: 48px;" aria-label="Close">✕</button>
+      </div>
+
+      <div class="modal-label">Transaction Date (DD/MM/YYYY)</div>
+      <input type="text" id="edit-tx-date" class="modal-input" placeholder="DD/MM/YYYY">
+
+      <div class="modal-label">Bag Item</div>
+      <select id="edit-tx-item" class="modal-select">
+        <option value="1 set">1 set</option>
+        <option value="Kohinoor">Kohinoor</option>
+        <option value="Lining 28">Lining 28</option>
+        <option value="Medium 29">Medium 29</option>
+        <option value="Pink 30">Pink 30</option>
+        <option value="White (6)">White (6)</option>
+      </select>
+
+      <div class="modal-label">Action</div>
+      <div class="modal-action-row">
+        <button type="button" id="edit-btn-action-out" class="modal-action-btn btn-out selected">📤 OUT</button>
+        <button type="button" id="edit-btn-action-in" class="modal-action-btn btn-in">📥 IN</button>
+      </div>
+
+      <div class="modal-label">Quantity (Pieces)</div>
+      <input type="number" id="edit-tx-qty" class="modal-input" min="1" step="1" placeholder="Quantity...">
+
+      <div class="modal-footer">
+        <button type="button" id="btn-cancel-edit" class="btn-modal-cancel">Cancel</button>
+        <button type="button" id="btn-save-edit" class="btn-modal-save">💾 Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast">
+    <span id="toast-icon">✅</span>
+    <span id="toast-msg">Transaction Recorded!</span>
+  </div>
+
+  <!-- ========================================================================
+       APPLICATION LOGIC & RESILIENCE ENGINE
+       ======================================================================== -->
+  <script>
+    // Canonical 6 Stock Items matching Thela Stock Final.xlsx
+    const CANONICAL_ITEMS = [
+      "1 set",
+      "Kohinoor",
+      "Lining 28",
+      "Medium 29",
+      "Pink 30",
+      "White (6)"
+    ];
+
+    // Seed Opening Stock & Initial Balances
+    const DEFAULT_STOCK = {
+      "1 set": { op: 225, inQty: 1200, outQty: 1175, current: 250 },
+      "Kohinoor": { op: 250, inQty: 2100, outQty: 1850, current: 500 },
+      "Lining 28": { op: 150, inQty: 800, outQty: 950, current: 0 },
+      "Medium 29": { op: 0, inQty: 1300, outQty: 975, current: 325 },
+      "Pink 30": { op: 200, inQty: 700, outQty: 375, current: 525 },
+      "White (6)": { op: 75, inQty: 0, outQty: 0, current: 75 }
+    };
+
+    // State Variables
+    let selectedItem = "Kohinoor";
+    let selectedAction = "OUT"; // "OUT" or "IN"
+    let selectedQuantity = 25;
+    let liveBalances = {};
+    let recentTransactions = [];
+    let offlineQueue = [];
+    let audioCtx = null;
+    let isSoundMuted = false;
+
+    // History & Drawer State
+    let mainVisibleCount = 5;
+    const DEFAULT_MAIN_VISIBLE_COUNT = 5;
+    let drawerFilterType = "ALL"; // "ALL" | "OUT" | "IN"
+    let drawerFilterBag = "ALL";  // "ALL" | Item Name
+    let drawerSearchQuery = "";
+
+    // Local Storage Keys & Default Configuration
+    const DEFAULT_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbwh2Lfu-M_Ci_L0qcnAN6HkI8phrFbW9px-j_n8DuSdL2k-_ZzbiRCTHasQGDJYvsU/exec";
+    const KEY_WEBHOOK_URL = "thela_stock_webhook_url";
+    const KEY_BALANCES = "thela_stock_balances";
+    const KEY_RECENT = "thela_stock_recent";
+    const KEY_QUEUE = "thela_stock_offline_queue";
+    const KEY_SOUND_MUTED = "thela_stock_sound_muted";
+
+    // Date & Edit Modal State (v3.1)
+    let selectedDate = ""; // Formatted as "DD/MM/YYYY"
+    let editCurrentTx = null;
+    let editSelectedAction = "OUT";
+
+    /* ========================================================================
+       DATE FORMATTING HELPERS (v3.1)
+       ======================================================================== */
+    function formatDateObj(d) {
+      const day = ("0" + d.getDate()).slice(-2);
+      const month = ("0" + (d.getMonth() + 1)).slice(-2);
+      const year = d.getFullYear();
+      return `${day}/${month}/${year}`;
+    }
+
+    function formatDateDisplay(d) {
+      return d.toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+    }
+
+    /* ========================================================================
+       DELUXE HAPTIC FEEDBACK SUITE (v4.0)
+       ======================================================================== */
+    function triggerHaptic(type = 'tap') {
+      try {
+        if (!navigator || !navigator.vibrate) return;
+        if (type === 'tap') {
+          navigator.vibrate(12);
+        } else if (type === 'success') {
+          navigator.vibrate([20, 40, 30]);
+        } else if (type === 'warn' || type === 'error') {
+          navigator.vibrate([50, 60, 50]);
+        } else if (type === 'undo') {
+          navigator.vibrate([15, 30, 15]);
+        }
+      } catch (e) {
+        // Haptic feedback non-fatal
+      }
+    }
+
+    /* ========================================================================
+       ACOUSTIC UI (ZERO-MUSIC PROCEDURAL WEB AUDIO SYNTHESIS)
+       ======================================================================== */
+    function initAudio() {
+      if (!audioCtx && (window.AudioContext || window.webkitAudioContext)) {
+        const AudioClass = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioClass();
+      }
+    }
+
+    function playSound(type) {
+      triggerHaptic(type);
+      if (isSoundMuted) return;
+      try {
+        if (!audioCtx) initAudio();
+        if (!audioCtx) return;
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+
+        const now = audioCtx.currentTime;
+
+        if (type === 'tap') {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(600, now);
+          osc.frequency.exponentialRampToValueAtTime(200, now + 0.04);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
+          osc.start(now);
+          osc.stop(now + 0.04);
+        } else if (type === 'success') {
+          // Procedural 3-oscillator simultaneous major chord (C5, E5, G5) decaying over 250ms
+          const freqs = [523.25, 659.25, 783.99]; // C5, E5, G5
+          const dur = 0.25;
+          const masterGain = audioCtx.createGain();
+          masterGain.gain.setValueAtTime(0.18, now);
+          masterGain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+          masterGain.connect(audioCtx.destination);
+
+          freqs.forEach(freq => {
+            const osc = audioCtx.createOscillator();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now);
+            osc.connect(masterGain);
+            osc.start(now);
+            osc.stop(now + dur);
+          });
+        } else if (type === 'undo') {
+          // Undo acoustic blip: 250Hz -> 380Hz sweep over 80ms
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(250, now);
+          osc.frequency.exponentialRampToValueAtTime(380, now + 0.08);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+          osc.start(now);
+          osc.stop(now + 0.08);
+        } else if (type === 'warn') {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(150, now);
+          osc.frequency.exponentialRampToValueAtTime(80, now + 0.12);
+          gain.gain.setValueAtTime(0.15, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+          osc.start(now);
+          osc.stop(now + 0.12);
+        }
+      } catch (e) {
+        // Audio synthesis non-fatal
+      }
+    }
+
+    /* ========================================================================
+       ISOLATED DEFENSIVE BOOTLOADER
+       ======================================================================== */
+    function bootApplication() {
+      try {
+        loadStoredData();
+      } catch (err) {
+        console.error("Bootloader loadStoredData error:", err);
+      }
+
+      try {
+        setupSoundToggle();
+      } catch (err) {
+        console.error("Bootloader setupSoundToggle error:", err);
+      }
+
+      try {
+        setupDateSelection();
+      } catch (err) {
+        console.error("Bootloader setupDateSelection error:", err);
+      }
+
+      try {
+        setupEditModal();
+      } catch (err) {
+        console.error("Bootloader setupEditModal error:", err);
+      }
+
+      try {
+        renderBagCards();
+      } catch (err) {
+        console.error("Bootloader renderBagCards error:", err);
+      }
+
+      try {
+        setupActionListeners();
+      } catch (err) {
+        console.error("Bootloader setupActionListeners error:", err);
+      }
+
+      try {
+        setupQuantityChips();
+      } catch (err) {
+        console.error("Bootloader setupQuantityChips error:", err);
+      }
+
+      try {
+        setupOnScreenNumpad();
+      } catch (err) {
+        console.error("Bootloader setupOnScreenNumpad error:", err);
+      }
+
+      try {
+        setupDynamicStockPreview();
+      } catch (err) {
+        console.error("Bootloader setupDynamicStockPreview error:", err);
+      }
+
+      try {
+        setupSubmitListener();
+      } catch (err) {
+        console.error("Bootloader setupSubmitListener error:", err);
+      }
+
+      try {
+        setupInPlaceHistoryExpansion();
+      } catch (err) {
+        console.error("Bootloader setupInPlaceHistoryExpansion error:", err);
+      }
+
+      try {
+        setupHistoryDrawer();
+      } catch (err) {
+        console.error("Bootloader setupHistoryDrawer error:", err);
+      }
+
+      try {
+        setupSettingsModal();
+      } catch (err) {
+        console.error("Bootloader setupSettingsModal error:", err);
+      }
+
+      try {
+        setupExcelExport();
+      } catch (err) {
+        console.error("Bootloader setupExcelExport error:", err);
+      }
+
+      try {
+        updateGlanceBanner();
+        updateStockPreviewBanner();
+        renderRecentTransactions();
+        checkNetworkStatus();
+        fetchLiveFromGoogleSheet(); // Auto-refresh in background
+      } catch (err) {
+        console.error("Bootloader background sync error:", err);
+      }
+    }
+
+    /* ========================================================================
+       DATA MANAGEMENT & LOCALSTORAGE HYGIENE
+       ======================================================================== */
+    function loadStoredData() {
+      try {
+        const storedBalances = localStorage.getItem(KEY_BALANCES);
+        if (storedBalances) {
+          liveBalances = JSON.parse(storedBalances);
+        } else {
+          // Initialize with default seed balances
+          liveBalances = {};
+          CANONICAL_ITEMS.forEach(item => {
+            liveBalances[item] = DEFAULT_STOCK[item] ? DEFAULT_STOCK[item].current : 0;
+          });
+        }
+      } catch (e) {
+        liveBalances = {};
+        CANONICAL_ITEMS.forEach(item => {
+          liveBalances[item] = DEFAULT_STOCK[item] ? DEFAULT_STOCK[item].current : 0;
+        });
+      }
+
+      try {
+        const storedRecent = localStorage.getItem(KEY_RECENT);
+        recentTransactions = storedRecent ? JSON.parse(storedRecent) : [
+          { sr: 207, date: "09/10/2026", itemName: "Medium 29", quantity: 50, type: "OUT", remark: "Daily dispatch" },
+          { sr: 206, date: "05/10/2026", itemName: "1 set", quantity: 50, type: "OUT", remark: "Shop delivery" },
+          { sr: 205, date: "03/10/2026", itemName: "Kohinoor", quantity: 50, type: "OUT", remark: "" }
+        ];
+      } catch (e) {
+        recentTransactions = [];
+      }
+
+      try {
+        const storedQueue = localStorage.getItem(KEY_QUEUE);
+        offlineQueue = storedQueue ? JSON.parse(storedQueue) : [];
+      } catch (e) {
+        offlineQueue = [];
+      }
+
+      try {
+        isSoundMuted = localStorage.getItem(KEY_SOUND_MUTED) === "true";
+        updateSoundToggleButton();
+      } catch (e) {
+        isSoundMuted = false;
+      }
+    }
+
+    function updateSoundToggleButton() {
+      const btn = document.getElementById("btn-sound-toggle");
+      if (btn) {
+        btn.textContent = isSoundMuted ? "🔇" : "🔊";
+        btn.setAttribute("title", isSoundMuted ? "Sound Effects Muted (Tap to Unmute)" : "Sound Effects On (Tap to Mute)");
+      }
+    }
+
+    function setupSoundToggle() {
+      const btn = document.getElementById("btn-sound-toggle");
+      if (!btn) return;
+      btn.addEventListener("click", () => {
+        isSoundMuted = !isSoundMuted;
+        try {
+          localStorage.setItem(KEY_SOUND_MUTED, String(isSoundMuted));
+        } catch (e) {}
+        updateSoundToggleButton();
+        if (!isSoundMuted) {
+          playSound('tap');
+          showToast("Sound effects unmuted 🔊");
+        } else {
+          showToast("Sound effects muted 🔇");
+        }
+      });
+    }
+
+    /* ========================================================================
+       TRANSACTION DATE SELECTION ENGINE (v3.1)
+       ======================================================================== */
+    function setupDateSelection() {
+      const btnToday = document.getElementById("btn-date-today");
+      const btnYesterday = document.getElementById("btn-date-yesterday");
+      const btnCustom = document.getElementById("btn-date-custom");
+      const rowCustom = document.getElementById("row-custom-date");
+      const inputCustom = document.getElementById("input-custom-date");
+      const labelDate = document.getElementById("label-selected-date");
+      const customText = document.getElementById("custom-date-btn-text");
+
+      // Initialize selectedDate to today
+      const today = new Date();
+      selectedDate = formatDateObj(today);
+      if (labelDate) {
+        labelDate.textContent = `Today (${formatDateDisplay(today)})`;
+      }
+      if (inputCustom) {
+        const yyyy = today.getFullYear();
+        const mm = ("0" + (today.getMonth() + 1)).slice(-2);
+        const dd = ("0" + today.getDate()).slice(-2);
+        inputCustom.value = `${yyyy}-${mm}-${dd}`;
+      }
+
+      function updateActiveDateChip(active) {
+        if (btnToday) btnToday.classList.remove("selected");
+        if (btnYesterday) btnYesterday.classList.remove("selected");
+        if (btnCustom) btnCustom.classList.remove("selected");
+
+        if (active === "today" && btnToday) btnToday.classList.add("selected");
+        else if (active === "yesterday" && btnYesterday) btnYesterday.classList.add("selected");
+        else if (active === "custom" && btnCustom) btnCustom.classList.add("selected");
+      }
+
+      if (btnToday) {
+        btnToday.addEventListener("click", () => {
+          playSound("tap");
+          const now = new Date();
+          selectedDate = formatDateObj(now);
+          if (labelDate) labelDate.textContent = `Today (${formatDateDisplay(now)})`;
+          if (customText) customText.textContent = "Custom";
+          if (rowCustom) rowCustom.style.display = "none";
+          updateActiveDateChip("today");
+        });
+      }
+
+      if (btnYesterday) {
+        btnYesterday.addEventListener("click", () => {
+          playSound("tap");
+          const y = new Date();
+          y.setDate(y.getDate() - 1);
+          selectedDate = formatDateObj(y);
+          if (labelDate) labelDate.textContent = `Yesterday (${formatDateDisplay(y)})`;
+          if (customText) customText.textContent = "Custom";
+          if (rowCustom) rowCustom.style.display = "none";
+          updateActiveDateChip("yesterday");
+        });
+      }
+
+      if (btnCustom) {
+        btnCustom.addEventListener("click", () => {
+          playSound("tap");
+          updateActiveDateChip("custom");
+          if (rowCustom) {
+            rowCustom.style.display = "flex";
+          }
+          if (inputCustom) {
+            if (!inputCustom.value) {
+              const now = new Date();
+              const yyyy = now.getFullYear();
+              const mm = ("0" + (now.getMonth() + 1)).slice(-2);
+              const dd = ("0" + now.getDate()).slice(-2);
+              inputCustom.value = `${yyyy}-${mm}-${dd}`;
+            }
+            if (typeof inputCustom.showPicker === "function") {
+              try {
+                inputCustom.showPicker();
+              } catch (err) {
+                console.warn("showPicker error:", err);
+              }
+            } else {
+              inputCustom.focus();
+            }
+          }
+        });
+      }
+
+      if (inputCustom) {
+        inputCustom.addEventListener("change", () => {
+          playSound("tap");
+          if (!inputCustom.value) return;
+          const parts = inputCustom.value.split("-");
+          if (parts.length === 3) {
+            const pickedDate = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+            selectedDate = formatDateObj(pickedDate);
+            const disp = formatDateDisplay(pickedDate);
+            if (labelDate) labelDate.textContent = `${disp} (${selectedDate})`;
+            if (customText) customText.textContent = disp;
+            updateActiveDateChip("custom");
+          }
+        });
+
+        inputCustom.addEventListener("click", () => {
+          if (typeof inputCustom.showPicker === "function") {
+            try {
+              inputCustom.showPicker();
+            } catch (e) {}
+          }
+        });
+      }
+    }
+
+    function saveBalances() {
+      try {
+        localStorage.setItem(KEY_BALANCES, JSON.stringify(liveBalances));
+      } catch (e) {}
+    }
+
+    function saveRecent() {
+      try {
+        localStorage.setItem(KEY_RECENT, JSON.stringify(recentTransactions));
+      } catch (e) {}
+    }
+
+    function saveQueue() {
+      try {
+        localStorage.setItem(KEY_QUEUE, JSON.stringify(offlineQueue));
+      } catch (e) {}
+    }
+
+    /* ========================================================================
+       UI RENDERING ENGINES
+       ======================================================================== */
+    function renderBagCards() {
+      const grid = document.getElementById("bag-grid");
+      if (!grid) return;
+      grid.innerHTML = "";
+
+      CANONICAL_ITEMS.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "bag-card" + (item === selectedItem ? " selected" : "");
+        card.setAttribute("data-item", item);
+
+        const currentStock = (typeof liveBalances[item] === 'number') ? liveBalances[item] : 0;
+        let badgeClass = "bag-stock-badge";
+        let healthText = "In Stock";
+        let dotClass = "health-dot";
+        if (currentStock <= 0) {
+          badgeClass += " empty";
+          healthText = "Empty";
+          dotClass += " empty";
+        } else if (currentStock <= 50) {
+          badgeClass += " low";
+          healthText = "Low";
+          dotClass += " low";
+        }
+
+        card.innerHTML = `
+          <div class="bag-header-row">
+            <span class="bag-name">${escapeHtml(item)}</span>
+            <span class="health-pill">
+              <span class="${dotClass}"></span>
+              <span>${healthText}</span>
+            </span>
+          </div>
+          <div class="bag-stock-row">
+            <span style="font-size: 0.75rem; color: #94a3b8;">Available:</span>
+            <span class="${badgeClass}"><strong class="bag-stock-number">${currentStock}</strong> pcs</span>
+          </div>
+        `;
+
+        card.addEventListener("click", () => {
+          playSound('tap');
+          selectedItem = item;
+          document.querySelectorAll(".bag-card").forEach(c => c.classList.remove("selected"));
+          card.classList.add("selected");
+          updateGlanceBanner();
+          updateStockPreviewBanner();
+        });
+
+        grid.appendChild(card);
+      });
+    }
+
+    /* ========================================================================
+       DUAL-COCKPIT TODAY'S PULSE ENGINE (v4.0)
+       ======================================================================== */
+    function updateDailyPulse() {
+      const todayStr = formatDateObj(new Date());
+      const now = new Date();
+      const yyyy = now.getFullYear();
+      const mm = ("0" + (now.getMonth() + 1)).slice(-2);
+      const dd = ("0" + now.getDate()).slice(-2);
+      const isoDateStr = `${yyyy}-${mm}-${dd}`;
+
+      let outTotal = 0;
+      let inTotal = 0;
+      let txCount = 0;
+
+      if (Array.isArray(recentTransactions)) {
+        recentTransactions.forEach(tx => {
+          if (!tx || !tx.date) return;
+          const txDate = String(tx.date).trim();
+          const isToday = (txDate === todayStr || txDate.startsWith(todayStr) || txDate.startsWith(isoDateStr));
+          if (isToday) {
+            txCount++;
+            const q = Number(tx.quantity) || 0;
+            const type = String(tx.type || "").toUpperCase();
+            if (type === "OUT") {
+              outTotal += q;
+            } else if (type === "IN") {
+              inTotal += q;
+            }
+          }
+        });
+      }
+
+      const outEl = document.getElementById("cockpit-today-out");
+      const inEl = document.getElementById("cockpit-today-in");
+      const txsEl = document.getElementById("cockpit-today-txs");
+
+      if (outEl) outEl.textContent = `📤 ${outTotal} OUT`;
+      if (inEl) inEl.textContent = `📥 ${inTotal} IN`;
+      if (txsEl) txsEl.textContent = `${txCount} ${txCount === 1 ? 'entry' : 'entries'}`;
+    }
+
+    function updateGlanceBanner() {
+      const itemEl = document.getElementById("glance-item-name");
+      const stockEl = document.getElementById("glance-item-stock");
+      if (itemEl) itemEl.textContent = selectedItem;
+      if (stockEl) {
+        const cur = (typeof liveBalances[selectedItem] === 'number') ? liveBalances[selectedItem] : 0;
+        stockEl.textContent = cur + " pcs";
+        if (cur <= 0) {
+          stockEl.style.color = "#ef4444";
+        } else if (cur <= 50) {
+          stockEl.style.color = "#f59e0b";
+        } else {
+          stockEl.style.color = "#10b981";
+        }
+      }
+      updateDailyPulse();
+    }
+
+    function setupActionListeners() {
+      const btnOut = document.getElementById("btn-action-out");
+      const btnIn = document.getElementById("btn-action-in");
+
+      if (btnOut) {
+        btnOut.addEventListener("click", () => {
+          playSound('tap');
+          selectedAction = "OUT";
+          btnOut.classList.add("selected");
+          if (btnIn) btnIn.classList.remove("selected");
+          updateStockPreviewBanner();
+        });
+      }
+
+      if (btnIn) {
+        btnIn.addEventListener("click", () => {
+          playSound('tap');
+          selectedAction = "IN";
+          btnIn.classList.add("selected");
+          if (btnOut) btnOut.classList.remove("selected");
+          updateStockPreviewBanner();
+        });
+      }
+    }
+
+    /* ========================================================================
+       ON-SCREEN NUMERIC KEYPAD & COCKPIT SYNC ENGINE (v4.0)
+       ======================================================================== */
+    let keypadBuffer = "";
+
+    function setCockpitQuantity(qty, updatePresetChips = true) {
+      selectedQuantity = Math.max(0, Number(qty) || 0);
+      keypadBuffer = String(selectedQuantity);
+      const qtyValDisplay = document.getElementById("qty-display-val");
+      if (qtyValDisplay) {
+        qtyValDisplay.textContent = String(selectedQuantity);
+      }
+      const customInput = document.getElementById("input-custom-qty");
+      const chips = document.querySelectorAll(".qty-chip");
+
+      if (updatePresetChips) {
+        let matched = false;
+        chips.forEach(c => {
+          if (Number(c.getAttribute("data-qty")) === selectedQuantity) {
+            c.classList.add("selected");
+            matched = true;
+          } else {
+            c.classList.remove("selected");
+          }
+        });
+
+        if (customInput) {
+          customInput.value = (!matched && selectedQuantity > 0) ? String(selectedQuantity) : "";
+        }
+      }
+
+      updateStockPreviewBanner();
+    }
+
+    function setupOnScreenNumpad() {
+      const toggleBtn = document.getElementById("btn-toggle-keypad");
+      const cockpitDisplay = document.getElementById("qty-display-cockpit");
+      const numpad = document.getElementById("onscreen-numpad");
+      const doneBtn = document.getElementById("btn-numpad-done");
+      const keys = document.querySelectorAll(".numpad-key");
+      const quickAddBtns = document.querySelectorAll(".numpad-quick-add");
+
+      if (!numpad) return;
+
+      function toggleNumpad(e) {
+        if (e) {
+          e.stopPropagation();
+        }
+        playSound('tap');
+        const isOpen = numpad.style.display !== "none";
+        if (isOpen) {
+          numpad.style.display = "none";
+          if (toggleBtn) toggleBtn.classList.remove("active");
+        } else {
+          numpad.style.display = "block";
+          if (toggleBtn) toggleBtn.classList.add("active");
+          keypadBuffer = ""; // Fresh input ready
+        }
+      }
+
+      if (toggleBtn) {
+        toggleBtn.addEventListener("click", toggleNumpad);
+      }
+
+      if (cockpitDisplay) {
+        cockpitDisplay.addEventListener("click", (e) => {
+          if (e.target !== toggleBtn && !toggleBtn.contains(e.target)) {
+            toggleNumpad(e);
+          }
+        });
+      }
+
+      keys.forEach(key => {
+        key.addEventListener("click", (e) => {
+          e.stopPropagation();
+          playSound('tap');
+          const keyVal = key.getAttribute("data-key");
+          if (keyVal === "clear") {
+            keypadBuffer = "";
+            setCockpitQuantity(0);
+          } else if (keyVal === "backspace") {
+            if (keypadBuffer.length > 1) {
+              keypadBuffer = keypadBuffer.slice(0, -1);
+              setCockpitQuantity(parseInt(keypadBuffer, 10) || 0);
+            } else {
+              keypadBuffer = "";
+              setCockpitQuantity(0);
+            }
+          } else if (keyVal >= "0" && keyVal <= "9") {
+            if (keypadBuffer === "" || keypadBuffer === "0") {
+              keypadBuffer = (keyVal === "0") ? "0" : keyVal;
+            } else if (keypadBuffer.length < 6) {
+              keypadBuffer += keyVal;
+            }
+            setCockpitQuantity(parseInt(keypadBuffer, 10) || 0);
+          }
+        });
+      });
+
+      quickAddBtns.forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          playSound('tap');
+          const add = Number(btn.getAttribute("data-add") || 0);
+          const current = Number(selectedQuantity) || 0;
+          const newQty = Math.max(1, current + add);
+          setCockpitQuantity(newQty);
+        });
+      });
+
+      if (doneBtn) {
+        doneBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          playSound('tap');
+          if (selectedQuantity <= 0) {
+            setCockpitQuantity(25);
+          }
+          numpad.style.display = "none";
+          if (toggleBtn) toggleBtn.classList.remove("active");
+        });
+      }
+    }
+
+    function setupQuantityChips() {
+      const chips = document.querySelectorAll(".qty-chip");
+      const customInput = document.getElementById("input-custom-qty");
+      const qtyValDisplay = document.getElementById("qty-display-val");
+
+      chips.forEach(chip => {
+        chip.addEventListener("click", () => {
+          playSound('tap');
+          chips.forEach(c => c.classList.remove("selected"));
+          chip.classList.add("selected");
+          selectedQuantity = Number(chip.getAttribute("data-qty") || 25);
+          keypadBuffer = String(selectedQuantity);
+          if (qtyValDisplay) qtyValDisplay.textContent = String(selectedQuantity);
+          if (customInput) customInput.value = "";
+          updateStockPreviewBanner();
+        });
+      });
+
+      if (customInput) {
+        customInput.addEventListener("input", () => {
+          const val = Number(customInput.value);
+          if (val > 0) {
+            selectedQuantity = val;
+            keypadBuffer = String(val);
+            if (qtyValDisplay) qtyValDisplay.textContent = String(val);
+            chips.forEach(c => c.classList.remove("selected"));
+          }
+          updateStockPreviewBanner();
+        });
+        customInput.addEventListener("change", () => {
+          const val = Number(customInput.value);
+          if (val > 0) {
+            selectedQuantity = val;
+            keypadBuffer = String(val);
+            if (qtyValDisplay) qtyValDisplay.textContent = String(val);
+            chips.forEach(c => c.classList.remove("selected"));
+          }
+          updateStockPreviewBanner();
+        });
+      }
+    }
+
+    /* ========================================================================
+       LEAN POS ARCHITECTURE: RETIRED STEPPERS & PARTY ENGINE STUBS
+       ======================================================================== */
+    function setupQuantitySteppers() {
+      // Retired in Lean POS mode: Quick preset chips & on-screen keypad provide full numerical control
+    }
+
+    function setupPartyClearButton() {
+      // Retired in Lean POS mode: Transactions focus 100% on pure bag counting without party notes
+    }
+
+    function renderPartySuggestions() {
+      // Retired in Lean POS mode: Zero-clutter pure stock movements
+    }
+
+    /* ========================================================================
+       DYNAMIC STOCK PREVIEW BANNER ENGINE
+       ======================================================================== */
+    function setupDynamicStockPreview() {
+      const customInput = document.getElementById("input-custom-qty");
+      if (customInput) {
+        customInput.addEventListener("input", () => {
+          updateStockPreviewBanner();
+        });
+        customInput.addEventListener("change", () => {
+          updateStockPreviewBanner();
+        });
+      }
+      updateStockPreviewBanner();
+    }
+
+    function updateStockPreviewBanner() {
+      const banner = document.getElementById("stock-preview-banner");
+      if (!banner) return;
+
+      const item = selectedItem || (CANONICAL_ITEMS[0] || "Kohinoor");
+      const current = (typeof liveBalances[item] === 'number') 
+        ? liveBalances[item] 
+        : (DEFAULT_STOCK[item] ? DEFAULT_STOCK[item].current : 0);
+      const qty = Number(selectedQuantity) || 0;
+      const isOut = (selectedAction === "OUT");
+      const projected = isOut ? (current - qty) : (current + qty);
+      const sign = isOut ? "-" : "+";
+
+      let statusClass = "status-normal";
+      let alertHtml = "";
+
+      if (isOut && projected < 0) {
+        statusClass = "status-deficit";
+        const deficit = Math.abs(projected);
+        alertHtml = `<div class="preview-alert deficit">⚠️ Insufficient Stock: Deficit of ${deficit} pcs!</div>`;
+      } else if (isOut && projected >= 0 && projected <= 50) {
+        statusClass = "status-low";
+        alertHtml = `<div class="preview-alert low">⚡ Low Stock Warning: Only ${projected} pcs remaining</div>`;
+      }
+
+      const formulaText = `${escapeHtml(item)}: ${current} pcs ➔ ${projected} pcs (${sign}${qty} ${selectedAction})`;
+
+      banner.className = `stock-preview-banner ${statusClass}`;
+      banner.innerHTML = `
+        <div class="preview-header">
+          <span class="preview-tag">LIVE STOCK PREVIEW</span>
+          <span class="preview-delta-tag ${isOut ? 'out' : 'in'}">${sign}${qty} ${selectedAction}</span>
+        </div>
+        <div class="preview-formula">${formulaText}</div>
+        ${alertHtml}
+      `;
+    }
+
+    function renderRecentTransactions() {
+      const list = document.getElementById("recent-list");
+      const countPill = document.getElementById("recent-count-pill");
+      const expanderBar = document.getElementById("expander-bar");
+      const btnShow10 = document.getElementById("btn-show-more-10");
+      const btnShow25 = document.getElementById("btn-show-more-25");
+      const btnCollapse = document.getElementById("btn-collapse-history");
+
+      if (!list) return;
+      list.innerHTML = "";
+
+      const totalTxs = recentTransactions.length;
+      const shownCount = Math.min(mainVisibleCount, totalTxs);
+
+      if (countPill) {
+        countPill.textContent = totalTxs > 0 ? `Showing ${shownCount} of ${totalTxs}` : "0 loaded";
+      }
+
+      // Update expander bar visibility
+      if (expanderBar) {
+        if (totalTxs <= DEFAULT_MAIN_VISIBLE_COUNT) {
+          expanderBar.style.display = "none";
+        } else {
+          expanderBar.style.display = "flex";
+          if (btnShow10) btnShow10.style.display = (shownCount >= totalTxs) ? "none" : "inline-flex";
+          if (btnShow25) btnShow25.style.display = (shownCount >= totalTxs) ? "none" : "inline-flex";
+          if (btnCollapse) btnCollapse.style.display = (mainVisibleCount > DEFAULT_MAIN_VISIBLE_COUNT) ? "inline-flex" : "none";
+        }
+      }
+
+      if (totalTxs === 0) {
+        list.innerHTML = `<div style="text-align: center; color: var(--text-muted); padding: 12px; font-size: 0.85rem;">No recent transactions yet</div>`;
+        return;
+      }
+
+      recentTransactions.slice(0, mainVisibleCount).forEach((tx, idx) => {
+        const item = document.createElement("div");
+        item.className = "recent-item";
+
+        const badgeType = (tx.type === "OUT") ? "out" : "in";
+        const isLatest = (idx === 0);
+
+        item.innerHTML = `
+          <div class="recent-item-info">
+            <div class="recent-item-title">${escapeHtml(tx.itemName)}</div>
+            <div class="recent-item-meta">${escapeHtml(tx.date || "")} ${tx.remark ? "• " + escapeHtml(tx.remark) : ""}</div>
+          </div>
+          <div style="display: flex; align-items: center; gap: 6px;">
+            <span class="recent-item-badge ${badgeType}">${tx.type} ${tx.quantity}</span>
+            <button class="btn-edit" data-sr="${tx.sr || ''}" title="Edit entry #${tx.sr || ''}">✏️ Edit</button>
+            ${isLatest ? `<button class="btn-undo" data-sr="${tx.sr || ''}">↩ Undo</button>` : ""}
+          </div>
+        `;
+
+        const editBtn = item.querySelector(".btn-edit");
+        if (editBtn) {
+          editBtn.addEventListener("click", () => {
+            openEditModal(tx);
+          });
+        }
+
+        if (isLatest) {
+          const undoBtn = item.querySelector(".btn-undo");
+          if (undoBtn) {
+            undoBtn.addEventListener("click", () => {
+              undoTransaction(tx);
+            });
+          }
+        }
+
+        list.appendChild(item);
+      });
+    }
+
+    /* ========================================================================
+       IN-PLACE EXPANDER LOGIC (MAIN SCREEN)
+       ======================================================================== */
+    function setupInPlaceHistoryExpansion() {
+      const btnShow10 = document.getElementById("btn-show-more-10");
+      const btnShow25 = document.getElementById("btn-show-more-25");
+      const btnCollapse = document.getElementById("btn-collapse-history");
+      const btnOpenDrawer = document.getElementById("btn-open-history-drawer");
+
+      if (btnShow10) {
+        btnShow10.addEventListener("click", () => {
+          playSound('tap');
+          mainVisibleCount = Math.min(recentTransactions.length, mainVisibleCount + 10);
+          renderRecentTransactions();
+        });
+      }
+
+      if (btnShow25) {
+        btnShow25.addEventListener("click", () => {
+          playSound('tap');
+          mainVisibleCount = Math.min(recentTransactions.length, mainVisibleCount + 25);
+          renderRecentTransactions();
+        });
+      }
+
+      if (btnCollapse) {
+        btnCollapse.addEventListener("click", () => {
+          playSound('tap');
+          mainVisibleCount = DEFAULT_MAIN_VISIBLE_COUNT;
+          renderRecentTransactions();
+        });
+      }
+
+      if (btnOpenDrawer) {
+        btnOpenDrawer.addEventListener("click", () => {
+          openHistoryDrawer();
+        });
+      }
+    }
+
+    /* ========================================================================
+       SLIDING HISTORY DRAWER LOGIC
+       ======================================================================== */
+    function setupHistoryDrawer() {
+      const drawer = document.getElementById("drawer-history");
+      const backdrop = document.getElementById("drawer-backdrop");
+      const btnClose = document.getElementById("btn-close-drawer");
+      const searchInput = document.getElementById("input-history-search");
+      const clearSearchBtn = document.getElementById("btn-clear-search");
+      const bagSelect = document.getElementById("select-history-bag");
+      const pills = document.querySelectorAll(".filter-pill");
+      const btnExportHeader = document.getElementById("btn-drawer-export-excel");
+      const btnExportBottom = document.getElementById("btn-drawer-export-bottom");
+
+      // Close handlers
+      if (btnClose) btnClose.addEventListener("click", closeHistoryDrawer);
+      if (backdrop) backdrop.addEventListener("click", closeHistoryDrawer);
+
+      // Search input handler
+      if (searchInput) {
+        searchInput.addEventListener("input", () => {
+          drawerSearchQuery = searchInput.value.trim().toLowerCase();
+          if (clearSearchBtn) {
+            clearSearchBtn.style.display = drawerSearchQuery ? "flex" : "none";
+          }
+          renderDrawerTransactions();
+        });
+      }
+
+      if (clearSearchBtn) {
+        clearSearchBtn.addEventListener("click", () => {
+          playSound('tap');
+          if (searchInput) {
+            searchInput.value = "";
+            searchInput.focus();
+          }
+          drawerSearchQuery = "";
+          clearSearchBtn.style.display = "none";
+          renderDrawerTransactions();
+        });
+      }
+
+      // Filter pills (All, OUT, IN)
+      pills.forEach(pill => {
+        pill.addEventListener("click", () => {
+          playSound('tap');
+          pills.forEach(p => p.classList.remove("selected"));
+          pill.classList.add("selected");
+          drawerFilterType = pill.getAttribute("data-type") || "ALL";
+          renderDrawerTransactions();
+        });
+      });
+
+      // Bag dropdown filter
+      if (bagSelect) {
+        bagSelect.addEventListener("change", () => {
+          playSound('tap');
+          drawerFilterBag = bagSelect.value;
+          renderDrawerTransactions();
+        });
+      }
+
+      // Export handlers
+      if (btnExportHeader) {
+        btnExportHeader.addEventListener("click", exportFilteredToExcel);
+      }
+      if (btnExportBottom) {
+        btnExportBottom.addEventListener("click", exportFilteredToExcel);
+      }
+    }
+
+    function openHistoryDrawer() {
+      playSound('tap');
+      const drawer = document.getElementById("drawer-history");
+      if (!drawer) return;
+      drawer.classList.add("active");
+      drawer.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+
+      // Refresh pill count
+      const pillCount = document.getElementById("pill-all-count");
+      if (pillCount) pillCount.textContent = String(recentTransactions.length);
+
+      renderDrawerTransactions();
+    }
+
+    function closeHistoryDrawer() {
+      playSound('tap');
+      const drawer = document.getElementById("drawer-history");
+      if (!drawer) return;
+      drawer.classList.remove("active");
+      drawer.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+    }
+
+    function getFilteredTransactions() {
+      const q = drawerSearchQuery;
+      return recentTransactions.filter(tx => {
+        // Type filter
+        if (drawerFilterType !== "ALL" && tx.type !== drawerFilterType) return false;
+
+        // Bag filter
+        if (drawerFilterBag !== "ALL" && tx.itemName !== drawerFilterBag) return false;
+
+        // Query filter
+        if (q) {
+          const nameMatch = (tx.itemName || "").toLowerCase().includes(q);
+          const dateMatch = (tx.date || "").toLowerCase().includes(q);
+          const noteMatch = (tx.remark || "").toLowerCase().includes(q);
+          const srMatch = String(tx.sr || "").toLowerCase().includes(q);
+          const typeMatch = (tx.type || "").toLowerCase() === q;
+          const qtyMatch = String(tx.quantity || "").includes(q);
+          if (!nameMatch && !dateMatch && !noteMatch && !srMatch && !typeMatch && !qtyMatch) {
+            return false;
+          }
+        }
+        return true;
+      });
+    }
+
+    function updateTelemetry(filtered) {
+      const countEl = document.getElementById("telemetry-count-val");
+      const outEl = document.getElementById("telemetry-out-val");
+      const inEl = document.getElementById("telemetry-in-val");
+      const netEl = document.getElementById("telemetry-net-val");
+
+      let totalOut = 0;
+      let totalIn = 0;
+
+      filtered.forEach(tx => {
+        const qty = Number(tx.quantity || 0);
+        if (tx.type === "OUT") totalOut += qty;
+        else if (tx.type === "IN") totalIn += qty;
+      });
+
+      const net = totalOut - totalIn;
+
+      if (countEl) countEl.textContent = String(filtered.length);
+      if (outEl) outEl.textContent = `${totalOut.toLocaleString()} pcs`;
+      if (inEl) inEl.textContent = `${totalIn.toLocaleString()} pcs`;
+      if (netEl) {
+        const prefix = net > 0 ? "+" : "";
+        netEl.textContent = `${prefix}${net.toLocaleString()} pcs`;
+      }
+    }
+
+    function renderDrawerTransactions() {
+      const container = document.getElementById("drawer-transactions-list");
+      if (!container) return;
+      container.innerHTML = "";
+
+      const filtered = getFilteredTransactions();
+      updateTelemetry(filtered);
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div style="text-align: center; color: var(--text-muted); padding: 36px 16px; font-size: 0.95rem;">
+            <div style="font-size: 2rem; margin-bottom: 8px;">🔍</div>
+            No transactions match your search or filter.
+          </div>
+        `;
+        return;
+      }
+
+      filtered.forEach((tx) => {
+        const item = document.createElement("div");
+        item.className = "recent-item";
+
+        const badgeType = (tx.type === "OUT") ? "out" : "in";
+
+        item.innerHTML = `
+          <div class="recent-item-info">
+            <div class="recent-item-title">${escapeHtml(tx.itemName)}</div>
+            <div class="recent-item-meta">
+              <span>${escapeHtml(tx.date || "")}</span>
+              ${tx.remark ? `<span>•</span><span>${escapeHtml(tx.remark)}</span>` : ""}
+              <span style="color: var(--text-muted); opacity: 0.7;">#${escapeHtml(String(tx.sr || ''))}</span>
+            </div>
+          </div>
+          <div style="display: flex; align-items: center; gap: 6px;">
+            <span class="recent-item-badge ${badgeType}">${tx.type} ${tx.quantity}</span>
+            <button class="btn-edit" data-sr="${tx.sr || ''}" title="Edit entry #${tx.sr || ''}">✏️ Edit</button>
+            <button class="btn-undo" data-sr="${tx.sr || ''}" title="Undo entry #${tx.sr || ''}">↩ Undo</button>
+          </div>
+        `;
+
+        const editBtn = item.querySelector(".btn-edit");
+        if (editBtn) {
+          editBtn.addEventListener("click", () => {
+            openEditModal(tx);
+          });
+        }
+
+        const undoBtn = item.querySelector(".btn-undo");
+        if (undoBtn) {
+          undoBtn.addEventListener("click", () => {
+            undoTransaction(tx);
+          });
+        }
+
+        container.appendChild(item);
+      });
+    }
+
+    function exportFilteredToExcel() {
+      playSound('tap');
+      try {
+        if (typeof XLSX === 'undefined') {
+          showToast("Excel export library loading...", true);
+          return;
+        }
+
+        const filtered = getFilteredTransactions();
+        if (filtered.length === 0) {
+          showToast("No records to export for this filter!", true);
+          playSound('warn');
+          return;
+        }
+
+        const wb = XLSX.utils.book_new();
+
+        // 1. Transactions Sheet
+        const txData = [
+          ["SR", "Date", "Item Name", "Quantity", "Type", "Remark"]
+        ];
+        filtered.forEach(tx => {
+          txData.push([tx.sr, tx.date, tx.itemName, tx.quantity, tx.type, tx.remark || ""]);
+        });
+        const wsTx = XLSX.utils.aoa_to_sheet(txData);
+        XLSX.utils.book_append_sheet(wb, wsTx, "Transactions");
+
+        // 2. Summary Sheet
+        const summaryData = [
+          ["Item Name", "Current Stock (pcs)"]
+        ];
+        CANONICAL_ITEMS.forEach(item => {
+          summaryData.push([item, liveBalances[item] || 0]);
+        });
+        const wsSummary = XLSX.utils.aoa_to_sheet(summaryData);
+        XLSX.utils.book_append_sheet(wb, wsSummary, "C. Stock Summary");
+
+        const now = new Date();
+        const stamp = `${now.getFullYear()}${("0" + (now.getMonth() + 1)).slice(-2)}${("0" + now.getDate()).slice(-2)}`;
+        const filterTag = (drawerFilterType !== "ALL" || drawerFilterBag !== "ALL" || drawerSearchQuery) ? "_Filtered" : "";
+        const filename = `Thela_Stock_History${filterTag}_${stamp}.xlsx`;
+
+        XLSX.writeFile(wb, filename);
+
+        playSound('success');
+        showToast(`Exported ${filtered.length} transactions to Excel!`);
+      } catch (e) {
+        console.error("Excel export error:", e);
+        showToast("Export failed: " + e.message, true);
+      }
+    }
+
+    /* ========================================================================
+       INSTANT FLOATING UNDO SNACKBAR ENGINE
+       ======================================================================== */
+    let snackbarTimer = null;
+    let snackbarCountdown = null;
+
+    function showUndoSnackbar(tx) {
+      const snackbar = document.getElementById("undo-snackbar");
+      const textEl = document.getElementById("undo-snackbar-text");
+      const undoBtn = document.getElementById("btn-snackbar-undo");
+      const labelEl = document.getElementById("snackbar-undo-label");
+      if (!snackbar || !textEl || !undoBtn) return;
+
+      if (snackbarTimer) clearTimeout(snackbarTimer);
+      if (snackbarCountdown) clearInterval(snackbarCountdown);
+
+      textEl.textContent = `Recorded: ${tx.quantity} ${tx.itemName} ${tx.type}`;
+
+      let secondsLeft = 5;
+      if (labelEl) labelEl.textContent = `Undo (${secondsLeft}s)`;
+
+      snackbar.classList.add("show");
+
+      undoBtn.onclick = async () => {
+        if (snackbarTimer) clearTimeout(snackbarTimer);
+        if (snackbarCountdown) clearInterval(snackbarCountdown);
+        snackbar.classList.remove("show");
+        await executeInstantUndo(tx);
+      };
+
+      snackbarCountdown = setInterval(() => {
+        secondsLeft--;
+        if (secondsLeft <= 0) {
+          clearInterval(snackbarCountdown);
+          snackbar.classList.remove("show");
+        } else if (labelEl) {
+          labelEl.textContent = `Undo (${secondsLeft}s)`;
+        }
+      }, 1000);
+
+      snackbarTimer = setTimeout(() => {
+        snackbar.classList.remove("show");
+      }, 5000);
+    }
+
+    async function executeInstantUndo(tx) {
+      playSound('undo');
+
+      // Revert optimistic stock balance
+      if (typeof liveBalances[tx.itemName] === 'number') {
+        if (tx.type === "OUT") {
+          liveBalances[tx.itemName] += tx.quantity;
+        } else {
+          liveBalances[tx.itemName] = Math.max(0, liveBalances[tx.itemName] - tx.quantity);
+        }
+      }
+
+      // Remove from recent
+      recentTransactions = recentTransactions.filter(t => t.sr !== tx.sr);
+      saveBalances();
+      saveRecent();
+      renderBagCards();
+      updateGlanceBanner();
+      updateStockPreviewBanner();
+      renderRecentTransactions();
+
+      const undoDrawer = document.getElementById("drawer-history");
+      if (undoDrawer && undoDrawer.classList.contains("active")) {
+        const pillCount = document.getElementById("pill-all-count");
+        if (pillCount) pillCount.textContent = String(recentTransactions.length);
+        renderDrawerTransactions();
+      }
+
+      showToast("Undone last entry!");
+
+      // If webhook configured, send undo command to Google Sheet
+      const webhookUrl = getWebhookUrl();
+      if (webhookUrl) {
+        try {
+          const params = new URLSearchParams({
+            action: "undo",
+            sr: String(tx.sr || ""),
+            limit: "50"
+          });
+          const targetUrl = webhookUrl + (webhookUrl.includes("?") ? "&" : "?") + params.toString();
+          const response = await fetch(targetUrl, { method: "GET", mode: "cors" });
+          if (response.ok) {
+            const res = await response.json();
+            if (res && res.data) {
+              applyUpdatedGoogleSheetData(res.data);
+            }
+          }
+        } catch (e) {
+          console.warn("Undo webhook call failed:", e);
+        }
+      }
+    }
+
+    /* ========================================================================
+       TRANSACTION SUBMISSION & GOOGLE APPS SCRIPT WEBHOOK ENGINE
+       ======================================================================== */
+    function setupSubmitListener() {
+      const submitBtn = document.getElementById("btn-submit-entry");
+
+      if (!submitBtn) return;
+
+      submitBtn.addEventListener("click", async () => {
+        playSound('tap');
+
+        if (!selectedItem) {
+          showToast("Please tap a bag first!", true);
+          playSound('warn');
+          return;
+        }
+
+        const qty = selectedQuantity;
+        if (!qty || qty <= 0) {
+          showToast("Please select a quantity!", true);
+          playSound('warn');
+          return;
+        }
+
+        const dateStr = selectedDate || formatDateObj(new Date());
+
+        const newTx = {
+          sr: Date.now(), // Temporary local SR
+          date: dateStr,
+          itemName: selectedItem,
+          quantity: qty,
+          type: selectedAction,
+          remark: ""
+        };
+
+        // Update local optimistic stock balance
+        if (typeof liveBalances[selectedItem] !== 'number') {
+          liveBalances[selectedItem] = 0;
+        }
+        if (selectedAction === "OUT") {
+          liveBalances[selectedItem] = Math.max(0, liveBalances[selectedItem] - qty);
+        } else {
+          liveBalances[selectedItem] += qty;
+        }
+
+        // Add to recent list
+        recentTransactions.unshift(newTx);
+        saveBalances();
+        saveRecent();
+        renderBagCards();
+        updateGlanceBanner();
+        updateStockPreviewBanner();
+        renderRecentTransactions();
+
+        const submitDrawer = document.getElementById("drawer-history");
+        if (submitDrawer && submitDrawer.classList.contains("active")) {
+          const pillCount = document.getElementById("pill-all-count");
+          if (pillCount) pillCount.textContent = String(recentTransactions.length);
+          renderDrawerTransactions();
+        }
+
+        playSound('success');
+        showToast(`Recorded: ${qty} ${selectedItem} ${selectedAction}!`);
+        showUndoSnackbar(newTx);
+
+        // Send to Google Sheets Webhook
+        await pushTransactionToGoogleSheet(newTx);
+      });
+    }
+
+    async function pushTransactionToGoogleSheet(tx) {
+      const webhookUrl = getWebhookUrl();
+      if (!webhookUrl) {
+        // Saved locally in offline queue until webhook URL is set
+        offlineQueue.push(tx);
+        saveQueue();
+        updateStatusPill(false, "Saved Locally");
+        return;
+      }
+
+      updateStatusPill(true, "Syncing...");
+
+      try {
+        // We use GET query parameters for zero-CORS friction across all mobile browsers
+        const params = new URLSearchParams({
+          action: "add",
+          item: tx.itemName,
+          quantity: String(tx.quantity),
+          type: tx.type,
+          date: tx.date,
+          remark: tx.remark || "",
+          limit: "50"
+        });
+
+        const targetUrl = webhookUrl + (webhookUrl.includes("?") ? "&" : "?") + params.toString();
+        const response = await fetch(targetUrl, { method: "GET", mode: "cors" });
+
+        if (response.ok) {
+          const result = await response.json();
+          if (result && result.status === "success" && result.data) {
+            applyUpdatedGoogleSheetData(result.data);
+            if (result.recorded && result.recorded.sr) {
+              tx.sr = result.recorded.sr;
+              saveRecent();
+              renderRecentTransactions();
+              const pushDrawer = document.getElementById("drawer-history");
+              if (pushDrawer && pushDrawer.classList.contains("active")) {
+                const pillCount = document.getElementById("pill-all-count");
+                if (pillCount) pillCount.textContent = String(recentTransactions.length);
+                renderDrawerTransactions();
+              }
+            }
+          }
+          updateStatusPill(true, "Online (Sheet Synced)");
+        } else {
+          throw new Error("HTTP " + response.status);
+        }
+      } catch (err) {
+        console.warn("Failed to push to Google Sheet, queued offline:", err);
+        offlineQueue.push(tx);
+        saveQueue();
+        updateStatusPill(false, "Queued Offline");
+      }
+    }
+
+    async function undoTransaction(tx) {
+      if (!confirm(`Undo last transaction: ${tx.itemName} ${tx.quantity} ${tx.type}?`)) {
+        return;
+      }
+
+      playSound('undo');
+
+      // Revert optimistic stock balance
+      if (typeof liveBalances[tx.itemName] === 'number') {
+        if (tx.type === "OUT") {
+          liveBalances[tx.itemName] += tx.quantity;
+        } else {
+          liveBalances[tx.itemName] = Math.max(0, liveBalances[tx.itemName] - tx.quantity);
+        }
+      }
+
+      // Remove from recent
+      recentTransactions = recentTransactions.filter(t => t.sr !== tx.sr);
+      saveBalances();
+      saveRecent();
+      renderBagCards();
+      updateGlanceBanner();
+      updateStockPreviewBanner();
+      renderRecentTransactions();
+
+      const undoDrawer = document.getElementById("drawer-history");
+      if (undoDrawer && undoDrawer.classList.contains("active")) {
+        const pillCount = document.getElementById("pill-all-count");
+        if (pillCount) pillCount.textContent = String(recentTransactions.length);
+        renderDrawerTransactions();
+      }
+
+      showToast("Undone last entry!");
+
+      // If webhook configured, send undo command to Google Sheet
+      const webhookUrl = getWebhookUrl();
+      if (webhookUrl) {
+        try {
+          const params = new URLSearchParams({
+            action: "undo",
+            sr: String(tx.sr || ""),
+            limit: "50"
+          });
+          const targetUrl = webhookUrl + (webhookUrl.includes("?") ? "&" : "?") + params.toString();
+          const response = await fetch(targetUrl, { method: "GET", mode: "cors" });
+          if (response.ok) {
+            const res = await response.json();
+            if (res && res.data) {
+              applyUpdatedGoogleSheetData(res.data);
+            }
+          }
+        } catch (e) {
+          console.warn("Undo webhook call failed:", e);
+        }
+      }
+    }
+
+    /* ========================================================================
+       EDIT TRANSACTION MODAL ENGINE (v3.1)
+       ======================================================================== */
+    function setupEditModal() {
+      const modal = document.getElementById("modal-edit-tx");
+      const btnClose = document.getElementById("btn-close-edit-modal");
+      const btnCancel = document.getElementById("btn-cancel-edit");
+      const btnSave = document.getElementById("btn-save-edit");
+      const btnActionOut = document.getElementById("edit-btn-action-out");
+      const btnActionIn = document.getElementById("edit-btn-action-in");
+      const qtyInput = document.getElementById("edit-tx-qty");
+
+      if (btnClose) {
+        btnClose.addEventListener("click", closeEditModal);
+      }
+      if (btnCancel) {
+        btnCancel.addEventListener("click", closeEditModal);
+      }
+
+      if (modal) {
+        modal.addEventListener("click", (e) => {
+          if (e.target === modal) {
+            closeEditModal();
+          }
+        });
+      }
+
+      if (btnActionOut && btnActionIn) {
+        btnActionOut.addEventListener("click", () => {
+          playSound("tap");
+          editSelectedAction = "OUT";
+          btnActionOut.classList.add("selected");
+          btnActionIn.classList.remove("selected");
+        });
+        btnActionIn.addEventListener("click", () => {
+          playSound("tap");
+          editSelectedAction = "IN";
+          btnActionIn.classList.add("selected");
+          btnActionOut.classList.remove("selected");
+        });
+      }
+
+      if (btnSave) {
+        btnSave.addEventListener("click", saveTransactionEdit);
+      }
+    }
+
+    function openEditModal(tx) {
+      playSound("tap");
+      editCurrentTx = tx;
+      const modal = document.getElementById("modal-edit-tx");
+      const srLabel = document.getElementById("edit-tx-sr");
+      const dateInput = document.getElementById("edit-tx-date");
+      const itemSelect = document.getElementById("edit-tx-item");
+      const btnActionOut = document.getElementById("edit-btn-action-out");
+      const btnActionIn = document.getElementById("edit-btn-action-in");
+      const qtyInput = document.getElementById("edit-tx-qty");
+
+      if (srLabel) srLabel.textContent = String(tx.sr || "");
+      if (dateInput) dateInput.value = tx.date || "";
+      if (itemSelect) itemSelect.value = tx.itemName || CANONICAL_ITEMS[0];
+
+      editSelectedAction = tx.type || "OUT";
+      if (btnActionOut && btnActionIn) {
+        if (editSelectedAction === "OUT") {
+          btnActionOut.classList.add("selected");
+          btnActionIn.classList.remove("selected");
+        } else {
+          btnActionIn.classList.add("selected");
+          btnActionOut.classList.remove("selected");
+        }
+      }
+
+      if (qtyInput) qtyInput.value = String(tx.quantity || 25);
+
+      if (modal) {
+        modal.classList.add("active");
+        modal.setAttribute("aria-hidden", "false");
+      }
+    }
+
+    function closeEditModal() {
+      playSound("tap");
+      const modal = document.getElementById("modal-edit-tx");
+      if (modal) {
+        modal.classList.remove("active");
+        modal.setAttribute("aria-hidden", "true");
+      }
+      editCurrentTx = null;
+    }
+
+    async function saveTransactionEdit() {
+      if (!editCurrentTx) return;
+
+      const dateInput = document.getElementById("edit-tx-date");
+      const itemSelect = document.getElementById("edit-tx-item");
+      const qtyInput = document.getElementById("edit-tx-qty");
+
+      const newDate = dateInput ? dateInput.value.trim() : editCurrentTx.date;
+      const newItem = itemSelect ? itemSelect.value : editCurrentTx.itemName;
+      const newAction = editSelectedAction;
+      const newQty = parseInt(qtyInput ? qtyInput.value : "0", 10) || 0;
+      const newRemark = editCurrentTx.remark || "";
+
+      if (newQty <= 0) {
+        showToast("Please enter a valid quantity!", true);
+        playSound("warn");
+        return;
+      }
+
+      if (!newDate) {
+        showToast("Please enter a valid date (DD/MM/YYYY)!", true);
+        playSound("warn");
+        return;
+      }
+
+      // Revert old transaction impact
+      const oldItem = editCurrentTx.itemName;
+      const oldQty = Number(editCurrentTx.quantity) || 0;
+      const oldType = editCurrentTx.type;
+
+      if (typeof liveBalances[oldItem] === "number") {
+        if (oldType === "OUT") {
+          liveBalances[oldItem] += oldQty;
+        } else {
+          liveBalances[oldItem] = Math.max(0, liveBalances[oldItem] - oldQty);
+        }
+      }
+
+      // Apply new transaction impact
+      if (typeof liveBalances[newItem] !== "number") {
+        liveBalances[newItem] = 0;
+      }
+      if (newAction === "OUT") {
+        liveBalances[newItem] = Math.max(0, liveBalances[newItem] - newQty);
+      } else {
+        liveBalances[newItem] += newQty;
+      }
+
+      // Update transaction object in-place
+      editCurrentTx.date = newDate;
+      editCurrentTx.itemName = newItem;
+      editCurrentTx.quantity = newQty;
+      editCurrentTx.type = newAction;
+      editCurrentTx.remark = newRemark;
+
+      saveBalances();
+      saveRecent();
+      renderBagCards();
+      updateGlanceBanner();
+      updateStockPreviewBanner();
+      renderRecentTransactions();
+
+      const drawer = document.getElementById("drawer-history");
+      if (drawer && drawer.classList.contains("active")) {
+        renderDrawerTransactions();
+      }
+
+      closeEditModal();
+      playSound("success");
+      showToast(`Updated #${editCurrentTx.sr}: ${newQty} ${newItem}`);
+
+      // Push edit to Google Sheets webhook
+      await pushEditToGoogleSheet(editCurrentTx);
+    }
+
+    async function pushEditToGoogleSheet(tx) {
+      const webhookUrl = getWebhookUrl();
+      if (!webhookUrl) return;
+
+      try {
+        const params = new URLSearchParams({
+          action: "edit",
+          sr: String(tx.sr || ""),
+          date: tx.date || "",
+          itemName: tx.itemName || "",
+          quantity: String(tx.quantity || 0),
+          type: tx.type || "OUT",
+          remark: tx.remark || "",
+          limit: "50"
+        });
+
+        const targetUrl = webhookUrl + (webhookUrl.includes("?") ? "&" : "?") + params.toString();
+        const response = await fetch(targetUrl, { method: "GET", mode: "cors" });
+        if (response.ok) {
+          const res = await response.json();
+          if (res && res.data) {
+            applyUpdatedGoogleSheetData(res.data);
+          }
+          updateStatusPill(true, "Online (Sheet Synced)");
+        }
+      } catch (err) {
+        console.warn("Failed to push edit to Google Sheet:", err);
+      }
+    }
+
+    async function fetchLiveFromGoogleSheet() {
+      const webhookUrl = getWebhookUrl();
+      if (!webhookUrl) return;
+
+      updateStatusPill(true, "Refreshing...");
+      try {
+        const fetchUrl = webhookUrl + (webhookUrl.includes("?") ? "&" : "?") + "limit=50";
+        const response = await fetch(fetchUrl, { method: "GET", mode: "cors" });
+        if (response.ok) {
+          const res = await response.json();
+          if (res && res.status === "success" && res.data) {
+            applyUpdatedGoogleSheetData(res.data);
+            updateStatusPill(true, "Live Sheet Synced");
+          }
+        }
+      } catch (e) {
+        console.warn("Fetch live Google Sheet failed:", e);
+        updateStatusPill(false, "Offline");
+      }
+    }
+
+    function applyUpdatedGoogleSheetData(data) {
+      if (data && data.stockBalances) {
+        Object.keys(data.stockBalances).forEach(name => {
+          const itemData = data.stockBalances[name];
+          if (itemData && typeof itemData.currentStock === 'number') {
+            liveBalances[name] = itemData.currentStock;
+          }
+        });
+        saveBalances();
+        renderBagCards();
+        updateGlanceBanner();
+        updateStockPreviewBanner();
+      }
+
+      if (data && Array.isArray(data.recent) && data.recent.length > 0) {
+        recentTransactions = data.recent;
+        saveRecent();
+        renderRecentTransactions();
+        const sheetDrawer = document.getElementById("drawer-history");
+        if (sheetDrawer && sheetDrawer.classList.contains("active")) {
+          const pillCount = document.getElementById("pill-all-count");
+          if (pillCount) pillCount.textContent = String(recentTransactions.length);
+          renderDrawerTransactions();
+        }
+        renderPartySuggestions();
+      }
+    }
+
+    /* ========================================================================
+       SETTINGS MODAL (GOOGLE APPS SCRIPT WEBHOOK URL)
+       ======================================================================== */
+    function getWebhookUrl() {
+      return localStorage.getItem(KEY_WEBHOOK_URL) || DEFAULT_WEBHOOK_URL;
+    }
+
+    function setupSettingsModal() {
+      const modal = document.getElementById("settings-modal");
+      const btnOpen = document.getElementById("btn-settings");
+      const btnClose = document.getElementById("btn-close-settings");
+      const btnSave = document.getElementById("btn-save-settings");
+      const btnTest = document.getElementById("btn-test-connection");
+      const inputUrl = document.getElementById("input-webhook-url");
+      const statusMsg = document.getElementById("settings-status-msg");
+      const btnRefresh = document.getElementById("btn-refresh-data");
+
+      if (btnOpen && modal) {
+        btnOpen.addEventListener("click", () => {
+          playSound('tap');
+          if (inputUrl) inputUrl.value = getWebhookUrl();
+          if (statusMsg) statusMsg.textContent = "";
+          modal.classList.add("active");
+        });
+      }
+
+      if (btnClose && modal) {
+        btnClose.addEventListener("click", () => {
+          playSound('tap');
+          modal.classList.remove("active");
+        });
+      }
+
+      if (btnSave) {
+        btnSave.addEventListener("click", () => {
+          playSound('tap');
+          const val = inputUrl ? inputUrl.value.trim() : "";
+          localStorage.setItem(KEY_WEBHOOK_URL, val);
+          if (statusMsg) statusMsg.textContent = "✅ URL Saved Successfully!";
+          showToast("Settings Saved!");
+          setTimeout(() => {
+            if (modal) modal.classList.remove("active");
+            fetchLiveFromGoogleSheet();
+          }, 800);
+        });
+      }
+
+      if (btnTest) {
+        btnTest.addEventListener("click", async () => {
+          playSound('tap');
+          const val = inputUrl ? inputUrl.value.trim() : "";
+          if (!val) {
+            if (statusMsg) {
+              statusMsg.textContent = "⚠️ Please paste your Google Apps Script URL first.";
+              statusMsg.style.color = "#f87171";
+            }
+            return;
+          }
+
+          if (statusMsg) {
+            statusMsg.textContent = "Testing connection...";
+            statusMsg.style.color = "#38bdf8";
+          }
+
+          try {
+            const res = await fetch(val, { method: "GET", mode: "cors" });
+            if (res.ok) {
+              const data = await res.json();
+              if (data && data.status === "success") {
+                statusMsg.textContent = "✅ Connection Successful! Connected to Google Sheet.";
+                statusMsg.style.color = "#34d399";
+                playSound('success');
+              } else {
+                throw new Error("Invalid response format");
+              }
+            } else {
+              throw new Error("HTTP " + res.status);
+            }
+          } catch (err) {
+            if (statusMsg) {
+              statusMsg.textContent = "❌ Connection Failed: " + err.message;
+              statusMsg.style.color = "#f87171";
+            }
+            playSound('warn');
+          }
+        });
+      }
+
+      if (btnRefresh) {
+        btnRefresh.addEventListener("click", () => {
+          playSound('tap');
+          fetchLiveFromGoogleSheet();
+        });
+      }
+    }
+
+    /* ========================================================================
+       1-TAP EXCEL EXPORT (SHEETJS ENGINE)
+       ======================================================================== */
+    function setupExcelExport() {
+      const btnExport = document.getElementById("btn-export-excel");
+      if (!btnExport) return;
+
+      btnExport.addEventListener("click", () => {
+        playSound('tap');
+        try {
+          if (typeof XLSX === 'undefined') {
+            showToast("Excel export library loading...", true);
+            return;
+          }
+
+          const wb = XLSX.utils.book_new();
+
+          // 1. Transactions Sheet
+          const txData = [
+            ["SR", "Date", "Item Name", "Quantity", "Type", "Remark"]
+          ];
+          recentTransactions.forEach(tx => {
+            txData.push([tx.sr, tx.date, tx.itemName, tx.quantity, tx.type, tx.remark || ""]);
+          });
+          const wsTx = XLSX.utils.aoa_to_sheet(txData);
+          XLSX.utils.book_append_sheet(wb, wsTx, "Transactions");
+
+          // 2. Summary Sheet
+          const summaryData = [
+            ["Item Name", "Current Stock (pcs)"]
+          ];
+          CANONICAL_ITEMS.forEach(item => {
+            summaryData.push([item, liveBalances[item] || 0]);
+          });
+          const wsSummary = XLSX.utils.aoa_to_sheet(summaryData);
+          XLSX.utils.book_append_sheet(wb, wsSummary, "C. Stock Summary");
+
+          // Download File
+          const now = new Date();
+          const filename = `Thela_Stock_${now.getFullYear()}${(now.getMonth()+1)}${now.getDate()}.xlsx`;
+          XLSX.writeFile(wb, filename);
+
+          playSound('success');
+          showToast("Excel downloaded!");
+        } catch (e) {
+          console.error("Excel export error:", e);
+          showToast("Export failed: " + e.message, true);
+        }
+      });
+    }
+
+    /* ========================================================================
+       HELPERS & NETWORK STATUS
+       ======================================================================== */
+    function updateStatusPill(online, label) {
+      const dot = document.getElementById("status-dot");
+      const text = document.getElementById("status-text");
+      if (dot) {
+        dot.style.background = online ? "#10b981" : "#f59e0b";
+        dot.style.boxShadow = online ? "0 0 8px #10b981" : "0 0 8px #f59e0b";
+      }
+      if (text) text.textContent = label;
+    }
+
+    function checkNetworkStatus() {
+      window.addEventListener("online", () => {
+        updateStatusPill(true, "Online");
+        flushOfflineQueue();
+      });
+      window.addEventListener("offline", () => {
+        updateStatusPill(false, "Offline");
+      });
+    }
+
+    async function flushOfflineQueue() {
+      if (offlineQueue.length === 0) return;
+      const queueCopy = [...offlineQueue];
+      offlineQueue = [];
+      saveQueue();
+
+      for (const tx of queueCopy) {
+        await pushTransactionToGoogleSheet(tx);
+      }
+    }
+
+    function showToast(msg, isError = false) {
+      const toast = document.getElementById("toast");
+      const toastMsg = document.getElementById("toast-msg");
+      const toastIcon = document.getElementById("toast-icon");
+      if (!toast || !toastMsg) return;
+
+      toastMsg.textContent = msg;
+      if (toastIcon) toastIcon.textContent = isError ? "⚠️" : "✅";
+      toast.className = "toast show" + (isError ? " error" : "");
+
+      setTimeout(() => {
+        toast.className = "toast";
+      }, 2500);
+    }
+
+    function escapeHtml(str) {
+      if (!str) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    // Auto-boot on DOM ready
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", bootApplication);
+    } else {
+      bootApplication();
+    }
+  </script>
+</body>
+</html>

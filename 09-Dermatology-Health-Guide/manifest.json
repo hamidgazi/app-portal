@@ -1,0 +1,9 @@
+{
+  "name": "Antigravity Clinical Dermatology & ENT Suite",
+  "short_name": "DermENT v2",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#06090f",
+  "theme_color": "#06090f",
+  "description": "Evidence-tiered clinical dermatology, facial formulary, isotretinoin, trichology & ENT suite."
+}

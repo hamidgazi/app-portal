@@ -1,0 +1,1571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Sustainable Weight Gain Cockpit v5.0 (Single-Source Coach)</title>
+  <style>
+    :root {
+      --bg-canvas: #0a0f1d;
+      --bg-card: #131b2e;
+      --bg-elevated: #1b253f;
+      --border: #283554;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --cyan: #38bdf8;
+      --emerald: #22c55e;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+      --violet: #a78bfa;
+      --radius: 14px;
+      --radius-sm: 10px;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg-canvas);
+      color: var(--text-main);
+      line-height: 1.55;
+      min-height: 100vh;
+      padding-bottom: calc(88px + env(safe-area-inset-bottom));
+      -webkit-font-smoothing: antialiased;
+    }
+    .container { max-width: 1200px; margin: 0 auto; padding: 16px 16px 32px; }
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(10, 15, 29, 0.94); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1200px; margin: 0 auto; padding: 10px 16px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-icon {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: linear-gradient(135deg, rgba(56,189,248,0.22), rgba(34,197,94,0.2));
+      border: 1px solid rgba(56,189,248,0.45); display: grid; place-items: center; font-size: 1.25rem;
+    }
+    .brand-title { font-size: 1.02rem; font-weight: 800; color: #fff; }
+    .brand-sub { font-size: 0.76rem; color: var(--text-muted); }
+    .topbar-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .hero-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 999px;
+      font-size: 0.74rem; font-weight: 700; background: var(--bg-elevated);
+      border: 1px solid var(--border); color: var(--text-main); white-space: nowrap;
+    }
+    .pill-cyan { color: var(--cyan); border-color: rgba(56,189,248,0.4); background: rgba(56,189,248,0.1); }
+    .pill-emerald { color: var(--emerald); border-color: rgba(34,197,94,0.4); background: rgba(34,197,94,0.1); }
+    .pill-amber { color: var(--amber); border-color: rgba(245,158,11,0.4); background: rgba(245,158,11,0.1); }
+    .pill-rose { color: var(--rose); border-color: rgba(244,63,94,0.4); background: rgba(244,63,94,0.12); }
+    .pill-violet { color: var(--violet); border-color: rgba(167,139,250,0.4); background: rgba(167,139,250,0.12); }
+    .nav-bar {
+      max-width: 1200px; margin: 0 auto; padding: 0 16px 10px;
+      display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none;
+    }
+    .nav-bar::-webkit-scrollbar { display: none; }
+    .nav-tab {
+      min-height: 44px; padding: 8px 15px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--bg-card); color: var(--text-muted);
+      font-weight: 700; font-size: 0.84rem; cursor: pointer; white-space: nowrap;
+      touch-action: manipulation; user-select: none; transition: all 0.16s ease;
+    }
+    .nav-tab:hover { border-color: var(--cyan); color: #fff; }
+    .nav-tab.active {
+      background: linear-gradient(135deg, rgba(56,189,248,0.24), rgba(34,197,94,0.18));
+      border-color: var(--cyan); color: #fff;
+    }
+    .mobile-dock {
+      display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+      background: rgba(17,24,39,0.97); backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+      grid-template-columns: repeat(6, 1fr); gap: 2px;
+    }
+    .mob-tab {
+      min-height: 50px; border: none; background: transparent; color: var(--text-muted);
+      font-size: 0.67rem; font-weight: 700; border-radius: 8px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 2px; cursor: pointer; touch-action: manipulation; user-select: none;
+    }
+    .mob-tab .mob-ico { font-size: 1.05rem; line-height: 1; }
+    .mob-tab.active { color: var(--cyan); background: rgba(56,189,248,0.12); }
+    .tab-panel { display: none; animation: fadeIn 0.18s ease; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .section-head {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; margin: 18px 0 10px;
+    }
+    .section-title { font-size: 1.12rem; font-weight: 800; color: #fff; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); margin-bottom: 14px;
+    }
+    .card-soft {
+      background: var(--bg-elevated); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 14px;
+    }
+    .callout {
+      border-radius: var(--radius-sm); padding: 12px 14px; border-left: 4px solid var(--cyan);
+      background: rgba(56,189,248,0.08); margin: 12px 0; font-size: 0.9rem;
+    }
+    .callout-warn { border-left-color: var(--rose); background: rgba(244,63,94,0.11); }
+    .callout-ok { border-left-color: var(--emerald); background: rgba(34,197,94,0.1); }
+    .callout-amber { border-left-color: var(--amber); background: rgba(245,158,11,0.1); }
+    .btn {
+      min-height: 44px; padding: 8px 14px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--bg-elevated); color: var(--text-main);
+      font-weight: 700; font-size: 0.84rem; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      touch-action: manipulation; user-select: none; transition: all 0.14s ease;
+    }
+    .btn:hover { border-color: var(--cyan); }
+    .btn-primary { background: linear-gradient(135deg, #0284c7, #0d9488); border-color: transparent; color: #fff; }
+    .btn-active { background: rgba(56,189,248,0.22); border-color: var(--cyan); color: #fff; }
+    .btn-danger { background: rgba(244,63,94,0.16); border-color: rgba(244,63,94,0.5); color: #fda4af; }
+    .btn-sm { min-height: 38px; padding: 6px 12px; font-size: 0.79rem; }
+    .btn-group { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    input, select {
+      min-height: 44px; background: #0b1222; color: var(--text-main);
+      border: 1px solid var(--border); border-radius: 9px; padding: 8px 12px; font-size: 0.9rem; width: 100%;
+    }
+    input:focus, select:focus { outline: none; border-color: var(--cyan); }
+    label.field-label {
+      display: block; font-size: 0.75rem; font-weight: 700; color: var(--text-muted);
+      margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.04em;
+    }
+    .table-wrapper {
+      overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch;
+      border-radius: 12px; border: 1px solid var(--border); background: #0d1424; margin: 10px 0 14px;
+    }
+    table {
+      width: 100%; border-collapse: collapse; table-layout: fixed;
+      word-break: normal !important; overflow-wrap: break-word !important; hyphens: none !important; font-size: 0.85rem;
+    }
+    th, td {
+      padding: 9px 11px; border-bottom: 1px solid #1e293b; border-right: 1px solid rgba(40,53,84,0.5);
+      text-align: left; vertical-align: top; word-break: normal !important; overflow-wrap: break-word !important;
+    }
+    th:last-child, td:last-child { border-right: none; }
+    thead th {
+      background: #17223b; color: var(--cyan); font-weight: 800; font-size: 0.78rem;
+      text-transform: uppercase; letter-spacing: 0.03em; white-space: nowrap;
+    }
+    tbody tr:nth-child(even) { background: rgba(255,255,255,0.02); }
+    tbody tr:hover { background: rgba(56,189,248,0.05); }
+    .row-highlight { background: rgba(34,197,94,0.13) !important; }
+    .row-total td {
+      background: rgba(56,189,248,0.14); font-weight: 800; color: #fff; border-top: 2px solid var(--cyan);
+    }
+    .col-nowrap { white-space: nowrap; font-weight: 700; color: var(--cyan); }
+    .check-list { display: grid; gap: 9px; }
+    .check-item {
+      min-height: 52px; padding: 11px 13px; border-radius: 11px;
+      border: 1px solid var(--border); background: var(--bg-elevated);
+      display: flex; align-items: center; gap: 12px; cursor: pointer;
+      touch-action: manipulation; user-select: none; transition: all 0.14s ease;
+    }
+    .check-item:hover { border-color: var(--cyan); }
+    .check-item.checked { background: rgba(34,197,94,0.12); border-color: rgba(34,197,94,0.55); }
+    .check-box {
+      width: 24px; height: 24px; border-radius: 7px; border: 2px solid var(--text-muted);
+      display: grid; place-items: center; flex-shrink: 0; font-weight: 900; color: #04130a; font-size: 0.9rem;
+    }
+    .check-item.checked .check-box { background: var(--emerald); border-color: var(--emerald); }
+    .check-text { flex: 1; min-width: 0; }
+    .check-title { font-weight: 700; color: #fff; font-size: 0.9rem; }
+    .check-sub { font-size: 0.79rem; color: var(--text-muted); margin-top: 2px; }
+    .progress-bar-bg {
+      height: 10px; border-radius: 999px; background: #0b1222;
+      border: 1px solid var(--border); overflow: hidden; margin: 8px 0;
+    }
+    .progress-bar-fill {
+      height: 100%; width: 0%; background: linear-gradient(90deg, var(--cyan), var(--emerald)); transition: width 0.25s ease;
+    }
+    details.drawer-card, details.movement-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 12px; margin-bottom: 10px; overflow: hidden;
+    }
+    details.movement-card { background: var(--bg-elevated); }
+    details.drawer-card > summary, details.movement-card > summary {
+      min-height: 50px; padding: 12px 15px; font-weight: 800; cursor: pointer;
+      user-select: none; touch-action: manipulation;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      color: #fff; list-style: none;
+    }
+    details.drawer-card > summary::-webkit-details-marker,
+    details.movement-card > summary::-webkit-details-marker { display: none; }
+    details[open] > summary { border-bottom: 1px solid var(--border); color: var(--cyan); }
+    .drawer-body, .movement-body { padding: 14px 15px; font-size: 0.88rem; color: var(--text-main); }
+    .drawer-body ul, .movement-body ul, .drawer-body ol { margin-left: 18px; margin-top: 6px; display: grid; gap: 5px; }
+    .stat-box {
+      background: var(--bg-elevated); border: 1px solid var(--border);
+      border-radius: 11px; padding: 12px; text-align: center;
+    }
+    .stat-val { font-size: 1.38rem; font-weight: 900; color: var(--cyan); }
+    .stat-lbl { font-size: 0.73rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase; margin-top: 3px; }
+    .chart-box {
+      width: 100%; background: #0b1222; border: 1px solid var(--border);
+      border-radius: 12px; padding: 12px; overflow-x: auto;
+    }
+    .tier-badge {
+      display: inline-block; padding: 2px 7px; border-radius: 6px; font-size: 0.7rem;
+      font-weight: 800; text-transform: uppercase; vertical-align: middle;
+    }
+    .t1 { background: rgba(34,197,94,0.2); color: #86efac; border: 1px solid rgba(34,197,94,0.45); }
+    .t2 { background: rgba(245,158,11,0.2); color: #fcd34d; border: 1px solid rgba(245,158,11,0.45); }
+    .t3 { background: rgba(167,139,250,0.2); color: #ddd6fe; border: 1px solid rgba(167,139,250,0.45); }
+    .wo-row {
+      display: grid; grid-template-columns: 1.6fr 0.9fr 0.7fr 0.7fr auto; gap: 8px; align-items: center;
+      background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px;
+    }
+    .wo-row.ready-up { border-color: rgba(34,197,94,0.65); background: rgba(34,197,94,0.1); }
+    .hidden-el { display: none !important; }
+    @media (max-width: 768px) {
+      .nav-bar { display: none; }
+      .mobile-dock { display: grid; }
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+      .hero-pills { display: none; }
+      .card { padding: 13px; }
+      .wo-row { grid-template-columns: 1fr 1fr; }
+      .wo-row > :first-child { grid-column: 1 / -1; }
+      th, td { padding: 8px 9px; font-size: 0.80rem; }
+    }
+    @media (max-width: 960px) {
+      .table-wrapper table { min-width: 780px !important; }
+      .col-nowrap, .table-wrapper td:first-child, .table-wrapper th:first-child {
+        white-space: normal !important; line-height: 1.25; font-size: 0.78rem;
+        overflow-wrap: normal !important; word-break: normal !important;
+      }
+    }
+    @media print {
+      body { background: #fff; color: #000; padding-bottom: 0; }
+      .topbar, .mobile-dock, .btn, .nav-bar { display: none !important; }
+      .tab-panel { display: block !important; page-break-after: always; }
+      details.drawer-card { open: true; }
+      .card, .card-soft, .table-wrapper { border-color: #cbd5e1; background: #fff; color: #000; box-shadow: none; }
+      th, td { color: #000 !important; border-color: #94a3b8; }
+      thead th { background: #f1f5f9 !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon">🏋️</div>
+        <div>
+          <div class="brand-title">Sustainable Weight Gain Cockpit v5.0</div>
+          <div class="brand-sub">Single-Source Clinical Coach · 24M · 6'0" (183 cm) · BMI 17.02 -&gt; 22.5 Athlete System</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <div class="hero-pills">
+          <span class="pill pill-cyan" id="hdr-bracket-pill">Bracket: 57–61 kg</span>
+          <span class="pill pill-emerald" id="hdr-stage-pill">Stage 2: 2,400 kcal</span>
+          <span class="pill pill-violet" id="hdr-season-pill">❄️ Winter Mode</span>
+          <span class="pill pill-amber">1:1 Push-Pull</span>
+        </div>
+        <button type="button" class="btn btn-sm" id="btn-sfx-mute" aria-label="Toggle UI Sound Effects">🔊 SFX On</button>
+        <button type="button" class="btn btn-sm btn-primary" id="btn-print">🖨️ Print</button>
+      </div>
+    </div>
+
+    <nav class="nav-bar" role="tablist" aria-label="Primary Workspaces">
+      <button type="button" class="nav-tab active" role="tab" data-tab="tab-today" aria-selected="true">📅 Today &amp; Schedules</button>
+      <button type="button" class="nav-tab" role="tab" data-tab="tab-nutrition" aria-selected="false">🥣 Fuel &amp; Superfoods</button>
+      <button type="button" class="nav-tab" role="tab" data-tab="tab-gut" aria-selected="false">🍵 Gut &amp; Pharma</button>
+      <button type="button" class="nav-tab" role="tab" data-tab="tab-training" aria-selected="false">🏋️ Train &amp; Log</button>
+      <button type="button" class="nav-tab" role="tab" data-tab="tab-progress" aria-selected="false">📈 Track &amp; Backup</button>
+      <button type="button" class="nav-tab" role="tab" data-tab="tab-calculator" aria-selected="false">🧮 Calc</button>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== TAB 1: TODAY & SCHEDULES ==================== -->
+    <section id="tab-today" class="tab-panel active">
+
+      <div class="card">
+        <div class="section-head" style="margin-top:0;">
+          <h2 class="section-title">📈 Daily Operating Console <span class="tier-badge t1">TIER 1 MUST-DO</span></h2>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm" id="toggle-lactose">🥛 Whole Dairy (Tap for Lactose-Light)</button>
+            <button type="button" class="btn btn-sm btn-danger" id="btn-sick-day">🤒 Sick-Day 1,600 kcal</button>
+          </div>
+        </div>
+
+        <label class="field-label">1. Active Body-Weight Bracket (Escalates Surplus Every +5 kg)</label>
+        <div class="btn-group" id="bracket-btns">
+          <button type="button" class="btn btn-sm btn-active" data-bracket="0">57–61 kg (2,400)</button>
+          <button type="button" class="btn btn-sm" data-bracket="1">62–66 kg (2,600)</button>
+          <button type="button" class="btn btn-sm" data-bracket="2">67–71 kg (2,800)</button>
+          <button type="button" class="btn btn-sm" data-bracket="3">72–76 kg (2,950)</button>
+        </div>
+
+        <label class="field-label">2. Stepwise Gastric Calibration Stage</label>
+        <div class="btn-group">
+          <button type="button" class="btn btn-sm" id="ramp-stage-1" data-stage="1">Stage 1: Wks 1–2 (2,175 kcal)</button>
+          <button type="button" class="btn btn-sm btn-active" id="ramp-stage-2" data-stage="2">Stage 2: Wks 3–6 (2,400 kcal)</button>
+          <button type="button" class="btn btn-sm" id="ramp-stage-3" data-stage="3">Stage 3: Wks 7+ (2,700 kcal)</button>
+        </div>
+
+        <div class="grid-3" style="margin-bottom: 10px;">
+          <div class="stat-box"><div class="stat-val" id="ramp-banner-kcal">2,400 kcal</div><div class="stat-lbl">Stage Intake Target</div></div>
+          <div class="stat-box"><div class="stat-val" style="color:var(--emerald);" id="ramp-banner-macro">114g P · 94g F · 276g C</div><div class="stat-lbl">Honest Food Macro Split</div></div>
+          <div class="stat-box"><div class="stat-val" style="color:var(--amber);" id="ramp-banner-rate">+0.35 – 0.45 kg / wk</div><div class="stat-lbl">Expected Tissue Gain</div></div>
+        </div>
+
+        <div class="callout callout-ok" id="ramp-banner-note" style="margin-bottom: 10px;"></div>
+        <div class="callout callout-amber" id="lactose-status-pill" style="margin-bottom: 12px;"></div>
+
+        <label class="field-label">3. Active Indian Season Mode (Adjusts Fluids, Spices &amp; Heat Rule)</label>
+        <div class="btn-group" id="season-btns">
+          <button type="button" class="btn btn-sm" data-season="summer">☀️ Peak Summer (38–46°C)</button>
+          <button type="button" class="btn btn-sm" data-season="monsoon">🌧️ Monsoon Humidity</button>
+          <button type="button" class="btn btn-sm" data-season="winter">❄️ Peak Winter (Bulk)</button>
+          <button type="button" class="btn btn-sm" data-season="transition">🍂 Transition (Ritu Sandhi)</button>
+        </div>
+
+        <div class="card-soft" style="margin-bottom: 0;">
+          <strong id="season-detail-title" style="color:var(--cyan); font-size:1rem; display:block; margin-bottom:4px;"></strong>
+          <p id="season-detail-risk" style="font-size:0.86rem; color:#fda4af; margin-bottom:4px;"></p>
+          <p id="season-detail-foods" style="font-size:0.88rem; margin-bottom:4px;"></p>
+          <p id="season-detail-spices" style="font-size:0.86rem; color:var(--emerald); margin-bottom:4px;"></p>
+          <div class="grid-2" style="margin-top:6px;">
+            <p id="season-detail-hydro" style="font-size:0.84rem; color:var(--amber);"></p>
+            <p id="season-detail-train" style="font-size:0.84rem; color:var(--cyan);"></p>
+          </div>
+        </div>
+
+        <div id="sick-day-panel" class="callout callout-warn hidden-el" style="margin-bottom:0; margin-top:12px;">
+          <strong>🤒 Sick-Day & Viral Recovery Muscle-Saver Protocol (~1,550–1,650 kcal):</strong> Forcing dry rotis, peanut butter shakes, or fried curries during fever or diarrhea triggers vomiting and loses 2.0–2.5 kg in 5 days. Pause Creatine & heavy Peanut Butter for 3–5 days. Sip 2.5–3.0 L fluids + WHO ORS (200 ml slow sips) alongside 4 ultra-soft healing feedings:
+          <ul style="margin-left:18px; margin-top:6px;"><li>1. Over-cooked Yellow Moong + White Rice Kanji w/ 1 tsp Ghee + pinch Jeera + Hing (~450 kcal | 14g P)</li><li>2. Fresh room-temp Dahi + Mashed Ripe Banana + roasted Jeera (~300 kcal | 7g P)</li><li>3. 2 Soft-Scrambled Eggs or Paya/Chicken Clear Soup + 2 Light Toasts (~320 kcal | 17g P)</li><li>4. 180g Mashed Boiled Potato + 250 ml Coconut Water + 200 ml Warm Milk w/ Turmeric (~500 kcal | 13g P)</li></ul>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <h2 class="section-title">🕒 Daily Meal Schedule (Verified Arithmetic &amp; Lactose Parity)</h2>
+        <div class="btn-group" style="margin-bottom:0;">
+          <button type="button" class="btn btn-sm btn-active" id="sched-btn-a">Schedule A (Gold)</button>
+          <button type="button" class="btn btn-sm" id="sched-btn-b">Schedule B (Compact)</button>
+          <button type="button" class="btn btn-sm" id="sched-btn-c">Schedule C (Late Waker)</button>
+        </div>
+      </div>
+
+      <div id="schedule-wrap">
+        <div id="sched-panel-a" class="card"><p style="color:var(--text-muted); margin-bottom:6px;">Balanced gastric load (max ~470 kcal per solid sitting), optimal 4h pre-training lunch clearance, exact 2,400 kcal | 114g P.</p><div class="table-wrapper"><table style="min-width: 660px;">
+<colgroup>
+  <col style="width: 9%;">
+  <col style="width: 23%;">
+  <col style="width: 47%;">
+  <col style="width: 21%;">
+</colgroup><thead><tr><th style="white-space: nowrap;">Time</th><th>Slot / Activity</th><th>Exact Home Menu &amp; Lactose-Light Parity</th><th>Calories &amp; Protein</th></tr></thead><tbody><tr><td style="white-space: nowrap;" class="col-nowrap">07:30 AM</td><td><strong>Wakeup Primer</strong></td><td class="swappable" data-orig="250 ml lukewarm water + 8 soaked Munakka (20g) + 6 peeled almonds (6g)" data-alt="Identical (100% dairy-free primer)">250 ml lukewarm water + 8 soaked Munakka (20g) + 6 peeled almonds (6g)</td><td><strong>95 kcal | 2g P</strong></td></tr><tr><td style="white-space: nowrap;" class="col-nowrap">08:15 AM</td><td><strong>GI Primer [T2]</strong></td><td class="swappable" data-orig="Only if morning appetite is low: 2–3g thin ginger sliver + pinch roasted ajwain + 3 drops lemon" data-alt="Identical (spice primer)">Only if morning appetite is low: 2–3g thin ginger sliver + pinch roasted ajwain + 3 drops lemon</td><td>—</td></tr><tr><td style="white-space: nowrap;" class="col-nowrap">08:30 AM</td><td><strong>Meal 1: Breakfast</strong></td><td class="swappable" data-orig="3 whole eggs (firm white, creamy yolk in 1 tsp Ghee) + 2 medium rotis (60g atta)" data-alt="Identical (eggs + clarified Ghee rotis contain negligible lactose)">3 whole eggs (firm white, creamy yolk in 1 tsp Ghee) + 2 medium rotis (60g atta)</td><td><strong>455 kcal | 24g P</strong></td></tr><tr><td style="white-space: nowrap;" class="col-nowrap">11:30 AM</td><td><strong>Liquid 1 Cooler</strong></td><td class="swappable" data-orig="150g fresh Dahi + 35g Chana Sattu + 150 ml room water + jeera & lemon (Skip Wks 1–2)" data-alt="150 ml salted Jeera-Lemon Sattu water (35g Sattu, 130 kcal) + 25g Ghee-toasted Bhuna Chana (+95 kcal = 225 kcal parity)">150g fresh Dahi + 35g Chana Sattu + 150 ml room water + jeera & lemon (Skip Wks 1–2)</td><td><strong>225 kcal | 14g P</strong></td></tr><tr><td style="white-space: nowrap;" class="col-nowrap">01:45 PM</td><td><strong>Meal 2: Lunch</strong></td><td class="swappable" data-orig="1 katori white rice (155g) + 0.5 katori dal (1 tsp Ghee) + 85g cooked chicken thigh curry + lemon + 10m walk" data-alt="Identical (zero dairy)">1 katori white rice (155g) + 0.5 katori dal (1 tsp Ghee) + 85g cooked chicken thigh curry + lemon + 10m walk</td><td><strong>470 kcal | 28g P</strong></td></tr><tr><td style="white-space: nowrap;" class="col-nowrap">05:15 PM</td><td><strong>Pre-WO Fuel</strong></td><td class="swappable" data-orig="1 medium banana (100g) + 2 soft Kimia dates (18g) + 100 ml water (0.5g fat — zero slosh)" data-alt="Identical (100% plant fuel)">1 medium banana (100g) + 2 soft Kimia dates (18g) + 100 ml water (0.5g fat — zero slosh)</td><td><strong>140 kcal | 1g P</strong></td></tr><tr><td style="white-space: nowrap;" class="col-nowrap">06:00 PM</td><td><strong>Home Training</strong></td><td class="swappable" data-orig="5m Joint Warm-Up + 35m Balanced 1:1 Calisthenics + 5m Cool-Down (Window 6)" data-alt="Identical">5m Joint Warm-Up + 35m Balanced 1:1 Calisthenics + 5m Cool-Down (Window 6)</td><td>—</td></tr><tr><td style="white-space: nowrap;" class="col-nowrap">06:50 PM</td><td><strong>Post-WO Shake</strong></td><td class="swappable" data-orig="250 ml Milk (3.5% fat) + 1 banana + 2 tbsp (32g) 100% PB + cardamom (+ opt. 3–5g Creatine)" data-alt="250 ml Soy/Lactose-Free Milk + 1 banana + 32g PB + 2 Kimia dates (+55 kcal compensation)">250 ml Milk (3.5% fat) + 1 banana + 2 tbsp (32g) 100% PB + cardamom (+ opt. 3–5g Creatine)</td><td><strong>440 kcal | 17g P</strong></td></tr><tr><td style="white-space: nowrap;" class="col-nowrap">08:45 PM</td><td><strong>Meal 3: Dinner</strong></td><td class="swappable" data-orig="2 medium rotis + 1/2 tsp Ghee + 90g Halal chicken thigh / 2-egg curry + 10m walk" data-alt="Identical (stewed poultry/eggs, zero paneer)">2 medium rotis + 1/2 tsp Ghee + 90g Halal chicken thigh / 2-egg curry + 10m walk</td><td><strong>400 kcal | 21g P</strong></td></tr><tr><td style="white-space: nowrap;" class="col-nowrap">10:30 PM</td><td><strong>Bedtime Triad</strong></td><td class="swappable" data-orig="200 ml warm Whole Milk + 1 tsp Ghee + turmeric + fresh black pepper" data-alt="200 ml warm Soy/LF Milk + 1 tsp Ghee + turmeric + pepper + 2 crushed Kimia dates (+45 kcal)">200 ml warm Whole Milk + 1 tsp Ghee + turmeric + fresh black pepper</td><td><strong>175 kcal | 7g P</strong></td></tr><tr class="row-total"><td class="col-nowrap">TOTAL</td><td><strong>Schedule A Verified</strong></td><td>Exact Macro Sum: 114g P | 94g F | 276g C</td><td><strong>2,400 kcal | 114g P</strong></td></tr></tbody></table></div></div>
+        <div id="sched-panel-b" class="card hidden-el"><p style="color:var(--text-muted); margin-bottom:6px;">Replaces old 830 kcal breakfast brick with decongested 595 kcal Breakfast + portable Post-WO Shake so every sitting obeys <= 650 ml gastric capacity.</p><div class="table-wrapper"><table style="min-width: 660px;">
+<colgroup>
+  <col style="width: 9%;">
+  <col style="width: 24%;">
+  <col style="width: 45%;">
+  <col style="width: 22%;">
+</colgroup><thead><tr><th style="white-space: nowrap;">Time</th><th>Slot / Activity</th><th>Exact Home Menu &amp; Lactose-Light Parity</th><th>Calories &amp; Protein</th></tr></thead><tbody><tr><td style="white-space: nowrap;" class="col-nowrap">08:30 AM</td><td><strong>Meal 1: Breakfast</strong></td><td class="swappable" data-orig="3 whole eggs in 1 tsp Ghee + 2 medium rotis + 1 banana + 2 Kimia dates (compact <=550 ml)" data-alt="Identical (100% lactose-light breakfast)">3 whole eggs in 1 tsp Ghee + 2 medium rotis + 1 banana + 2 Kimia dates (compact <=550 ml)</td><td><strong>595 kcal | 25g P</strong></td></tr><tr><td style="white-space: nowrap;" class="col-nowrap">01:30 PM</td><td><strong>Meal 2: Lunch</strong></td><td class="swappable" data-orig="1.5 katori white rice (225g) + 0.75 katori dal (1 tsp Ghee) + 100g chicken thigh curry + lemon + 10m walk" data-alt="Identical (zero dairy)">1.5 katori white rice (225g) + 0.75 katori dal (1 tsp Ghee) + 100g chicken thigh curry + lemon + 10m walk</td><td><strong>620 kcal | 35g P</strong></td></tr><tr><td style="white-space: nowrap;" class="col-nowrap">05:45 PM</td><td><strong>Home Training</strong></td><td class="swappable" data-orig="5m Warm-Up + Balanced 1:1 Session (4+ hours empty post-lunch) + 5m Cool-Down" data-alt="Identical">5m Warm-Up + Balanced 1:1 Session (4+ hours empty post-lunch) + 5m Cool-Down</td><td>—</td></tr><tr><td style="white-space: nowrap;" class="col-nowrap">06:45 PM</td><td><strong>Portable Shake</strong></td><td class="swappable" data-orig="250 ml Whole Milk + 1 banana + 2 tbsp (32g) PB + cardamom (+ opt. 3–5g Creatine)" data-alt="250 ml Soy/LF Milk + 1 banana + 32g PB + 2 Kimia dates (+55 kcal compensation)">250 ml Whole Milk + 1 banana + 2 tbsp (32g) PB + cardamom (+ opt. 3–5g Creatine)</td><td><strong>440 kcal | 17g P</strong></td></tr><tr><td style="white-space: nowrap;" class="col-nowrap">08:30 PM</td><td><strong>Meal 3: Dinner</strong></td><td class="swappable" data-orig="3 medium rotis brushed w/ 1 tsp Ghee + 100g chicken thigh curry + 2 Kimia dates" data-alt="Identical (choose stewed chicken, zero paneer)">3 medium rotis brushed w/ 1 tsp Ghee + 100g chicken thigh curry + 2 Kimia dates</td><td><strong>570 kcal | 30g P</strong></td></tr><tr><td style="white-space: nowrap;" class="col-nowrap">10:30 PM</td><td><strong>Bedtime Triad</strong></td><td class="swappable" data-orig="200 ml warm Whole Milk + 1 tsp Ghee + turmeric + fresh black pepper" data-alt="200 ml warm Soy/LF Milk + 1 tsp Ghee + turmeric + pepper + 2 crushed Kimia dates (+45 kcal)">200 ml warm Whole Milk + 1 tsp Ghee + turmeric + fresh black pepper</td><td><strong>175 kcal | 7g P</strong></td></tr><tr class="row-total"><td class="col-nowrap">TOTAL</td><td><strong>Schedule B Verified</strong></td><td>Exact Macro Sum: 114g P | 91.5g F | 280g C</td><td><strong>2,400 kcal | 114g P</strong></td></tr></tbody></table></div></div>
+        <div id="sched-panel-c" class="card hidden-el"><p style="color:var(--text-muted); margin-bottom:6px;">Places bedtime milk at 11:00 PM (full 2-hour reflux buffer before 1:00 AM sleep) and shifts glycogen carbs into Pre/Post training.</p><div class="table-wrapper"><table style="min-width: 660px;">
+<colgroup>
+  <col style="width: 9%;">
+  <col style="width: 22%;">
+  <col style="width: 47%;">
+  <col style="width: 22%;">
+</colgroup><thead><tr><th style="white-space: nowrap;">Time</th><th>Slot / Activity</th><th>Exact Home Menu &amp; Lactose-Light Parity</th><th>Calories &amp; Protein</th></tr></thead><tbody><tr><td style="white-space: nowrap;" class="col-nowrap">10:30 AM</td><td><strong>Wakeup Primer</strong></td><td class="swappable" data-orig="250 ml lukewarm water + 8 soaked Munakka (20g) + 6 peeled almonds (6g)" data-alt="Identical">250 ml lukewarm water + 8 soaked Munakka (20g) + 6 peeled almonds (6g)</td><td><strong>95 kcal | 2g P</strong></td></tr><tr><td style="white-space: nowrap;" class="col-nowrap">11:00 AM</td><td><strong>Brunch (Meal 1)</strong></td><td class="swappable" data-orig="3 whole eggs (1 tsp Ghee) + 2 rotis + 250 ml Whole Milk" data-alt="3 eggs (1 tsp Ghee) + 2 rotis + 250 ml Soy/LF Milk + 1 Kimia date & 1/2 tbsp PB (+55 kcal)">3 whole eggs (1 tsp Ghee) + 2 rotis + 250 ml Whole Milk</td><td><strong>615 kcal | 32g P</strong></td></tr><tr><td style="white-space: nowrap;" class="col-nowrap">02:30 PM</td><td><strong>Midday Shake</strong></td><td class="swappable" data-orig="250 ml Whole Milk + 1 banana + 32g PB + 3–5g Creatine" data-alt="250 ml Soy/LF Milk + 1 banana + 32g PB + 2 Kimia dates (+55 kcal compensation)">250 ml Whole Milk + 1 banana + 32g PB + 3–5g Creatine</td><td><strong>440 kcal | 17g P</strong></td></tr><tr><td style="white-space: nowrap;" class="col-nowrap">05:45 PM</td><td><strong>Pre-WO Fuel</strong></td><td class="swappable" data-orig="200g boiled potato + 150g fresh Dahi + roasted jeera + 2 Kimia dates (clears 75m pre-training)" data-alt="200g boiled potato + 150 ml salted 25g Chana Sattu water + 2 Kimia dates (100% dairy-free)">200g boiled potato + 150g fresh Dahi + roasted jeera + 2 Kimia dates (clears 75m pre-training)</td><td><strong>320 kcal | 10g P</strong></td></tr><tr><td style="white-space: nowrap;" class="col-nowrap">07:00 PM</td><td><strong>Home Training</strong></td><td class="swappable" data-orig="Window 7 Calisthenics (5m Warm-Up + Balanced 1:1 + 5m Cool-Down)" data-alt="Identical">Window 7 Calisthenics (5m Warm-Up + Balanced 1:1 + 5m Cool-Down)</td><td>—</td></tr><tr><td style="white-space: nowrap;" class="col-nowrap">08:45 PM</td><td><strong>Meal 3: Dinner</strong></td><td class="swappable" data-orig="2 medium rotis + 1.5 katori rice + 130g cooked chicken thigh curry (light oil) + 2 Kimia dates + 10m walk" data-alt="Identical (zero dairy)">2 medium rotis + 1.5 katori rice + 130g cooked chicken thigh curry (light oil) + 2 Kimia dates + 10m walk</td><td><strong>755 kcal | 46g P</strong></td></tr><tr><td style="white-space: nowrap;" class="col-nowrap">11:00 PM</td><td><strong>Reflux-Safe Bedtime</strong></td><td class="swappable" data-orig="200 ml warm Whole Milk + 1 tsp Ghee + turmeric + pepper (full 2h buffer before 1:00 AM sleep!)" data-alt="200 ml warm Soy/LF Milk + 1 tsp Ghee + turmeric + pepper + 2 Kimia dates (+45 kcal)">200 ml warm Whole Milk + 1 tsp Ghee + turmeric + pepper (full 2h buffer before 1:00 AM sleep!)</td><td><strong>175 kcal | 7g P</strong></td></tr><tr class="row-total"><td class="col-nowrap">TOTAL</td><td><strong>Schedule C Verified</strong></td><td>Exact Macro Sum: 114g P | 93.5g F | 275g C</td><td><strong>2,400 kcal | 114g P</strong></td></tr></tbody></table></div></div>
+      </div>
+
+      <!-- Collapsible Secondary Drawers (Keeps Today Clean on Mobile!) -->
+      <details class="drawer-card">
+        <summary>🩺 Step 0: One-Time BMI 17.02 Blood Rule-Out Panel <span class="tier-badge t2" id="blood-progress-text">0/5 Checked</span></summary>
+        <div class="drawer-body">
+          <div class="progress-bar-bg"><div class="progress-bar-fill" id="blood-progress-fill"></div></div>
+          <div class="check-list" id="blood-checklist-wrap"></div>
+        </div>
+      </details>
+
+      <details class="drawer-card">
+        <summary>⚡ Day-1 60s Action Card, Indian Kitchen Gram Anchors &amp; Weight Brackets</summary>
+        <div class="drawer-body">
+          <ol><li><strong>Drink Liquids Between Meals, Never With Solids</strong>: Stop all water and tea 30 minutes before eating and wait 40 minutes afterward so stomach stretch volume stays 100% open for dense calories.</li><li><strong>Keep Pre-Workout Fuel Low-Fat Carb Only</strong>: Take 1 ripe banana + 2 soft Kimia dates 45–60 min pre-training. Keep 2 tbsp peanut butter + milk strictly after lifting.</li><li><strong>Immersion Stick-Blend & Chew 20x Sitting Upright</strong>: High-speed mixer jars whip excess air foam causing gas; pulse gently with a stick blender, chew solids 20x off screens, and stroll 10 min post-meal.</li><li><strong>Match Every Push Set With Equal Pull Sets (1:1)</strong>: Balance every Push-Up, Pike, and Dip with equal weekly sets of One-Arm Backpack Rows, Towel Door Anchor Rows, and Prone Y-T / Sliding Towel Leg Curls.</li><li><strong>Ramp Calories in 2-Week Stages & Follow Season Rules</strong>: Calibrate 2 weeks at 2,175 kcal before stepping to 2,400 kcal, adjust spices/hydration to Summer/Monsoon/Winter, and escalate intake cleanly every +5 kg gained.</li></ol>
+          <h4 style="color:var(--amber); margin:12px 0 6px;">Standard Indian Kitchen Weights</h4>
+          <ul><li><strong>1 medium steel katori</strong>: 150 ml level cooked volume (~150g cooked rice or dal)</li><li><strong>1 medium home wheat roti</strong>: 30g whole-wheat dough (~100 kcal | 3g P | 0.5g F | 20.5g C)</li><li><strong>1 whole boiled egg</strong>: 50g peeled (~72 kcal | 6g P | 5g F | 0.5g C)</li><li><strong>1 level tbsp peanut butter</strong>: 16g natural unsweetened (~95 kcal | 4g P | 8g F | 3g C)</li><li><strong>1 soft Kimia date</strong>: 9g pitted (~25 kcal | 0.2g P | 0g F | 6.5g C)</li><li><strong>100g cooked chicken thigh</strong>: Boneless cooked curry weight (~195 kcal | 24g P | 10g F | 1g C)</li></ul>
+          <h4 style="color:var(--cyan); margin:12px 0 6px;">Weight-Bracket Escalation Ladder (57 -&gt; 76 kg)</h4>
+          <div class="table-wrapper" style="margin-bottom:0;"><table style="min-width: 660px;">
+<colgroup>
+  <col style="width: 16%;">
+  <col style="width: 21%;">
+  <col style="width: 13%;">
+  <col style="width: 16%;">
+  <col style="width: 34%;">
+</colgroup><thead><tr><th>Weight Bracket</th><th>Milestone</th><th>BMR / TDEE</th><th>Calorie Target</th><th>Protein &amp; Action</th></tr></thead><tbody id="bracket-table-body"><tr data-b="57"><td><strong>57 – 61 kg (Current)</strong></td><td>Baseline -> Month 3 (BMI 17.0 -> 18.5)</td><td>1,600 / 1,920 kcal</td><td><strong>2,175 -> 2,400 kcal</strong></td><td>112 – 115g / day — Execute Stage 1 (2 wks) -> full Stage 2 Schedule A/B/C until morning scale hits 62 kg.</td></tr><tr data-b="62"><td><strong>62 – 66 kg</strong></td><td>Months 3 – 6 (BMI 18.6 -> 20.0)</td><td>1,665 / 2,085 kcal</td><td><strong>2,550 – 2,650 kcal</strong></td><td>120 – 126g / day — Maintenance rises ~165 kcal; step up toward Stage 3 add-ons (+1 banana, +3 dates, +25g ghee Makhana).</td></tr><tr data-b="67"><td><strong>67 – 71 kg</strong></td><td>Months 6 – 12 (BMI 20.1 -> 21.5)</td><td>1,720 / 2,240 kcal</td><td><strong>2,700 – 2,850 kcal</strong></td><td>128 – 135g / day — Transition to Stage 2 Home Mastery (pull-up bar / loaded 10–15kg backpack) + add 1 roti & 30g Sattu / PB boost.</td></tr><tr data-b="72"><td><strong>72 – 76 kg</strong></td><td>Months 12 – 18 (BMI 21.6 -> 22.7)</td><td>1,785 / 2,495 kcal</td><td><strong>2,850 – 2,950 kcal</strong></td><td>138 – 145g / day — Athletic consolidation: monitor waist circumference (< 82 cm) and shift surplus lean if waist rises > 1.2 cm / mo.</td></tr></tbody></table></div>
+        </div>
+      </details>
+
+      <details class="drawer-card">
+        <summary>🌦️ Full 4-Season Adaptation Table + Ramadan &amp; Friday Jummah Timing</summary>
+        <div class="drawer-body">
+          <div class="table-wrapper"><table style="min-width: 660px;">
+<colgroup>
+  <col style="width: 18%;">
+  <col style="width: 21%;">
+  <col style="width: 18%;">
+  <col style="width: 21%;">
+  <col style="width: 22%;">
+</colgroup><thead><tr><th>Season</th><th>GI Risk</th><th>Seasonal Vehicles</th><th>Spices Switch</th><th>Hydration &amp; Heat Rule</th></tr></thead><tbody id="season-table-body"><tr data-s="summer"><td><strong>1. Peak Summer (Garmi: Mar–Jun, 38–46°C)</strong></td><td>Thermal anorexia blunts ghrelin & HCl; heating spices provoke sour epigastric burn and salt exhaustion.</td><td>Cool Sattu-Dahi Chaas, soaked Gond Katira jelly (5g dry), soaked Chia / Sabja, ripe Mango Shake, Lauki curry, Coconut water + Kimia dates.</td><td>DROP / HALVE dry Sonth, heavy Ajwain & Babool Gond. USE Variyari (Saunf), Cracked Dhaniya, fresh Mint, Elaichi & soaked almonds.</td><td>Push inter-meal water to 3.5–3.75 L/day w/ pinch rock salt + lemon in afternoon heat. Shift sessions after sunset (6:30–8:00 PM); avoid hot afternoon sweat cramps.</td></tr><tr data-s="monsoon"><td><strong>2. Monsoon (Barish: Jul–Sep, High Humidity)</strong></td><td>Humidity depresses gastric enzyme motility; stale left-out curd & unboiled / raw fruit cause acute GI infection & diarrhea.</td><td>Warm Yellow Moong-Rice Khichdi, pressure-cooked stewed eggs / chicken, airtight dry-roasted Makhana & Chana, freshly boiled milk.</td><td>Fresh ginger sliver (Adrak), 3-Seed CCF Tea (steeped in boiled water), Ghee-sautéed Hing in dal, Turmeric + Black Pepper.</td><td>3.0 L/day strictly BOILED / RO water. Zero street juice, raw cut melon, or stale overnight Dahi. Train in dry ventilated space; clean door anchors & towel mats frequently to avoid fungal rash.</td></tr><tr data-s="winter"><td><strong>3. Peak Winter (Sardi: Nov–Feb, 5–18°C)</strong></td><td>Fastest annual lean bulk window (peak lipase & appetite!), BUT blunted thirst triggers Creatine dehydration constipation.</td><td>Warm Panjeeri / Ghee-fried Babool Gond-Badam laddoos, Til-Gud Chikki, Peanut Chikki, Mutton Paya broth, soaked Anjeer & Walnuts.</td><td>Warming Roasted Ajwain, dry Sonth, Black Pepper, White Til, Kashmiri Kesar, Ashwagandha KSM-66. Pause chilled Gond Katira.</td><td>Actively drink 2.75–3.0 L lukewarm water daily even when not thirsty. Extend Joint Warm-Up to 7–8 mins (wrists, shoulders, thoracic cat-cow, squat pry) before working sets.</td></tr><tr data-s="transition"><td><strong>4. Transition (Ritu Sandhi: Feb–Mar & Oct)</strong></td><td>12°C diurnal temperature swings disturb autonomic tone sparking sinus phlegm, viral URTI & erratic hunger.</td><td>Gentle lukewarm meals (soft eggs, rice-dal-ghee, banana + dates, warm stewed soups); take curd at noon only (never fridge-cold).</td><td>Morning Tulsi-Ginger-Black Pepper brew, 1/2 fresh Lemon on dal / eggs (Vit C + Iron), evening Golden Milk Triad, light Jeera.</td><td>3.0 L lukewarm fluids; protect 8h sleep if mild scratchy throat appears. Hold calories steady at Stage 2 for 14 days cleanly; switch immediately to Sick-Day menu if viral fatigue starts.</td></tr></tbody></table></div>
+          <p style="margin-bottom:6px;"><strong>🌙 Ramadan:</strong> Never lift mid-fast (1:00–4:00 PM). Option A: light 2-set pump 30 min pre-Iftar flushed immediately at Maghrib w/ 3 dates + shake. Option B (Optimal Mass): train 9:30–10:30 PM post-Taraweeh after light Iftar + 750 ml hydration, then eat heavy dinner + Suhoor shake.</p>
+          <p><strong>🕌 Friday (Jummah):</strong> Shift Friday workout to Window 3 (10:15–11:00 AM) before Ghusl & Jummah prayer so rich Friday Biryani/Mutton feeds post-WO recovery — or wait 3.5+ hours post-lunch (5:45 PM).</p>
+        </div>
+      </details>
+
+      <details class="drawer-card">
+        <summary>🗓️ 45-Min Sunday Batch Prep, Travel Kit &amp; Mind-Gut Rules <span class="tier-badge t2" id="prep-progress-text">0/4 Prepped</span></summary>
+        <div class="drawer-body">
+          <div class="check-list" id="prep-checklist-wrap" style="margin-bottom:12px;"></div>
+          <p style="margin-bottom:6px;"><strong>🎒 Travel Dry Pack:</strong> Zero-Fridge Travel Dry Kit (>900 kcal): zip-locks of Rajgira-Peanut Pinni balls, roasted Bhuna Chana + Til, 6 Kimia Dates + Dry Khopra slices, and single-serve PB sachets.</p>
+          <p style="margin-bottom:6px;"><strong>🍛 Wedding Dawat:</strong> Wedding/Dawat Strategy: never starve before a banquet. Eat a light lunch + CCF/Variyari; skip carbonated cold sodas completely; chew 20x upright; squeeze fresh lemon over rich gravies; stay upright >=2.5h pre-sleep.</p>
+          <p><strong>🧠 Foam &amp; Posture Control:</strong> Aerophagia Control: pulse shakes 30s with an immersion stick blender instead of high-speed whipping jars; eat seated 90° off smartphones; take a gentle 10m walk after Lunch & Dinner.</p>
+        </div>
+      </details>
+    </section>
+
+    <!-- ==================== TAB 2: FUEL & SUPERFOODS ==================== -->
+    <section id="tab-nutrition" class="tab-panel">
+      <div class="section-head"><h2 class="section-title">🥘 Budget vs. Performance Food Matrix &amp; Core Recipes</h2></div>
+      <div class="card">
+        <div class="table-wrapper"><table style="min-width: 660px;">
+<colgroup>
+  <col style="width: 16%;">
+  <col style="width: 24%;">
+  <col style="width: 30%;">
+  <col style="width: 30%;">
+</colgroup><thead><tr><th>Slot</th><th>Budget Tier (Rs 120–160/day)</th><th>Performance Tier (Rs 220+/day)</th><th>Lactose-Light Compensated Swap</th></tr></thead><tbody><tr><td><strong>Morning Base</strong></td><td>3 Whole Eggs (150g) in 1 tsp Ghee + 2 medium rotis (60g atta) [455 kcal | 24g P]</td><td>Same + 6 peeled almonds & 8 soaked Munakka on waking [550 kcal | 26g P]</td><td>Naturally near-zero lactose cleanly (eggs + clarified butter).</td></tr><tr><td><strong>Animal Protein</strong></td><td>Whole Eggs, Halal Chicken Thighs / Legs, Rohu / Katla fish curries</td><td>Halal Chicken Thighs + Mutton Curry / Paya broth 1–2x wk (natural heme iron & creatine)</td><td>Prioritize stewed poultry / eggs; avoid >80g dense paneer (slow gastric emptying).</td></tr><tr><td><strong>Calorie Sponges</strong></td><td>White Rice + Dal w/ 1 tsp Ghee tadka, Bhuna Chana, Chana Sattu, Bananas</td><td>Adds Puffed Rajgira, Ghee Makhana, White Til & soft Kimia Dates</td><td>White rice, boiled potatoes & salted Jeera Sattu water digest 100% dairy-free.</td></tr><tr><td><strong>Shake Liquid Base</strong></td><td>250 ml Cow / Toned Milk (~3.5% fat) + 2 tbsp (32g) PB + 1 Banana [440 kcal]</td><td>Same + 1 scoop Whey Concentrate / Isolate (+120 kcal | +24g P) + 3–5g Creatine</td><td>250 ml Unsweetened Soy / Lactose-Free Milk + +55 kcal compensator (2 Kimia dates or 1/2 tbsp PB).</td></tr></tbody></table></div>
+        <div class="grid-2"><div class="card" style="margin-bottom:0;"><h3 style="color:var(--cyan); margin-bottom:6px;">1. Pre-Workout Rapid Carbs (45–60 min Before Training) <span class="tier-badge t1">TIER 1 MUST-DO · 140 KCAL</span></h3><p style="font-size:0.84rem; color:var(--amber); margin-bottom:5px;">Empties in 35–40m — zero stomach sloshing (1g P · 0.5g F · 34g C)</p><p style="font-size:0.88rem; color:var(--text-muted);">1 medium ripe banana (100g, 90 kcal) + 2 soft Kimia dates (18g, 50 kcal) + 100 ml water (or 150g boiled potato w/ lime & black salt).</p></div><div class="card" style="margin-bottom:0;"><h3 style="color:var(--cyan); margin-bottom:6px;">2. Post-Workout Desi Power Bulk Shake (30–60 min Post-Training) <span class="tier-badge t1">TIER 1 MUST-DO · 440 KCAL</span></h3><p style="font-size:0.84rem; color:var(--amber); margin-bottom:5px;">Stick-blend 30s gently (avoid foamy mixer froth) (17g P · 23.5g F · 40g C)</p><p style="font-size:0.88rem; color:var(--text-muted);">250 ml Whole/Toned Milk (3.5% fat, 160 kcal) + 1 Banana (90 kcal) + 2 level tbsp (32g) 100% PB (190 kcal) + pinch Elaichi (+ opt. 3–5g Creatine). Lactose-Light: swap Soy Milk + 2 Kimia dates (+55 kcal).</p></div><div class="card" style="margin-bottom:0;"><h3 style="color:var(--cyan); margin-bottom:6px;">3. Mid-Morning Sattu & Curd Synbiotic Cooler <span class="tier-badge t1">STAGE 2+ · 225 KCAL</span></h3><p style="font-size:0.84rem; color:var(--amber); margin-bottom:5px;">Skip in Weeks 1–2 Ramp; add Week 3+ (14g P · 7g F · 27g C)</p><p style="font-size:0.88rem; color:var(--text-muted);">150g room-temp fresh Dahi (95 kcal) + 35g Chana Sattu (130 kcal) + 150 ml water + roasted jeera + black salt + lemon. Never heat Dahi > 45°C. Dairy-free alt: salted Sattu water + 25g Ghee-toasted Bhuna Chana (225 kcal).</p></div><div class="card" style="margin-bottom:0;"><h3 style="color:var(--cyan); margin-bottom:6px;">4. Bedtime Golden Milk Triad (Piperine Absorption Boost) <span class="tier-badge t1">TIER 2 / TIER 3 · 175 KCAL</span></h3><p style="font-size:0.84rem; color:var(--amber); margin-bottom:5px;">Warm gently 90–120m before lying flat (7g P · 12g F · 10g C)</p><p style="font-size:0.88rem; color:var(--text-muted);">200 ml warm Whole Milk (130 kcal) + 1 tsp Desi Ghee (45 kcal) + 1/4 tsp turmeric + pinch freshly cracked black pepper (+ opt. 300mg Ashwagandha if TSH/LFT cleared). Lactose-Light: 200 ml Soy/LF Milk + 1 tsp Ghee + 2 crushed Kimia dates.</p></div></div>
+      </div>
+
+      <div class="section-head"><h2 class="section-title">🔬 8 Kitchen Bioavailability Synergies <span class="tier-badge t2">ABSORPTION LOCKS</span></h2></div>
+      <div class="card">
+        <div class="btn-group" id="synergy-btns"></div>
+        <div class="card-soft">
+          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:6px;">
+            <strong id="synergy-detail-title" style="color:var(--cyan); font-size:1.02rem;"></strong>
+            <span class="pill pill-emerald" id="synergy-detail-gain"></span>
+          </div>
+          <p id="synergy-detail-mech" style="font-size:0.88rem; margin-bottom:5px;"></p>
+          <p id="synergy-detail-rule" style="font-size:0.88rem; color:#e2e8f0; margin-bottom:5px;"></p>
+          <p id="synergy-detail-trap" style="font-size:0.85rem; color:#fda4af;"></p>
+        </div>
+      </div>
+
+      <div class="section-head"><h2 class="section-title">🏆 16 Hardgainer Superfoods Encyclopedia (4 Unified Categories)</h2></div>
+      <div class="card">
+        <div class="grid-2" style="margin-bottom:10px;">
+          <div><label class="field-label" for="sf-search">Search Superfoods</label><input type="text" id="sf-search" placeholder="Search Rajgira, Makhana, Sattu, Dates, Til, Khopra, Gond..."></div>
+          <div>
+            <label class="field-label">Unified Categories</label>
+            <div class="btn-group" id="sf-cat-btns" style="margin-bottom:0;">
+              <button type="button" class="btn btn-sm btn-active" data-cat="All">All (16)</button>
+              <button type="button" class="btn btn-sm" data-cat="Grain &amp; Legume">Grain &amp; Legume</button>
+              <button type="button" class="btn btn-sm" data-cat="Lipids &amp; Nuts">Lipids &amp; Nuts</button>
+              <button type="button" class="btn btn-sm" data-cat="Dry Fruits">Dry Fruits</button>
+              <button type="button" class="btn btn-sm" data-cat="Botanicals">Botanicals</button>
+            </div>
+          </div>
+        </div>
+        <div class="btn-group" id="sf-btns"></div>
+        <div class="card-soft" style="margin-bottom:12px;">
+          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:6px;">
+            <strong id="sf-detail-name" style="color:var(--cyan); font-size:1.05rem;"></strong>
+            <span class="pill pill-amber" id="sf-detail-cat"></span>
+          </div>
+          <div class="grid-3" style="margin-bottom:6px;">
+            <div><small style="color:var(--text-muted)">Macros / Dose</small><br><strong id="sf-detail-macros"></strong></div>
+            <div><small style="color:var(--text-muted)">Transit Time</small><br><strong id="sf-detail-transit"></strong></div>
+            <div><small style="color:var(--text-muted)">Daily Slot</small><br><strong id="sf-detail-slot"></strong></div>
+          </div>
+          <p id="sf-detail-role" style="font-size:0.88rem; margin-bottom:4px;"></p>
+          <p id="sf-detail-syn" style="font-size:0.86rem; color:var(--emerald);"></p>
+        </div>
+        <div class="table-wrapper"><table style="min-width: 980px;">
+<colgroup>
+  <col style="width: 15%;">
+  <col style="width: 10%;">
+  <col style="width: 14%;">
+  <col style="width: 24%;">
+  <col style="width: 8%;">
+  <col style="width: 16%;">
+  <col style="width: 13%;">
+</colgroup><thead><tr><th>Superfood</th><th>Category</th><th>Macros / Dose</th><th>Bioactive Role</th><th>Transit</th><th>Best Synergy</th><th>Slot</th></tr></thead><tbody id="sf-table-body"><tr><td><strong>Rajgira (Puffed Amaranth)</strong></td><td>Grain & Legume</td><td>371 kcal | 14.5g P | 65g C</td><td>Complete lysine amino spectrum; air-light puffs never bloat stomach.</td><td class="col-nowrap">45–60m</td><td>Peanut Butter + Kimia Dates (Pinni)</td><td>Mid-AM / Pre-WO</td></tr><tr><td><strong>Bhuna Chana / Sattu</strong></td><td>Grain & Legume</td><td>369 kcal | 22.5g P | 58g C</td><td>Dry-roasting destroys trypsin inhibitors; rich prebiotic resistant starch.</td><td class="col-nowrap">60–75m</td><td>Fresh Dahi + Roasted Jeera + Lemon</td><td>11:30 AM Cooler</td></tr><tr><td><strong>Makhana (Fox Nuts)</strong></td><td>Grain & Legume</td><td>350 kcal | 9.7g P | 77g C</td><td>Micro-porous Ghee lipid carrier + kaempferol polyphenols.</td><td class="col-nowrap">40–50m</td><td>Desi Ghee + Bhuna Chana + White Til</td><td>Afternoon Crunch</td></tr><tr><td><strong>Chia / Sabja (Soaked 20m+)</strong></td><td>Lipids & Nuts</td><td>486 kcal | 16.5g P | 31g F</td><td>Soothing mucilage hydrogel coats mild gastritis + ALA Omega-3.</td><td class="col-nowrap">60–75m</td><td>Coconut Water + Gond Katira</td><td>Summer AM</td></tr><tr><td><strong>Peanut Butter (100% Natural)</strong></td><td>Lipids & Nuts</td><td>567 kcal | 25.8g P | 49g F</td><td>Extreme calorie density per spoon + Leucine & L-Arginine.</td><td class="col-nowrap">90–120m</td><td>250 ml Milk + Banana Shake (Post-WO only)</td><td>Post-Workout</td></tr><tr><td><strong>White Sesame (Til)</strong></td><td>Lipids & Nuts</td><td>573 kcal | 17.7g P | 50g F</td><td>975 mg Calcium / 100g + sesamin bone-density lignans.</td><td class="col-nowrap">75–90m</td><td>Makhana Bowl / Winter Til-Gud Chikki</td><td>Afternoon / Winter</td></tr><tr><td><strong>Dry Coconut (Khopra)</strong></td><td>Lipids & Nuts</td><td>660 kcal | 6.9g P | 65g F</td><td>Portal-vein Lauric MCT fats delivering rapid ATP without bile drag.</td><td class="col-nowrap">60–75m</td><td>Chewed slowly w/ Soft Kimia Dates</td><td>Snack / Travel Kit</td></tr><tr><td><strong>Pumpkin Seeds</strong></td><td>Lipids & Nuts</td><td>559 kcal | 30.2g P | 49g F</td><td>7.8 mg Zinc, 592 mg Mg & L-Tryptophan supporting deep recovery sleep.</td><td class="col-nowrap">75–90m</td><td>Crushed over Shake / Oats / Dinner</td><td>Evening / Night</td></tr><tr><td><strong>Soaked Walnuts (Akhrot)</strong></td><td>Lipids & Nuts</td><td>654 kcal | 15.2g P | 65g F</td><td>9.1g ALA Omega-3 + skin peeled post-soak drops bitter tannins.</td><td class="col-nowrap">60–75m</td><td>Bedtime Warm Golden Milk</td><td>Night / Winter</td></tr><tr><td><strong>Kimia Dates (Khajoor)</strong></td><td>Dry Fruits</td><td>277 kcal (~25 kcal / piece)</td><td>1:1 glucose-fructose dual SGLT1/GLUT5 quick muscle glycogen.</td><td class="col-nowrap">35–45m</td><td>Pre-WO Banana or Post-WO Shake</td><td>Pre / Post Training</td></tr><tr><td><strong>Soaked Munakka</strong></td><td>Dry Fruits</td><td>299 kcal | 3.1g P | 79g C</td><td>Osmotic sorbitol + boron + non-heme iron gently primes bowels.</td><td class="col-nowrap">30–40m</td><td>6 Peeled Soaked Almonds</td><td>Wakeup Primer</td></tr><tr><td><strong>Dried Figs (Anjeer)</strong></td><td>Dry Fruits</td><td>249 kcal | 3.3g P | 64g C</td><td>Natural Ficin protease enzyme assists heavy protein breakdown.</td><td class="col-nowrap">45–55m</td><td>Warm soak 20m pre-lunch</td><td>Pre-Lunch / Winter</td></tr><tr><td><strong>Babool Gond (Fried in Ghee)</strong></td><td>Botanicals</td><td>~260 kcal (+ Ghee absorbed)</td><td>Arabinogalactan resin nourishing joints & connective fascia.</td><td class="col-nowrap">60–75m</td><td>Puffed in 1 tsp Ghee + Warm Milk</td><td>Winter Only</td></tr><tr><td><strong>Ashwagandha KSM-66</strong></td><td>Botanicals</td><td>300–500 mg / day (Cycle)</td><td>Blunts evening cortisol; check TSH & LFT first! Cycle 8w ON / 3w OFF.</td><td class="col-nowrap">Rapid</td><td>Bedtime Golden Milk Triad</td><td>Night (TSH Clear)</td></tr><tr><td><strong>Kashmiri Kesar (Saffron)</strong></td><td>Botanicals</td><td>3–5 threads / cup</td><td>Safranal supports mucosal micro-perfusion & calms nausea.</td><td class="col-nowrap">< 20m</td><td>Steeped in Warm Milk + Cardamom</td><td>Winter / Bedtime</td></tr><tr><td><strong>Gond Katira (Hydrated Jelly)</strong></td><td>Botanicals</td><td>5g dry swells cooling gel</td><td>Deeply cooling hydro-buffer eliminating summer gastric heat / acid.</td><td class="col-nowrap">45–60m</td><td>Tender Coconut Water + Soaked Chia</td><td>Peak Summer Only</td></tr></tbody></table></div>
+        <div class="section-head" style="margin-top:6px;"><h3 class="section-title">🥨 Quick-Prep Snacks Log</h3><span class="pill pill-emerald" id="snack-count-badge">0 / 4 Today</span></div>
+        <div class="check-list" id="snack-checklist"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: GUT, SPICES & PHARMA ==================== -->
+    <section id="tab-gut" class="tab-panel">
+      <div class="section-head"><h2 class="section-title">🚨 Interactive 8-Symptom Emergency Rescue <span class="tier-badge t2">TIER 2 GI SOLVER</span></h2></div>
+      <div class="card">
+        <div class="btn-group" id="triage-btns"></div>
+        <div class="card-soft">
+          <h3 id="triage-title" style="color:var(--amber); margin-bottom:5px;"></h3>
+          <p id="triage-cause" style="font-size:0.88rem; color:var(--text-muted); margin-bottom:5px;"></p>
+          <p id="triage-rescue" style="font-size:0.9rem; color:#86efac; margin-bottom:5px;"></p>
+          <p id="triage-fix" style="font-size:0.88rem;"></p>
+        </div>
+      </div>
+
+      <div class="section-head"><h2 class="section-title">🍵 Carminative Spices &amp; Daily Digestive Brews</h2></div>
+      <div class="card">
+        <div class="btn-group" id="spice-btns"></div>
+        <div class="card-soft" style="margin-bottom:12px;">
+          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; margin-bottom:5px;">
+            <strong id="spice-name" style="color:var(--cyan);"></strong><span class="pill pill-amber" id="spice-therm"></span>
+          </div>
+          <p id="spice-bio" style="font-size:0.85rem; color:var(--text-muted); margin-bottom:4px;"></p>
+          <p id="spice-mech" style="font-size:0.88rem; margin-bottom:4px;"></p>
+          <p id="spice-target" style="font-size:0.86rem; color:var(--emerald); margin-bottom:4px;"></p>
+          <p id="spice-dose" style="font-size:0.85rem; color:#fda4af;"></p>
+        </div>
+        <div class="table-wrapper"><table style="min-width: 980px;">
+<colgroup>
+  <col style="width: 14%;">
+  <col style="width: 17%;">
+  <col style="width: 22%;">
+  <col style="width: 16%;">
+  <col style="width: 10%;">
+  <col style="width: 21%;">
+</colgroup><thead><tr><th>Spice</th><th>Bioactives</th><th>GI Mechanism</th><th>Primary Target</th><th>Thermal</th><th>Safe Dose &amp; Caution</th></tr></thead><tbody><tr><td><strong>Jeera (Cumin)</strong></td><td>Cuminaldehyde (35%), p-Cymene</td><td>Sparks salivary amylase & lipase; raises bile secretion ~25%.</td><td>Slow meat / fat digestion & early satiety</td><td class="col-nowrap">Mildly Warm</td><td>1/2 tsp light dry-roasted in CCF Tea or Dahi. Never char black.</td></tr><tr><td><strong>Ajwain (Carom)</strong></td><td>Thymol (35–50%), Gamma-Terpinene</td><td>M3 antral churning + smooth-muscle gas spasm relaxation.</td><td>Colicky trapped wind & stalled solids</td><td class="col-nowrap">Hot (Heating)</td><td>Max 1–1.5 g/day. Avoid if active ulcer burn or peak 43°C summer!</td></tr><tr><td><strong>Variyari / Saunf (Fennel)</strong></td><td>Trans-Anethole (65%), Fenchone</td><td>Soothes LES esophageal tension + cooling mucosal bicarbonate support.</td><td>Acid burn, reflux & nervous nausea</td><td class="col-nowrap">Cooling</td><td>Chew 1 tsp plain roasted fennel post-meal (skip sugar-dyed candy saunf).</td></tr><tr><td><strong>Dhaniya (Coriander)</strong></td><td>Linalool (65%), Alpha-Pinene</td><td>Spasmolytic thermal buffer dampening spicy curry heat + +22% bile flow.</td><td>Buffers hot heavy gravies safely</td><td class="col-nowrap">Cooling</td><td>Coarsely crack seeds before simmering 4–5m covered in CCF Tea.</td></tr><tr><td><strong>Hing (Asafoetida)</strong></td><td>Organic Disulfides, Ferulic Acid</td><td>Cuts colonic anaerobic fermentation + doubles bile lipid flow.</td><td>Acute lentil / dal bloating & trapped gas</td><td class="col-nowrap">Intense Warm</td><td>ALWAYS fry 15s in hot Ghee! Raw unheated Hing provokes nausea.</td></tr><tr><td><strong>Fresh Ginger (Adrak)</strong></td><td>[6]-Gingerol, Zingiberene</td><td>5-HT3 / M3 modulation triggers Phase III empty-stomach hunger waves.</td><td>Morning low appetite & slow stomach</td><td class="col-nowrap">Gently Warm</td><td>Chew 2–3g thin slice 15m pre-meal. Ease dry Sonth in summer.</td></tr></tbody></table></div>
+        <div class="section-head" style="margin-top:6px;"><h3 class="section-title">🫖 Daily Motility Brews</h3><span class="pill pill-emerald" id="brew-count-badge">0 / 4 Today</span></div>
+        <div class="check-list" id="brew-checklist"></div>
+      </div>
+
+      <div class="section-head"><h2 class="section-title">🏥 Clinical Pharmacology &amp; Evidence-Based Stack</h2><span class="pill pill-rose" id="pharma-count">10 Drug Classes</span></div>
+      <div class="callout callout-warn"><strong>CLINICAL GUARDRAILS:</strong> Never take NSAID combinations (Meftal-Spas) for stomach cramps; ask MD about plain Drotaverine 40mg. NEVER combine Domperidone + Ondansetron (cardiac QT risk). Schedule H items require doctor supervision.</div>
+      <div class="card">
+        <label class="field-label" for="pharma-search">Filter Drug Class, Brand, or Safety Warning</label>
+        <input type="text" id="pharma-search" placeholder="Search Gaviscon, Itopride, QT, Drotaverine, Sucralfate, lactulose..." style="margin-bottom:10px;">
+        <div class="table-wrapper"><table style="min-width: 980px;">
+<colgroup>
+  <col style="width: 17%;">
+  <col style="width: 15%;">
+  <col style="width: 16%;">
+  <col style="width: 17%;">
+  <col style="width: 15%;">
+  <col style="width: 20%;">
+</colgroup><thead><tr><th>Class &amp; Examples</th><th>GI Symptoms</th><th>Mechanism</th><th>Strengths</th><th>Side Effects</th><th>Safety &amp; Interactions</th></tr></thead><tbody id="pharma-table-body"><tr><td><strong>OTC Antacids (Digene, Gelusil)</strong></td><td>Heartburn, sour waterbrash, gas foam</td><td>Al / Mg base neutralizes HCl + Simethicone breaks bubbles</td><td><3m topical relief; low cost</td><td>Lasts 45m; Al constipates, Mg loosens stool</td><td><strong>Space 2h apart from oral antibiotics (Tetracyclines, Cipro). Avoid chronic overuse.</strong></td></tr><tr><td><strong>Alginate Rafts (Gaviscon Liquid OTC)</strong></td><td>Post-meal throat burn & bedtime reflux</td><td>Forms floating gel raft physically capping acid pocket</td><td>Highest mechanical safety profile</td><td>Higher sodium load in standard bottles</td><td><strong>Take strictly AFTER meals & bedtime (ineffective on empty stomach).</strong></td></tr><tr><td><strong>Mucosal Shield (Sucrafil / Sucralfate Rx)</strong></td><td>Raw gnawing upper-stomach ulcer pain</td><td>Cross-links at pH < 4 into protective ulcer paste shield</td><td><3% systemic absorption; shields directly</td><td>2–3% mild constipation; chalky taste</td><td><strong>Take 1h empty stomach; blocks absorption of ALL other pills by 2 hours.</strong></td></tr><tr><td><strong>H2 Blockers (Famotidine / Topcid 20 Rx)</strong></td><td>Nocturnal acid breakthrough</td><td>Blocks parietal H2 histamine receptors (~70% cut)</td><td>Gentle step-down off PPIs; acts in 45–60m</td><td>Tolerance (tachyphylaxis) after ~14 days</td><td><strong>Intermittent use only; verify renal function before prolonged course.</strong></td></tr><tr><td><strong>PPIs (Pan 40 / Razo 20 Sched H Rx)</strong></td><td>Erosive esophagitis & active ulcers</td><td>Irreversible H⁺/K⁺ proton pump block (>90% cut)</td><td>24h healing window for severe gastritis</td><td>Chronic use depletes B12, Iron & Mg</td><td><strong>Take 30m pre-breakfast; taper >4 wk courses slowly to avoid rebound acid flare.</strong></td></tr><tr><td><strong>Prokinetics (Itopride / Domperidone Sched H Rx)</strong></td><td>Slow emptying, early fullness, stalled nausea</td><td>D2 dopamine blockade drives antral peristalsis</td><td>Itopride spares cardiac QT interval cleanly</td><td>Prolactin rise (Domperidone); sedation</td><td><strong>CARDIAC QT ALERT: NEVER combine Domperidone + Ondansetron or macrolides! MD Rx only.</strong></td></tr><tr><td><strong>Antiemetics (Emeset / Ondansetron Sched H Rx)</strong></td><td>Acute vomiting & retching crisis</td><td>Selective 5-HT3 blockade at vagal CTZ center</td><td>Non-sedating oral melt tablet without water</td><td>Transient headache; constipation</td><td><strong>Acute rescue only. Strictly ZERO Domperidone co-administration (QT risk).</strong></td></tr><tr><td><strong>Antispasmodics (Plain Drotin 40mg Rx)</strong></td><td>Gripping visceral smooth-muscle cramps</td><td>Selective PDE-4 smooth-muscle relaxation</td><td>Relieves colic without anticholinergic dry mouth</td><td>Rare mild dizziness or transient BP drop</td><td><strong>BAN Meftal-Spas (contains NSAID Mefenamic acid that harms stomach!). Never mask fever pain.</strong></td></tr><tr><td><strong>Osmotic Laxatives (Lactulose / Isabgol OTC)</strong></td><td>Dry Bristol 1–2 stools stalling morning hunger</td><td>Draws water softly into colon via non-stimulant osmosis</td><td>Non-habit-forming; supports Bifidobacteria</td><td>Initial 2–3d mild gas; demands full glass water</td><td><strong>Avoid chronic stimulant Senna / Bisacodyl causing electrolyte depletion.</strong></td></tr><tr><td><strong>Flora / Anti-Diarrheal (Enterogermina / Redotil)</strong></td><td>Dysbiosis or watery secretory stools</td><td>B. clausii spore colonization / Enkephalinase fluid control</td><td>Halts fluid loss without freezing bowel motility</td><td>Rare transient mild skin rash</td><td><strong>NEVER take Loperamide (Imodium) if fever or bloody stool exists — see MD immediately!</strong></td></tr></tbody></table></div>
+        <h3 style="color:var(--violet); margin:14px 0 8px;">💊 Evidence-Based Supplements &amp; Strict Medical Blacklist</h3>
+        <div class="table-wrapper" style="margin-bottom:0;"><table style="min-width: 520px;">
+<colgroup>
+  <col style="width: 26%;">
+  <col style="width: 33%;">
+  <col style="width: 41%;">
+</colgroup><thead><tr><th>Compound &amp; Tier</th><th>Clinical Dose &amp; Timing</th><th>Guardrails (Ashwagandha DILI / Zinc / Vit D Limit)</th></tr></thead><tbody><tr><td><strong>Creatine Monohydrate [TIER 3]</strong></td><td>3–5 g/day in Post-WO Shake (no loading phase)</td><td>Safest ergogenic aid (>500 RCTs). Holds +1.0–1.5 kg muscle water; requires 3.0–3.75 L water / day (pause during acute fever / dehydration!).</td></tr><tr><td><strong>Whey Concentrate / Isolate [TIER 3]</strong></td><td>1 scoop (24g P) ONLY on food-shortfall days</td><td>Unnecessary if whole eggs, chicken, Sattu & milk already hit 114g P. Use Whey Isolate if lactose-sensitive.</td></tr><tr><td><strong>Vitamin D3 + K2-MK7 + Mg [TIER 2/3]</strong></td><td>Guided by Step 0 25(OH)D lab (e.g. 2,000 IU/d + 55 mcg K2 + 300 mg Mg Glycinate)</td><td>Never take 60,000 IU capsules daily by mistake (hypercalcemia risk — weekly max under doctor guidance!). Pair strictly with breakfast fats.</td></tr><tr><td><strong>Zinc + Copper Balance [TIER 2]</strong></td><td>15–25 mg Zinc + 1–2 mg Copper strictly AFTER Breakfast (8w ON / 4w OFF)</td><td>Taking Zinc on an empty stomach triggers immediate acute nausea! High-dose Zinc alone depletes copper; separate from calcium / milk by 2h.</td></tr><tr><td><strong>KSM-66 Ashwagandha [TIER 3]</strong></td><td>300 mg at bedtime in warm milk (Cycle 8w ON / 3–4w OFF)</td><td>Mandatory Step 0 TSH & LFT check first; stop immediately on emotional blunting or rare liver symptoms (dark urine, jaundice, right-upper pain).</td></tr><tr><td><strong>STRICT BLACKLIST [ZERO USE]</strong></td><td>Zero Steroids (AAS), SARMs, Cyproheptadine syrups, or sugary Mass Gainers</td><td>Banned: causes permanent HPTA suppression, toxic liver stress, prolactin crash & visceral bloat.</td></tr></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: TRAIN & PROGRESSION LOGGER ==================== -->
+    <section id="tab-training" class="tab-panel">
+      <div class="callout callout-warn"><strong>FURNITURE SAFETY GATE:</strong> Test every table edge downward before rows; if it tilts 1 mm, use <strong>Knotted Towel Door Anchor Rows</strong> (door pulling INTO lock stop) or <strong>One-Arm Backpack Rows</strong>. Brace flat wooden chairs flush on walls for <=90° Dips.</div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="section-head" style="margin-top:0;"><h3 class="section-title">🔥 Guided 5-Min Joint Warm-Up</h3><span class="pill pill-amber" id="wu-status-pill">Ready (5 x 60s)</span></div>
+          <p id="wu-active-cue" style="font-size:0.88rem; color:var(--cyan); margin-bottom:10px;">Tap Start Guided Warm-Up before Set 1 so tall 6'0" wrists &amp; shoulders move pain-free.</p>
+          <div class="btn-group">
+            <button type="button" class="btn btn-primary btn-sm" id="btn-wu-start">▶ Start 5-Min Warm-Up</button>
+            <button type="button" class="btn btn-sm" id="btn-wu-stop">⏹ Stop</button>
+          </div>
+          <details class="drawer-card" style="margin-bottom:0;"><summary>View Full Warm-Up &amp; 5-Min Cool-Down Sequence</summary><div class="drawer-body"><h4 style="color:var(--cyan);">Warm-Up (5 x 60s)</h4><ul><li><strong>1. Wrist Circles & Prayer Stretch (60s)</strong>: Figure-8 wrist rotations + gentle flat palm press in prayer pose to prepare wrists for push-ups.</li><li><strong>2. Arm & Scapular Wall Sweeps (60s)</strong>: 20 slow shoulder circles forward/back + 10 slow wall slides warming shoulder blades.</li><li><strong>3. Cat-Cow Thoracic Wave (60s)</strong>: Smooth all-fours spinal arch and round for 10–12 deep breaths unlocking mid-back posture.</li><li><strong>4. Doorframe Deep Squat Pry (60s)</strong>: Hold doorframe lightly, sit deep into comfortable squat, gently glide knees over 2nd–3rd toes.</li><li><strong>5. Glute Activation Bridges (60s)</strong>: 15 slow floor bridges squeezing glutes 2s at top to wake posterior chain after desk sitting.</li></ul><h4 style="color:var(--emerald); margin-top:10px;">Cool-Down (5 x 60s)</h4><ul><li><strong>1. Doorway Chest & Anterior Delt Stretch (60s)</strong>: Forearm on doorframe at 90°, step gently forward until mild chest stretch.</li><li><strong>2. Overhead Towel Lat Opener (60s)</strong>: Hold towel overhead or lean hands on counter pushing chest gently downward.</li><li><strong>3. Seated Hamstring & Calf Stretch (60s)</strong>: Soft-knee seated reach toward ankles + wall calf stretch (30s/side).</li><li><strong>4. Kneeling Hip Flexor Lunge (60s)</strong>: Squeeze rear glute gently in lunge to release tight sitting hip flexors (30s/side).</li><li><strong>5. Box Breathing Calm Down (60s)</strong>: Inhale 4s -> hold 4s -> exhale 4s -> pause 4s switching nervous system into parasympathetic growth state.</li></ul></div></details>
+        </div>
+
+        <div class="card">
+          <div class="section-head" style="margin-top:0;"><h3 class="section-title">⏱️ Rest &amp; 3-1-1 Tempo Timer</h3><span class="pill pill-emerald" id="timer-phase-label">90s Compound Rest</span></div>
+          <div class="stat-box" style="margin-bottom:10px;"><div class="stat-val" id="timer-display" style="font-size:2.1rem;">01:30</div></div>
+          <div class="btn-group" style="justify-content:center; margin-bottom:8px;">
+            <button type="button" class="btn btn-sm timer-preset" data-sec="30">30s</button>
+            <button type="button" class="btn btn-sm timer-preset" data-sec="60">60s</button>
+            <button type="button" class="btn btn-sm timer-preset btn-active" data-sec="90">90s</button>
+            <button type="button" class="btn btn-sm timer-preset" data-sec="120">120s</button>
+          </div>
+          <div class="btn-group" style="justify-content:center; margin-bottom:0;">
+            <button type="button" class="btn btn-primary btn-sm" id="timer-start">▶ Start</button>
+            <button type="button" class="btn btn-sm" id="timer-pause">⏸ Pause</button>
+            <button type="button" class="btn btn-sm" id="timer-reset">↺ Reset</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-head" style="margin-top:0;">
+          <h2 class="section-title">🏋️ Interactive 1:1 Hypertrophy &amp; Double-Progression Logger</h2>
+          <div class="btn-group" style="margin-bottom:0;">
+            <button type="button" class="btn btn-sm btn-active" id="track-btn-stage1">Stage 1: Wks 1–12</button>
+            <button type="button" class="btn btn-sm" id="track-btn-stage2">Stage 2: Mo 4–12</button>
+          </div>
+        </div>
+
+        <div id="panel-stage1">
+          <div class="btn-group">
+            <button type="button" class="btn btn-sm btn-active" id="phase-btn-1">Phase 1 (Wks 1–4 1:1)</button>
+            <button type="button" class="btn btn-sm" id="phase-btn-2">Phase 2 (Wks 5–8 + Deload)</button>
+            <button type="button" class="btn btn-sm" id="phase-btn-3">Phase 3 (Wks 9–12 7:7)</button>
+          </div>
+          <p id="wo-phase-rule" style="font-size:0.86rem; color:var(--text-muted); margin-bottom:10px;"></p>
+          <div id="wo-logger-list"></div>
+        </div>
+
+        <div id="panel-stage2" class="hidden-el">
+          <div class="callout callout-ok" style="margin-top:0;">Unlock Stage 2 once hitting 3x12 Floor Push-Ups, 3x10 Towel/Backpack Rows, 3x10/leg Bulgarians, 3x10 Sliding Towel Curls &amp; 45s Plank.</div>
+          <div class="table-wrapper" style="margin-bottom:0;"><table style="min-width: 660px;">
+<colgroup>
+  <col style="width: 22%;">
+  <col style="width: 31%;">
+  <col style="width: 27%;">
+  <col style="width: 20%;">
+</colgroup><thead><tr><th>Plane</th><th>Intermediate (Mo 4–6)</th><th>Advanced Mastery (Mo 7–12)</th><th>Gear Option</th></tr></thead><tbody><tr><td><strong>Horizontal Push</strong></td><td>Feet-Elevated Decline Push-Up · Book Deficit Push-Up</td><td>Pseudo-Planche Push-Up · Archer Push-Up · +15kg Backpack</td><td>Books + Loaded Backpack</td></tr><tr><td><strong>Pulling (Lat & Back)</strong></td><td>Chin-Up 5s Negatives -> Pull-Ups (or 15kg 1-Arm Rows)</td><td>Weighted Backpack Pull-Ups (+5–12kg) · Archer Ring / Towel Rows</td><td>Doorway Bar / Heavy Duffel</td></tr><tr><td><strong>Vertical Push</strong></td><td>Feet-Elevated Deep Pike Push-Ups (hands on books)</td><td>Chest-to-Wall Handstand Hold -> Wall HSPU Negatives</td><td>Flat Solid Wall + Books</td></tr><tr><td><strong>Quads / Unilateral</strong></td><td>Loaded Bulgarian Splits (+8–15kg Backpack, 3s pause)</td><td>Front-Foot Deficit Splits · Assisted Shrimp / Pistol Squats</td><td>Loaded Backpack / Band</td></tr><tr><td><strong>Posterior Hinge</strong></td><td>Single-Leg Weighted Backpack RDL · Full Towel Curls</td><td>Single-Leg Towel Curls · Assisted Nordic Eccentric Negatives</td><td>Smooth Floor Towel + Bag</td></tr><tr><td><strong>Core Mastery</strong></td><td>Hanging Knee Raises / Backpack Hollow Holds</td><td>Strict Toes-to-Bar · Sliding Towel Ab Rollouts</td><td>Pull-Up Bar or Smooth Towel</td></tr></tbody></table></div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card"><h3 class="section-title" style="margin-bottom:8px;">🧭 Foundational 8 Movement Cards</h3><details class="movement-card" open><summary>1. Horizontal Push (45° Arrow Elbows) <span>Chest & Triceps</span></summary><div class="movement-body"><ul><li>Palms rotated ~15° outward; elbows tucked 45° to ribs (never flared 90° T-shape).</li><li>Ladder: Wall -> Kitchen Counter -> Knee -> 5s Floor Negatives -> Full Floor Push-Up.</li></ul></div></details><details class="movement-card"><summary>2. Horizontal Pull (Towel Door & Backpack Row) <span>Lats & Rear Delts</span></summary><div class="movement-body"><ul><li>Knot bath towel over door closing AWAY toward frame lock (never pull latch open!), or row 4–12kg backpack cleanly to hip pocket.</li><li>Balances push 1:1 so your frame grows broad rather than rounded forward.</li></ul></div></details><details class="movement-card"><summary>3. Squat (6'0" Long-Femur Stance) <span>Quads & Glutes</span></summary><div class="movement-body"><ul><li>Toes rotated outward 15–25°; drive knees directly over 2nd–3rd toes; brace torso tall.</li><li>Ladder: Doorframe Hand-Assisted -> Chair Tap -> Free Squat -> Backpack Goblet Squat.</li></ul></div></details><details class="movement-card"><summary>4. Posterior Hinge (Towel Curls & Backpack RDL) <span>Hamstrings & Back</span></summary><div class="movement-body"><ul><li>Sliding Towel Curl: heels on dry cotton towel over tile, bridge hips up, slide straight in 4s & curl back.</li><li>Backpack RDL: 5–10kg backpack close to shins, push hips straight back keeping spine flat.</li></ul></div></details><details class="movement-card"><summary>5. Unilateral Split Squat <span>Knee Armor & Quads</span></summary><div class="movement-body"><ul><li>80% drive through front flat heel; lower back knee gently in 3s.</li><li>Ladder: Hand-Supported -> Free Floor -> Bulgarian Split Squat -> Loaded Backpack.</li></ul></div></details><details class="movement-card"><summary>6. Vertical Pike & Prone Y-T <span>Shoulders & Posture</span></summary><div class="movement-body"><ul><li>Inverted V pike: lower forehead forward into a tripod apex ahead of hands.</li><li>Pair every vertical push set with Prone W/Y-T or Towel Door Face Pulls.</li></ul></div></details><details class="movement-card"><summary>7. Braced Chair Dips (<=90°) & Backpack Curls <span>Arms 1:1</span></summary><div class="movement-body"><ul><li>Place flat solid wooden chair flush against wall; stop dips strictly at 90° elbow bend.</li><li>Match tricep dips evenly with strict elbow-pinned Backpack Biceps Curls.</li></ul></div></details><details class="movement-card"><summary>8. Lumbar-Pinned Deadbug & Plank <span>Deep Anterior Core</span></summary><div class="movement-body"><ul><li>Press lower back flat into floor (zero gap) before lowering opposite arm and leg.</li><li>Graduate to Full Plank (30–45s), Lying Leg Raises & Sliding Towel Ab Rollouts.</li></ul></div></details></div>
+        <div class="card">
+          <h3 class="section-title" style="margin-bottom:8px;">⏰ 10 Chronobiology &amp; Islamic Timing Windows</h3>
+          <div class="btn-group" id="chrono-btns"></div>
+          <div class="card-soft">
+            <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; margin-bottom:4px;">
+              <strong id="chrono-title" style="color:var(--cyan);"></strong><span class="pill pill-emerald" id="chrono-verdict"></span>
+            </div>
+            <p id="chrono-slot" style="font-size:0.82rem; color:var(--amber); font-weight:700; margin-bottom:4px;"></p>
+            <p id="chrono-bio" style="font-size:0.86rem; margin-bottom:4px;"></p>
+            <p id="chrono-note" style="font-size:0.85rem; color:var(--text-muted);"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: PROGRESS, STREAK & JSON BACKUP ==================== -->
+    <section id="tab-progress" class="tab-panel">
+      <div class="section-head">
+        <h2 class="section-title">📈 Weekly Weight/Waist Trend + 14-Day Adaptive Coach</h2>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-sm btn-primary" id="btn-export-json">⬇ Export Backup (.json)</button>
+          <label class="btn btn-sm" for="input-import-json" style="cursor:pointer;">⬆ Import Backup<input type="file" id="input-import-json" accept="application/json" style="display:none;"></label>
+          <button type="button" class="btn btn-danger btn-sm" id="btn-reset-logs">🗑 Reset</button>
+        </div>
+      </div>
+      <div id="backup-status" class="callout callout-ok hidden-el"></div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="margin-bottom:10px; color:#fff;">Morning Fasted Weigh-In</h3>
+          <div class="grid-3" style="margin-bottom:10px;">
+            <div><label class="field-label" for="log-date">Date</label><input type="date" id="log-date"></div>
+            <div><label class="field-label" for="log-weight">Weight (kg)</label><input type="number" id="log-weight" step="0.1" min="40" max="120" value="57.0"></div>
+            <div><label class="field-label" for="log-waist">Waist (cm)</label><input type="number" id="log-waist" step="0.5" min="50" max="130" value="71.0"></div>
+          </div>
+          <button type="button" class="btn btn-primary" id="btn-log-entry" style="width:100%;">➕ Save Check-In &amp; Analyze Trend</button>
+          <div class="callout" style="margin-bottom:0;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:4px;"><strong>🤖 14-Day Adaptive Coach</strong><span class="pill pill-cyan" id="trend-advisor-badge">Baseline</span></div>
+            <p id="trend-advisor-msg" style="font-size:0.86rem;"></p>
+          </div>
+        </div>
+        <div class="card"><h3 style="margin-bottom:8px; color:#fff;">Weight Trajectory Chart</h3><div class="chart-box"><svg id="weight-svg-chart" viewBox="0 0 520 200" width="100%" height="200" aria-label="Weight trajectory SVG chart"></svg></div></div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-bottom:8px; color:#fff;">Measurement Log History</h3>
+        <div class="table-wrapper" style="margin-bottom:0;"><table style="min-width: 980px;">
+<colgroup>
+  <col style="width: 16%;">
+  <col style="width: 16%;">
+  <col style="width: 17%;">
+  <col style="width: 17%;">
+  <col style="width: 17%;">
+  <col style="width: 17%;">
+</colgroup><thead><tr><th>Date</th><th>Weight (kg)</th><th>BMI</th><th>Waist (cm)</th><th>Delta</th><th>Action</th></tr></thead><tbody id="log-history-body"></tbody></table></div>
+      </div>
+
+      <div class="card">
+        <div class="section-head" style="margin-top:0;">
+          <h2 class="section-title">✅ Date-Aware Daily Habits (<span id="habit-date-label">Today</span>)</h2>
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <span class="pill pill-amber" id="habit-streak-badge">🔥 Streak: 0 Days</span>
+            <span class="pill pill-emerald" id="habit-progress-text">0 / 7 Done</span>
+            <button type="button" class="btn btn-sm" id="btn-reset-habits">↺ Uncheck Today</button>
+          </div>
+        </div>
+        <div class="progress-bar-bg"><div class="progress-bar-fill" id="habit-progress-fill"></div></div>
+        <h4 style="margin:10px 0 6px; color:var(--emerald);">TIER 1: DAILY ANABOLIC PILLARS</h4>
+        <div class="check-list" id="habit-checklist-tier1"></div>
+        <h4 style="margin:12px 0 6px; color:var(--amber);">TIER 2: GI MOTILITY SUPPORT</h4>
+        <div class="check-list" id="habit-checklist-tier2"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: LIVE MACRO & BRACKET CALCULATOR ==================== -->
+    <section id="tab-calculator" class="tab-panel">
+      <div class="section-head"><h2 class="section-title">🧮 Live Mifflin-St Jeor &amp; Weight-Bracket Synchronizer</h2></div>
+      <div class="card">
+        <div class="grid-3" style="margin-bottom:10px;">
+          <div><label class="field-label" for="calc-age">Age</label><input type="number" id="calc-age" value="24" min="15" max="80"></div>
+          <div><label class="field-label" for="calc-height">Height (cm)</label><input type="number" id="calc-height" value="183" min="130" max="220"></div>
+          <div><label class="field-label" for="calc-weight">Weight (kg)</label><input type="number" id="calc-weight" value="57" step="0.5" min="35" max="150"></div>
+        </div>
+        <div class="grid-2" style="margin-bottom:12px;">
+          <div>
+            <label class="field-label" for="calc-activity">Activity Multiplier</label>
+            <select id="calc-activity">
+              <option value="1.20" selected>1.20 — Desk/Student + 3x Home Calisthenics (~1,920 TDEE)</option>
+              <option value="1.375">1.375 — Lightly Active (8,000+ steps + 3–4x Lifting)</option>
+              <option value="1.55">1.55 — Moderately Active (Physical Work + 4x Lifting)</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="calc-surplus">Ramping Surplus Target</label>
+            <select id="calc-surplus">
+              <option value="255">Stage 1: +255 kcal (Weeks 1–2 Calibration)</option>
+              <option value="480" selected>Stage 2: +480 kcal (Weeks 3–6 Gold Standard)</option>
+              <option value="750">Stage 3: +750 kcal (Weeks 7+ Fast-Gain)</option>
+            </select>
+          </div>
+        </div>
+        <div class="btn-group">
+          <button type="button" class="btn btn-primary" id="calc-btn" style="flex:1;">⚡ Recalculate Energy &amp; Macros</button>
+          <button type="button" class="btn" id="btn-sync-bracket">🔄 Sync Weight Bracket to Today</button>
+        </div>
+        <div class="grid-4" style="margin-bottom:10px;">
+          <div class="stat-box"><div class="stat-val" id="out-bmr">1,599</div><div class="stat-lbl">Male BMR</div></div>
+          <div class="stat-box"><div class="stat-val" id="out-tdee">1,919</div><div class="stat-lbl">TDEE</div></div>
+          <div class="stat-box"><div class="stat-val" style="color:var(--emerald);" id="out-target">2,399 kcal</div><div class="stat-lbl">Gain Target</div></div>
+          <div class="stat-box"><div class="stat-val" style="color:var(--amber);" id="out-bmi">17.02</div><div class="stat-lbl">BMI</div></div>
+        </div>
+        <div class="grid-4">
+          <div class="stat-box"><div class="stat-val" style="color:var(--emerald);" id="out-prot">114g</div><div class="stat-lbl">Protein (2g/kg)</div></div>
+          <div class="stat-box"><div class="stat-val" style="color:var(--amber);" id="out-fat">94g</div><div class="stat-lbl">Fats (Realistic)</div></div>
+          <div class="stat-box"><div class="stat-val" style="color:var(--cyan);" id="out-carb">275g</div><div class="stat-lbl">Clean Carbs</div></div>
+          <div class="stat-box"><div class="stat-val" style="color:var(--violet);" id="out-proj">+1.7 kg/mo</div><div class="stat-lbl">Est. Pace</div></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <nav class="mobile-dock" role="tablist" aria-label="Mobile Navigation Dock">
+    <button type="button" class="mob-tab active" data-tab="tab-today"><span class="mob-ico">📅</span><span>Today</span></button>
+    <button type="button" class="mob-tab" data-tab="tab-nutrition"><span class="mob-ico">🥣</span><span>Fuel</span></button>
+    <button type="button" class="mob-tab" data-tab="tab-gut"><span class="mob-ico">🍵</span><span>Gut</span></button>
+    <button type="button" class="mob-tab" data-tab="tab-training"><span class="mob-ico">🏋️</span><span>Train</span></button>
+    <button type="button" class="mob-tab" data-tab="tab-progress"><span class="mob-ico">📈</span><span>Track</span></button>
+    <button type="button" class="mob-tab" data-tab="tab-calculator"><span class="mob-ico">🧮</span><span>Calc</span></button>
+  </nav>
+
+  <script id="wgs-data">
+    var PROGRAM_DATA = {"version": "5.0", "meta": {"title": "Sustainable Weight Gain & Home Hypertrophy Monograph", "subtitle": "Clinically Honest, Season-Adapted, Digestion-First Blueprint (24M · 6'0\" · 57.0 kg · BMI 17.02)", "age": 24, "heightCm": 183, "baselineWeightKg": 57.0, "baselineBmi": 17.02, "bmrKcal": 1599, "sedentaryTdeeKcal": 1920}, "day1Quickstart": [{"rule": "Drink Liquids Between Meals, Never With Solids", "detail": "Stop all water and tea 30 minutes before eating and wait 40 minutes afterward so stomach stretch volume stays 100% open for dense calories."}, {"rule": "Keep Pre-Workout Fuel Low-Fat Carb Only", "detail": "Take 1 ripe banana + 2 soft Kimia dates 45–60 min pre-training. Keep 2 tbsp peanut butter + milk strictly after lifting."}, {"rule": "Immersion Stick-Blend & Chew 20x Sitting Upright", "detail": "High-speed mixer jars whip excess air foam causing gas; pulse gently with a stick blender, chew solids 20x off screens, and stroll 10 min post-meal."}, {"rule": "Match Every Push Set With Equal Pull Sets (1:1)", "detail": "Balance every Push-Up, Pike, and Dip with equal weekly sets of One-Arm Backpack Rows, Towel Door Anchor Rows, and Prone Y-T / Sliding Towel Leg Curls."}, {"rule": "Ramp Calories in 2-Week Stages & Follow Season Rules", "detail": "Calibrate 2 weeks at 2,175 kcal before stepping to 2,400 kcal, adjust spices/hydration to Summer/Monsoon/Winter, and escalate intake cleanly every +5 kg gained."}], "portionAnchors": {"1 medium steel katori": "150 ml level cooked volume (~150g cooked rice or dal)", "1 medium home wheat roti": "30g whole-wheat dough (~100 kcal | 3g P | 0.5g F | 20.5g C)", "1 whole boiled egg": "50g peeled (~72 kcal | 6g P | 5g F | 0.5g C)", "1 level tbsp peanut butter": "16g natural unsweetened (~95 kcal | 4g P | 8g F | 3g C)", "1 soft Kimia date": "9g pitted (~25 kcal | 0.2g P | 0g F | 6.5g C)", "100g cooked chicken thigh": "Boneless cooked curry weight (~195 kcal | 24g P | 10g F | 1g C)"}, "weightBrackets": [{"bracket": "57 – 61 kg (Current)", "milestone": "Baseline -> Month 3 (BMI 17.0 -> 18.5)", "estBmrTdee": "1,600 / 1,920 kcal", "targetKcal": "2,175 -> 2,400 kcal", "proteinTarget": "112 – 115g / day", "action": "Execute Stage 1 (2 wks) -> full Stage 2 Schedule A/B/C until morning scale hits 62 kg."}, {"bracket": "62 – 66 kg", "milestone": "Months 3 – 6 (BMI 18.6 -> 20.0)", "estBmrTdee": "1,665 / 2,085 kcal", "targetKcal": "2,550 – 2,650 kcal", "proteinTarget": "120 – 126g / day", "action": "Maintenance rises ~165 kcal; step up toward Stage 3 add-ons (+1 banana, +3 dates, +25g ghee Makhana)."}, {"bracket": "67 – 71 kg", "milestone": "Months 6 – 12 (BMI 20.1 -> 21.5)", "estBmrTdee": "1,720 / 2,240 kcal", "targetKcal": "2,700 – 2,850 kcal", "proteinTarget": "128 – 135g / day", "action": "Transition to Stage 2 Home Mastery (pull-up bar / loaded 10–15kg backpack) + add 1 roti & 30g Sattu/PB boost."}, {"bracket": "72 – 76 kg", "milestone": "Months 12 – 18 (BMI 21.6 -> 22.7)", "estBmrTdee": "1,785 / 2,495 kcal", "targetKcal": "2,850 – 2,950 kcal", "proteinTarget": "138 – 145g / day", "action": "Athletic consolidation: monitor waist circumference (< 82 cm) and shift surplus lean if waist rises > 1.2 cm/mo."}], "bloodWorkup": [{"id": "bld_tsh", "panel": "Thyroid Profile (TSH, Free T3, Free T4)", "rulesOut": "Subclinical hyperthyroidism accelerating baseline calorie burn & resting pulse.", "impact": "If TSH < 0.4, treat clinically first and strictly avoid Ashwagandha (can elevate T3/T4 further)."}, {"id": "bld_cbc", "panel": "CBC + Serum Ferritin", "rulesOut": "Iron-deficiency anemia suppressing morning appetite & training stamina.", "impact": "Guides dietary heme iron + fresh lemon Vitamin C pairing or doctor-dosed iron."}, {"id": "bld_db12", "panel": "Vitamin D (25-OH) & Vitamin B12", "rulesOut": "Common deficiencies across India driving fatigue, weak protein accretion & neuropathy.", "impact": "Determines whether weekly 60,000 IU Vit D3 loading x 8 wks is required vs. standard daily dosing."}, {"id": "bld_met", "panel": "Fasting Glucose, HbA1c & Liver Panel (LFT)", "rulesOut": "Baseline glycemic dysregulation and hepatic enzyme (SGOT/SGPT) sensitivity.", "impact": "Establishes mandatory hepatic clearance before herbal adaptogens or concentrated sugars."}, {"id": "bld_gi", "panel": "Stool Routine / H. pylori / Celiac (tTG-IgA)", "rulesOut": "Occult malabsorption, chronic gastritis, greasy steatorrhea, or Giardia/helminth load (if GI pain/bloating persists).", "impact": "Targeted antimicrobial or gluten management restores normal stomach acid and natural hunger."}], "gastricBottlenecks": [{"title": "Low Fundic Volume Compliance (~650 ml cap)", "fix": "Never cram >650 ml into one sitting; keep solids compact and deliver 440–665 kcal via smooth liquid shakes."}, {"title": "Liquid-Meal Dilution Error", "fix": "Observe strict 30-min pre-meal and 40-min post-meal dry buffer so HCl/pepsin stay concentrated."}, {"title": "Aerophagia, Whipped Foam & Postural Slump", "fix": "Use a gentle stick blender instead of high-speed mixer froth; sit at 90 degrees off phones and chew 20x per bite."}, {"title": "Fat Emptying Delay (90–120 min)", "fix": "Never drink peanut butter or milk within 90 min before squats; place fats post-workout or at bedtime."}, {"title": "Seasonal Fluid & Ghrelin Suppression", "fix": "Hit weather-scaled inter-meal water (2.75 L Winter to 3.75 L Peak Summer w/ electrolytes) so constipation never blunts hunger."}], "rampStages": [{"id": "1", "label": "Stage 1: Weeks 1–2 (Calibration)", "kcal": 2175, "surplus": 255, "proteinG": 100, "fatG": 87, "carbG": 249, "rate": "+0.20 – 0.25 kg / wk", "trigger": "Run Schedule A WITHOUT the 11:30 AM Sattu-Curd cooler so gastric stretch capacity adapts without early nausea."}, {"id": "2", "label": "Stage 2: Weeks 3–6 (Gold Standard)", "kcal": 2400, "surplus": 480, "proteinG": 114, "fatG": 94, "carbG": 276, "rate": "+0.35 – 0.45 kg / wk", "trigger": "Execute full Schedule A, B, or C cleanly (every item sums strictly to 2,400 kcal | 114g P). (~60% Muscle / ~40% Subcutaneous)."}, {"id": "3", "label": "Stage 3: Weeks 7+ (Fast-Gain Bulk)", "kcal": 2700, "surplus": 750, "proteinG": 120, "fatG": 101, "carbG": 330, "rate": "+0.60 – 0.75 kg / wk", "trigger": "Add +1 banana + 3 Kimia dates (+165 kcal) into Post-WO Shake + afternoon 25g Makhana toasted in 1 tsp Ghee w/ 1 tbsp Chana (+135 kcal)."}], "budgetMatrix": [{"slot": "Morning Base", "budget": "3 Whole Eggs (150g) in 1 tsp Ghee + 2 medium rotis (60g atta) [455 kcal | 24g P]", "performance": "Same + 6 peeled almonds & 8 soaked Munakka on waking [550 kcal | 26g P]", "lactoseLight": "Naturally near-zero lactose cleanly (eggs + clarified butter)."}, {"slot": "Animal Protein", "budget": "Whole Eggs, Halal Chicken Thighs/Legs, Rohu/Katla fish curries", "performance": "Halal Chicken Thighs + Mutton Curry / Paya broth 1–2x wk (natural heme iron & creatine)", "lactoseLight": "Prioritize stewed poultry/eggs; avoid >80g dense paneer (slow gastric emptying)."}, {"slot": "Calorie Sponges", "budget": "White Rice + Dal w/ 1 tsp Ghee tadka, Bhuna Chana, Chana Sattu, Bananas", "performance": "Adds Puffed Rajgira, Ghee Makhana, White Til & soft Kimia Dates", "lactoseLight": "White rice, boiled potatoes & salted Jeera Sattu water digest 100% dairy-free."}, {"slot": "Shake Liquid Base", "budget": "250 ml Cow/Toned Milk (~3.5% fat) + 2 tbsp (32g) PB + 1 Banana [440 kcal]", "performance": "Same + 1 scoop Whey Concentrate/Isolate (+120 kcal | +24g P) + 3–5g Creatine", "lactoseLight": "250 ml Unsweetened Soy / Lactose-Free Milk + +55 kcal compensator (2 Kimia dates or 1/2 tbsp PB)."}], "coreRecipes": [{"id": "prewo", "tier": "TIER 1 MUST-DO", "title": "1. Pre-Workout Rapid Carbs (45–60 min Before Training)", "kcal": 140, "proteinG": 1, "fatG": 0.5, "carbG": 34, "timing": "Empties in 35–40m — zero stomach sloshing", "ingredients": "1 medium ripe banana (100g, 90 kcal) + 2 soft Kimia dates (18g, 50 kcal) + 100 ml water (or 150g boiled potato w/ lime & black salt)."}, {"id": "postwo", "tier": "TIER 1 MUST-DO", "title": "2. Post-Workout Desi Power Bulk Shake (30–60 min Post-Training)", "kcal": 440, "proteinG": 17, "fatG": 23.5, "carbG": 40, "timing": "Stick-blend 30s gently (avoid foamy mixer froth)", "ingredients": "250 ml Whole/Toned Milk (3.5% fat, 160 kcal) + 1 Banana (90 kcal) + 2 level tbsp (32g) 100% PB (190 kcal) + pinch Elaichi (+ opt. 3–5g Creatine). Lactose-Light: swap Soy Milk + 2 Kimia dates (+55 kcal)."}, {"id": "sattu", "tier": "STAGE 2+", "title": "3. Mid-Morning Sattu & Curd Synbiotic Cooler", "kcal": 225, "proteinG": 14, "fatG": 7, "carbG": 27, "timing": "Skip in Weeks 1–2 Ramp; add Week 3+", "ingredients": "150g room-temp fresh Dahi (95 kcal) + 35g Chana Sattu (130 kcal) + 150 ml water + roasted jeera + black salt + lemon. Never heat Dahi > 45°C. Dairy-free alt: salted Sattu water + 25g Ghee-toasted Bhuna Chana (225 kcal)."}, {"id": "goldenmilk", "tier": "TIER 2 / TIER 3", "title": "4. Bedtime Golden Milk Triad (Piperine Absorption Boost)", "kcal": 175, "proteinG": 7, "fatG": 12, "carbG": 10, "timing": "Warm gently 90–120m before lying flat", "ingredients": "200 ml warm Whole Milk (130 kcal) + 1 tsp Desi Ghee (45 kcal) + 1/4 tsp turmeric + pinch freshly cracked black pepper (+ opt. 300mg Ashwagandha if TSH/LFT cleared). Lactose-Light: 200 ml Soy/LF Milk + 1 tsp Ghee + 2 crushed Kimia dates."}], "schedules": {"a": {"name": "Schedule A: Gold Standard Daily Rhythm (3 Family Meals + Shakes)", "summary": "Balanced gastric load (max ~470 kcal per solid sitting), optimal 4h pre-training lunch clearance, exact 2,400 kcal | 114g P.", "totalLabel": "Schedule A Verified", "totalKcal": 2400, "totalProteinG": 114, "totalFatG": 94, "totalCarbG": 276, "rows": [{"time": "07:30 AM", "slot": "Wakeup Primer", "menu": "250 ml lukewarm water + 8 soaked Munakka (20g) + 6 peeled almonds (6g)", "lactoseAlt": "Identical (100% dairy-free primer)", "kcal": 95, "p": 2, "f": 3.5, "c": 14}, {"time": "08:15 AM", "slot": "GI Primer [T2]", "menu": "Only if morning appetite is low: 2–3g thin ginger sliver + pinch roasted ajwain + 3 drops lemon", "lactoseAlt": "Identical (spice primer)", "kcal": 0, "p": 0, "f": 0, "c": 0}, {"time": "08:30 AM", "slot": "Meal 1: Breakfast", "menu": "3 whole eggs (firm white, creamy yolk in 1 tsp Ghee) + 2 medium rotis (60g atta)", "lactoseAlt": "Identical (eggs + clarified Ghee rotis contain negligible lactose)", "kcal": 455, "p": 24, "f": 21, "c": 42}, {"time": "11:30 AM", "slot": "Liquid 1 Cooler", "menu": "150g fresh Dahi + 35g Chana Sattu + 150 ml room water + jeera & lemon (Skip Wks 1–2)", "lactoseAlt": "150 ml salted Jeera-Lemon Sattu water (35g Sattu, 130 kcal) + 25g Ghee-toasted Bhuna Chana (+95 kcal = 225 kcal parity)", "kcal": 225, "p": 14, "f": 7, "c": 27}, {"time": "01:45 PM", "slot": "Meal 2: Lunch", "menu": "1 katori white rice (155g) + 0.5 katori dal (1 tsp Ghee) + 85g cooked chicken thigh curry + lemon + 10m walk", "lactoseAlt": "Identical (zero dairy)", "kcal": 470, "p": 28, "f": 14, "c": 58}, {"time": "05:15 PM", "slot": "Pre-WO Fuel", "menu": "1 medium banana (100g) + 2 soft Kimia dates (18g) + 100 ml water (0.5g fat — zero slosh)", "lactoseAlt": "Identical (100% plant fuel)", "kcal": 140, "p": 1, "f": 0.5, "c": 34}, {"time": "06:00 PM", "slot": "Home Training", "menu": "5m Joint Warm-Up + 35m Balanced 1:1 Calisthenics + 5m Cool-Down (Window 6)", "lactoseAlt": "Identical", "kcal": 0, "p": 0, "f": 0, "c": 0}, {"time": "06:50 PM", "slot": "Post-WO Shake", "menu": "250 ml Milk (3.5% fat) + 1 banana + 2 tbsp (32g) 100% PB + cardamom (+ opt. 3–5g Creatine)", "lactoseAlt": "250 ml Soy/Lactose-Free Milk + 1 banana + 32g PB + 2 Kimia dates (+55 kcal compensation)", "kcal": 440, "p": 17, "f": 23.5, "c": 40}, {"time": "08:45 PM", "slot": "Meal 3: Dinner", "menu": "2 medium rotis + 1/2 tsp Ghee + 90g Halal chicken thigh / 2-egg curry + 10m walk", "lactoseAlt": "Identical (stewed poultry/eggs, zero paneer)", "kcal": 400, "p": 21, "f": 12.5, "c": 51}, {"time": "10:30 PM", "slot": "Bedtime Triad", "menu": "200 ml warm Whole Milk + 1 tsp Ghee + turmeric + fresh black pepper", "lactoseAlt": "200 ml warm Soy/LF Milk + 1 tsp Ghee + turmeric + pepper + 2 crushed Kimia dates (+45 kcal)", "kcal": 175, "p": 7, "f": 12, "c": 10}]}, "b": {"name": "Schedule B: Busy Work / College Schedule (5 Compact Slots <= 620 kcal/Meal)", "summary": "Replaces old 830 kcal breakfast brick with decongested 595 kcal Breakfast + portable Post-WO Shake so every sitting obeys <= 650 ml gastric capacity.", "totalLabel": "Schedule B Verified", "totalKcal": 2400, "totalProteinG": 114, "totalFatG": 91.5, "totalCarbG": 280, "rows": [{"time": "08:30 AM", "slot": "Meal 1: Breakfast", "menu": "3 whole eggs in 1 tsp Ghee + 2 medium rotis + 1 banana + 2 Kimia dates (compact <=550 ml)", "lactoseAlt": "Identical (100% lactose-light breakfast)", "kcal": 595, "p": 25, "f": 21.5, "c": 76}, {"time": "01:30 PM", "slot": "Meal 2: Lunch", "menu": "1.5 katori white rice (225g) + 0.75 katori dal (1 tsp Ghee) + 100g chicken thigh curry + lemon + 10m walk", "lactoseAlt": "Identical (zero dairy)", "kcal": 620, "p": 35, "f": 18, "c": 79}, {"time": "05:45 PM", "slot": "Home Training", "menu": "5m Warm-Up + Balanced 1:1 Session (4+ hours empty post-lunch) + 5m Cool-Down", "lactoseAlt": "Identical", "kcal": 0, "p": 0, "f": 0, "c": 0}, {"time": "06:45 PM", "slot": "Portable Shake", "menu": "250 ml Whole Milk + 1 banana + 2 tbsp (32g) PB + cardamom (+ opt. 3–5g Creatine)", "lactoseAlt": "250 ml Soy/LF Milk + 1 banana + 32g PB + 2 Kimia dates (+55 kcal compensation)", "kcal": 440, "p": 17, "f": 23.5, "c": 40}, {"time": "08:30 PM", "slot": "Meal 3: Dinner", "menu": "3 medium rotis brushed w/ 1 tsp Ghee + 100g chicken thigh curry + 2 Kimia dates", "lactoseAlt": "Identical (choose stewed chicken, zero paneer)", "kcal": 570, "p": 30, "f": 16.5, "c": 75}, {"time": "10:30 PM", "slot": "Bedtime Triad", "menu": "200 ml warm Whole Milk + 1 tsp Ghee + turmeric + fresh black pepper", "lactoseAlt": "200 ml warm Soy/LF Milk + 1 tsp Ghee + turmeric + pepper + 2 crushed Kimia dates (+45 kcal)", "kcal": 175, "p": 7, "f": 12, "c": 10}]}, "c": {"name": "Schedule C: Late Waker Adaptation (Sleep 1:00 AM -> Wake 10:30 AM)", "summary": "Places bedtime milk at 11:00 PM (full 2-hour reflux buffer before 1:00 AM sleep) and shifts glycogen carbs into Pre/Post training.", "totalLabel": "Schedule C Verified", "totalKcal": 2400, "totalProteinG": 114, "totalFatG": 93.5, "totalCarbG": 275, "rows": [{"time": "10:30 AM", "slot": "Wakeup Primer", "menu": "250 ml lukewarm water + 8 soaked Munakka (20g) + 6 peeled almonds (6g)", "lactoseAlt": "Identical", "kcal": 95, "p": 2, "f": 3.5, "c": 14}, {"time": "11:00 AM", "slot": "Brunch (Meal 1)", "menu": "3 whole eggs (1 tsp Ghee) + 2 rotis + 250 ml Whole Milk", "lactoseAlt": "3 eggs (1 tsp Ghee) + 2 rotis + 250 ml Soy/LF Milk + 1 Kimia date & 1/2 tbsp PB (+55 kcal)", "kcal": 615, "p": 32, "f": 30, "c": 54}, {"time": "02:30 PM", "slot": "Midday Shake", "menu": "250 ml Whole Milk + 1 banana + 32g PB + 3–5g Creatine", "lactoseAlt": "250 ml Soy/LF Milk + 1 banana + 32g PB + 2 Kimia dates (+55 kcal compensation)", "kcal": 440, "p": 17, "f": 23.5, "c": 40}, {"time": "05:45 PM", "slot": "Pre-WO Fuel", "menu": "200g boiled potato + 150g fresh Dahi + roasted jeera + 2 Kimia dates (clears 75m pre-training)", "lactoseAlt": "200g boiled potato + 150 ml salted 25g Chana Sattu water + 2 Kimia dates (100% dairy-free)", "kcal": 320, "p": 10, "f": 5.5, "c": 58}, {"time": "07:00 PM", "slot": "Home Training", "menu": "Window 7 Calisthenics (5m Warm-Up + Balanced 1:1 + 5m Cool-Down)", "lactoseAlt": "Identical", "kcal": 0, "p": 0, "f": 0, "c": 0}, {"time": "08:45 PM", "slot": "Meal 3: Dinner", "menu": "2 medium rotis + 1.5 katori rice + 130g cooked chicken thigh curry (light oil) + 2 Kimia dates + 10m walk", "lactoseAlt": "Identical (zero dairy)", "kcal": 755, "p": 46, "f": 19, "c": 99}, {"time": "11:00 PM", "slot": "Reflux-Safe Bedtime", "menu": "200 ml warm Whole Milk + 1 tsp Ghee + turmeric + pepper (full 2h buffer before 1:00 AM sleep!)", "lactoseAlt": "200 ml warm Soy/LF Milk + 1 tsp Ghee + turmeric + pepper + 2 Kimia dates (+45 kcal)", "kcal": 175, "p": 7, "f": 12, "c": 10}]}}, "seasons": [{"id": "summer", "name": "1. Peak Summer (Garmi: Mar–Jun, 38–46°C)", "short": "Summer", "pill": "☀️ Summer Mode", "risk": "Thermal anorexia blunts ghrelin & HCl; heating spices provoke sour epigastric burn and salt exhaustion.", "foods": "Cool Sattu-Dahi Chaas, soaked Gond Katira jelly (5g dry), soaked Chia/Sabja, ripe Mango Shake, Lauki curry, Coconut water + Kimia dates.", "spices": "DROP/HALVE dry Sonth, heavy Ajwain & Babool Gond. USE Variyari (Saunf), Cracked Dhaniya, fresh Mint, Elaichi & soaked almonds.", "hydration": "Push inter-meal water to 3.5–3.75 L/day w/ pinch rock salt + lemon in afternoon heat.", "trainingRule": "Shift sessions after sunset (6:30–8:00 PM); avoid hot afternoon sweat cramps."}, {"id": "monsoon", "name": "2. Monsoon (Barish: Jul–Sep, High Humidity)", "short": "Monsoon", "pill": "🌧️ Monsoon Mode", "risk": "Humidity depresses gastric enzyme motility; stale left-out curd & unboiled/raw fruit cause acute GI infection & diarrhea.", "foods": "Warm Yellow Moong-Rice Khichdi, pressure-cooked stewed eggs/chicken, airtight dry-roasted Makhana & Chana, freshly boiled milk.", "spices": "Fresh ginger sliver (Adrak), 3-Seed CCF Tea (steeped in boiled water), Ghee-sautéed Hing in dal, Turmeric + Black Pepper.", "hydration": "3.0 L/day strictly BOILED/RO water. Zero street juice, raw cut melon, or stale overnight Dahi.", "trainingRule": "Train in dry ventilated space; clean door anchors & towel mats frequently to avoid fungal rash."}, {"id": "winter", "name": "3. Peak Winter (Sardi: Nov–Feb, 5–18°C)", "short": "Winter", "pill": "❄️ Winter Mode", "risk": "Fastest annual lean bulk window (peak lipase & appetite!), BUT blunted thirst triggers Creatine dehydration constipation.", "foods": "Warm Panjeeri / Ghee-fried Babool Gond-Badam laddoos, Til-Gud Chikki, Peanut Chikki, Mutton Paya broth, soaked Anjeer & Walnuts.", "spices": "Warming Roasted Ajwain, dry Sonth, Black Pepper, White Til, Kashmiri Kesar, Ashwagandha KSM-66. Pause chilled Gond Katira.", "hydration": "Actively drink 2.75–3.0 L lukewarm water daily even when not thirsty.", "trainingRule": "Extend Joint Warm-Up to 7–8 mins (wrists, shoulders, thoracic cat-cow, squat pry) before working sets."}, {"id": "transition", "name": "4. Transition (Ritu Sandhi: Feb–Mar & Oct)", "short": "Transition", "pill": "🍂 Transition Mode", "risk": "12°C diurnal temperature swings disturb autonomic tone sparking sinus phlegm, viral URTI & erratic hunger.", "foods": "Gentle lukewarm meals (soft eggs, rice-dal-ghee, banana + dates, warm stewed soups); take curd at noon only (never fridge-cold).", "spices": "Morning Tulsi-Ginger-Black Pepper brew, 1/2 fresh Lemon on dal/eggs (Vit C + Iron), evening Golden Milk Triad, light Jeera.", "hydration": "3.0 L lukewarm fluids; protect 8h sleep if mild scratchy throat appears.", "trainingRule": "Hold calories steady at Stage 2 for 14 days cleanly; switch immediately to Sick-Day menu if viral fatigue starts."}], "sickDayProtocol": {"title": "Sick-Day & Viral Recovery Muscle-Saver Protocol (~1,550–1,650 kcal)", "trap": "Forcing dry rotis, peanut butter shakes, or fried curries during fever or diarrhea triggers vomiting and loses 2.0–2.5 kg in 5 days.", "rules": "Pause Creatine & heavy Peanut Butter for 3–5 days. Sip 2.5–3.0 L fluids + WHO ORS (200 ml slow sips) alongside 4 ultra-soft healing feedings:", "meals": ["1. Over-cooked Yellow Moong + White Rice Kanji w/ 1 tsp Ghee + pinch Jeera + Hing (~450 kcal | 14g P)", "2. Fresh room-temp Dahi + Mashed Ripe Banana + roasted Jeera (~300 kcal | 7g P)", "3. 2 Soft-Scrambled Eggs or Paya/Chicken Clear Soup + 2 Light Toasts (~320 kcal | 17g P)", "4. 180g Mashed Boiled Potato + 250 ml Coconut Water + 200 ml Warm Milk w/ Turmeric (~500 kcal | 13g P)"]}, "sundayPrepChecklist": [{"id": "pr_jar", "title": "Crisp Makhana-Chana-Til Crunch Jar", "sub": "200g Makhana + 200g Bhuna Chana + 3 tbsp White Til toasted in 2 tbsp Ghee + turmeric/salt."}, {"id": "pr_tea", "title": "Blend 3-Seed CCF Tea & Ghee-Mukhwas Jars", "sub": "Equal-part roasted Cumin/cracked Coriander/Fennel tea mix + Fennel-Ajwain-Til Mukhwas jar."}, {"id": "pr_bag", "title": "Fill & Label Backpack 1L Water Bottles", "sub": "Mark +2 kg, +4 kg, +6 kg water bottle packs for exact Double Progression tracking."}, {"id": "pr_soak", "title": "Pre-Soak Nightly Munakka & Almonds Bowl", "sub": "Set 8 Munakka + 6 Almonds in water every night at bedtime so morning primer takes 30s."}], "logisticsAndMindGut": {"ramadan": "Never lift mid-fast (1:00–4:00 PM). Option A: light 2-set pump 30 min pre-Iftar flushed immediately at Maghrib w/ 3 dates + shake. Option B (Optimal Mass): train 9:30–10:30 PM post-Taraweeh after light Iftar + 750 ml hydration, then eat heavy dinner + Suhoor shake.", "jummah": "Shift Friday workout to Window 3 (10:15–11:00 AM) before Ghusl & Jummah prayer so rich Friday Biryani/Mutton feeds post-WO recovery — or wait 3.5+ hours post-lunch (5:45 PM).", "travel": "Zero-Fridge Travel Dry Kit (>900 kcal): zip-locks of Rajgira-Peanut Pinni balls, roasted Bhuna Chana + Til, 6 Kimia Dates + Dry Khopra slices, and single-serve PB sachets.", "dawat": "Wedding/Dawat Strategy: never starve before a banquet. Eat a light lunch + CCF/Variyari; skip carbonated cold sodas completely; chew 20x upright; squeeze fresh lemon over rich gravies; stay upright >=2.5h pre-sleep.", "mindGut": "Aerophagia Control: pulse shakes 30s with an immersion stick blender instead of high-speed whipping jars; eat seated 90° off smartphones; take a gentle 10m walk after Lunch & Dinner."}, "workouts": {"warmup5m": [{"step": "1. Wrist Circles & Prayer Stretch (60s)", "cue": "Figure-8 wrist rotations + gentle flat palm press in prayer pose to prepare wrists for push-ups."}, {"step": "2. Arm & Scapular Wall Sweeps (60s)", "cue": "20 slow shoulder circles forward/back + 10 slow wall slides warming shoulder blades."}, {"step": "3. Cat-Cow Thoracic Wave (60s)", "cue": "Smooth all-fours spinal arch and round for 10–12 deep breaths unlocking mid-back posture."}, {"step": "4. Doorframe Deep Squat Pry (60s)", "cue": "Hold doorframe lightly, sit deep into comfortable squat, gently glide knees over 2nd–3rd toes."}, {"step": "5. Glute Activation Bridges (60s)", "cue": "15 slow floor bridges squeezing glutes 2s at top to wake posterior chain after desk sitting."}], "cooldown5m": [{"step": "1. Doorway Chest & Anterior Delt Stretch (60s)", "cue": "Forearm on doorframe at 90°, step gently forward until mild chest stretch."}, {"step": "2. Overhead Towel Lat Opener (60s)", "cue": "Hold towel overhead or lean hands on counter pushing chest gently downward."}, {"step": "3. Seated Hamstring & Calf Stretch (60s)", "cue": "Soft-knee seated reach toward ankles + wall calf stretch (30s/side)."}, {"step": "4. Kneeling Hip Flexor Lunge (60s)", "cue": "Squeeze rear glute gently in lunge to release tight sitting hip flexors (30s/side)."}, {"step": "5. Box Breathing Calm Down (60s)", "cue": "Inhale 4s -> hold 4s -> exhale 4s -> pause 4s switching nervous system into parasympathetic growth state."}], "phase1": {"label": "Phase 1: Weeks 1–4 Base (3 Days/Wk Mon/Wed/Fri A-B-A)", "rule": "Strict 3-1-1 Tempo. Exact 1:1 Push:Pull compound & arm balance in every Routine A & B. Add 1 rep/session until reaching max reps across 2 consecutive workouts before stepping up.", "exercises": [{"id": "p1_a1", "routine": "Routine A", "name": "1. Wall / Counter Incline Push-Up", "pattern": "Push", "setsReps": "3 x 8–12", "defaultTargetReps": 12, "cue": "Elbows tucked 45° arrow; 3s lowering; straight rigid plank."}, {"id": "p1_a2", "routine": "Routine A", "name": "2. One-Arm Heavy Backpack Row", "pattern": "Pull", "setsReps": "3 x 10–12", "defaultTargetReps": 12, "cue": "Hand/knee braced on bed; drive loaded elbow toward hip pocket; 2s squeeze."}, {"id": "p1_a3", "routine": "Routine A", "name": "3. Chair Box Squat (Gentle Tap)", "pattern": "Legs", "setsReps": "3 x 10–12", "defaultTargetReps": 12, "cue": "Toes 20° out for 6'0\" femurs; sit back softly tapping chair; drive heels."}, {"id": "p1_a4", "routine": "Routine A", "name": "4. Braced Chair Dips (<=90°) + Backpack Curls", "pattern": "Arm 1:1", "setsReps": "3 x 8–10 / 10–12", "defaultTargetReps": 10, "cue": "Chair flush on wall; stop dips strictly at 90° elbows + match evenly w/ Backpack Curls."}, {"id": "p1_a5", "routine": "Routine A", "name": "5. Lumbar-Pinned Deadbug + Prone Y-T", "pattern": "Core/Posture", "setsReps": "3 x 8/side / 10", "defaultTargetReps": 8, "cue": "Glue lower back flat on deadbugs, then flip prone to lift rear-delt Y-Ts."}, {"id": "p1_b1", "routine": "Routine B", "name": "1. Incline Bed Pike Push-Up / Hold", "pattern": "Push", "setsReps": "3 x 8–10 (25s)", "defaultTargetReps": 10, "cue": "Inverted V; lower forehead slightly ahead of hands in tripod apex."}, {"id": "p1_b2", "routine": "Routine B", "name": "2. Knotted Towel Door Anchor / Frame Row", "pattern": "Pull", "setsReps": "3 x 10–12", "defaultTargetReps": 12, "cue": "Door swinging AWAY toward frame lock! Lean back & squeeze shoulder blades 2s."}, {"id": "p1_b3", "routine": "Routine B", "name": "3. Floor Glute Bridge (Posterior Tuck)", "pattern": "Hinge", "setsReps": "3 x 12–15", "defaultTargetReps": 15, "cue": "Tuck pelvis softly (zero back arch); drive hard through heels for 2s."}, {"id": "p1_b4", "routine": "Routine B", "name": "4. Supported Split Squat", "pattern": "Legs", "setsReps": "3 x 8/leg", "defaultTargetReps": 8, "cue": "80% force through front heel; smooth 3s knee descent."}, {"id": "p1_b5", "routine": "Routine B", "name": "5. Book-Edge Calf Raise + Front Elbow Plank", "pattern": "Calves/Core", "setsReps": "3 x 15 / 25s", "defaultTargetReps": 15, "cue": "Deep calf stretch off thick book w/ 2s top pause + steady nasal plank breath."}]}, "phase2": {"label": "Phase 2: Weeks 5–8 + Week 7 Deload (3–4 Days/Wk)", "rule": "Step up to 4 working sets on compounds (4:4 Push:Pull). Mandatory Week 7 Deload: perform half sets (2 sets) 3 reps short of failure for tendon supercompensation.", "exercises": [{"id": "p2_1", "routine": "Full Body", "name": "1. Knee / 5s Floor Negative Push-Up", "pattern": "Push", "setsReps": "4 x 8–12", "defaultTargetReps": 12, "cue": "Own 12 clean knee reps first before 5s full-plank lowering negatives."}, {"id": "p2_2", "routine": "Full Body", "name": "2. 45° Towel Door Row + Prone W-T", "pattern": "Pull", "setsReps": "4 x 10–12", "defaultTargetReps": 12, "cue": "Matches 4x Push sets 1:1; focus on pulling shoulder blades back & down."}, {"id": "p2_3", "routine": "Full Body", "name": "3. Free Squat & Split Squat", "pattern": "Legs", "setsReps": "4 x 10–12", "defaultTargetReps": 12, "cue": "Full comfortable hip depth without heel lift."}, {"id": "p2_4", "routine": "Full Body", "name": "4. Sliding Towel Floor Leg Curl", "pattern": "Hinge", "setsReps": "3 x 8–12", "defaultTargetReps": 12, "cue": "Bridge hips on smooth floor towel, slide legs out slowly (4s eccentric) & curl back!"}, {"id": "p2_5", "routine": "Full Body", "name": "5. Bed Pike Push-Up + Full Plank", "pattern": "Shoulder/Core", "setsReps": "3 x 8–10 / 35s", "defaultTargetReps": 10, "cue": "Controlled shoulder pressing paired w/ clean full elbow plank breathing."}]}, "phase3": {"label": "Phase 3: Weeks 9–12 Upper/Lower 4-Day Split", "rule": "Exact 7:7 Compound Push:Pull Upper ratio + posterior Backpack RDLs before Stage 2 graduation.", "exercises": [{"id": "p3_u1", "routine": "Upper (Mon/Thu)", "name": "Push: Floor Push-Up (4x6–10) + Floor Pike (3x6–8)", "pattern": "Push (7 Sets)", "setsReps": "7 Sets Total", "defaultTargetReps": 10, "cue": "Full chest-to-inch depth w/ 45° elbow tuck + floor overhead pressing."}, {"id": "p3_u2", "routine": "Upper (Mon/Thu)", "name": "Pull: Heavy Towel/Table Row (4x8–10) + Door Face-Pull (3x12)", "pattern": "Pull (7 Sets)", "setsReps": "7 Sets Total", "defaultTargetReps": 10, "cue": "Matches 7:7! Face-pulls flare elbows wide pulling towel knots to temples for posture."}, {"id": "p3_u3", "routine": "Upper (Mon/Thu)", "name": "Arms 1:1: Braced Chair Dips + Loaded Backpack Curls", "pattern": "Arm 1:1", "setsReps": "3 x 10–12", "defaultTargetReps": 12, "cue": "Zero swinging; pin elbows gently against ribcage."}, {"id": "p3_l1", "routine": "Lower (Tue/Fri)", "name": "Quads: Bulgarian Split Squat + Goblet Squat (+3–6kg Bag)", "pattern": "Legs", "setsReps": "4 x 6–12", "defaultTargetReps": 10, "cue": "Rear foot laces on bed; hug loaded backpack high on upper chest."}, {"id": "p3_l2", "routine": "Lower (Tue/Fri)", "name": "Posterior: Heavy Backpack RDL (+5–8kg) / Sliding Towel Curl", "pattern": "Hinge", "setsReps": "3 x 10–12", "defaultTargetReps": 12, "cue": "15° soft knee bend, shove hips straight back keeping spine rigid flat."}, {"id": "p3_l3", "routine": "Lower (Tue/Fri)", "name": "Single-Leg Calf Raise (Book) + Lying Leg Raise", "pattern": "Calves/Core", "setsReps": "4 x 15 / 3 x 12", "defaultTargetReps": 15, "cue": "2s top calf pause; keep lumbar glued to mat on leg lowering."}]}, "stage2Mastery": [{"plane": "Horizontal Push", "inter": "Feet-Elevated Decline Push-Up · Book Deficit Push-Up", "adv": "Pseudo-Planche Push-Up · Archer Push-Up · +15kg Backpack", "gear": "Books + Loaded Backpack"}, {"plane": "Pulling (Lat & Back)", "inter": "Chin-Up 5s Negatives -> Pull-Ups (or 15kg 1-Arm Rows)", "adv": "Weighted Backpack Pull-Ups (+5–12kg) · Archer Ring/Towel Rows", "gear": "Doorway Bar / Heavy Duffel"}, {"plane": "Vertical Push", "inter": "Feet-Elevated Deep Pike Push-Ups (hands on books)", "adv": "Chest-to-Wall Handstand Hold -> Wall HSPU Negatives", "gear": "Flat Solid Wall + Books"}, {"plane": "Quads / Unilateral", "inter": "Loaded Bulgarian Splits (+8–15kg Backpack, 3s pause)", "adv": "Front-Foot Deficit Splits · Assisted Shrimp / Pistol Squats", "gear": "Loaded Backpack / Band"}, {"plane": "Posterior Hinge", "inter": "Single-Leg Weighted Backpack RDL · Full Towel Curls", "adv": "Single-Leg Towel Curls · Assisted Nordic Eccentric Negatives", "gear": "Smooth Floor Towel + Bag"}, {"plane": "Core Mastery", "inter": "Hanging Knee Raises / Backpack Hollow Holds", "adv": "Strict Toes-to-Bar · Sliding Towel Ab Rollouts", "gear": "Pull-Up Bar or Smooth Towel"}], "movements8": [{"title": "1. Horizontal Push (45° Arrow Elbows)", "tag": "Chest & Triceps", "cues": ["Palms rotated ~15° outward; elbows tucked 45° to ribs (never flared 90° T-shape).", "Ladder: Wall -> Kitchen Counter -> Knee -> 5s Floor Negatives -> Full Floor Push-Up."]}, {"title": "2. Horizontal Pull (Towel Door & Backpack Row)", "tag": "Lats & Rear Delts", "cues": ["Knot bath towel over door closing AWAY toward frame lock (never pull latch open!), or row 4–12kg backpack cleanly to hip pocket.", "Balances push 1:1 so your frame grows broad rather than rounded forward."]}, {"title": "3. Squat (6'0\" Long-Femur Stance)", "tag": "Quads & Glutes", "cues": ["Toes rotated outward 15–25°; drive knees directly over 2nd–3rd toes; brace torso tall.", "Ladder: Doorframe Hand-Assisted -> Chair Tap -> Free Squat -> Backpack Goblet Squat."]}, {"title": "4. Posterior Hinge (Towel Curls & Backpack RDL)", "tag": "Hamstrings & Back", "cues": ["Sliding Towel Curl: heels on dry cotton towel over tile, bridge hips up, slide straight in 4s & curl back.", "Backpack RDL: 5–10kg backpack close to shins, push hips straight back keeping spine flat."]}, {"title": "5. Unilateral Split Squat", "tag": "Knee Armor & Quads", "cues": ["80% drive through front flat heel; lower back knee gently in 3s.", "Ladder: Hand-Supported -> Free Floor -> Bulgarian Split Squat -> Loaded Backpack."]}, {"title": "6. Vertical Pike & Prone Y-T", "tag": "Shoulders & Posture", "cues": ["Inverted V pike: lower forehead forward into a tripod apex ahead of hands.", "Pair every vertical push set with Prone W/Y-T or Towel Door Face Pulls."]}, {"title": "7. Braced Chair Dips (<=90°) & Backpack Curls", "tag": "Arms 1:1", "cues": ["Place flat solid wooden chair flush against wall; stop dips strictly at 90° elbow bend.", "Match tricep dips evenly with strict elbow-pinned Backpack Biceps Curls."]}, {"title": "8. Lumbar-Pinned Deadbug & Plank", "tag": "Deep Anterior Core", "cues": ["Press lower back flat into floor (zero gap) before lowering opposite arm and leg.", "Graduate to Full Plank (30–45s), Lying Leg Raises & Sliding Towel Ab Rollouts."]}]}, "chronoWindows": [{"id": 1, "name": "1. Fasted Early AM", "slot": "06:00 – 07:30 AM", "growth": "★☆☆☆☆", "strength": "★★☆☆☆", "giSafe": "★★★★☆", "sleep": "★★★★★", "status": "Peak morning cortisol, cold joints (~36.4°C), depleted liver glycogen.", "verdict": "WORST (Catabolic)", "note": "Drink 1 blended banana + 2 Kimia dates 20m prior if morning is your ONLY option."}, {"id": 2, "name": "2. Fueled Early AM", "slot": "07:30 – 09:00 AM", "growth": "★★★☆☆", "strength": "★★★☆☆", "giSafe": "★★★☆☆", "sleep": "★★★★★", "status": "Warming (~36.7°C); solid eggs pre-WO cause acid reflux.", "verdict": "MODERATE", "note": "Use liquid carb fuel 45m prior; eat eggs AFTER lifting."}, {"id": 3, "name": "3. Mid-Morning", "slot": "10:00 – 11:30 AM", "growth": "★★★★☆", "strength": "★★★★☆", "giSafe": "★★★★☆", "sleep": "★★★★★", "status": "Breakfast 90% cleared; warm joints (~36.9°C); strong focus.", "verdict": "VERY GOOD (#2 Best)", "note": "Top choice before Friday Ghusl & Jummah prayer!"}, {"id": 4, "name": "4. Post-Lunch Drop", "slot": "12:30 – 02:30 PM", "growth": "★☆☆☆☆", "strength": "★☆☆☆☆", "giSafe": "★☆☆☆☆", "sleep": "★★★☆☆", "status": "Peak splanchnic blood flow locked to stomach digestion.", "verdict": "NEVER TRAIN", "note": "Provokes nausea & reflux. Take a gentle 10m walk and wait 2.5–3h minimum."}, {"id": 5, "name": "5. Afternoon Slump", "slot": "02:30 – 04:00 PM", "growth": "★★☆☆☆", "strength": "★★☆☆☆", "giSafe": "★★★☆☆", "sleep": "★★★★☆", "status": "Circadian dip; lunch still finishing small bowel transit.", "verdict": "POOR", "note": "Splash cold water & add +3m joint warm-up if forced."}, {"id": 6, "name": "6. Evening Golden Slot", "slot": "04:30 – 06:30 PM", "growth": "★★★★★", "strength": "★★★★★", "giSafe": "★★★★★", "sleep": "★★★★★", "status": "Peak core temp (~37.3°C), max grip strength, optimal C:T hormone balance.", "verdict": "GOLDEN WINDOW (#1)", "note": "Schedule A hits this window 4h post-lunch cleanly after 1 banana + 2 dates."}, {"id": 7, "name": "7. Early Night", "slot": "07:00 – 08:30 PM", "growth": "★★★★☆", "strength": "★★★★☆", "giSafe": "★★★☆☆", "sleep": "★★★★☆", "status": "Core warm; clears daily work tension and sparks dinner appetite.", "verdict": "GOOD (Schedule C)", "note": "Ideal for late wakers — eat heavy dinner post-WO and stay upright >=2h pre-bed."}, {"id": 8, "name": "8. Late Night Hazard", "slot": "09:30 – 11:30 PM", "growth": "★★☆☆☆", "strength": "★★★☆☆", "giSafe": "★★☆☆☆", "sleep": "★☆☆☆☆", "status": "Blocks nocturnal 1°C cooling drop & melatonin onset, blunting HGH pulse.", "verdict": "SLEEP HAZARD", "note": "Night-shift only: cap RPE at 7 & rinse lukewarm before sleep."}, {"id": 9, "name": "9. Ramadan Window", "slot": "Pre-Iftar OR Post-Taraweeh", "growth": "★★★★☆", "strength": "★★★★☆", "giSafe": "★★★★☆", "sleep": "★★★★☆", "status": "Mid-fast training (1–4 PM) causes severe dehydration & catabolism.", "verdict": "RAMADAN PROTOCOL", "note": "Either light 2-set pump 30m pre-Iftar OR full hypertrophy 9:30–10:30 PM post-Taraweeh + 750 ml hydration."}, {"id": 10, "name": "10. Friday Jummah", "slot": "10:15 AM OR 05:45 PM", "growth": "★★★★☆", "strength": "★★★★★", "giSafe": "★★★★☆", "sleep": "★★★★★", "status": "Heavy Friday Biryani/Mutton takes 3.5+ hours to clear.", "verdict": "FRIDAY SPECIAL", "note": "Best: lift 10:15 AM before Ghusl so Jummah feast feeds recovery directly."}], "synergies8": [{"pair": "1. Turmeric + Black Pepper + Ghee", "gain": "+2,000% (20x)", "mech": "Piperine blocks intestinal UGT glucuronidation & P-gp efflux; Ghee creates lipid micelles for lymphatic absorption.", "rule": "1/4 tsp turmeric + pinch freshly cracked black pepper + 1 tsp Ghee in warm bedtime milk.", "trap": "Stale pre-ground store pepper loses volatile piperine quickly."}, {"pair": "2. Lemon Vit C + Non-Heme Iron", "gain": "+300% – 400%", "mech": "Ascorbic acid reduces insoluble Fe³⁺ into absorbable Fe²⁺ at duodenal DMT-1 transporters.", "rule": "Squeeze 1/2 fresh lemon over warm dal, chana, eggs, or curry right off the stove.", "trap": "Chai or coffee within 60 min blocks non-heme iron via tannins."}, {"pair": "3. Vit D3 + K2 + Mg + Breakfast Fat", "gain": "+50% D3 Uptake", "mech": "Lipid bile absorbs D3; K2-MK7 carboxylates Osteocalcin & MGP; Magnesium activates D3 hydroxylases.", "rule": "Take D3/K2 strictly with egg/ghee Breakfast; take Mg Glycinate with Dinner.", "trap": "Swallowing Vitamin D3 with plain morning water wastes absorption."}, {"pair": "4. Phytate & Lectin Osmotic Soaking", "gain": "2x Minerals / -70% Gas", "mech": "10–12h soak triggers phytase enzymes to hydrolyze IP6 chelates and leaches gas-forming raffinose sugars.", "rule": "Peel soaked morning almonds & always discard lentil soaking water prior to boiling.", "trap": "Pressure-cooking dal inside un-drained soaking water causes severe gas."}, {"pair": "5. Thermal Gradient Egg Law", "gain": "91% Digestibility", "mech": "Cooking egg whites denatures biotin-binding avidin and raises protein digestibility from 51% to 91%; creamy yolk spares choline.", "rule": "6.5-min soft boil or gentle ghee scramble until white is firm and yolk stays creamy.", "trap": "Raw eggs in milkshakes risk Salmonella & biotin depletion."}, {"pair": "6. Creatine + Glycemic Shake Sugars", "gain": "+25% Saturation", "mech": "Banana/date carbs trigger mild insulin opening Na⁺/K⁺ SLC6A8 muscle creatine transporters.", "rule": "Blend 3–5g Creatine directly into cool Post-Workout Shake.", "trap": "Dumping Creatine into boiling hot tea degrades it to waste Creatinine."}, {"pair": "7. Synbiotic Sattu + Cool Dahi", "gain": "Optimal Villi Flora", "mech": "Prebiotic chana fibers feed live Lactobacillus cultures without airy dairy froth.", "rule": "Whisk 35g Sattu w/ 150g room-temp fresh Dahi & water.", "trap": "Heating Dahi above 45°C kills 100% of live probiotic bacteria."}, {"pair": "8. Tomato & Carrot Ghee Simmer", "gain": "+300% Lycopene", "mech": "Gentle 10m simmering in Desi Ghee isomerizes trans-lycopene into bioavailable cis-lycopene micelles.", "rule": "Cook tomato-carrot curry bases gently in 1 tsp Ghee with skins left intact.", "trap": "Raw fat-free tomato salads yield minimal carotenoid absorption."}], "superfoods16": [{"name": "Rajgira (Puffed Amaranth)", "category": "Grain & Legume", "macros": "371 kcal | 14.5g P | 65g C", "role": "Complete lysine amino spectrum; air-light puffs never bloat stomach.", "transit": "45–60m", "synergy": "Peanut Butter + Kimia Dates (Pinni)", "slot": "Mid-AM / Pre-WO"}, {"name": "Bhuna Chana / Sattu", "category": "Grain & Legume", "macros": "369 kcal | 22.5g P | 58g C", "role": "Dry-roasting destroys trypsin inhibitors; rich prebiotic resistant starch.", "transit": "60–75m", "synergy": "Fresh Dahi + Roasted Jeera + Lemon", "slot": "11:30 AM Cooler"}, {"name": "Makhana (Fox Nuts)", "category": "Grain & Legume", "macros": "350 kcal | 9.7g P | 77g C", "role": "Micro-porous Ghee lipid carrier + kaempferol polyphenols.", "transit": "40–50m", "synergy": "Desi Ghee + Bhuna Chana + White Til", "slot": "Afternoon Crunch"}, {"name": "Chia / Sabja (Soaked 20m+)", "category": "Lipids & Nuts", "macros": "486 kcal | 16.5g P | 31g F", "role": "Soothing mucilage hydrogel coats mild gastritis + ALA Omega-3.", "transit": "60–75m", "synergy": "Coconut Water + Gond Katira", "slot": "Summer AM"}, {"name": "Peanut Butter (100% Natural)", "category": "Lipids & Nuts", "macros": "567 kcal | 25.8g P | 49g F", "role": "Extreme calorie density per spoon + Leucine & L-Arginine.", "transit": "90–120m", "synergy": "250 ml Milk + Banana Shake (Post-WO only)", "slot": "Post-Workout"}, {"name": "White Sesame (Til)", "category": "Lipids & Nuts", "macros": "573 kcal | 17.7g P | 50g F", "role": "975 mg Calcium / 100g + sesamin bone-density lignans.", "transit": "75–90m", "synergy": "Makhana Bowl / Winter Til-Gud Chikki", "slot": "Afternoon / Winter"}, {"name": "Dry Coconut (Khopra)", "category": "Lipids & Nuts", "macros": "660 kcal | 6.9g P | 65g F", "role": "Portal-vein Lauric MCT fats delivering rapid ATP without bile drag.", "transit": "60–75m", "synergy": "Chewed slowly w/ Soft Kimia Dates", "slot": "Snack / Travel Kit"}, {"name": "Pumpkin Seeds", "category": "Lipids & Nuts", "macros": "559 kcal | 30.2g P | 49g F", "role": "7.8 mg Zinc, 592 mg Mg & L-Tryptophan supporting deep recovery sleep.", "transit": "75–90m", "synergy": "Crushed over Shake / Oats / Dinner", "slot": "Evening / Night"}, {"name": "Soaked Walnuts (Akhrot)", "category": "Lipids & Nuts", "macros": "654 kcal | 15.2g P | 65g F", "role": "9.1g ALA Omega-3 + skin peeled post-soak drops bitter tannins.", "transit": "60–75m", "synergy": "Bedtime Warm Golden Milk", "slot": "Night / Winter"}, {"name": "Kimia Dates (Khajoor)", "category": "Dry Fruits", "macros": "277 kcal (~25 kcal / piece)", "role": "1:1 glucose-fructose dual SGLT1/GLUT5 quick muscle glycogen.", "transit": "35–45m", "synergy": "Pre-WO Banana or Post-WO Shake", "slot": "Pre / Post Training"}, {"name": "Soaked Munakka", "category": "Dry Fruits", "macros": "299 kcal | 3.1g P | 79g C", "role": "Osmotic sorbitol + boron + non-heme iron gently primes bowels.", "transit": "30–40m", "synergy": "6 Peeled Soaked Almonds", "slot": "Wakeup Primer"}, {"name": "Dried Figs (Anjeer)", "category": "Dry Fruits", "macros": "249 kcal | 3.3g P | 64g C", "role": "Natural Ficin protease enzyme assists heavy protein breakdown.", "transit": "45–55m", "synergy": "Warm soak 20m pre-lunch", "slot": "Pre-Lunch / Winter"}, {"name": "Babool Gond (Fried in Ghee)", "category": "Botanicals", "macros": "~260 kcal (+ Ghee absorbed)", "role": "Arabinogalactan resin nourishing joints & connective fascia.", "transit": "60–75m", "synergy": "Puffed in 1 tsp Ghee + Warm Milk", "slot": "Winter Only"}, {"name": "Ashwagandha KSM-66", "category": "Botanicals", "macros": "300–500 mg / day (Cycle)", "role": "Blunts evening cortisol; check TSH & LFT first! Cycle 8w ON / 3w OFF.", "transit": "Rapid", "synergy": "Bedtime Golden Milk Triad", "slot": "Night (TSH Clear)"}, {"name": "Kashmiri Kesar (Saffron)", "category": "Botanicals", "macros": "3–5 threads / cup", "role": "Safranal supports mucosal micro-perfusion & calms nausea.", "transit": "< 20m", "synergy": "Steeped in Warm Milk + Cardamom", "slot": "Winter / Bedtime"}, {"name": "Gond Katira (Hydrated Jelly)", "category": "Botanicals", "macros": "5g dry swells cooling gel", "role": "Deeply cooling hydro-buffer eliminating summer gastric heat/acid.", "transit": "45–60m", "synergy": "Tender Coconut Water + Soaked Chia", "slot": "Peak Summer Only"}], "snackRecipes4": [{"id": "sn_pinni", "title": "1. Zero-Cook Rajgira-Peanut Pinni (~430 kcal | 14g P)", "sub": "Mash 4 pitted Kimia dates (36g) + 2 tbsp PB (32g) + 1 tsp Ghee + cardamom; knead w/ 25g Puffed Rajgira into 2 travel balls."}, {"id": "sn_makhana", "title": "2. Ghee-Roasted Makhana-Chana-Til Bowl (~275 kcal | 10g P)", "sub": "Crisp 25g Makhana in 1.5 tsp Ghee + turmeric 3m; toss off heat w/ 25g Bhuna Chana + 1 tsp White Til + jeera & black salt."}, {"id": "sn_kesar", "title": "3. Winter Kesar-Ashwagandha-Gond Elixir (~375 kcal | 12g P)", "sub": "Puff 1 tsp Babool Gond in 1 tsp Ghee; whisk into 250 ml warm milk w/ 4 Kesar strands + 300mg Ashwagandha + 2 peeled walnuts."}, {"id": "sn_chia", "title": "4. Summer Gond Katira & Chia Coolant (~155 kcal | 2g P)", "sub": "Mix 2 tbsp soaked Gond Katira jelly + 1 tsp (5g) soaked Chia + 200 ml tender coconut water + 1 tsp Mishri + 3 drops lemon."}], "carminatives6": [{"name": "Jeera (Cumin)", "actives": "Cuminaldehyde (35%), p-Cymene", "mech": "Sparks salivary amylase & lipase; raises bile secretion ~25%.", "target": "Slow meat/fat digestion & early satiety", "thermal": "Mildly Warm", "dose": "1/2 tsp light dry-roasted in CCF Tea or Dahi. Never char black."}, {"name": "Ajwain (Carom)", "actives": "Thymol (35–50%), Gamma-Terpinene", "mech": "M3 antral churning + smooth-muscle gas spasm relaxation.", "target": "Colicky trapped wind & stalled solids", "thermal": "Hot (Heating)", "dose": "Max 1–1.5 g/day. Avoid if active ulcer burn or peak 43°C summer!"}, {"name": "Variyari / Saunf (Fennel)", "actives": "Trans-Anethole (65%), Fenchone", "mech": "Soothes LES esophageal tension + cooling mucosal bicarbonate support.", "target": "Acid burn, reflux & nervous nausea", "thermal": "Cooling", "dose": "Chew 1 tsp plain roasted fennel post-meal (skip sugar-dyed candy saunf)."}, {"name": "Dhaniya (Coriander)", "actives": "Linalool (65%), Alpha-Pinene", "mech": "Spasmolytic thermal buffer dampening spicy curry heat + +22% bile flow.", "target": "Buffers hot heavy gravies safely", "thermal": "Cooling", "dose": "Coarsely crack seeds before simmering 4–5m covered in CCF Tea."}, {"name": "Hing (Asafoetida)", "actives": "Organic Disulfides, Ferulic Acid", "mech": "Cuts colonic anaerobic fermentation + doubles bile lipid flow.", "target": "Acute lentil/dal bloating & trapped gas", "thermal": "Intense Warm", "dose": "ALWAYS fry 15s in hot Ghee! Raw unheated Hing provokes nausea."}, {"name": "Fresh Ginger (Adrak)", "actives": "[6]-Gingerol, Zingiberene", "mech": "5-HT3 / M3 modulation triggers Phase III empty-stomach hunger waves.", "target": "Morning low appetite & slow stomach", "thermal": "Gently Warm", "dose": "Chew 2–3g thin slice 15m pre-meal. Ease dry Sonth in summer."}], "dailyBrews4": [{"id": "br_primer", "title": "1. Pre-Meal Antral Primer (15m Pre-Meal)", "sub": "Chew 2–3g fresh ginger sliver + pinch roasted ajwain & black salt + 3 drops lemon juice."}, {"id": "br_mukhwas", "title": "2. Post-Meal Ghee-Mukhwas Crunch", "sub": "Toast 4 tbsp Saunf + 2 tbsp Ajwain + 2 tbsp White Til in 1/2 tsp Ghee + 1 tbsp Mishri; chew 1 tsp slow."}, {"id": "br_ccf", "title": "3. 3-Seed CCF Motility Tea (35m Post-Meal)", "sub": "Simmer 1/2 tsp each Jeera + Cracked Dhaniya + Saunf in 350 ml water covered 4–5m; sip warm."}, {"id": "br_hing", "title": "4. Emergency Ghee-Hing Shot (Acute Gas)", "sub": "Fry 1/4 tsp Hing 15s in 1/2 tsp Ghee; stir into 60 ml warm water + roasted jeera; knees-to-chest 5m."}], "supplements": [{"name": "Creatine Monohydrate [TIER 3]", "dose": "3–5 g/day in Post-WO Shake (no loading phase)", "guardrail": "Safest ergogenic aid (>500 RCTs). Holds +1.0–1.5 kg muscle water; requires 3.0–3.75 L water/day (pause during acute fever/dehydration!)."}, {"name": "Whey Concentrate / Isolate [TIER 3]", "dose": "1 scoop (24g P) ONLY on food-shortfall days", "guardrail": "Unnecessary if whole eggs, chicken, Sattu & milk already hit 114g P. Use Whey Isolate if lactose-sensitive."}, {"name": "Vitamin D3 + K2-MK7 + Mg [TIER 2/3]", "dose": "Guided by Step 0 25(OH)D lab (e.g. 2,000 IU/d + 55 mcg K2 + 300 mg Mg Glycinate)", "guardrail": "Never take 60,000 IU capsules daily by mistake (hypercalcemia risk — weekly max under doctor guidance!). Pair strictly with breakfast fats."}, {"name": "Zinc + Copper Balance [TIER 2]", "dose": "15–25 mg Zinc + 1–2 mg Copper strictly AFTER Breakfast (8w ON / 4w OFF)", "guardrail": "Taking Zinc on an empty stomach triggers immediate acute nausea! High-dose Zinc alone depletes copper; separate from calcium/milk by 2h."}, {"name": "KSM-66 Ashwagandha [TIER 3]", "dose": "300 mg at bedtime in warm milk (Cycle 8w ON / 3–4w OFF)", "guardrail": "Mandatory Step 0 TSH & LFT check first; stop immediately on emotional blunting or rare liver symptoms (dark urine, jaundice, right-upper pain)."}, {"name": "STRICT BLACKLIST [ZERO USE]", "dose": "Zero Steroids (AAS), SARMs, Cyproheptadine syrups, or sugary Mass Gainers", "guardrail": "Banned: causes permanent HPTA suppression, toxic liver stress, prolactin crash & visceral bloat."}], "triage8": [{"sym": "1. Acidity & Throat Burn", "cause": "LES relaxation & post-meal acid pocket reflux", "rescue": "Chew 1 tsp green Variyari; stay upright; OTC 10 ml Sodium Alginate (Gaviscon) post-meal.", "fix": "Strict dry water buffer; finish dinner >=2.5h pre-bed; raise bed head 6 inches."}, {"sym": "2. Early Fullness / Slow Stomach", "cause": "Low fundic accommodation & delayed antral motility", "rescue": "50 ml warm water + pinch roasted ajwain + black salt; 10m walk; OTC 1 tsp Aristozyme.", "fix": "Drop back to Stage 1 (+255 kcal); move calories into shakes; take fresh ginger primer."}, {"sym": "3. Epigastric Burning", "cause": "Irritated / thin gastric mucosal mucus layer", "rescue": "1 tbsp fresh cool Dahi or 100 ml tender coconut water; doctor-checked Sucralfate.", "fix": "Never fast >4h awake; pause hot ajwain/chillies; test H. pylori; BAN all NSAIDs."}, {"sym": "4. Gagging / Nausea", "cause": "Vagal 5-HT3 alarm from dry chewing or foamy shakes", "rescue": "Suck paper-thin ginger + black salt sliver or 1 clove; step into fresh cool air.", "fix": "Serve meats moist in curry; blend strictly w/ immersion stick blender; chew 20x."}, {"sym": "5. Gripping Bowel Cramps", "cause": "Visceral smooth-muscle spasm from unsoaked dal/gas", "rescue": "Warm heating pad 10m; sip warm jeera water; Rx plain Drotaverine 40mg.", "fix": "STRICTLY avoid Meftal-Spas (NSAID harms gut!); soak all dals 8–12h & discard soak water."}, {"sym": "6. Bloating & Trapped Gas", "cause": "Colonic starch fermentation or swallowed shaker foam", "rescue": "Emergency Ghee-Hing Shot; 60s knees-to-chest (Pawanmuktasana); OTC Simethicone.", "fix": "Daily 3-Seed CCF Tea; switch Dairy Mode to Lactose-Light for 7 days cleanly."}, {"sym": "7. Constipation", "cause": "Hydration deficit or Creatine intracellular water pull", "rescue": "2 glasses lukewarm water on waking + 15 squats + 8 soaked Munakka.", "fix": "Hit season-adjusted fluids (2.75–3.75 L between meals); 1 tbsp Isabgol at night w/ full water."}, {"sym": "8. Loose Stools", "cause": "Lactose osmotic surge, excess unemulsified PB, or monsoon bug", "rescue": "200 ml WHO ORS + fresh Dahi + ripe banana + roasted jeera; OTC B. clausii spores.", "fix": "Activate Lactose-Light mode; drop PB to 1 tbsp x 5 days; see doctor urgently if fever hits."}], "pharmacology10": [{"cls": "OTC Antacids (Digene, Gelusil)", "sym": "Heartburn, sour waterbrash, gas foam", "mech": "Al/Mg base neutralizes HCl + Simethicone breaks bubbles", "pro": "<3m topical relief; low cost", "con": "Lasts 45m; Al constipates, Mg loosens stool", "safety": "Space 2h apart from oral antibiotics (Tetracyclines, Cipro). Avoid chronic overuse."}, {"cls": "Alginate Rafts (Gaviscon Liquid OTC)", "sym": "Post-meal throat burn & bedtime reflux", "mech": "Forms floating gel raft physically capping acid pocket", "pro": "Highest mechanical safety profile", "con": "Higher sodium load in standard bottles", "safety": "Take strictly AFTER meals & bedtime (ineffective on empty stomach)."}, {"cls": "Mucosal Shield (Sucrafil / Sucralfate Rx)", "sym": "Raw gnawing upper-stomach ulcer pain", "mech": "Cross-links at pH < 4 into protective ulcer paste shield", "pro": "<3% systemic absorption; shields directly", "con": "2–3% mild constipation; chalky taste", "safety": "Take 1h empty stomach; blocks absorption of ALL other pills by 2 hours."}, {"cls": "H2 Blockers (Famotidine / Topcid 20 Rx)", "sym": "Nocturnal acid breakthrough", "mech": "Blocks parietal H2 histamine receptors (~70% cut)", "pro": "Gentle step-down off PPIs; acts in 45–60m", "con": "Tolerance (tachyphylaxis) after ~14 days", "safety": "Intermittent use only; verify renal function before prolonged course."}, {"cls": "PPIs (Pan 40 / Razo 20 Sched H Rx)", "sym": "Erosive esophagitis & active ulcers", "mech": "Irreversible H⁺/K⁺ proton pump block (>90% cut)", "pro": "24h healing window for severe gastritis", "con": "Chronic use depletes B12, Iron & Mg", "safety": "Take 30m pre-breakfast; taper >4 wk courses slowly to avoid rebound acid flare."}, {"cls": "Prokinetics (Itopride / Domperidone Sched H Rx)", "sym": "Slow emptying, early fullness, stalled nausea", "mech": "D2 dopamine blockade drives antral peristalsis", "pro": "Itopride spares cardiac QT interval cleanly", "con": "Prolactin rise (Domperidone); sedation", "safety": "CARDIAC QT ALERT: NEVER combine Domperidone + Ondansetron or macrolides! MD Rx only."}, {"cls": "Antiemetics (Emeset / Ondansetron Sched H Rx)", "sym": "Acute vomiting & retching crisis", "mech": "Selective 5-HT3 blockade at vagal CTZ center", "pro": "Non-sedating oral melt tablet without water", "con": "Transient headache; constipation", "safety": "Acute rescue only. Strictly ZERO Domperidone co-administration (QT risk)."}, {"cls": "Antispasmodics (Plain Drotin 40mg Rx)", "sym": "Gripping visceral smooth-muscle cramps", "mech": "Selective PDE-4 smooth-muscle relaxation", "pro": "Relieves colic without anticholinergic dry mouth", "con": "Rare mild dizziness or transient BP drop", "safety": "BAN Meftal-Spas (contains NSAID Mefenamic acid that harms stomach!). Never mask fever pain."}, {"cls": "Osmotic Laxatives (Lactulose / Isabgol OTC)", "sym": "Dry Bristol 1–2 stools stalling morning hunger", "mech": "Draws water softly into colon via non-stimulant osmosis", "pro": "Non-habit-forming; supports Bifidobacteria", "con": "Initial 2–3d mild gas; demands full glass water", "safety": "Avoid chronic stimulant Senna / Bisacodyl causing electrolyte depletion."}, {"cls": "Flora / Anti-Diarrheal (Enterogermina / Redotil)", "sym": "Dysbiosis or watery secretory stools", "mech": "B. clausii spore colonization / Enkephalinase fluid control", "pro": "Halts fluid loss without freezing bowel motility", "con": "Rare transient mild skin rash", "safety": "NEVER take Loperamide (Imodium) if fever or bloody stool exists — see MD immediately!"}]};
+  </script>
+  <script>
+    (function () {
+      "use strict";
+
+      var wgsAudioCtx = null;
+      var sfxMuted = localStorage.getItem("wgs_muted_v5") === "1";
+
+      function initSfxButton() {
+        var btn = document.getElementById("btn-sfx-mute");
+        if (!btn) return;
+        function sync() { btn.textContent = sfxMuted ? "🔇 Muted" : "🔊 SFX On"; }
+        sync();
+        btn.addEventListener("click", function () {
+          sfxMuted = !sfxMuted;
+          localStorage.setItem("wgs_muted_v5", sfxMuted ? "1" : "0");
+          sync();
+          if (!sfxMuted) playSfx("click");
+        });
+      }
+
+      function playSfx(kind) {
+        if (sfxMuted) return;
+        try {
+          var Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          if (!wgsAudioCtx) wgsAudioCtx = new Ctx();
+          if (wgsAudioCtx.state === "suspended") wgsAudioCtx.resume();
+          var now = wgsAudioCtx.currentTime;
+          var osc = wgsAudioCtx.createOscillator();
+          var gain = wgsAudioCtx.createGain();
+          osc.connect(gain);
+          gain.connect(wgsAudioCtx.destination);
+          if (kind === "click") {
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(620, now);
+            osc.frequency.exponentialRampToValueAtTime(340, now + 0.04);
+            gain.gain.setValueAtTime(0.08, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+            osc.start(now); osc.stop(now + 0.055);
+          } else if (kind === "done") {
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(540, now);
+            osc.frequency.setValueAtTime(780, now + 0.08);
+            gain.gain.setValueAtTime(0.11, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+            osc.start(now); osc.stop(now + 0.25);
+          } else {
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(880, now);
+            osc.frequency.exponentialRampToValueAtTime(640, now + 0.18);
+            gain.gain.setValueAtTime(0.14, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+            osc.start(now); osc.stop(now + 0.32);
+          }
+        } catch (e) {}
+      }
+
+      function initNavigation() {
+        var tabs = document.querySelectorAll(".nav-tab, .mob-tab");
+        var panels = document.querySelectorAll(".tab-panel");
+        var printBtn = document.getElementById("btn-print");
+
+        function switchTab(id) {
+          panels.forEach(function (p) { p.classList.toggle("active", p.id === id); });
+          tabs.forEach(function (t) {
+            var on = t.getAttribute("data-tab") === id;
+            t.classList.toggle("active", on);
+            if (t.hasAttribute("aria-selected")) t.setAttribute("aria-selected", on ? "true" : "false");
+          });
+          localStorage.setItem("wgs_tab_v5", id);
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+        tabs.forEach(function (b) {
+          b.addEventListener("click", function () {
+            var tid = b.getAttribute("data-tab");
+            if (tid) { playSfx("click"); switchTab(tid); }
+          });
+        });
+        var sv = localStorage.getItem("wgs_tab_v5");
+        if (sv && document.getElementById(sv)) switchTab(sv);
+        if (printBtn) printBtn.addEventListener("click", function () { playSfx("click"); window.print(); });
+      }
+
+      function initTodayAndSeason() {
+        var stages = {};
+        PROGRAM_DATA.rampStages.forEach(function (s) { stages[s.id] = s; });
+
+        var curBracket = Number(localStorage.getItem("wgs_bracket_v5") || "0");
+        var curStage = localStorage.getItem("wgs_stage_v5") || "2";
+        var brBtns = document.getElementById("bracket-btns");
+        var brPill = document.getElementById("hdr-bracket-pill");
+        var stPill = document.getElementById("hdr-stage-pill");
+        var bKcal = document.getElementById("ramp-banner-kcal");
+        var bMacro = document.getElementById("ramp-banner-macro");
+        var bRate = document.getElementById("ramp-banner-rate");
+        var bNote = document.getElementById("ramp-banner-note");
+
+        function applyTopMetrics() {
+          var br = PROGRAM_DATA.weightBrackets[curBracket] || PROGRAM_DATA.weightBrackets[0];
+          var st = stages[curStage] || stages["2"];
+          var bracketOffsets = [0, 200, 400, 550];
+          var offset = bracketOffsets[curBracket] || 0;
+          var adjKcal = st.kcal + offset;
+          var adjPro = st.proteinG + Math.round(offset * 0.045);
+          var adjCarb = st.carbG + Math.round((offset - Math.round(offset * 0.045) * 4) / 4);
+
+          if (brPill) brPill.textContent = "Bracket: " + br.bracket.split(" (")[0];
+          if (stPill) stPill.textContent = "Stage " + st.id + ": " + adjKcal.toLocaleString() + " kcal";
+          if (bKcal) bKcal.textContent = adjKcal.toLocaleString() + " kcal";
+          if (bMacro) bMacro.textContent = adjPro + "g P · " + st.fatG + "g F · " + adjCarb + "g C";
+          if (bRate) bRate.textContent = st.rate;
+          if (bNote) bNote.innerHTML = "<strong>" + st.label + " [" + br.bracket + "]:</strong> " + st.trigger + (offset > 0 ? " <em>(Includes +" + offset + " kcal heavier-frame adjustment: " + br.action + ")</em>" : "");
+
+          if (brBtns) Array.from(brBtns.children).forEach(function (b, i) { b.classList.toggle("btn-active", i === curBracket); });
+          ["1", "2", "3"].forEach(function (id) {
+            var btn = document.getElementById("ramp-stage-" + id);
+            if (btn) btn.classList.toggle("btn-active", id === curStage);
+          });
+          var brRows = document.getElementById("bracket-table-body");
+          if (brRows) Array.from(brRows.rows).forEach(function (tr, i) { tr.classList.toggle("row-highlight", i === curBracket); });
+          localStorage.setItem("wgs_bracket_v5", String(curBracket));
+          localStorage.setItem("wgs_stage_v5", curStage);
+        }
+
+        if (brBtns) {
+          Array.from(brBtns.children).forEach(function (b) {
+            b.addEventListener("click", function () {
+              curBracket = Number(b.getAttribute("data-bracket") || "0");
+              playSfx("done");
+              applyTopMetrics();
+            });
+          });
+        }
+        ["1", "2", "3"].forEach(function (id) {
+          var b = document.getElementById("ramp-stage-" + id);
+          if (b) b.addEventListener("click", function () { curStage = id; playSfx("click"); applyTopMetrics(); });
+        });
+        window.wgsApplyBracketFromCalc = function (wtKg) {
+          curBracket = wtKg >= 72 ? 3 : wtKg >= 67 ? 2 : wtKg >= 62 ? 1 : 0;
+          applyTopMetrics();
+        };
+        applyTopMetrics();
+
+        // Schedule Switcher
+        var sMap = { a: [document.getElementById("sched-btn-a"), document.getElementById("sched-panel-a")], b: [document.getElementById("sched-btn-b"), document.getElementById("sched-panel-b")], c: [document.getElementById("sched-btn-c"), document.getElementById("sched-panel-c")] };
+        function showSched(k) {
+          Object.keys(sMap).forEach(function (x) {
+            if (sMap[x][0]) sMap[x][0].classList.toggle("btn-active", x === k);
+            if (sMap[x][1]) sMap[x][1].classList.toggle("hidden-el", x !== k);
+          });
+          localStorage.setItem("wgs_sched_v5", k);
+        }
+        Object.keys(sMap).forEach(function (k) {
+          if (sMap[k][0]) sMap[k][0].addEventListener("click", function () { playSfx("click"); showSched(k); });
+        });
+        showSched(localStorage.getItem("wgs_sched_v5") || "a");
+
+        // Calorie-Neutral Lactose-Light Toggle
+        var lacBtn = document.getElementById("toggle-lactose");
+        var lacPill = document.getElementById("lactose-status-pill");
+        var isLac = localStorage.getItem("wgs_lactose_v5") === "1";
+        function syncLactose() {
+          document.querySelectorAll(".swappable").forEach(function (c) {
+            var v = isLac ? c.getAttribute("data-alt") : c.getAttribute("data-orig");
+            if (v) c.textContent = v;
+          });
+          if (lacBtn) {
+            lacBtn.textContent = isLac ? "🥛 LACTOSE-LIGHT ACTIVE (+Calorie Compensated)" : "🥛 Whole Dairy (Tap for Lactose-Light)";
+            lacBtn.classList.toggle("btn-active", isLac);
+          }
+          if (lacPill) {
+            lacPill.innerHTML = isLac
+              ? "<strong>✅ Calorie-Neutral Lactose-Light Active:</strong> Every Soy/Lactose-Free milk &amp; Sattu swap adds +45 to +95 kcal compensatory dates/PB/chana so total intake stays locked at 2,400 kcal."
+              : "<strong>🥛 Whole Dairy Mode Active:</strong> 250 ml milk (3.5% fat) + fresh Dahi. If bloat persists after Day 5, tap Lactose-Light above for automatic calorie-matched swaps.";
+          }
+        }
+        syncLactose();
+        if (lacBtn) lacBtn.addEventListener("click", function () { isLac = !isLac; localStorage.setItem("wgs_lactose_v5", isLac ? "1" : "0"); playSfx("done"); syncLactose(); });
+
+        // 4-Season Adaptation Switcher
+        var mo = new Date().getMonth();
+        var defSea = (mo >= 2 && mo <= 5) ? "summer" : (mo >= 6 && mo <= 8) ? "monsoon" : (mo === 9) ? "transition" : "winter";
+        var curSea = localStorage.getItem("wgs_season_v5") || defSea;
+        var seaBtns = document.getElementById("season-btns");
+        var seaPill = document.getElementById("hdr-season-pill");
+        var seaTbody = document.getElementById("season-table-body");
+        function applySeason(k) {
+          var d = PROGRAM_DATA.seasons.find(function (x) { return x.id === k; }) || PROGRAM_DATA.seasons[2];
+          var elT = document.getElementById("season-detail-title");
+          var elR = document.getElementById("season-detail-risk");
+          var elF = document.getElementById("season-detail-foods");
+          var elS = document.getElementById("season-detail-spices");
+          var elH = document.getElementById("season-detail-hydro");
+          var elTr = document.getElementById("season-detail-train");
+          if (elT) elT.textContent = d.name;
+          if (elR) elR.textContent = "Clinical Risk: " + d.risk;
+          if (elF) elF.textContent = "Seasonal Vehicles: " + d.foods;
+          if (elS) elS.textContent = "Spices Switch: " + d.spices;
+          if (elH) elH.textContent = "Hydration: " + d.hydration;
+          if (elTr) elTr.textContent = "Training Rule: " + d.trainingRule;
+          if (seaPill) seaPill.textContent = d.pill;
+          if (seaBtns) Array.from(seaBtns.children).forEach(function (b) { b.classList.toggle("btn-active", b.getAttribute("data-season") === k); });
+          if (seaTbody) Array.from(seaTbody.rows).forEach(function (tr) { tr.classList.toggle("row-highlight", tr.getAttribute("data-s") === k); });
+          localStorage.setItem("wgs_season_v5", k);
+        }
+        if (seaBtns) Array.from(seaBtns.children).forEach(function (b) { b.addEventListener("click", function () { playSfx("done"); applySeason(b.getAttribute("data-season")); }); });
+        applySeason(curSea);
+
+        // Sick Day Toggle
+        var sickBtn = document.getElementById("btn-sick-day");
+        var sickPanel = document.getElementById("sick-day-panel");
+        var sickOn = localStorage.getItem("wgs_sick_v5") === "1";
+        function syncSick() {
+          if (sickPanel) sickPanel.classList.toggle("hidden-el", !sickOn);
+          if (sickBtn) sickBtn.classList.toggle("btn-active", sickOn);
+        }
+        syncSick();
+        if (sickBtn) sickBtn.addEventListener("click", function () { sickOn = !sickOn; localStorage.setItem("wgs_sick_v5", sickOn ? "1" : "0"); playSfx("alert"); syncSick(); });
+
+        // Reusable checklist renderer helper
+        function mountCheckList(items, wrapId, txtId, fillId, storeKey, suffix) {
+          var wrap = document.getElementById(wrapId);
+          var txtEl = document.getElementById(txtId);
+          var fillEl = document.getElementById(fillId);
+          var st = JSON.parse(localStorage.getItem(storeKey) || "{}");
+          function draw() {
+            if (!wrap) return;
+            wrap.innerHTML = "";
+            var cnt = 0;
+            items.forEach(function (it) {
+              var on = !!st[it.id];
+              if (on) cnt++;
+              var d = document.createElement("div");
+              d.className = "check-item" + (on ? " checked" : "");
+              d.innerHTML = '<div class="check-box">' + (on ? "✓" : "") + '</div><div class="check-text"><div class="check-title">' + (it.panel || it.title) + '</div><div class="check-sub">' + (it.rulesOut ? it.rulesOut + " — " + it.impact : it.sub) + "</div></div>";
+              d.addEventListener("click", function () {
+                st[it.id] = !st[it.id];
+                localStorage.setItem(storeKey, JSON.stringify(st));
+                playSfx(st[it.id] ? "done" : "click");
+                draw();
+              });
+              wrap.appendChild(d);
+            });
+            if (txtEl) txtEl.textContent = cnt + " / " + items.length + " " + suffix;
+            if (fillEl) fillEl.style.width = Math.round((cnt / items.length) * 100) + "%";
+          }
+          draw();
+        }
+
+        mountCheckList(PROGRAM_DATA.bloodWorkup, "blood-checklist-wrap", "blood-progress-text", "blood-progress-fill", "wgs_blood_v5", "Checked");
+        mountCheckList(PROGRAM_DATA.sundayPrepChecklist, "prep-checklist-wrap", "prep-progress-text", null, "wgs_prep_v5", "Prepped");
+      }
+
+      function initNutrition() {
+        var synBtns = document.getElementById("synergy-btns");
+        function pickSyn(idx) {
+          var s = PROGRAM_DATA.synergies8[idx];
+          if (!s) return;
+          var eT = document.getElementById("synergy-detail-title");
+          var eG = document.getElementById("synergy-detail-gain");
+          var eM = document.getElementById("synergy-detail-mech");
+          var eR = document.getElementById("synergy-detail-rule");
+          var eTr = document.getElementById("synergy-detail-trap");
+          if (eT) eT.textContent = s.pair;
+          if (eG) eG.textContent = s.gain;
+          if (eM) eM.textContent = "Mechanism: " + s.mech;
+          if (eR) eR.textContent = "Kitchen Rule: " + s.rule;
+          if (eTr) eTr.textContent = "Trap: " + s.trap;
+          if (synBtns) Array.from(synBtns.children).forEach(function (b, i) { b.classList.toggle("btn-active", i === idx); });
+        }
+        if (synBtns) {
+          PROGRAM_DATA.synergies8.forEach(function (s, idx) {
+            var b = document.createElement("button"); b.type = "button"; b.className = "btn btn-sm";
+            b.textContent = s.pair;
+            b.addEventListener("click", function () { playSfx("click"); pickSyn(idx); });
+            synBtns.appendChild(b);
+          });
+          pickSyn(0);
+        }
+
+        var activeCat = "All";
+        var sfSearch = document.getElementById("sf-search");
+        var sfCatBtns = document.getElementById("sf-cat-btns");
+        var sfBtns = document.getElementById("sf-btns");
+        var sfTbody = document.getElementById("sf-table-body");
+
+        function pickSf(item) {
+          if (!item) return;
+          var map = {
+            "sf-detail-name": item.name, "sf-detail-cat": item.category,
+            "sf-detail-macros": item.macros, "sf-detail-transit": item.transit,
+            "sf-detail-slot": item.slot, "sf-detail-role": "Role: " + item.role,
+            "sf-detail-syn": "Synergy: " + item.synergy
+          };
+          Object.keys(map).forEach(function (id) { var el = document.getElementById(id); if (el) el.textContent = map[id]; });
+        }
+        function filterSf() {
+          var q = sfSearch ? sfSearch.value.trim().toLowerCase() : "";
+          var vis = PROGRAM_DATA.superfoods16.filter(function (s) {
+            return (activeCat === "All" || s.category === activeCat) && (!q || (s.name + " " + s.role + " " + s.synergy).toLowerCase().indexOf(q) !== -1);
+          });
+          if (sfBtns) {
+            sfBtns.innerHTML = "";
+            vis.forEach(function (item, i) {
+              var b = document.createElement("button"); b.type = "button"; b.className = "btn btn-sm" + (i === 0 ? " btn-active" : "");
+              b.textContent = item.name.split(" (")[0];
+              b.addEventListener("click", function () {
+                playSfx("click");
+                Array.from(sfBtns.children).forEach(function (c) { c.classList.remove("btn-active"); });
+                b.classList.add("btn-active");
+                pickSf(item);
+              });
+              sfBtns.appendChild(b);
+            });
+          }
+          if (sfTbody) {
+            Array.from(sfTbody.rows).forEach(function (tr, i) {
+              tr.style.display = vis.indexOf(PROGRAM_DATA.superfoods16[i]) !== -1 ? "" : "none";
+            });
+          }
+          if (vis.length > 0) pickSf(vis[0]);
+        }
+        if (sfCatBtns) Array.from(sfCatBtns.children).forEach(function (b) {
+          b.addEventListener("click", function () {
+            activeCat = b.getAttribute("data-cat") || "All";
+            Array.from(sfCatBtns.children).forEach(function (c) { c.classList.toggle("btn-active", c === b); });
+            playSfx("click"); filterSf();
+          });
+        });
+        if (sfSearch) sfSearch.addEventListener("input", filterSf);
+        filterSf();
+
+        var tKey = new Date().toISOString().slice(0, 10);
+        var snWrap = document.getElementById("snack-checklist");
+        var snBadge = document.getElementById("snack-count-badge");
+        var snSt = JSON.parse(localStorage.getItem("wgs_snacks_v5_" + tKey) || "{}");
+        function drawSnacks() {
+          if (!snWrap) return;
+          snWrap.innerHTML = "";
+          var c = 0;
+          PROGRAM_DATA.snackRecipes4.forEach(function (sn) {
+            var on = !!snSt[sn.id]; if (on) c++;
+            var d = document.createElement("div"); d.className = "check-item" + (on ? " checked" : "");
+            d.innerHTML = '<div class="check-box">' + (on ? "✓" : "") + '</div><div class="check-text"><div class="check-title">' + sn.title + '</div><div class="check-sub">' + sn.sub + "</div></div>";
+            d.addEventListener("click", function () {
+              snSt[sn.id] = !snSt[sn.id]; localStorage.setItem("wgs_snacks_v5_" + tKey, JSON.stringify(snSt));
+              playSfx(snSt[sn.id] ? "done" : "click"); drawSnacks();
+            });
+            snWrap.appendChild(d);
+          });
+          if (snBadge) snBadge.textContent = c + " / 4 Today";
+        }
+        drawSnacks();
+      }
+
+      function initGutAndPharma() {
+        var tBtns = document.getElementById("triage-btns");
+        function pickT(i) {
+          var d = PROGRAM_DATA.triage8[i]; if (!d) return;
+          var eT = document.getElementById("triage-title"); var eC = document.getElementById("triage-cause");
+          var eR = document.getElementById("triage-rescue"); var eF = document.getElementById("triage-fix");
+          if (eT) eT.textContent = d.sym; if (eC) eC.textContent = "Root Cause: " + d.cause;
+          if (eR) eR.textContent = "5-Min Rescue: " + d.rescue; if (eF) eF.textContent = "Long-Term Fix: " + d.fix;
+          if (tBtns) Array.from(tBtns.children).forEach(function (b, idx) { b.classList.toggle("btn-active", idx === i); });
+        }
+        if (tBtns) {
+          PROGRAM_DATA.triage8.forEach(function (d, i) {
+            var b = document.createElement("button"); b.type = "button"; b.className = "btn btn-sm"; b.textContent = d.sym;
+            b.addEventListener("click", function () { playSfx("click"); pickT(i); }); tBtns.appendChild(b);
+          });
+          pickT(0);
+        }
+
+        var spBtns = document.getElementById("spice-btns");
+        function pickSp(i) {
+          var s = PROGRAM_DATA.carminatives6[i]; if (!s) return;
+          var map = {
+            "spice-name": s.name, "spice-therm": s.thermal,
+            "spice-bio": "Bioactives: " + s.actives, "spice-mech": "Mechanism: " + s.mech,
+            "spice-target": "Primary Target: " + s.target, "spice-dose": "Dose & Guardrail: " + s.dose
+          };
+          Object.keys(map).forEach(function (id) { var el = document.getElementById(id); if (el) el.textContent = map[id]; });
+          if (spBtns) Array.from(spBtns.children).forEach(function (b, idx) { b.classList.toggle("btn-active", idx === i); });
+        }
+        if (spBtns) {
+          PROGRAM_DATA.carminatives6.forEach(function (s, i) {
+            var b = document.createElement("button"); b.type = "button"; b.className = "btn btn-sm"; b.textContent = s.name.split(" (")[0];
+            b.addEventListener("click", function () { playSfx("click"); pickSp(i); }); spBtns.appendChild(b);
+          });
+          pickSp(0);
+        }
+
+        var tKey = new Date().toISOString().slice(0, 10);
+        var brWrap = document.getElementById("brew-checklist");
+        var brBadge = document.getElementById("brew-count-badge");
+        var brSt = JSON.parse(localStorage.getItem("wgs_brews_v5_" + tKey) || "{}");
+        function drawBrews() {
+          if (!brWrap) return;
+          brWrap.innerHTML = "";
+          var c = 0;
+          PROGRAM_DATA.dailyBrews4.forEach(function (br) {
+            var on = !!brSt[br.id]; if (on) c++;
+            var d = document.createElement("div"); d.className = "check-item" + (on ? " checked" : "");
+            d.innerHTML = '<div class="check-box">' + (on ? "✓" : "") + '</div><div class="check-text"><div class="check-title">' + br.title + '</div><div class="check-sub">' + br.sub + "</div></div>";
+            d.addEventListener("click", function () {
+              brSt[br.id] = !brSt[br.id]; localStorage.setItem("wgs_brews_v5_" + tKey, JSON.stringify(brSt));
+              playSfx(brSt[br.id] ? "done" : "click"); drawBrews();
+            });
+            brWrap.appendChild(d);
+          });
+          if (brBadge) brBadge.textContent = c + " / 4 Today";
+        }
+        drawBrews();
+
+        var phS = document.getElementById("pharma-search");
+        var phB = document.getElementById("pharma-table-body");
+        var phC = document.getElementById("pharma-count");
+        if (phS && phB) {
+          phS.addEventListener("input", function () {
+            var q = phS.value.trim().toLowerCase();
+            var v = 0;
+            Array.from(phB.rows).forEach(function (tr) {
+              var ok = !q || tr.textContent.toLowerCase().indexOf(q) !== -1;
+              tr.style.display = ok ? "" : "none";
+              if (ok) v++;
+            });
+            if (phC) phC.textContent = v + " / " + phB.rows.length + " Shown";
+          });
+        }
+      }
+
+      function initTrainingAndLogger() {
+        // Guided 5-Min Warmup Timer
+        var wuBtn = document.getElementById("btn-wu-start");
+        var wuStop = document.getElementById("btn-wu-stop");
+        var wuPill = document.getElementById("wu-status-pill");
+        var wuCue = document.getElementById("wu-active-cue");
+        var wuInt = null;
+        var wuSec = 300;
+        function stopWu(msg) {
+          if (wuInt) { clearInterval(wuInt); wuInt = null; }
+          if (wuPill && msg) wuPill.textContent = msg;
+        }
+        if (wuBtn) {
+          wuBtn.addEventListener("click", function () {
+            if (wuInt) return;
+            wuSec = 300; playSfx("done");
+            function tickWu() {
+              var stepIdx = Math.min(4, Math.floor((300 - wuSec) / 60));
+              var item = PROGRAM_DATA.workouts.warmup5m[stepIdx];
+              var m = Math.floor(wuSec / 60), s = wuSec % 60;
+              if (wuPill) wuPill.textContent = "Step " + (stepIdx + 1) + "/5 (" + m + ":" + (s < 10 ? "0" : "") + s + ")";
+              if (wuCue && item) wuCue.innerHTML = "<strong>" + item.step + ":</strong> " + item.cue;
+              if (wuSec > 0 && wuSec < 300 && wuSec % 60 === 0) playSfx("done");
+              if (wuSec <= 0) {
+                stopWu("✅ Warm-Up Complete!");
+                if (wuCue) wuCue.textContent = "All 5 joint steps complete — joints lubricated & ready for Set 1!";
+                playSfx("alert");
+                return;
+              }
+              wuSec--;
+            }
+            tickWu();
+            wuInt = setInterval(tickWu, 1000);
+          });
+        }
+        if (wuStop) wuStop.addEventListener("click", function () { stopWu("Ready (5 x 60s)"); playSfx("click"); });
+
+        // Stage 1 / Stage 2 Switch + Phase 1/2/3 Interactive Logger
+        var t1 = document.getElementById("track-btn-stage1"), t2 = document.getElementById("track-btn-stage2");
+        var p1 = document.getElementById("panel-stage1"), p2 = document.getElementById("panel-stage2");
+        function setTrack(w) {
+          if (t1) t1.classList.toggle("btn-active", w === 1); if (t2) t2.classList.toggle("btn-active", w === 2);
+          if (p1) p1.classList.toggle("hidden-el", w !== 1); if (p2) p2.classList.toggle("hidden-el", w !== 2);
+          localStorage.setItem("wgs_track_v5", String(w));
+        }
+        if (t1) t1.addEventListener("click", function () { playSfx("click"); setTrack(1); });
+        if (t2) t2.addEventListener("click", function () { playSfx("click"); setTrack(2); });
+        setTrack(Number(localStorage.getItem("wgs_track_v5") || "1"));
+
+        var curPhase = localStorage.getItem("wgs_wo_phase_v5") || "phase1";
+        var woState = JSON.parse(localStorage.getItem("wgs_workouts_v5") || "{}");
+        var woList = document.getElementById("wo-logger-list");
+        var woRule = document.getElementById("wo-phase-rule");
+
+        function drawWorkouts() {
+          var pObj = PROGRAM_DATA.workouts[curPhase] || PROGRAM_DATA.workouts.phase1;
+          if (woRule) woRule.textContent = pObj.label + " — " + pObj.rule;
+          ["phase1", "phase2", "phase3"].forEach(function (pk, idx) {
+            var b = document.getElementById("phase-btn-" + (idx + 1));
+            if (b) b.classList.toggle("btn-active", pk === curPhase);
+          });
+          if (!woList) return;
+          woList.innerHTML = "";
+          pObj.exercises.forEach(function (ex) {
+            var rec = woState[ex.id] || { reps: ex.defaultTargetReps - 2, kg: 0, streakAtMax: 0 };
+            var readyUp = rec.streakAtMax >= 2;
+            var row = document.createElement("div");
+            row.className = "wo-row" + (readyUp ? " ready-up" : "");
+            row.innerHTML =
+              '<div><strong>' + ex.name + '</strong> <span class="pill pill-cyan">' + ex.pattern + ' · ' + ex.setsReps + '</span>' +
+              (readyUp ? ' <span class="pill pill-emerald">⭐ LEVEL UP READY (2x Max)!</span>' : '') +
+              '<div style="font-size:0.78rem; color:var(--text-muted); margin-top:2px;">' + ex.cue + '</div></div>' +
+              '<div><small style="color:var(--text-muted)">Reps/Set</small><input type="number" min="1" max="50" value="' + rec.reps + '" class="wo-rep-in"></div>' +
+              '<div><small style="color:var(--text-muted)">Bag kg</small><input type="number" min="0" max="40" step="0.5" value="' + rec.kg + '" class="wo-kg-in"></div>' +
+              '<div style="text-align:center;"><small style="color:var(--text-muted)">Max Streak</small><div style="font-weight:800; color:' + (readyUp ? "var(--emerald)" : "var(--amber)") + ';">' + rec.streakAtMax + ' / 2</div></div>' +
+              '<div><button type="button" class="btn btn-sm btn-primary wo-log-btn">✓ Log Set</button></div>';
+
+            var repIn = row.querySelector(".wo-rep-in");
+            var kgIn = row.querySelector(".wo-kg-in");
+            var logBtn = row.querySelector(".wo-log-btn");
+            if (logBtn) {
+              logBtn.addEventListener("click", function () {
+                var repsVal = Number(repIn ? repIn.value : rec.reps) || rec.reps;
+                var kgVal = Number(kgIn ? kgIn.value : rec.kg) || 0;
+                var nextStreak = repsVal >= ex.defaultTargetReps ? Math.min(2, rec.streakAtMax + 1) : 0;
+                woState[ex.id] = { reps: repsVal, kg: kgVal, streakAtMax: nextStreak };
+                localStorage.setItem("wgs_workouts_v5", JSON.stringify(woState));
+                playSfx(nextStreak >= 2 ? "alert" : "done");
+                drawWorkouts();
+              });
+            }
+            woList.appendChild(row);
+          });
+        }
+        ["phase1", "phase2", "phase3"].forEach(function (pk, idx) {
+          var b = document.getElementById("phase-btn-" + (idx + 1));
+          if (b) b.addEventListener("click", function () { curPhase = pk; localStorage.setItem("wgs_wo_phase_v5", pk); playSfx("click"); drawWorkouts(); });
+        });
+        drawWorkouts();
+
+        // Chronobiology
+        var chBtns = document.getElementById("chrono-btns");
+        function pickCh(idx) {
+          var w = PROGRAM_DATA.chronoWindows[idx]; if (!w) return;
+          var m = { "chrono-title": w.name, "chrono-verdict": w.verdict, "chrono-slot": "Slot: " + w.slot, "chrono-bio": w.status, "chrono-note": "Action: " + w.note };
+          Object.keys(m).forEach(function (id) { var el = document.getElementById(id); if (el) el.textContent = m[id]; });
+          if (chBtns) Array.from(chBtns.children).forEach(function (b, i) { b.classList.toggle("btn-active", i === idx); });
+        }
+        if (chBtns) {
+          PROGRAM_DATA.chronoWindows.forEach(function (w, i) {
+            var b = document.createElement("button"); b.type = "button"; b.className = "btn btn-sm";
+            b.textContent = w.name.split(". ")[1] || w.name;
+            b.addEventListener("click", function () { playSfx("click"); pickCh(i); });
+            chBtns.appendChild(b);
+          });
+          pickCh(5);
+        }
+
+        // Rest Timer
+        var tDisp = document.getElementById("timer-display"), tLbl = document.getElementById("timer-phase-label");
+        var bSt = document.getElementById("timer-start"), bPa = document.getElementById("timer-pause"), bRe = document.getElementById("timer-reset");
+        var baseS = 90, remS = 90, tId = null;
+        function fmt(s) { var m = Math.floor(s / 60), r = s % 60; return (m < 10 ? "0" : "") + m + ":" + (r < 10 ? "0" : "") + r; }
+        function drawT() { if (tDisp) tDisp.textContent = fmt(remS); }
+        function stopT() { if (tId) { clearInterval(tId); tId = null; } }
+        document.querySelectorAll(".timer-preset").forEach(function (p) {
+          p.addEventListener("click", function () {
+            stopT(); baseS = Number(p.getAttribute("data-sec") || "90"); remS = baseS;
+            document.querySelectorAll(".timer-preset").forEach(function (x) { x.classList.toggle("btn-active", x === p); });
+            if (tLbl) tLbl.textContent = baseS + "s Rest Target"; drawT(); playSfx("click");
+          });
+        });
+        if (bSt) bSt.addEventListener("click", function () {
+          if (tId) return; if (remS <= 0) remS = baseS; playSfx("click");
+          if (tLbl) tLbl.textContent = "Resting...";
+          tId = setInterval(function () {
+            remS--; drawT();
+            if (remS > 0 && remS <= 3) playSfx("click");
+            if (remS <= 0) { stopT(); if (tLbl) tLbl.textContent = "🔔 Next Set (3-1-1)!"; playSfx("alert"); }
+          }, 1000);
+        });
+        if (bPa) bPa.addEventListener("click", function () { stopT(); if (tLbl) tLbl.textContent = "Paused"; playSfx("click"); });
+        if (bRe) bRe.addEventListener("click", function () { stopT(); remS = baseS; drawT(); if (tLbl) tLbl.textContent = baseS + "s Rest Target"; playSfx("click"); });
+        drawT();
+      }
+
+      function initProgressAndBackup() {
+        var today = new Date().toISOString().slice(0, 10);
+        var inDt = document.getElementById("log-date"), inWt = document.getElementById("log-weight"), inWs = document.getElementById("log-waist");
+        var btnAdd = document.getElementById("btn-log-entry"), btnRst = document.getElementById("btn-reset-logs");
+        var tbody = document.getElementById("log-history-body"), svg = document.getElementById("weight-svg-chart");
+        var advB = document.getElementById("trend-advisor-badge"), advM = document.getElementById("trend-advisor-msg");
+        if (inDt && !inDt.value) inDt.value = today;
+
+        var logs = JSON.parse(localStorage.getItem("wgs_logs_v5") || "null") || [{ date: today, weight: 57.0, waist: 71.0 }];
+        function renderAll() {
+          logs.sort(function (a, b) { return a.date.localeCompare(b.date); });
+          localStorage.setItem("wgs_logs_v5", JSON.stringify(logs));
+          if (svg) {
+            var W = 520, H = 200, pL = 44, pR = 20, pT = 20, pB = 30, pw = W - pL - pR, ph = H - pT - pB;
+            var wts = logs.map(function (l) { return l.weight; });
+            var minW = Math.min.apply(null, wts.concat([55])) - 1, maxW = Math.max.apply(null, wts.concat([65])) + 1;
+            var span = Math.max(maxW - minW, 4);
+            function yP(w) { return pT + ph - ((w - minW) / span) * ph; }
+            function xP(i) { return logs.length <= 1 ? pL + pw / 2 : pL + (i / (logs.length - 1)) * pw; }
+            var s = "";
+            [minW, minW + span * 0.5, maxW].forEach(function (v) {
+              var y = yP(v);
+              s += '<line x1="' + pL + '" y1="' + y + '" x2="' + (W - pR) + '" y2="' + y + '" stroke="#283554" stroke-dasharray="4 4"/>';
+              s += '<text x="6" y="' + (y + 4) + '" fill="#94a3b8" font-size="11">' + v.toFixed(1) + "</text>";
+            });
+            if (63 >= minW && 63 <= maxW) {
+              var y63 = yP(63);
+              s += '<line x1="' + pL + '" y1="' + y63 + '" x2="' + (W - pR) + '" y2="' + y63 + '" stroke="#22c55e" stroke-dasharray="6 3" opacity="0.7"/>';
+              s += '<text x="' + (W - pR - 86) + '" y="' + (y63 - 5) + '" fill="#22c55e" font-size="10" font-weight="700">Mo 3 Goal 63kg</text>';
+            }
+            if (logs.length > 1) s += '<polyline fill="none" stroke="#38bdf8" stroke-width="3" points="' + logs.map(function (l, i) { return xP(i).toFixed(1) + "," + yP(l.weight).toFixed(1); }).join(" ") + '"/>';
+            logs.forEach(function (l, i) {
+              var cx = xP(i), cy = yP(l.weight);
+              s += '<circle cx="' + cx + '" cy="' + cy + '" r="5" fill="#38bdf8" stroke="#0a0f1d" stroke-width="2"/>';
+              s += '<text x="' + cx + '" y="' + (cy - 9) + '" text-anchor="middle" fill="#f1f5f9" font-size="10" font-weight="700">' + l.weight.toFixed(1) + "</text>";
+            });
+            svg.innerHTML = s;
+          }
+          if (advB && advM) {
+            if (logs.length < 2) {
+              advB.textContent = "Need 2+ Weigh-Ins";
+              advM.textContent = "Weigh in every Sunday morning fasted. Once 2+ dates exist, the coach auto-tunes calories (+/-150 kcal) cleanly.";
+            } else {
+              var f = logs[0], lst = logs[logs.length - 1];
+              var wks = Math.max(1, (new Date(lst.date) - new Date(f.date)) / 604800000);
+              var rate = (lst.weight - f.weight) / wks, wd = lst.waist - f.waist;
+              if (rate < 0.2) { advB.textContent = "Slow -> +150 kcal"; advM.textContent = "Pace " + rate.toFixed(2) + " kg/wk. Add 1 tbsp PB or 4 Kimia Dates + 25g Makhana daily (+150 kcal) or step Weight Bracket up."; }
+              else if (rate <= 0.7 && wd <= 2.0) { advB.textContent = "Gold Zone (" + rate.toFixed(2) + " kg/wk)"; advM.textContent = "Clean lean gain pace (waist +" + wd.toFixed(1) + " cm). Hold calories steady & keep chasing Double Progression!"; }
+              else { advB.textContent = "Fast -> Audit Intake"; advM.textContent = "Rate " + rate.toFixed(2) + " kg/wk, waist +" + wd.toFixed(1) + " cm. Hold Stage 2 instead of Stage 3 or trim excess oil/dates."; }
+            }
+          }
+          if (tbody) {
+            tbody.innerHTML = "";
+            logs.forEach(function (l, i) {
+              var bmi = (l.weight / (1.83 * 1.83)).toFixed(2);
+              var del = i === 0 ? "Baseline" : ((l.weight - logs[i - 1].weight >= 0 ? "+" : "") + (l.weight - logs[i - 1].weight).toFixed(2) + " kg");
+              var tr = document.createElement("tr");
+              tr.innerHTML = '<td class="col-nowrap">' + l.date + '</td><td><strong>' + l.weight.toFixed(1) + ' kg</strong></td><td>' + bmi + '</td><td>' + l.waist.toFixed(1) + ' cm</td><td>' + del + '</td><td></td>';
+              var db = document.createElement("button"); db.type = "button"; db.className = "btn btn-sm btn-danger"; db.textContent = "✕";
+              db.addEventListener("click", function () { if (logs.length <= 1) return; logs.splice(i, 1); playSfx("click"); renderAll(); });
+              tr.cells[5].appendChild(db); tbody.appendChild(tr);
+            });
+          }
+        }
+        if (btnAdd) btnAdd.addEventListener("click", function () {
+          var dt = inDt && inDt.value ? inDt.value : today, wt = parseFloat(inWt ? inWt.value : "57"), ws = parseFloat(inWs ? inWs.value : "71");
+          if (isNaN(wt) || wt < 30 || wt > 200) return;
+          var idx = logs.findIndex(function (x) { return x.date === dt; });
+          if (idx >= 0) logs[idx] = { date: dt, weight: wt, waist: isNaN(ws) ? 71.0 : ws };
+          else logs.push({ date: dt, weight: wt, waist: isNaN(ws) ? 71.0 : ws });
+          playSfx("done"); renderAll();
+        });
+        if (btnRst) btnRst.addEventListener("click", function () { logs = [{ date: today, weight: 57.0, waist: 71.0 }]; playSfx("click"); renderAll(); });
+        renderAll();
+
+        // Date-Aware Habits
+        var hDL = document.getElementById("habit-date-label"), hStr = document.getElementById("habit-streak-badge"), hTxt = document.getElementById("habit-progress-text"), hFill = document.getElementById("habit-progress-fill");
+        var hT1 = document.getElementById("habit-checklist-tier1"), hT2 = document.getElementById("habit-checklist-tier2"), hRst = document.getElementById("btn-reset-habits");
+        if (hDL) hDL.textContent = today;
+        var t1L = [
+          { id: "hb_kcal", title: "[T1] Hit Active Ramp & Weight-Bracket Target", sub: "Stage 1/2/3 kcal w/ Lactose-Light parity if active" },
+          { id: "hb_water", title: "[T1] Season-Adjusted Water Strictly Between Meals", sub: "2.75 L Winter -> 3.75 L Summer (30m pre to 40m post buffer)" },
+          { id: "hb_train", title: "[T1] Warm-Up + 1:1 Home Session + Cool-Down", sub: "Or 8,000 brisk recovery steps on rest days" },
+          { id: "hb_buf", title: "[T1] Reflux Buffer & Upright Eating (20x Chew)", sub: "Stick-blended smoothies; stay upright >=90–120m pre-sleep" },
+          { id: "hb_sleep", title: "[T1] 7.5–8.5 Hours Dark Anabolic Sleep", sub: "Maximizes Stage 3–4 growth hormone & muscular recovery" }
+        ];
+        var t2L = [
+          { id: "hb_soak", title: "[T2] Wakeup 8 Munakka + 6 Peeled Almonds", sub: "Primes sluggish bowels cleanly on waking" },
+          { id: "hb_motil", title: "[T2] Seasonal Spice Protocol (CCF Tea / Variyari / Hing)", sub: "Season-matched motility support without drug dependency" }
+        ];
+        var hStore = JSON.parse(localStorage.getItem("wgs_habits_by_date_v5") || "{}");
+        if (!hStore[today]) hStore[today] = {};
+        function drawHabits() {
+          localStorage.setItem("wgs_habits_by_date_v5", JSON.stringify(hStore));
+          var day = hStore[today], done = 0, total = t1L.length + t2L.length;
+          function mount(tgt, arr) {
+            if (!tgt) return;
+            tgt.innerHTML = "";
+            arr.forEach(function (h) {
+              var on = !!day[h.id]; if (on) done++;
+              var r = document.createElement("div"); r.className = "check-item" + (on ? " checked" : "");
+              r.innerHTML = '<div class="check-box">' + (on ? "✓" : "") + '</div><div class="check-text"><div class="check-title">' + h.title + '</div><div class="check-sub">' + h.sub + "</div></div>";
+              r.addEventListener("click", function () { day[h.id] = !day[h.id]; playSfx(day[h.id] ? "done" : "click"); drawHabits(); });
+              tgt.appendChild(r);
+            });
+          }
+          mount(hT1, t1L); mount(hT2, t2L);
+          var st = 0, d = new Date();
+          for (var i = 0; i < 60; i++) {
+            var k = d.toISOString().slice(0, 10), rec = hStore[k], d1 = rec ? t1L.filter(function (x) { return !!rec[x.id]; }).length : 0;
+            if (d1 >= 4) { st++; d.setDate(d.getDate() - 1); } else if (i === 0) { d.setDate(d.getDate() - 1); } else break;
+          }
+          if (hTxt) hTxt.textContent = done + " / " + total + " Done";
+          if (hFill) hFill.style.width = Math.round((done / total) * 100) + "%";
+          if (hStr) hStr.textContent = "🔥 Streak: " + st + " Days";
+        }
+        if (hRst) hRst.addEventListener("click", function () { hStore[today] = {}; playSfx("click"); drawHabits(); });
+        drawHabits();
+
+        // JSON Export & Restore Backup
+        var exBtn = document.getElementById("btn-export-json");
+        var imIn = document.getElementById("input-import-json");
+        var bkSt = document.getElementById("backup-status");
+        function showBackupMsg(txt) {
+          if (!bkSt) return;
+          bkSt.textContent = txt;
+          bkSt.classList.remove("hidden-el");
+        }
+        if (exBtn) {
+          exBtn.addEventListener("click", function () {
+            var dump = {};
+            for (var i = 0; i < localStorage.length; i++) {
+              var k = localStorage.key(i);
+              if (k && k.indexOf("wgs_") === 0) dump[k] = localStorage.getItem(k);
+            }
+            var blob = new Blob([JSON.stringify(dump, null, 2)], { type: "application/json" });
+            var a = document.createElement("a");
+            a.href = URL.createObjectURL(blob);
+            a.download = "weight_gain_backup_" + today + ".json";
+            a.click();
+            playSfx("done");
+            showBackupMsg("✅ Exported " + Object.keys(dump).length + " saved tracker modules to weight_gain_backup_" + today + ".json");
+          });
+        }
+        if (imIn) {
+          imIn.addEventListener("change", function (ev) {
+            var file = ev.target.files && ev.target.files[0];
+            if (!file) return;
+            var reader = new FileReader();
+            reader.onload = function () {
+              try {
+                var parsed = JSON.parse(String(reader.result || "{}"));
+                var count = 0;
+                Object.keys(parsed).forEach(function (k) {
+                  if (k.indexOf("wgs_") === 0) { localStorage.setItem(k, String(parsed[k])); count++; }
+                });
+                playSfx("done");
+                showBackupMsg("✅ Restored " + count + " records! Reloading cockpit in 1s...");
+                setTimeout(function () { window.location.reload(); }, 900);
+              } catch (err) {
+                showBackupMsg("❌ Invalid backup JSON file.");
+              }
+            };
+            reader.readAsText(file);
+          });
+        }
+      }
+
+      function initCalculator() {
+        var aEl = document.getElementById("calc-age"), hEl = document.getElementById("calc-height"), wEl = document.getElementById("calc-weight");
+        var acEl = document.getElementById("calc-activity"), sEl = document.getElementById("calc-surplus");
+        var btn = document.getElementById("calc-btn"), synBtn = document.getElementById("btn-sync-bracket");
+
+        function runC() {
+          var a = Math.max(15, parseFloat(aEl ? aEl.value : "24") || 24);
+          var h = Math.max(120, parseFloat(hEl ? hEl.value : "183") || 183);
+          var w = Math.max(35, parseFloat(wEl ? wEl.value : "57") || 57);
+          var mult = parseFloat(acEl ? acEl.value : "1.20") || 1.2;
+          var sur = parseFloat(sEl ? sEl.value : "480") || 480;
+          var bmr = Math.round(10 * w + 6.25 * h - 5 * a + 5);
+          var tdee = Math.round(bmr * mult);
+          var tgt = tdee + sur;
+          var bmi = (w / Math.pow(h / 100, 2)).toFixed(2);
+          var prot = Math.round(w * 2.0);
+          var fat = Math.round((tgt * 0.35) / 9);
+          var carb = Math.round((tgt - (prot * 4 + fat * 9)) / 4);
+          var mo = ((sur * 30) / 7700).toFixed(1);
+          var m = { "out-bmr": bmr.toLocaleString(), "out-tdee": tdee.toLocaleString(), "out-target": tgt.toLocaleString() + " kcal", "out-bmi": bmi, "out-prot": prot + "g", "out-fat": fat + "g", "out-carb": carb + "g", "out-proj": "+" + mo + " kg/mo" };
+          Object.keys(m).forEach(function (id) { var el = document.getElementById(id); if (el) el.textContent = m[id]; });
+        }
+        [aEl, hEl, wEl, acEl, sEl].forEach(function (el) { if (el) el.addEventListener("change", runC); });
+        if (btn) btn.addEventListener("click", function () { playSfx("done"); runC(); });
+        if (synBtn) synBtn.addEventListener("click", function () {
+          var wt = parseFloat(wEl ? wEl.value : "57") || 57;
+          if (window.wgsApplyBracketFromCalc) window.wgsApplyBracketFromCalc(wt);
+          playSfx("done");
+        });
+        runC();
+      }
+
+      var bootModules = [
+        ["SfxMute", initSfxButton],
+        ["Navigation", initNavigation],
+        ["TodayAndSeason", initTodayAndSeason],
+        ["Nutrition", initNutrition],
+        ["GutAndPharma", initGutAndPharma],
+        ["TrainingAndLogger", initTrainingAndLogger],
+        ["ProgressAndBackup", initProgressAndBackup],
+        ["Calculator", initCalculator]
+      ];
+      document.addEventListener("DOMContentLoaded", function () {
+        bootModules.forEach(function (p) {
+          try { p[1](); } catch (err) { console.error("[WGS v5 Boot Error in " + p[0] + "]:", err); }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

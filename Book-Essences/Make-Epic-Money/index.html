@@ -1,0 +1,1465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <title>Make Epic Money — Master Essence & Interactive Playbook</title>
+  <style>
+    :root {
+      --bg-amoled: #000000;
+      --bg-surface: #0b0e14;
+      --bg-elevated: #121722;
+      --bg-hover: #182030;
+      --border: rgba(255, 255, 255, 0.10);
+      --border-strong: rgba(16, 185, 129, 0.35);
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --emerald: #10b981;
+      --gold: #f59e0b;
+      --cyan: #38bdf8;
+      --rose: #f43f5e;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --nav-height: 64px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      background: var(--bg-amoled);
+      color: var(--text);
+      font-family: var(--font-sans);
+      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: var(--bg-amoled);
+      color: var(--text);
+      line-height: 1.62;
+      padding: 12px 14px calc(var(--nav-height) + env(safe-area-inset-bottom, 16px) + 24px);
+      min-height: 100dvh;
+    }
+
+    .app-shell {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    /* Hero Header */
+    .hero {
+      background: linear-gradient(145deg, rgba(16, 185, 129, 0.14), rgba(245, 158, 11, 0.08) 55%, rgba(56, 189, 248, 0.08));
+      border: 1px solid rgba(16, 185, 129, 0.30);
+      border-radius: 18px;
+      padding: 20px 18px;
+      margin-bottom: 14px;
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: rgba(16, 185, 129, 0.16);
+      color: var(--emerald);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+    }
+
+    .sfx-btn {
+      background: var(--bg-elevated);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      min-height: 44px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      touch-action: manipulation;
+      user-select: none;
+    }
+    .sfx-btn.active { color: var(--emerald); border-color: var(--border-strong); }
+
+    h1 {
+      font-size: clamp(1.45rem, 3.6vw, 2.2rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      background: linear-gradient(90deg, #10b981, #38bdf8, #f59e0b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 6px;
+    }
+
+    .hero-sub {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    /* Search & Quick Controls */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(0, 0, 0, 0.92);
+      backdrop-filter: blur(12px);
+      padding: 10px 0;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .search-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 0;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: var(--text);
+      padding: 12px 14px;
+      font-size: 16px;
+      min-height: 48px;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--emerald); }
+
+    .clear-btn {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      border-radius: 12px;
+      padding: 0 14px;
+      min-height: 48px;
+      font-weight: 600;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .desktop-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .nav-tab {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 10px 14px;
+      min-height: 48px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      touch-action: manipulation;
+      user-select: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .nav-tab:hover { background: var(--bg-hover); color: var(--text); }
+    .nav-tab.active {
+      background: rgba(16, 185, 129, 0.16);
+      color: var(--emerald);
+      border-color: var(--emerald);
+    }
+
+    .view-panel { display: none; }
+    .view-panel.active { display: block; }
+
+    /* Action Bar for Playbook */
+    .playbook-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .btn-ghost {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 8px 14px;
+      min-height: 44px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .btn-ghost:hover { border-color: var(--cyan); color: var(--cyan); }
+
+    .search-status {
+      font-size: 0.85rem;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    /* Accordion Module Cards */
+    .module-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+    .module-card.hidden-by-search { display: none; }
+
+    .module-header {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      padding: 16px;
+      min-height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+      cursor: pointer;
+      user-select: none;
+      touch-action: manipulation;
+    }
+    .module-header:hover { background: rgba(255, 255, 255, 0.03); }
+
+    .module-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .mod-tag {
+      flex-shrink: 0;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--cyan);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    .mod-title {
+      font-size: 1.03rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .chevron {
+      flex-shrink: 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      transition: transform 0.2s ease;
+    }
+    .module-card.open .chevron { transform: rotate(180deg); color: var(--emerald); }
+
+    .module-body {
+      display: none;
+      padding: 0 16px 18px;
+      border-top: 1px solid var(--border);
+    }
+    .module-card.open .module-body { display: block; }
+
+    .module-body h3 {
+      color: var(--emerald);
+      font-size: 0.98rem;
+      margin: 16px 0 8px;
+      font-weight: 700;
+    }
+
+    .module-body p { margin-bottom: 10px; color: #e2e8f0; font-size: 0.94rem; }
+
+    .module-body ul, .module-body ol {
+      padding-left: 20px;
+      margin-bottom: 12px;
+      color: #e2e8f0;
+      font-size: 0.93rem;
+    }
+    .module-body li { margin-bottom: 6px; }
+
+    .callout {
+      background: rgba(16, 185, 129, 0.08);
+      border-left: 3px solid var(--emerald);
+      border-radius: 0 10px 10px 0;
+      padding: 11px 14px;
+      margin: 12px 0;
+      font-size: 0.92rem;
+    }
+    .callout.gold {
+      background: rgba(245, 158, 11, 0.09);
+      border-left-color: var(--gold);
+    }
+    .callout.rose {
+      background: rgba(244, 63, 94, 0.09);
+      border-left-color: var(--rose);
+    }
+
+    .formula-box {
+      font-family: var(--font-mono);
+      background: #06080c;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin: 10px 0;
+      font-size: 0.88rem;
+      color: var(--cyan);
+      overflow-x: auto;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      width: 100%;
+      margin: 12px 0;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      min-width: 520px;
+    }
+
+    th {
+      background: #121826;
+      color: var(--cyan);
+      text-align: left;
+      padding: 10px 12px;
+      font-weight: 700;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 9px 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      vertical-align: top;
+      color: #e2e8f0;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:nth-child(even) td { background: rgba(255, 255, 255, 0.015); }
+
+    /* Calculators & 3x3 Finder */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 14px;
+    }
+
+    .calc-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+    .calc-card h2 {
+      font-size: 1.06rem;
+      color: var(--emerald);
+      margin-bottom: 4px;
+    }
+    .calc-desc {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .field-row {
+      margin-bottom: 12px;
+    }
+    .field-row label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .field-row input, .field-row select {
+      width: 100%;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 11px 12px;
+      font-size: 16px;
+      min-height: 46px;
+      outline: none;
+    }
+    .field-row input:focus, .field-row select:focus { border-color: var(--emerald); }
+
+    .result-box {
+      background: #05070b;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-top: 12px;
+      font-size: 0.9rem;
+    }
+    .result-stat {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 5px 0;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.08);
+    }
+    .result-stat:last-child { border-bottom: none; }
+    .result-val { font-weight: 700; color: var(--emerald); font-family: var(--font-mono); text-align: right; }
+    .result-val.gold { color: var(--gold); }
+    .result-val.cyan { color: var(--cyan); }
+
+    /* Interactive Checklist */
+    .progress-bar-wrap {
+      background: var(--bg-elevated);
+      border-radius: 999px;
+      height: 12px;
+      overflow: hidden;
+      margin: 10px 0 16px;
+      border: 1px solid var(--border);
+    }
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--emerald), var(--cyan));
+      transition: width 0.25s ease;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      user-select: none;
+      touch-action: manipulation;
+      min-height: 52px;
+    }
+    .check-item.done {
+      border-color: rgba(16, 185, 129, 0.45);
+      background: rgba(16, 185, 129, 0.07);
+    }
+    .check-box {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+      border-radius: 7px;
+      border: 2px solid var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+      margin-top: 2px;
+    }
+    .check-item.done .check-box {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #000000;
+    }
+    .check-text strong { display: block; font-size: 0.94rem; }
+    .check-text span { font-size: 0.84rem; color: var(--text-muted); }
+
+    /* Mobile Bottom Dock */
+    .mobile-dock {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 60;
+      background: rgba(8, 10, 15, 0.97);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+      justify-content: space-around;
+      gap: 4px;
+    }
+
+    .dock-btn {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 6px 4px;
+      min-height: 48px;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .dock-btn.active {
+      color: var(--emerald);
+      background: rgba(16, 185, 129, 0.12);
+    }
+
+    @media (max-width: 720px) {
+      .desktop-tabs { display: none; }
+      .mobile-dock { display: flex; }
+      body { padding: 10px 10px calc(76px + env(safe-area-inset-bottom, 16px)); }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div class="hero-top">
+        <span class="pill-badge">⚡ Zero-Fluff Book Essence • India 2026</span>
+        <button id="sfxToggleBtn" class="sfx-btn active" type="button">🔊 Tactile SFX: ON</button>
+      </div>
+      <h1>Make Epic Money — Master Playbook</h1>
+      <p class="hero-sub">All 30,457 words of Ankur Warikoo's blueprint distilled into pure actionable systems, updated with FY 2025–26 / 2026–27 Indian tax &amp; asset rules, interactive calculators, and your 3×3 life-stage plan.</p>
+    </header>
+
+    <div class="toolbar">
+      <div class="search-row">
+        <input id="searchInput" class="search-input" type="search" placeholder="Search rules, e.g. 50:30:20, LTCG, term, EMI, SIP, anchoring..." autocomplete="off">
+        <button id="clearSearchBtn" class="clear-btn" type="button">Clear</button>
+      </div>
+      <div id="desktopTabs" class="desktop-tabs">
+        <button class="nav-tab active" data-tab="playbook" type="button">📖 Playbook</button>
+        <button class="nav-tab" data-tab="matrix" type="button">🎯 3×3 Life Matrix</button>
+        <button class="nav-tab" data-tab="calculators" type="button">🧮 Calculators</button>
+        <button class="nav-tab" data-tab="checklist" type="button">✅ Action Checklist</button>
+      </div>
+    </div>
+
+    <!-- VIEW 1: PLAYBOOK -->
+    <section id="viewPlaybook" class="view-panel active">
+      <div class="playbook-controls">
+        <span id="searchStatus" class="search-status">Showing all 9 modules</span>
+        <div style="display:flex; gap:8px;">
+          <button id="expandAllBtn" class="btn-ghost" type="button">Expand All</button>
+          <button id="collapseAllBtn" class="btn-ghost" type="button">Collapse All</button>
+        </div>
+      </div>
+
+      <!-- MODULE 0 -->
+      <article class="module-card open" data-search="cheat sheet 50 30 20 increment flip emi rule 72 100 minus age inflation ter aum rental yield emergency fund term cover">
+        <button class="module-header" type="button">
+          <div class="module-title-wrap">
+            <span class="mod-tag">M0</span>
+            <span class="mod-title">1-Page Master Rules &amp; Numbers Cheat Sheet</span>
+          </div>
+          <span class="chevron">▼</span>
+        </button>
+        <div class="module-body">
+          <div class="callout">
+            <strong>Core Thesis:</strong> Earning gives <em>financial stability</em>; investing gives <em>financial independence</em>. Money's true purpose is buying freedom over your time and choices—not flexing status objects.
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Domain</th><th>Rule / Formula</th><th>Hard Benchmark</th><th>Non-Negotiable Action</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Budgeting</strong></td><td>50 : 30 : 20 Baseline</td><td>50% Needs · 30% Wants · 20% Savings</td><td>Automate savings <em>first</em> on payday</td></tr>
+                <tr><td><strong>Salary Hikes</strong></td><td>20 : 30 : 50 Increment Flip</td><td><strong>50%</strong> Invest · 30% Wants · 20% Needs</td><td>Apply to every raise/bonus to stop lifestyle creep</td></tr>
+                <tr><td><strong>Debt Ceiling</strong></td><td>Max EMI Ratio</td><td>Total EMIs ≤ <strong>30%</strong> of net income</td><td>Never pay credit card "Minimum Due" (35–40% APR)</td></tr>
+                <tr><td><strong>Loan Slayer</strong></td><td>1 Extra EMI + 10% Step-Up</td><td>Cuts <strong>25-yr @ 8%</strong> loan to <strong>10 yrs</strong></td><td>Saves 50–60% interest (+5% step-up → 12.5 yrs)</td></tr>
+                <tr><td><strong>Prepay Gate</strong></td><td>Rate &amp; Tenure Check</td><td>Rate &gt;10% &amp; &lt;75% elapsed → Prepay</td><td>Always cut <strong>tenure</strong>, never the EMI amount</td></tr>
+                <tr><td><strong>Emergency Fund</strong></td><td>6–12 Months Must-Pays</td><td>10% Cash · 20% Bank · 70% Liquid FD/Debt</td><td>Build before equity investing; never touch for wants</td></tr>
+                <tr><td><strong>Health Cover</strong></td><td>Days × City Room Rate</td><td>Self: 10–15d · Parents: 25–30d</td><td>Separate policy for parents; personal cover always</td></tr>
+                <tr><td><strong>Life Cover</strong></td><td>Pure Term Insurance</td><td><strong>10×</strong> min, <strong>20–25×</strong> ideal salary</td><td>Buy age 25–35 till 65; ≥99% claim &amp; payout ratios</td></tr>
+                <tr><td><strong>Doubling Time</strong></td><td>Rule of 72</td><td>72 ÷ Annual Return % = Years</td><td>12% → 6 yrs · 15% → 4.8 yrs · 6% FD → 12 yrs</td></tr>
+                <tr><td><strong>Real Inflation</strong></td><td>Headline vs. Lifestyle</td><td>CPI ~6% · Urban Lifestyle <strong>8–9%</strong></td><td>Earn &gt;8% post-tax long-term to grow real wealth</td></tr>
+                <tr><td><strong>Mutual Funds</strong></td><td>Direct Plan Filter</td><td>AUM ≥ ₹1,000 Cr · TER ≤ 1% (Index ≤ 0.5%)</td><td>Never pause SIPs during market crashes</td></tr>
+                <tr><td><strong>Home Rent/Buy</strong></td><td>Rental Yield %</td><td>(Annual Rent ÷ Home Value) × 100</td><td>India ~2–3% yield; rent in 20s, invest the gap</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </article>
+
+      <!-- MODULE 1 -->
+      <article class="module-card" data-search="mindset psychology rich wealthy zero sum maggi trust freedom relationships amplify">
+        <button class="module-header" type="button">
+          <div class="module-title-wrap">
+            <span class="mod-tag">M1</span>
+            <span class="mod-title">Money Psychology &amp; Mindset (Rewiring Default Beliefs)</span>
+          </div>
+          <span class="chevron">▼</span>
+        </button>
+        <div class="module-body">
+          <h3>The 10 Real Dividends Money Buys</h3>
+          <p>Peace of mind, quality healthcare, nutritious food, personal safety, career options, physical comfort, <strong>courage</strong> (leaving a bad job or starting up), supporting family, life experiences, and total time freedom.</p>
+          <h3>Rich vs. Wealthy</h3>
+          <ul>
+            <li><strong>Being Rich:</strong> Visible luxury (cars, phones, watches)—fragile if income stops.</li>
+            <li><strong>Being Wealthy:</strong> Invisible income-generating assets. Someone earning ₹3L/yr who needs ₹2L is wealthier than someone earning ₹10L/yr who needs ₹20L.</li>
+          </ul>
+          <h3>5 Unbreakable Mindset Truths</h3>
+          <ul>
+            <li><strong>Abandon the Zero-Sum Myth:</strong> Wealth is created by adding value (a ₹14 raw Maggi packet becomes a ₹45 hot meal with cooking + service).</li>
+            <li><strong>Choose "Go Beyond" Money:</strong> Don't endlessly chase it or fear/escape it—use it as a calm tool for freedom.</li>
+            <li><strong>Money Amplifies, It Doesn't Change You:</strong> It scales kindness or anxiety alike.</li>
+            <li><strong>Relationships &gt; Money:</strong> Your company replaces you in 48 hours if you die; never neglect irreplaceable family.</li>
+            <li><strong>Choose Your Hard:</strong> Saving is hard, being broke is harder. Paying debt is hard, compounding debt is harder.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- MODULE 2 -->
+      <article class="module-card" data-search="earn salary multiple income streams asset liability car house passive active freelancing content courses reits royalties">
+        <button class="module-header" type="button">
+          <div class="module-title-wrap">
+            <span class="mod-tag">M2</span>
+            <span class="mod-title">Earn — Assets vs. Liabilities &amp; Multiple Income Streams</span>
+          </div>
+          <span class="chevron">▼</span>
+        </button>
+        <div class="module-body">
+          <div class="callout gold">
+            <strong>Single Test for Asset vs. Liability:</strong> Does it put money into your pocket? <strong>Yes = Asset.</strong> <strong>No = Possession/Liability.</strong>
+          </div>
+          <ul>
+            <li><strong>Car:</strong> Loses ~10% immediately leaving the showroom and 10–20%/yr thereafter, plus loan interest, fuel, insurance, repairs. Buy for joy/utility—never call it an asset.</li>
+            <li><strong>Self-Occupied House:</strong> Demands EMIs, property tax, and maintenance while generating ₹0 monthly cash flow. Only rental property or REITs produce ongoing income.</li>
+            <li><strong>Yourself:</strong> Your health, skills, and financial literacy are your highest-ROI assets.</li>
+          </ul>
+          <h3>Active → Passive Income Ladder (Keep Day Job as Safety Net)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Pathway</th><th>Step 1: Active (Skill + Hours)</th><th>Step 2: Passive (System / Capital)</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Freelancing</strong></td><td>Design, code, writing, marketing, tutoring</td><td>Build an agency; hire operators</td></tr>
+                <tr><td><strong>Content</strong></td><td>Consistent YouTube, blog, newsletter</td><td>Ads, sponsorships, affiliate links</td></tr>
+                <tr><td><strong>Education</strong></td><td>Live classes &amp; coaching cohorts</td><td>Self-paced recorded courses</td></tr>
+                <tr><td><strong>Equities</strong></td><td>Stock research / trading</td><td>Automated Mutual Fund / Index SIPs</td></tr>
+                <tr><td><strong>Real Estate</strong></td><td>Renting a flat / room / parking</td><td>REITs via demat (from ~₹500)</td></tr>
+                <tr><td><strong>Royalties</strong></td><td>Write e-book, stock photos, apps</td><td>Ongoing per-sale / stream royalties</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </article>
+
+      <!-- MODULE 3 -->
+      <article class="module-card" data-search="spend budget 50 30 20 increment flip rent buy home rental yield credit card cibil loan avalanche snowball prepay">
+        <button class="module-header" type="button">
+          <div class="module-title-wrap">
+            <span class="mod-tag">M3</span>
+            <span class="mod-title">Spend &amp; Debt — 50:30:20 Flip, Rent vs. Buy &amp; Loan Slayer</span>
+          </div>
+          <span class="chevron">▼</span>
+        </button>
+        <div class="module-body">
+          <h3>The 50:30:20 Rule + Increment Flip (20:30:50)</h3>
+          <p>Start with <strong>50% Needs / 30% Wants / 20% Savings</strong> on post-tax salary. On <em>every</em> raise or bonus, flip the split on the increment alone to <strong>50% Investments / 30% Wants / 20% Needs</strong>. This locks needs near inflation while rapidly scaling your wealth rate.</p>
+          <h3>Pre-Spend Filters</h3>
+          <ul>
+            <li><strong>Why Before Buy:</strong> Genuine joy vs. FOMO/peer pressure.</li>
+            <li><strong>30-Day Rule:</strong> Wait 30 days on big non-essential buys.</li>
+            <li><strong>Phantom Costs:</strong> Count registration, insurance, maintenance, and loan interest—not just the sticker tag.</li>
+          </ul>
+          <h3>Rent vs. Buy a Home</h3>
+          <div class="formula-box">Rental Yield % = (Annual Rent ÷ Property Value) × 100</div>
+          <p>Indian residential yields sit around <strong>2–3%</strong> (e.g., ₹20k/mo rent on a ₹1 Cr flat = 2.4%). Buying early locks a 20–25% down payment + 3–7% registration + 1% brokerage + ~₹58L interest on a ₹50L 20-yr loan (nearly 3× cost). Renting in your 20s and investing the down payment + (EMI − Rent) gap for 10 years typically builds <strong>50–70% of the home price</strong> in cash.</p>
+          <h3>Credit Cards &amp; Debt Demolition</h3>
+          <ul>
+            <li><strong>Card Rule:</strong> Never pay "Minimum Due" (35–40% APR). Treat it like a debit card (100% cash in bank) to harvest the 30–45 day free float, CIBIL score, and rewards. Use zero-fee or FD-backed cards.</li>
+            <li><strong>25-Year Loan in 10 Years:</strong> Pay <strong>1 extra EMI/year + 10% annual EMI increase</strong> (works for any loan size, saves 50–60% interest).</li>
+            <li><strong>Prepay vs. Invest:</strong> Prepay if rate <strong>&gt;10%</strong> and tenure <strong>&lt;75% elapsed</strong> (always cut <em>tenure</em>, not EMI). Invest in MFs if rate &lt;10%.</li>
+            <li><strong>Multiple Loans:</strong> <em>Avalanche</em> (highest EMI/rate first = max math savings) vs. <em>Snowball</em> (smallest balance first = fast momentum). Refinance 40% card debt via a 13–16% personal loan.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- MODULE 4 -->
+      <article class="module-card" data-search="save goals inflation future cost 6% automation money fast incognito">
+        <button class="module-header" type="button">
+          <div class="module-title-wrap">
+            <span class="mod-tag">M4</span>
+            <span class="mod-title">Save &amp; Goal Engineering — Pay Future-You First</span>
+          </div>
+          <span class="chevron">▼</span>
+        </button>
+        <div class="module-body">
+          <div class="formula-box">Wealthy Formula: Income − Automated Savings (≥20%) = Guilt-Free Spending | Savings = Needs − Ego</div>
+          <p>Never save randomly—name your goals across <strong>Short (&lt;3 yrs)</strong>, <strong>Medium (3–10 yrs)</strong>, and <strong>Long (&gt;10 yrs)</strong> horizons and price them with ~6% inflation (8–9% for urban lifestyle):</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Horizon</th><th>Goal</th><th>Years</th><th>Today's Cost</th><th>Future Cost (@ 6%)</th></tr></thead>
+              <tbody>
+                <tr><td>Short</td><td>Emergency Fund</td><td>1</td><td>₹1,50,000</td><td>₹1,59,000</td></tr>
+                <tr><td>Medium</td><td>Marriage / MBA</td><td>7 / 5</td><td>₹10,00,000</td><td>₹15.04L / ₹13.38L</td></tr>
+                <tr><td>Long</td><td>Home Down Payment</td><td>15</td><td>₹20,00,000</td><td>₹47,93,116</td></tr>
+                <tr><td>Long</td><td>Child Education</td><td>25</td><td>₹25,00,000</td><td>₹1,07,29,677</td></tr>
+                <tr><td>Long</td><td>Retirement Corpus</td><td>40</td><td>₹1,00,00,000</td><td>₹10,28,57,179</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>Top Hacks:</strong> Separate sweep bank account, 30-day rule, fortnightly zero-spend day, strict shopping lists, rent rare gear, buy bulk non-perishables, desktop incognito for travel, lock term insurance in your 20s.</p>
+        </div>
+      </article>
+
+      <!-- MODULE 5 -->
+      <article class="module-card" data-search="protect emergency fund health insurance parents corporate term life insurance 25x addons claims ratio">
+        <button class="module-header" type="button">
+          <div class="module-title-wrap">
+            <span class="mod-tag">M5</span>
+            <span class="mod-title">Protect — Emergency Fund, Health &amp; Pure Term Insurance</span>
+          </div>
+          <span class="chevron">▼</span>
+        </button>
+        <div class="module-body">
+          <h3>1. Emergency Fund (6–12 Months Must-Pay Expenses)</h3>
+          <p>Build <em>before</em> equity investing. Split strictly for liquidity: <strong>10% Cash</strong> (minutes) + <strong>20% Savings Bank</strong> (hours) + <strong>70% Liquid FD / Debt MF</strong> (24–48 hrs, zero exit penalty). Never put this in stocks or crypto.</p>
+          <h3>2. Health Insurance (Buy in 20s)</h3>
+          <ul>
+            <li><strong>Coverage Formula:</strong> Self = <code>(10–15 days) × City Room Rate</code>; Parents = <code>(25–30 days) × Room Rate</code>.</li>
+            <li><strong>Two Mandatory Rules:</strong> (1) Buy a <strong>separate policy for parents</strong> (eldest member sets floater price); (2) Keep a <strong>personal policy even with corporate cover</strong> (job switch resets PED wait &amp; NCB; corporate plans often impose 10–20% co-pay).</li>
+            <li><strong>3 Filters:</strong> PED wait ≤1 yr, <strong>Zero room-rent limit</strong>, strong nearby cashless network. Buy direct/online (PolicyBazaar, Ditto, insurer site).</li>
+          </ul>
+          <h3>3. Pure Term Life Insurance (Age 25–35, Cover Till 65)</h3>
+          <ul>
+            <li><strong>Cover:</strong> <strong>10× minimum, 20–25× ideal</strong> annual salary.</li>
+            <li><strong>Skip Investment/ROP Plans:</strong> ₹1 Cr pure term (~₹11k/yr at 25) beats ULIP (~₹20k/yr) &amp; Return-of-Premium (~₹30k/yr) because inflation crushes maturity payouts—invest the savings yourself.</li>
+            <li><strong>4 Add-Ons:</strong> Critical Illness payout, Disability payout, + Premium Waiver on both.</li>
+            <li><strong>Filter:</strong> ≥99% Claim Settlement AND ≥99% Payout Ratio + <strong>100% honest medical/smoking disclosure</strong>.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- MODULE 6 -->
+      <article class="module-card" data-search="grow compounding rule 72 nifty 50 fd epf ppf nps gold etf sgb bonds reits mutual funds direct sip crypto">
+        <button class="module-header" type="button">
+          <div class="module-title-wrap">
+            <span class="mod-tag">M6</span>
+            <span class="mod-title">Grow — Compounding, Nifty Odds &amp; 2026 Asset Playbook</span>
+          </div>
+          <span class="chevron">▼</span>
+        </button>
+        <div class="module-body">
+          <div class="callout">
+            <strong>Time &gt; Amount:</strong> Investing ₹10k/mo @ 12% from age 25 → <strong>₹1.00 Cr</strong> at 45. A friend starting at 35 with <strong>3× money</strong> (₹30k/mo) reaches only <strong>₹70L</strong> at 45.
+          </div>
+          <h3>Nifty 50 Risk vs. Holding Period</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Horizon</th><th>Worst Return</th><th>Avg Return</th><th>Chance of Loss</th><th>Chance &gt;8%</th></tr></thead>
+              <tbody>
+                <tr><td>1 Year</td><td>−20%</td><td>13%</td><td>25%</td><td>50%</td></tr>
+                <tr><td>3 Years</td><td>−2%</td><td>13%</td><td>15%</td><td>75%</td></tr>
+                <tr><td>5 Years</td><td>+5%</td><td>12%</td><td><strong>0%</strong></td><td><strong>90%</strong></td></tr>
+                <tr><td>10 Years</td><td>+6%</td><td>12%</td><td><strong>0%</strong></td><td><strong>100%</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Asset Class Playbook (Updated 2025–2026 India)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Asset</th><th>Yield / Rule (2026)</th><th>Actionable Verdict</th></tr></thead>
+              <tbody>
+                <tr><td><strong>FDs</strong></td><td>~6–7% (0% / negative real return)</td><td>Emergency fund &amp; &lt;3 yr parking ONLY</td></tr>
+                <tr><td><strong>EPF</strong></td><td><strong>8.25%</strong> (FY24-25/25-26)</td><td>Prefer 12% of full Basic; tax-free after 5 yrs continuous service</td></tr>
+                <tr><td><strong>PPF</strong></td><td><strong>7.1%</strong> (15-yr lock-in)</td><td>Good non-salaried debt anchor; EPF &gt; PPF if salaried</td></tr>
+                <tr><td><strong>NPS Tier-1</strong></td><td>Locked to 60 (60% tax-free, 40% annuity)</td><td><strong>New Regime Ace:</strong> Employer 80CCD(2) deductible up to <strong>14%</strong> Basic+DA</td></tr>
+                <tr><td><strong>Gold</strong></td><td>Primary RBI SGBs discontinued</td><td>Use <strong>Gold ETFs</strong> or <strong>Gold MFs</strong> (≤5%); skip jewellery (10–30% making + GST)</td></tr>
+                <tr><td><strong>Corp Bonds</strong></td><td>8–11% fixed coupon</td><td>Stick to <strong>AAA / AA</strong> (Wint Wealth / GoldenPi); avoid junk B/C/D</td></tr>
+                <tr><td><strong>REITs</strong></td><td>Commercial rental yield via demat</td><td>Fractional real estate from ~₹500 without landlord hassles</td></tr>
+                <tr><td><strong>Mutual Funds</strong></td><td>Direct – Growth plans only</td><td>AUM ≥₹1,000 Cr · Index TER ≤0.5% · Active ≤1% · Exit load ≤1 yr</td></tr>
+                <tr><td><strong>Crypto</strong></td><td>Extreme volatility, unregulated</td><td>Strictly <strong>≤5%</strong> of portfolio (BTC/ETH/SOL only if long-term)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </article>
+
+      <!-- MODULE 7 -->
+      <article class="module-card" data-search="tax 2026 new regime slabs 12 lakh 12.75 standard deduction 87a 80ccd2 80c stcg 20% ltcg 12.5% 1.25 debt fund">
+        <button class="module-header" type="button">
+          <div class="module-title-wrap">
+            <span class="mod-tag">M7</span>
+            <span class="mod-title">Updated 2026 Indian Tax Playbook (FY 2025–26 &amp; 2026–27)</span>
+          </div>
+          <span class="chevron">▼</span>
+        </button>
+        <div class="module-body">
+          <div class="callout gold">
+            <strong>2025–26 / 2026–27 New Tax Regime (Default):</strong> Standard Deduction = <strong>₹75,000</strong>. With Section 87A rebate (up to ₹60,000), <strong>net taxable income up to ₹12,00,000 (₹12,75,000 gross salary) pays ₹0 income tax!</strong>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Net Taxable Slab (New Regime)</th><th>Tax Rate</th></tr></thead>
+              <tbody>
+                <tr><td>Up to ₹4,00,000</td><td><strong>0% (Nil)</strong></td></tr>
+                <tr><td>₹4,00,001 – ₹8,00,000</td><td><strong>5%</strong></td></tr>
+                <tr><td>₹8,00,001 – ₹12,00,000</td><td><strong>10%</strong></td></tr>
+                <tr><td>₹12,00,001 – ₹16,00,000</td><td><strong>15%</strong></td></tr>
+                <tr><td>₹16,00,001 – ₹20,00,000</td><td><strong>20%</strong></td></tr>
+                <tr><td>₹20,00,001 – ₹24,00,000</td><td><strong>25%</strong></td></tr>
+                <tr><td>Above ₹24,00,000</td><td><strong>30%</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>80C vs. New Regime Note:</strong> Book references to Section 80C (ELSS/PPF/Term) &amp; 80D apply <em>only</em> if you opt into the Old Regime. In the default New Regime, prioritize <strong>Employer NPS 80CCD(2) (up to 14% of Basic+DA)</strong>.</p>
+          <h3>Capital Gains Tax (Realized Gains Only + 4% Cess)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Asset Category</th><th>STCG</th><th>LTCG</th><th>Exemption / Rule</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Equity &amp; Equity MFs</strong></td><td><strong>20%</strong> (≤12m)</td><td><strong>12.5%</strong> (&gt;12m)</td><td><strong>₹1.25L/yr LTCG tax-free</strong> (harvest yearly!)</td></tr>
+                <tr><td><strong>Debt MFs (post-Apr 2023)</strong></td><td>Slab Rate</td><td>Slab Rate</td><td>No LTCG split, no indexation</td></tr>
+                <tr><td><strong>Gold ETFs / Listed MFs</strong></td><td>Slab Rate (≤12m)</td><td><strong>12.5%</strong> (&gt;12m)</td><td>No ₹1.25L exemption; no indexation</td></tr>
+                <tr><td><strong>Physical Gold</strong></td><td>Slab Rate (≤24m)</td><td><strong>12.5%</strong> (&gt;24m)</td><td>No indexation</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </article>
+
+      <!-- MODULE 8 -->
+      <article class="module-card" data-search="mistakes biases anchoring availability loss aversion herding ostrich fatigue sunk cost gambler framing mental accounting dunning kruger comparison">
+        <button class="module-header" type="button">
+          <div class="module-title-wrap">
+            <span class="mod-tag">M8</span>
+            <span class="mod-title">The 13 Fatal Mistakes &amp; 13 Cognitive Biases</span>
+          </div>
+          <span class="chevron">▼</span>
+        </button>
+        <div class="module-body">
+          <h3>13 Fatal Money Mistakes</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>#</th><th>Mistake</th><th>Antidote</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td>Believing the "Zero-Risk" FD Lie</td><td>Manage risk with 5–10+ yr equity time horizons</td></tr>
+                <tr><td>2</td><td>Short-Term YOLO Thinking</td><td>Cap wants ≤30%; automate ≥20% savings</td></tr>
+                <tr><td>3</td><td>Ignoring 6–9% Inflation</td><td>Target &gt;8% post-tax long-term returns</td></tr>
+                <tr><td>4</td><td>Ignoring Taxes</td><td>File ITR yearly; use 80CCD(2) &amp; ₹1.25L LTCG harvest</td></tr>
+                <tr><td>5</td><td>Living Beyond Means</td><td>Never spend money you don't already have</td></tr>
+                <tr><td>6</td><td>Funding Ego Over Joy</td><td>Cut purchases made solely to impress others</td></tr>
+                <tr><td>7</td><td>Dark Side of Compounding</td><td>Avoid 35–40% card APR; borrow only to save/build</td></tr>
+                <tr><td>8</td><td>Missing Hidden Costs</td><td>Count Total Cost of Ownership (fees, taxes, upkeep)</td></tr>
+                <tr><td>9</td><td>Relying on One Job</td><td>Build secondary active → passive streams</td></tr>
+                <tr><td>10</td><td>No Margin of Safety</td><td>6–12m Emergency Fund + Health + Term first</td></tr>
+                <tr><td>11</td><td>Zero-Sum Wealth Myth</td><td>Create value; wealth isn't a fixed pie</td></tr>
+                <tr><td>12</td><td>Treating Investing as a Sprint</td><td>Slow, boring automated SIPs win</td></tr>
+                <tr><td>13</td><td>System Blindness</td><td>Opt out of EMI/consumer traps; own assets</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>13 Cognitive Biases to Counter</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Bias</th><th>Trap</th><th>Countermeasure</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Anchoring</strong></td><td>₹75k phone makes over-budget ₹45k look cheap</td><td>Set your own budget anchor beforehand</td></tr>
+                <tr><td><strong>Availability</strong></td><td>Loud headlines or friend's tip hijacks logic</td><td>Check multi-year base rates, ignore viral noise</td></tr>
+                <tr><td><strong>Loss Aversion</strong></td><td>Pain of loss feels 2× stronger than gain</td><td>Stop daily checks; cut dead losers cleanly</td></tr>
+                <tr><td><strong>Herding</strong></td><td>Buying bubbles because "everyone is doing it"</td><td>Crowd works for cafés, fails for big money</td></tr>
+                <tr><td><strong>Ostrich Effect</strong></td><td>Avoiding bank/card statements out of stress</td><td>Do a 5-min weekly balance audit</td></tr>
+                <tr><td><strong>Decision Fatigue</strong></td><td>Nighttime impulse buys after 35k daily choices</td><td>Automate bills/SIPs; 1–2 accounts; never shop tired</td></tr>
+                <tr><td><strong>Sunk Cost</strong></td><td>Throwing good money after bad</td><td>Ask: "Would I invest ₹1 fresh today?"</td></tr>
+                <tr><td><strong>Gambler's Fallacy</strong></td><td>"Stock dropped 5 days, must bounce today"</td><td>Markets have no memory; check fundamentals</td></tr>
+                <tr><td><strong>Framing Effect</strong></td><td>"70% gain chance" vs "30% loss chance"</td><td>Strip spin; read raw multi-year metrics</td></tr>
+                <tr><td><strong>Mental Accounting</strong></td><td>Treating bonuses/vacations as "free money"</td><td>Apply 50:30:20 equally to every rupee</td></tr>
+                <tr><td><strong>Dunning–Kruger</strong></td><td>3 finance reels → dangerous overconfidence</td><td>Stay humble; stick to simple index/MF cores</td></tr>
+                <tr><td><strong>Social Comparison</strong></td><td>Sharmaji's son's BMW triggers FOMO</td><td>Run your own race; nobody is watching closely</td></tr>
+                <tr><td><strong>"I'm-Not-Biased"</strong></td><td>Smart people think they're immune</td><td>Assume you're biased; rely on automated rules</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- VIEW 2: 3x3 LIFE MATRIX -->
+    <section id="viewMatrix" class="view-panel">
+      <div class="calc-card" style="margin-bottom:14px;">
+        <h2>🎯 Interactive 3×3 Age × Income Locator</h2>
+        <p class="calc-desc">Select your current decade and annual income band to get your exact allocation, insurance, wants cap, and loan rules from Chapter 7.</p>
+        <div class="grid-2">
+          <div class="field-row">
+            <label for="matAge">Your Age Bracket</label>
+            <select id="matAge">
+              <option value="20s">Your 20s (Maximum Time Edge)</option>
+              <option value="30s" selected>Your 30s (Peak Responsibility Ramp)</option>
+              <option value="40s">Your 40s (Preservation + Retirement Push)</option>
+            </select>
+          </div>
+          <div class="field-row">
+            <label for="matInc">Annual Income Band</label>
+            <select id="matInc">
+              <option value="low">Below ₹3 Lakh / year</option>
+              <option value="mid" selected>₹3 – ₹9 Lakh / year</option>
+              <option value="high">Above ₹9 Lakh / year</option>
+            </select>
+          </div>
+        </div>
+        <div id="matOutput" class="result-box"></div>
+      </div>
+
+      <div class="calc-card">
+        <h2>Full 3×3 Reference Comparison (All 9 Cells)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Age</th><th>Income</th><th>EF</th><th>Term</th><th>Wants Max</th><th>Fixed / Equity</th><th>Nifty50 / Mid / Small</th><th>Alts</th><th>Cards &amp; Loans</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>20s</td><td>&lt; ₹3L</td><td>3m</td><td>Wait</td><td>20%</td><td>25% / 75%</td><td>40 / 30 / 30</td><td>0%</td><td>No cards · No loans</td></tr>
+              <tr><td>20s</td><td>₹3–9L</td><td>6m</td><td>20×</td><td>25%</td><td>20% / 75%</td><td>30 / 40 / 30</td><td>5%</td><td>Free/FD card · Edu/Car only</td></tr>
+              <tr><td>20s</td><td>&gt; ₹9L</td><td>12m</td><td>25×</td><td>30%</td><td>15% / 80%</td><td>25 / 40 / 35</td><td>5%</td><td>Rewards card · Edu/Car (no home yet)</td></tr>
+              <tr><td>30s</td><td>&lt; ₹3L</td><td>6m</td><td>15×</td><td>15%</td><td>30% / 70%</td><td>70 / 25 / 5</td><td>0%</td><td>No cards · No loans</td></tr>
+              <tr><td>30s</td><td>₹3–9L</td><td>9m</td><td>20×</td><td>20%</td><td>25% / 75%</td><td>60 / 30 / 10</td><td>0%</td><td>Free/FD card · Avoid loans</td></tr>
+              <tr><td>30s</td><td>&gt; ₹9L</td><td>12m</td><td>25×</td><td>30%</td><td>20% / 75%</td><td>50 / 35 / 15</td><td>5%</td><td>Rewards card · Home/Car OK</td></tr>
+              <tr><td>40s</td><td>&lt; ₹3L</td><td>9m</td><td>10–15×</td><td>10%</td><td>50% / 50%</td><td>80 / 20 / 0</td><td>0%</td><td>STRICTLY NO cards/loans</td></tr>
+              <tr><td>40s</td><td>₹3–9L</td><td>9m</td><td>15–20×</td><td>15%</td><td>40% / 60%</td><td>75 / 25 / 0</td><td>0%</td><td>No cards · Rent over buying</td></tr>
+              <tr><td>40s</td><td>&gt; ₹9L</td><td>12m</td><td>20–25×</td><td>25%</td><td>30% / 70%</td><td>70 / 30 / 0</td><td>0%</td><td>Free/FD card · Home loan OK</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: CALCULATORS -->
+    <section id="viewCalculators" class="view-panel">
+      <div class="grid-2">
+        <!-- Calc 1: 50:30:20 + Flip -->
+        <div class="calc-card">
+          <h2>1. 50:30:20 + Increment Flip</h2>
+          <p class="calc-desc">Applies 50/30/20 to base income and flips increments to 20% Needs / 30% Wants / 50% Invest.</p>
+          <div class="field-row">
+            <label for="c1Base">Base Monthly Post-Tax Salary (₹)</label>
+            <input id="c1Base" type="number" value="50000" min="0">
+          </div>
+          <div class="field-row">
+            <label for="c1Inc">New Monthly Increment / Side Income (₹)</label>
+            <input id="c1Inc" type="number" value="10000" min="0">
+          </div>
+          <div id="c1Out" class="result-box"></div>
+        </div>
+
+        <!-- Calc 2: Safety Fortress -->
+        <div class="calc-card">
+          <h2>2. Fortress Sizing (EF + Insurance)</h2>
+          <p class="calc-desc">Calculates 6m/12m Emergency Fund split + 20–25× Term Cover + Health Cover.</p>
+          <div class="field-row">
+            <label for="c2Needs">Monthly Must-Pay Essentials (₹)</label>
+            <input id="c2Needs" type="number" value="30000" min="0">
+          </div>
+          <div class="field-row">
+            <label for="c2Salary">Annual Gross Salary (₹)</label>
+            <input id="c2Salary" type="number" value="900000" min="0">
+          </div>
+          <div class="field-row">
+            <label for="c2Room">City Hospital Daily Room Rate (₹)</label>
+            <input id="c2Room" type="number" value="25000" min="0">
+          </div>
+          <div id="c2Out" class="result-box"></div>
+        </div>
+
+        <!-- Calc 3: SIP & Rule of 72 -->
+        <div class="calc-card">
+          <h2>3. SIP Compounding &amp; Rule of 72</h2>
+          <p class="calc-desc">See how time multiplies wealth—and the exact cost of delaying by 10 years.</p>
+          <div class="field-row">
+            <label for="c3Sip">Monthly SIP Amount (₹)</label>
+            <input id="c3Sip" type="number" value="10000" min="100">
+          </div>
+          <div class="field-row">
+            <label for="c3Rate">Expected Annual Return (%)</label>
+            <input id="c3Rate" type="number" value="12" min="1" max="30" step="0.5">
+          </div>
+          <div class="field-row">
+            <label for="c3Years">Investment Horizon (Years)</label>
+            <input id="c3Years" type="number" value="20" min="1" max="50">
+          </div>
+          <div id="c3Out" class="result-box"></div>
+        </div>
+
+        <!-- Calc 4: Loan Slayer -->
+        <div class="calc-card">
+          <h2>4. Loan Demolition Simulator</h2>
+          <p class="calc-desc">Compare standard EMI vs. Warikoo's 1 Extra EMI/yr + 10% Annual EMI Step-Up.</p>
+          <div class="field-row">
+            <label for="c4Loan">Loan Principal (₹)</label>
+            <input id="c4Loan" type="number" value="4000000" min="10000">
+          </div>
+          <div class="field-row">
+            <label for="c4Rate">Interest Rate (% p.a.)</label>
+            <input id="c4Rate" type="number" value="8.5" min="1" max="45" step="0.1">
+          </div>
+          <div class="field-row">
+            <label for="c4Years">Original Tenure (Years)</label>
+            <input id="c4Years" type="number" value="25" min="1" max="35">
+          </div>
+          <div id="c4Out" class="result-box"></div>
+        </div>
+
+        <!-- Calc 5: Rent vs Buy -->
+        <div class="calc-card">
+          <h2>5. Rent vs. Buy Rental Yield Check</h2>
+          <p class="calc-desc">Runs the Rental Yield formula and compares buying costs against renting.</p>
+          <div class="field-row">
+            <label for="c5Price">Property Market Value (₹)</label>
+            <input id="c5Price" type="number" value="10000000" min="100000">
+          </div>
+          <div class="field-row">
+            <label for="c5Rent">Monthly Rent incl. Maintenance (₹)</label>
+            <input id="c5Rent" type="number" value="22000" min="1000">
+          </div>
+          <div id="c5Out" class="result-box"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: ACTION CHECKLIST -->
+    <section id="viewChecklist" class="view-panel">
+      <div class="calc-card" style="margin-bottom:14px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+          <div>
+            <h2>✅ Your Execution Roadmap</h2>
+            <p id="checkProgressLabel" class="calc-desc" style="margin-bottom:0;">0 of 12 milestones completed</p>
+          </div>
+          <button id="resetChecklistBtn" class="btn-ghost" type="button">Reset Progress</button>
+        </div>
+        <div class="progress-bar-wrap"><div id="checkProgressBar" class="progress-bar-fill"></div></div>
+        <div id="checklistContainer"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav id="mobileDock" class="mobile-dock">
+    <button class="dock-btn active" data-tab="playbook" type="button"><span>📖</span><span>Playbook</span></button>
+    <button class="dock-btn" data-tab="matrix" type="button"><span>🎯</span><span>3×3 Grid</span></button>
+    <button class="dock-btn" data-tab="calculators" type="button"><span>🧮</span><span>Calcs</span></button>
+    <button class="dock-btn" data-tab="checklist" type="button"><span>✅</span><span>Action</span></button>
+  </nav>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ── 1. Procedural Web Audio UI SFX (Zero Music) ── */
+      var sfxEnabled = true;
+      var audioCtx = null;
+
+      function playClick(freq, dur) {
+        if (!sfxEnabled) return;
+        try {
+          var Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          if (!audioCtx) audioCtx = new Ctx();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          var osc = audioCtx.createOscillator();
+          var gain = audioCtx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(freq || 520, audioCtx.currentTime);
+          gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + (dur || 0.05));
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + (dur || 0.05));
+        } catch (e) { /* Ignore blocked audio context */ }
+      }
+
+      function formatINR(num) {
+        var n = Math.round(Number(num) || 0);
+        return "₹" + n.toLocaleString("en-IN");
+      }
+
+      function formatCrL(num) {
+        var n = Number(num) || 0;
+        if (n >= 10000000) return "₹" + (n / 10000000).toFixed(2) + " Cr";
+        if (n >= 100000) return "₹" + (n / 100000).toFixed(2) + " L";
+        return formatINR(n);
+      }
+
+      /* ── 2. Tab Navigation ── */
+      function initTabs() {
+        var tabMap = {
+          playbook: document.getElementById("viewPlaybook"),
+          matrix: document.getElementById("viewMatrix"),
+          calculators: document.getElementById("viewCalculators"),
+          checklist: document.getElementById("viewChecklist")
+        };
+
+        function switchTab(target) {
+          Object.keys(tabMap).forEach(function (k) {
+            if (tabMap[k]) tabMap[k].classList.toggle("active", k === target);
+          });
+          document.querySelectorAll(".nav-tab, .dock-btn").forEach(function (btn) {
+            btn.classList.toggle("active", btn.getAttribute("data-tab") === target);
+          });
+          playClick(560, 0.045);
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        document.querySelectorAll(".nav-tab, .dock-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            switchTab(btn.getAttribute("data-tab"));
+          });
+        });
+
+        var sfxBtn = document.getElementById("sfxToggleBtn");
+        if (sfxBtn) {
+          sfxBtn.addEventListener("click", function () {
+            sfxEnabled = !sfxEnabled;
+            sfxBtn.textContent = sfxEnabled ? "🔊 Tactile SFX: ON" : "🔇 Tactile SFX: OFF";
+            sfxBtn.classList.toggle("active", sfxEnabled);
+            if (sfxEnabled) playClick(660, 0.05);
+          });
+        }
+      }
+
+      /* ── 3. Accordions & Search ── */
+      function initPlaybook() {
+        var cards = Array.from(document.querySelectorAll(".module-card"));
+        var searchInput = document.getElementById("searchInput");
+        var clearBtn = document.getElementById("clearSearchBtn");
+        var expandBtn = document.getElementById("expandAllBtn");
+        var collapseBtn = document.getElementById("collapseAllBtn");
+        var statusEl = document.getElementById("searchStatus");
+
+        cards.forEach(function (card) {
+          var hdr = card.querySelector(".module-header");
+          if (hdr) {
+            hdr.addEventListener("click", function () {
+              card.classList.toggle("open");
+              playClick(card.classList.contains("open") ? 600 : 420, 0.04);
+            });
+          }
+        });
+
+        if (expandBtn) {
+          expandBtn.addEventListener("click", function () {
+            cards.forEach(function (c) { c.classList.add("open"); });
+            playClick(640, 0.05);
+          });
+        }
+        if (collapseBtn) {
+          collapseBtn.addEventListener("click", function () {
+            cards.forEach(function (c) { c.classList.remove("open"); });
+            playClick(380, 0.05);
+          });
+        }
+
+        function applyFilter() {
+          var q = (searchInput ? searchInput.value : "").trim().toLowerCase();
+          if (!q) {
+            cards.forEach(function (c) { c.classList.remove("hidden-by-search"); });
+            if (statusEl) statusEl.textContent = "Showing all " + cards.length + " modules";
+            return;
+          }
+          var tokens = q.split(/\s+/);
+          var visible = 0;
+          cards.forEach(function (c) {
+            var hay = ((c.getAttribute("data-search") || "") + " " + c.textContent).toLowerCase();
+            var match = tokens.every(function (t) { return hay.indexOf(t) !== -1; });
+            c.classList.toggle("hidden-by-search", !match);
+            if (match) {
+              c.classList.add("open");
+              visible++;
+            }
+          });
+          if (statusEl) statusEl.textContent = visible + " module(s) matched \"" + q + "\"";
+        }
+
+        if (searchInput) searchInput.addEventListener("input", applyFilter);
+        if (clearBtn) {
+          clearBtn.addEventListener("click", function () {
+            if (searchInput) searchInput.value = "";
+            applyFilter();
+            playClick(450, 0.04);
+          });
+        }
+      }
+
+      /* ── 4. 3x3 Matrix Locator ── */
+      function initMatrix() {
+        var DATA = {
+          "20s": {
+            low: { title: "20s • < ₹3L/yr", headline: "Time is your edge. Upskill & boost income.", ef: "3 months", health: "Parents first (critical)", term: "Wait till 30s or >₹9L", wants: "20% max", split: "25% Fixed · 75% Equity", eq: "40% Nifty50 / 30% Mid / 30% Small", alts: "0% (skip till income grows)", cards: "NO credit cards", loans: "NO loans" },
+            mid: { title: "20s • ₹3–9L/yr", headline: "Take calculated risks; build habits early.", ef: "6 months", health: "Self + Parents", term: "20× salary", wants: "25% max", split: "20% Fixed · 75% Equity · 5% Alts", eq: "30% Nifty50 / 40% Mid / 30% Small", alts: "5% Gold ETF / REITs / Crypto (if understood)", cards: "Zero-fee or FD-backed (pay 100%)", loans: "Education or Car only (NO personal)" },
+            high: { title: "20s • > ₹9L/yr", headline: "Time + Money combo. Compound aggressively.", ef: "12 months", health: "Self + Parents (with top-up)", term: "25× salary", wants: "30% max", split: "15% Fixed · 80% Equity · 5% Alts", eq: "25% Nifty50 / 40% Mid / 35% Small", alts: "5% Gold ETF / REITs / Crypto", cards: "Rewards card (pay 100% full)", loans: "Education or Car only (no home yet)" }
+          },
+          "30s": {
+            low: { title: "30s • < ₹3L/yr", headline: "Protect savings & build side income streams.", ef: "6 months", health: "Parents + Self", term: "15× salary", wants: "15% max", split: "30% Fixed · 70% Equity", eq: "70% Nifty50 / 25% Mid / 5% Small", alts: "0%", cards: "NO credit cards", loans: "NO loans" },
+            mid: { title: "30s • ₹3–9L/yr", headline: "Stay steady; ignore FOMO & shortcuts.", ef: "9 months", health: "Self+Spouse+Kids + Separate Parents", term: "20× salary", wants: "20% max", split: "25% Fixed · 75% Equity", eq: "60% Nifty50 / 30% Mid / 10% Small", alts: "0% (scale income first)", cards: "Zero-fee / FD-backed (pay 100%)", loans: "Avoid loans (car only if essential)" },
+            high: { title: "30s • > ₹9L/yr", headline: "Automate SIPs & build passive income.", ef: "12 months", health: "Self+Spouse+Kids + Separate Parents", term: "25× salary", wants: "30% max", split: "20% Fixed · 75% Equity · 5% Alts", eq: "50% Nifty50 / 35% Mid / 15% Small", alts: "5% Gold ETF / REITs", cards: "Rewards + CIBIL builder (pay 100%)", loans: "Home or Car OK (use 1 extra + 10%)" }
+          },
+          "40s": {
+            low: { title: "40s • < ₹3L/yr", headline: "Danger zone: avoid scams, grow active income.", ef: "9 months (first priority)", health: "Self+Family + Parents (CRITICAL)", term: "10–15× salary (CRITICAL)", wants: "10% max", split: "50% Fixed · 50% Equity", eq: "80% Nifty50 / 20% Mid / 0% Small", alts: "0%", cards: "ABSOLUTELY NO", loans: "ABSOLUTELY NO" },
+            mid: { title: "40s • ₹3–9L/yr", headline: "Tricky zone: rent over buying, consult/freelance.", ef: "9 months", health: "Self+Family + Parents", term: "15–20× salary", wants: "15% max", split: "40% Fixed · 60% Equity", eq: "75% Nifty50 / 25% Mid / 0% Small", alts: "0%", cards: "Avoid credit cards", loans: "NO loans (rent instead of buying)" },
+            high: { title: "40s • > ₹9L/yr", headline: "Safe zone: stay consistent for retirement.", ef: "12 months", health: "Self+Family + Parents (top-up)", term: "20–25× salary", wants: "25% max", split: "30% Fixed · 70% Equity", eq: "70% Nifty50 / 30% Mid / 0% Small", alts: "0% (stability focus)", cards: "Free / FD-backed (pay 100%)", loans: "Home loan OK if settled & affordable" }
+          }
+        };
+
+        var ageSel = document.getElementById("matAge");
+        var incSel = document.getElementById("matInc");
+        var outEl = document.getElementById("matOutput");
+
+        function renderMatrix() {
+          if (!ageSel || !incSel || !outEl) return;
+          var d = DATA[ageSel.value][incSel.value];
+          outEl.innerHTML =
+            '<div style="margin-bottom:8px;"><strong style="color:var(--gold);">' + d.title + '</strong> — <span style="color:var(--text-muted);">' + d.headline + '</span></div>' +
+            '<div class="result-stat"><span>Emergency Fund</span><span class="result-val">' + d.ef + '</span></div>' +
+            '<div class="result-stat"><span>Health Cover</span><span class="result-val cyan">' + d.health + '</span></div>' +
+            '<div class="result-stat"><span>Term Life Cover</span><span class="result-val">' + d.term + '</span></div>' +
+            '<div class="result-stat"><span>Max Wants Cap</span><span class="result-val gold">' + d.wants + '</span></div>' +
+            '<div class="result-stat"><span>Asset Split</span><span class="result-val">' + d.split + '</span></div>' +
+            '<div class="result-stat"><span>Equity Mix (N50/Mid/Small)</span><span class="result-val cyan">' + d.eq + '</span></div>' +
+            '<div class="result-stat"><span>Gold / REITs / Crypto</span><span class="result-val">' + d.alts + '</span></div>' +
+            '<div class="result-stat"><span>Credit Cards</span><span class="result-val gold">' + d.cards + '</span></div>' +
+            '<div class="result-stat"><span>Loans Policy</span><span class="result-val">' + d.loans + '</span></div>';
+        }
+
+        if (ageSel) ageSel.addEventListener("change", function () { renderMatrix(); playClick(520, 0.04); });
+        if (incSel) incSel.addEventListener("change", function () { renderMatrix(); playClick(520, 0.04); });
+        renderMatrix();
+      }
+
+      /* ── 5. Five Embedded Calculators ── */
+      function initCalculators() {
+        var c1Base = document.getElementById("c1Base");
+        var c1Inc = document.getElementById("c1Inc");
+        var c1Out = document.getElementById("c1Out");
+        function calc1() {
+          var b = Math.max(0, Number(c1Base.value) || 0);
+          var inc = Math.max(0, Number(c1Inc.value) || 0);
+          var needs = b * 0.50 + inc * 0.20;
+          var wants = b * 0.30 + inc * 0.30;
+          var inv = b * 0.20 + inc * 0.50;
+          var tot = b + inc;
+          var pct = tot > 0 ? ((inv / tot) * 100).toFixed(1) : "0.0";
+          c1Out.innerHTML =
+            '<div class="result-stat"><span>Total Post-Tax Income</span><span class="result-val cyan">' + formatINR(tot) + '</span></div>' +
+            '<div class="result-stat"><span>Needs (50% Base + 20% Inc)</span><span class="result-val">' + formatINR(needs) + '</span></div>' +
+            '<div class="result-stat"><span>Wants (30% Base + 30% Inc)</span><span class="result-val gold">' + formatINR(wants) + '</span></div>' +
+            '<div class="result-stat"><span>Investments (20% Base + 50% Inc)</span><span class="result-val">' + formatINR(inv) + ' (' + pct + '%)</span></div>';
+        }
+        [c1Base, c1Inc].forEach(function (el) { if (el) el.addEventListener("input", calc1); });
+        calc1();
+
+        var c2Needs = document.getElementById("c2Needs");
+        var c2Sal = document.getElementById("c2Salary");
+        var c2Room = document.getElementById("c2Room");
+        var c2Out = document.getElementById("c2Out");
+        function calc2() {
+          var m = Math.max(0, Number(c2Needs.value) || 0);
+          var s = Math.max(0, Number(c2Sal.value) || 0);
+          var r = Math.max(0, Number(c2Room.value) || 0);
+          var ef6 = m * 6;
+          var ef12 = m * 12;
+          c2Out.innerHTML =
+            '<div class="result-stat"><span>6-Month Emergency Fund (Min)</span><span class="result-val">' + formatCrL(ef6) + '</span></div>' +
+            '<div class="result-stat"><span>6m Split (10% Cash / 20% Bank / 70% FD)</span><span class="result-val cyan">' + formatINR(ef6 * 0.1) + ' / ' + formatINR(ef6 * 0.2) + ' / ' + formatINR(ef6 * 0.7) + '</span></div>' +
+            '<div class="result-stat"><span>12-Month Emergency Fund (Ideal)</span><span class="result-val">' + formatCrL(ef12) + '</span></div>' +
+            '<div class="result-stat"><span>Term Cover (10× Min / 25× Ideal)</span><span class="result-val gold">' + formatCrL(s * 10) + ' / ' + formatCrL(s * 25) + '</span></div>' +
+            '<div class="result-stat"><span>Health Cover (Self 12d / Parents 25d)</span><span class="result-val cyan">' + formatCrL(r * 12) + ' / ' + formatCrL(r * 25) + '</span></div>';
+        }
+        [c2Needs, c2Sal, c2Room].forEach(function (el) { if (el) el.addEventListener("input", calc2); });
+        calc2();
+
+        var c3Sip = document.getElementById("c3Sip");
+        var c3Rate = document.getElementById("c3Rate");
+        var c3Years = document.getElementById("c3Years");
+        var c3Out = document.getElementById("c3Out");
+        function sipFV(pmt, annualRate, yrs) {
+          var n = Math.max(1, Math.round(yrs * 12));
+          var r = (annualRate / 100) / 12;
+          if (r <= 0) return pmt * n;
+          return pmt * (((Math.pow(1 + r, n) - 1) / r) * (1 + r));
+        }
+        function calc3() {
+          var pmt = Math.max(0, Number(c3Sip.value) || 0);
+          var rate = Math.max(0.1, Number(c3Rate.value) || 12);
+          var yrs = Math.max(1, Number(c3Years.value) || 1);
+          var fv = sipFV(pmt, rate, yrs);
+          var inv = pmt * yrs * 12;
+          var delayYrs = Math.max(1, yrs - 10);
+          var fvDelay = yrs > 10 ? sipFV(pmt, rate, delayYrs) : 0;
+          var dbl = (72 / rate).toFixed(1);
+          c3Out.innerHTML =
+            '<div class="result-stat"><span>Total Invested</span><span class="result-val cyan">' + formatCrL(inv) + '</span></div>' +
+            '<div class="result-stat"><span>Final Wealth (' + yrs + ' yrs)</span><span class="result-val">' + formatCrL(fv) + '</span></div>' +
+            '<div class="result-stat"><span>Wealth Gained (Compounding)</span><span class="result-val gold">' + formatCrL(fv - inv) + '</span></div>' +
+            '<div class="result-stat"><span>Rule of 72 Doubling Time</span><span class="result-val cyan">' + dbl + ' years</span></div>' +
+            (yrs > 10 ? '<div class="result-stat"><span>If Started 10 Yrs Later (' + delayYrs + ' yrs)</span><span class="result-val" style="color:var(--rose);">' + formatCrL(fvDelay) + '</span></div>' : '');
+        }
+        [c3Sip, c3Rate, c3Years].forEach(function (el) { if (el) el.addEventListener("input", calc3); });
+        calc3();
+
+        var c4Loan = document.getElementById("c4Loan");
+        var c4Rate = document.getElementById("c4Rate");
+        var c4Years = document.getElementById("c4Years");
+        var c4Out = document.getElementById("c4Out");
+        function calc4() {
+          var P = Math.max(0, Number(c4Loan.value) || 0);
+          var r = ((Number(c4Rate.value) || 8) / 100) / 12;
+          var n = Math.max(12, Math.round((Number(c4Years.value) || 20) * 12));
+          var emi = r > 0 ? (P * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1) : P / n;
+          var stdTotal = emi * n;
+          var stdInt = stdTotal - P;
+
+          // Simulate Warikoo 1 Extra EMI/yr + 10% Annual Step-Up
+          var bal = P;
+          var curEmi = emi;
+          var months = 0;
+          var accInt = 0;
+          while (bal > 0.5 && months < n * 2) {
+            months++;
+            var mInt = bal * r;
+            accInt += mInt;
+            var pay = curEmi + (months % 12 === 0 ? curEmi : 0);
+            if (pay > bal + mInt) pay = bal + mInt;
+            bal = bal + mInt - pay;
+            if (months % 12 === 0) curEmi *= 1.10;
+          }
+          var savedInt = Math.max(0, stdInt - accInt);
+          c4Out.innerHTML =
+            '<div class="result-stat"><span>Standard Monthly EMI</span><span class="result-val cyan">' + formatINR(emi) + '</span></div>' +
+            '<div class="result-stat"><span>Standard Interest Paid</span><span class="result-val" style="color:var(--rose);">' + formatCrL(stdInt) + '</span></div>' +
+            '<div class="result-stat"><span>Warikoo Payoff Time</span><span class="result-val">' + (months / 12).toFixed(1) + ' yrs (' + months + ' mos)</span></div>' +
+            '<div class="result-stat"><span>Interest Saved</span><span class="result-val gold">' + formatCrL(savedInt) + ' (' + (stdInt > 0 ? ((savedInt / stdInt) * 100).toFixed(0) : 0) + '%)</span></div>';
+        }
+        [c4Loan, c4Rate, c4Years].forEach(function (el) { if (el) el.addEventListener("input", calc4); });
+        calc4();
+
+        var c5Price = document.getElementById("c5Price");
+        var c5Rent = document.getElementById("c5Rent");
+        var c5Out = document.getElementById("c5Out");
+        function calc5() {
+          var price = Math.max(1, Number(c5Price.value) || 1);
+          var rent = Math.max(0, Number(c5Rent.value) || 0);
+          var ann = rent * 12;
+          var yld = (ann / price) * 100;
+          var verdict = yld < 3.5 ? "RENT & INVEST (Low Indian yield)" : (yld < 5 ? "BORDERLINE (Check mobility & down payment)" : "BUYING MAKES FINANCIAL SENSE");
+          c5Out.innerHTML =
+            '<div class="result-stat"><span>Annual Rent</span><span class="result-val cyan">' + formatCrL(ann) + '</span></div>' +
+            '<div class="result-stat"><span>Rental Yield</span><span class="result-val gold">' + yld.toFixed(2) + '%</span></div>' +
+            '<div class="result-stat"><span>Upfront Sunk Fees (~6% Reg+Broker)</span><span class="result-val">' + formatCrL(price * 0.06) + '</span></div>' +
+            '<div class="result-stat"><span>20% Down Payment Opportunity</span><span class="result-val">' + formatCrL(price * 0.20) + '</span></div>' +
+            '<div class="result-stat"><span>Playbook Verdict</span><span class="result-val">' + verdict + '</span></div>';
+        }
+        [c5Price, c5Rent].forEach(function (el) { if (el) el.addEventListener("input", calc5); });
+        calc5();
+      }
+
+      /* ── 6. Persistent Action Checklist ── */
+      function initChecklist() {
+        var STORAGE_KEY = "make_epic_money_checklist_v1";
+        var ITEMS = [
+          { id: "m1", title: "Net Worth & 50:30:20 Audit", desc: "List Total Assets minus Total Liabilities and calculate exact Needs / Wants / Savings %." },
+          { id: "m2", title: "Consolidate Accounts & Cards", desc: "Close unused bank accounts and annual-fee credit cards to eliminate decision fatigue." },
+          { id: "m3", title: "Automate Payday Sweep (≥ 20%)", desc: "Route ≥20% of post-tax income to a separate investment account on salary day." },
+          { id: "m4", title: "Build 6-Month Emergency Fund", desc: "Split 10% Cash / 20% Bank / 70% Liquid FD or Debt MF before equity risks." },
+          { id: "m5", title: "Personal Health Insurance", desc: "Cover self/family separately from corporate cover (PED ≤1 yr, zero room-rent cap)." },
+          { id: "m6", title: "Separate Parents Health Policy", desc: "Keep parents on their own dedicated health plan so premiums don't spike yours." },
+          { id: "m7", title: "Pure Term Life Insurance (20–25×)", desc: "Lock till age 65 with ≥99% claim/payout insurer & 100% honest medical disclosure." },
+          { id: "m8", title: "Eliminate Credit Card Interest", desc: "Pay 100% in full every month; refinance any revolving 35–40% balance immediately." },
+          { id: "m9", title: "Apply 1 Extra EMI + 10% Step-Up", desc: "Accelerate any active high/long-tenure loan to cut tenure nearly in half." },
+          { id: "m10", title: "Start Direct Mutual Fund SIPs", desc: "Invest per your 3×3 cell in Direct plans (AUM ≥₹1,000 Cr, low TER). Never pause in dips." },
+          { id: "m11", title: "2026 Tax Optimization", desc: "Compare New vs Old Regime; use Employer NPS 80CCD(2) (up to 14%) & ₹1.25L equity LTCG harvest." },
+          { id: "m12", title: "Build Income Stream #2", desc: "Dedicate 3–5 hrs/week toward a scalable skill, consulting, content, or asset stream." }
+        ];
+
+        var saved = {};
+        try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}") || {}; } catch (e) { saved = {}; }
+
+        var container = document.getElementById("checklistContainer");
+        var labelEl = document.getElementById("checkProgressLabel");
+        var barEl = document.getElementById("checkProgressBar");
+        var resetBtn = document.getElementById("resetChecklistBtn");
+
+        function updateProgress() {
+          var doneCount = ITEMS.filter(function (i) { return !!saved[i.id]; }).length;
+          var pct = Math.round((doneCount / ITEMS.length) * 100);
+          if (labelEl) labelEl.textContent = doneCount + " of " + ITEMS.length + " milestones completed (" + pct + "%)";
+          if (barEl) barEl.style.width = pct + "%";
+        }
+
+        function renderList() {
+          if (!container) return;
+          container.innerHTML = "";
+          ITEMS.forEach(function (item) {
+            var isDone = !!saved[item.id];
+            var row = document.createElement("div");
+            row.className = "check-item" + (isDone ? " done" : "");
+            row.innerHTML =
+              '<div class="check-box">' + (isDone ? "✓" : "") + '</div>' +
+              '<div class="check-text"><strong>' + item.title + '</strong><span>' + item.desc + '</span></div>';
+            row.addEventListener("click", function () {
+              saved[item.id] = !saved[item.id];
+              try { localStorage.setItem(STORAGE_KEY, JSON.stringify(saved)); } catch (e) {}
+              playClick(saved[item.id] ? 740 : 410, 0.055);
+              renderList();
+              updateProgress();
+            });
+            container.appendChild(row);
+          });
+          updateProgress();
+        }
+
+        if (resetBtn) {
+          resetBtn.addEventListener("click", function () {
+            saved = {};
+            try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+            playClick(350, 0.06);
+            renderList();
+          });
+        }
+
+        renderList();
+      }
+
+      /* ── Isolated Bootloader (GEMINI.md Directive 5) ── */
+      function bootApp() {
+        var modules = [initTabs, initPlaybook, initMatrix, initCalculators, initChecklist];
+        modules.forEach(function (fn) {
+          try { fn(); } catch (err) { console.error("Module init failed:", fn.name, err); }
+        });
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", bootApp);
+      } else {
+        bootApp();
+      }
+    })();
+  </script>
+</body>
+</html>
