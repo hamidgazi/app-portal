@@ -5,7 +5,6 @@ const CACHE_NAME = 'events-countdown-v2.1.0';
 const SHELL_ASSETS = [
   './',
   'index.html',
-  'events.html',
   'manifest.json',
   'icons/icon-app-192.png',
   'icons/icon-app-512.png',
@@ -62,8 +61,7 @@ self.addEventListener('fetch', (event) => {
       caches.open(CACHE_NAME).then(async (cache) => {
         const cached =
           (await cache.match('index.html')) ||
-          (await cache.match('./')) ||
-          (await cache.match('events.html'));
+          (await cache.match('./'));
 
         const networkFetch = fetch(event.request).then((networkResponse) => {
           if (networkResponse && networkResponse.status === 200) {

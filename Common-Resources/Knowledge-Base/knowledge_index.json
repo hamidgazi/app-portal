@@ -3,7 +3,7 @@
   "masterIndex": "Common-Resources/LESSONS_AND_LEARNINGS.md",
   "domainCount": 8,
   "totalChapters": 48,
-  "totalSubsections": 436,
+  "totalSubsections": 437,
   "domains": [
     {
       "file": "01-PWA-Mobile-UX.md",
@@ -1016,8 +1016,8 @@
       "title": "📖 Domain 3: Scriptural Corpus Linguistics, Classical Islamic Lexicography & Digital Libraries",
       "domainCode": "03",
       "chapterCount": 8,
-      "subsectionCount": 83,
-      "sizeKB": 209.3,
+      "subsectionCount": 84,
+      "sizeKB": 211.3,
       "chapters": [
         {
           "num": 1,
@@ -1570,6 +1570,12 @@
               "title": "Dual-Track Fluency/Scholar PWA Architecture, Visual Atlases, Dhaalna Multiplier & Tri-Color Radar (`05-Arabic-Mastery v3.0`)",
               "slug": "827-dual-track-fluencyscholar-pwa-architecture-visual-atlases-dhaalna-multiplier--tri-color-radar-05-arabic-mastery-v30",
               "snippet": "Dual-Track Progressive Disclosure (body.fluency-only + [Optional — Scholar / Exam] Collapsibles):"
+            },
+            {
+              "id": "8.28",
+              "title": "Inbox-Zero Mobile Urdu Wisdom Queue, Optical Script Scaling & Thumb-Zone Ergonomics (`04-Fatawa-Project` — Hikmat-e-Razaviya v2.4)",
+              "slug": "828-inbox-zero-mobile-urdu-wisdom-queue-optical-script-scaling--thumb-zone-ergonomics-04-fatawa-project--hikmat-e-razaviya-v24",
+              "snippet": "Persistent Tick-to-Dismiss Queue With Recoverable Read (X) Archive & Bottom Undo Toast:"
             }
           ]
         }
