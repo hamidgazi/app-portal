@@ -1018,7 +1018,7 @@ window.KNOWLEDGE_INDEX = {
       "domainCode": "03",
       "chapterCount": 8,
       "subsectionCount": 84,
-      "sizeKB": 211.3,
+      "sizeKB": 211.9,
       "chapters": [
         {
           "num": 1,

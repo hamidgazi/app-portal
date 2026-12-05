@@ -554,7 +554,29 @@
     .telemetry-right {
       display: flex;
       align-items: center;
-      gap: 12px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .sort-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 28px;
+      padding: 3px 10px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-card);
+      color: var(--text-dim);
+      font-size: 11.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: all 0.16s ease;
+    }
+    .sort-pill:hover { border-color: var(--border-strong); color: var(--text-main); }
+    .sort-pill.active {
+      border-color: var(--gold-border);
+      background: var(--gold-soft);
+      color: var(--gold);
     }
     .text-link-btn {
       font-size: 12px;
@@ -1054,9 +1076,9 @@
 
     .toast-msg {
       position: fixed;
-      top: 68px;
+      bottom: calc(82px + env(safe-area-inset-bottom, 0px));
       left: 50%;
-      transform: translateX(-50%) translateY(-10px);
+      transform: translateX(-50%) translateY(12px);
       background: var(--bg-card);
       border: 1px solid var(--gold-border);
       color: var(--text-main);
@@ -1068,8 +1090,10 @@
       opacity: 0;
       pointer-events: none;
       z-index: 1200;
+      white-space: nowrap;
       transition: all 0.2s ease;
     }
+    @media (min-width: 900px) { .toast-msg { bottom: 28px; } }
     .toast-msg.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     #scroll-sentinel {
@@ -1176,6 +1200,10 @@
       </div>
       <div class="telemetry-right">
         <button id="btn-reset-filters" class="text-link-btn" type="button" style="display:none;">Reset filter</button>
+        <button id="btn-sort-cycle" class="sort-pill" type="button" title="Sort by word count (Default / Shortest / Longest)">
+          <svg class="ic" style="width:13px;height:13px;" viewBox="0 0 24 24"><path d="m3 16 4 4 4-4"/><path d="M7 20V4"/><path d="m21 8-4-4-4 4"/><path d="M17 4v16"/></svg>
+          <span id="sort-pill-label">Sort: Default</span>
+        </button>
         <span id="telemetry-part-desc">Fatawa Razawiya · Vol 1–30</span>
       </div>
     </div>
@@ -1242,6 +1270,15 @@
         <button class="opt-btn density-opt active" data-density="detailed" type="button"><span>Detailed</span></button>
         <button class="opt-btn density-opt" data-density="accordion" type="button"><span>Compact</span></button>
         <button class="opt-btn density-opt" data-density="checklist" type="button"><span>Index Table</span></button>
+      </div>
+    </div>
+
+    <div class="opt-group">
+      <span class="opt-label">Sort Order (Word Count)</span>
+      <div class="opt-grid-3" id="sort-choices">
+        <button class="opt-btn sort-opt active" data-sort="default" type="button" style="justify-content:center;"><span>Default #</span></button>
+        <button class="opt-btn sort-opt" data-sort="shortest" type="button" style="justify-content:center;"><span>Shortest First</span></button>
+        <button class="opt-btn sort-opt" data-sort="longest" type="button" style="justify-content:center;"><span>Longest First</span></button>
       </div>
     </div>
 
@@ -1394,6 +1431,7 @@
       fontSize: 21,
       selectedTopicId: 0,
       selectedVolume: 0,
+      sortMode: 'default',  // 'default', 'shortest', 'longest'
       renderedCount: 0,
       pageSize: 15,
       activeDataset: [],
@@ -1411,6 +1449,19 @@
 
     function escapeHTML(str) {
       return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function getWordCount(item) {
+      if (!item) return 0;
+      if (typeof item._wc === 'number') return item._wc;
+      const explicit = item.word_count || item.estimated_words;
+      if (typeof explicit === 'number' && explicit > 0) {
+        item._wc = explicit;
+        return explicit;
+      }
+      const txt = ((item.question || item.question_ur || item.title_ur || '') + ' ' + (item.answer || item.answer_ur || '')).trim();
+      item._wc = txt ? txt.split(/\s+/).filter(Boolean).length : 0;
+      return item._wc;
     }
 
     function parseVolNum(val) {
@@ -1473,10 +1524,10 @@
       document.head.appendChild(script);
     }
 
-    // 5. FILTER COMPILATION
+    // 5. FILTER & SORT COMPILATION
     function compileActiveDataset(rawItems) {
       if (!Array.isArray(rawItems)) return [];
-      return rawItems.filter(item => {
+      const filtered = rawItems.filter(item => {
         if (StudioState.selectedTopicId > 0) {
           const itemTopic = item.topic_id || item.chapter_id || (item.topic ? item.topic.id : 0);
           if (itemTopic !== StudioState.selectedTopicId) return false;
@@ -1487,6 +1538,12 @@
         }
         return true;
       });
+      if (StudioState.sortMode === 'shortest') {
+        filtered.sort((a, b) => getWordCount(a) - getWordCount(b));
+      } else if (StudioState.sortMode === 'longest') {
+        filtered.sort((a, b) => getWordCount(b) - getWordCount(a));
+      }
+      return filtered;
     }
 
     // 6. SENTINEL VIRTUALIZER
@@ -1621,7 +1678,8 @@
       const aUr = item.answer || item.answer_ur || '';
       const qRo = item.question_roman || '';
       const aRo = item.answer_roman || '';
-      const wordsTxt = item.word_count ? (item.word_count.toLocaleString() + ' words') : '';
+      const wc = getWordCount(item);
+      const wordsTxt = wc ? (wc.toLocaleString() + ' words') : '';
 
       if (mode === 'accordion') {
         const acc = document.createElement('article');
@@ -2002,6 +2060,27 @@
       renderActivePart();
     }
 
+    function syncSortControls() {
+      const labels = { default: 'Sort: Default', shortest: 'Sort: Shortest', longest: 'Sort: Longest' };
+      const pill = document.getElementById('btn-sort-cycle');
+      const lbl = document.getElementById('sort-pill-label');
+      if (lbl) lbl.textContent = labels[StudioState.sortMode] || 'Sort: Default';
+      if (pill) pill.classList.toggle('active', StudioState.sortMode !== 'default');
+      document.querySelectorAll('.sort-opt').forEach(b => b.classList.toggle('active', b.dataset.sort === StudioState.sortMode));
+    }
+
+    function setSortMode(mode, silent) {
+      const norm = (mode === 'shortest' || mode === 'longest') ? mode : 'default';
+      StudioState.sortMode = norm;
+      try { localStorage.setItem('fatawa_studio_sort', norm); } catch (e) {}
+      syncSortControls();
+      renderActivePart();
+      if (!silent) {
+        const names = { default: 'Default Order', shortest: 'Shortest First', longest: 'Longest First' };
+        showToast('Sorted: ' + (names[norm] || 'Default Order'));
+      }
+    }
+
     function setLangMode(mode) {
       StudioState.langMode = mode;
       document.documentElement.setAttribute('data-lang', mode);
@@ -2112,6 +2191,10 @@
         StudioState.viewMode = savedDensity;
         document.querySelectorAll('.density-opt').forEach(b => b.classList.toggle('active', b.dataset.density === savedDensity));
 
+        const savedSort = localStorage.getItem('fatawa_studio_sort') || 'default';
+        StudioState.sortMode = (savedSort === 'shortest' || savedSort === 'longest') ? savedSort : 'default';
+        syncSortControls();
+
         const sfxPref = localStorage.getItem('fatawa_studio_sfx');
         AudioFX.enabled = sfxPref !== 'off';
         const sfxLbl = document.getElementById('sfx-state-label');
@@ -2189,6 +2272,16 @@
       try {
         document.querySelectorAll('.theme-opt').forEach(b => b.addEventListener('click', () => { AudioFX.click(); setTheme(b.dataset.theme); }));
         document.querySelectorAll('.density-opt').forEach(b => b.addEventListener('click', () => { AudioFX.click(); setDensity(b.dataset.density); }));
+        document.querySelectorAll('.sort-opt').forEach(b => b.addEventListener('click', () => { AudioFX.click(); setSortMode(b.dataset.sort, false); }));
+        const sortCycleBtn = document.getElementById('btn-sort-cycle');
+        if (sortCycleBtn) {
+          sortCycleBtn.addEventListener('click', () => {
+            AudioFX.click();
+            const order = ['default', 'shortest', 'longest'];
+            const next = order[(order.indexOf(StudioState.sortMode) + 1) % order.length];
+            setSortMode(next, false);
+          });
+        }
         document.querySelectorAll('.lang-opt').forEach(b => b.addEventListener('click', () => { AudioFX.click(); setLangMode(b.dataset.lang); }));
         document.querySelectorAll('.font-opt').forEach(b => b.addEventListener('click', () => { AudioFX.click(); setFont(b.dataset.font); }));
 

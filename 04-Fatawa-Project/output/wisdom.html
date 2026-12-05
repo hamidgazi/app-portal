@@ -593,6 +593,28 @@
       font-variant-numeric: tabular-nums;
     }
     .progress-pill strong { color: var(--edge-do); }
+    .sort-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 28px;
+      padding: 3px 10px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-card);
+      color: var(--text-dim);
+      font-size: 11.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: all 0.16s ease;
+    }
+    .sort-pill:hover { border-color: var(--border-strong); color: var(--text-main); }
+    .sort-pill.active {
+      border-color: var(--gold-border);
+      background: var(--gold-soft);
+      color: var(--gold);
+    }
+    .meta-words { font-size: 11.5px; color: var(--text-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
     .chapter-active-pill {
       display: inline-flex;
       align-items: center;
@@ -1380,6 +1402,10 @@
       <div id="result-count-label">Showing 750 remaining</div>
       <div class="telemetry-right">
         <span id="active-chapter-chip"></span>
+        <button class="sort-pill" id="btn-sort-cycle" type="button" title="Sort by word count (Default / Shortest / Longest)">
+          <svg class="ic" style="width:13px;height:13px;" viewBox="0 0 24 24"><path d="m3 16 4 4 4-4"/><path d="M7 20V4"/><path d="m21 8-4-4-4 4"/><path d="M17 4v16"/></svg>
+          <span id="sort-pill-label">Sort: Default</span>
+        </button>
         <span class="progress-pill" id="practice-progress-label"><strong>750</strong> left · 0 read</span>
       </div>
     </div>
@@ -1497,6 +1523,15 @@
       </div>
     </div>
 
+    <div class="opt-group">
+      <span class="opt-label">Sort Order (Word Count)</span>
+      <div class="opt-grid-3" id="sort-choices">
+        <button class="opt-btn center active" data-set-sort="default" type="button">Default #</button>
+        <button class="opt-btn center" data-set-sort="shortest" type="button">Shortest First</button>
+        <button class="opt-btn center" data-set-sort="longest" type="button">Longest First</button>
+      </div>
+    </div>
+
     <div class="opt-group" id="mobile-search-block">
       <span class="opt-label">Quick Search</span>
       <input id="drawer-search-input" class="header-search-input" style="padding:0 14px;" type="search" placeholder="Filter Urdu text, topic, or Vol...">
@@ -1583,6 +1618,7 @@
       batchSize: 16,
       activeSphere: 0,
       activePolarity: "all",
+      sortMode: "default",
       searchQuery: "",
       viewMode: "detailed",
       theme: "obsidian",
@@ -1606,6 +1642,7 @@
     const LS_FONT = "fatawa_wisdom_font_v2";
     const LS_SPACE = "fatawa_wisdom_space_v1";
     const LS_SIZE = "fatawa_wisdom_fontsize_v3";
+    const LS_SORT = "fatawa_wisdom_sort_v1";
     const LS_SFX = "fatawa_wisdom_sfx_v1";
     const LS_SPOT_DISMISS = "fatawa_wisdom_spot_dismiss_v1";
 
@@ -1724,6 +1761,10 @@
       const readout = document.getElementById("font-size-readout");
       if (readout) readout.textContent = savedSize + "px";
 
+      const savedSort = localStorage.getItem(LS_SORT) || "default";
+      state.sortMode = (savedSort === "shortest" || savedSort === "longest") ? savedSort : "default";
+      syncSortControls();
+
       const savedSfx = localStorage.getItem(LS_SFX);
       if (savedSfx === "false") {
         state.sfxEnabled = false;
@@ -1739,6 +1780,28 @@
       updateDisplayMetaLabel();
     }
 
+    function syncSortControls() {
+      const labels = { default: "Sort: Default", shortest: "Sort: Shortest", longest: "Sort: Longest" };
+      const pill = document.getElementById("btn-sort-cycle");
+      const lbl = document.getElementById("sort-pill-label");
+      if (lbl) lbl.textContent = labels[state.sortMode] || "Sort: Default";
+      if (pill) pill.classList.toggle("active", state.sortMode !== "default");
+      document.querySelectorAll("[data-set-sort]").forEach(function(b) {
+        b.classList.toggle("active", b.getAttribute("data-set-sort") === state.sortMode);
+      });
+    }
+
+    function setSortMode(mode, silent) {
+      state.sortMode = (mode === "shortest" || mode === "longest") ? mode : "default";
+      try { localStorage.setItem(LS_SORT, state.sortMode); } catch (e) {}
+      syncSortControls();
+      applyFilters();
+      if (!silent) {
+        const names = { default: "Default Curated Order", shortest: "Shortest First (Fast Reads)", longest: "Longest First" };
+        showToast("Sorted: " + (names[state.sortMode] || "Default"));
+      }
+    }
+
     function hydrateData() {
       const data = window.FATAWA_WISDOM;
       if (!data || !Array.isArray(data.items)) {
@@ -1749,6 +1812,10 @@
         return false;
       }
       state.items = data.items;
+      state.items.forEach(function(it) {
+        const fw = Array.isArray(it.framework_points) ? it.framework_points.join(" ") : "";
+        it._wc = ((it.headline_ur || "") + " " + fw + " " + (it.quote_ur || "")).trim().split(/\s+/).filter(Boolean).length;
+      });
       state.spheres = data.spheres || [];
       state.top40Set = new Set(data.top40_ids || []);
       renderSphereList();
@@ -1839,6 +1906,12 @@
         state.filtered = getUnreadMatchItems(q);
       }
 
+      if (state.sortMode === "shortest") {
+        state.filtered.sort(function(a, b) { return (a._wc - b._wc) || (a.id - b.id); });
+      } else if (state.sortMode === "longest") {
+        state.filtered.sort(function(a, b) { return (b._wc - a._wc) || (a.id - b.id); });
+      }
+
       const container = document.getElementById("wisdom-container");
       if (container) container.innerHTML = "";
       state.renderedCount = 0;
@@ -1919,6 +1992,8 @@
             '<span>' + escapeHtml(SPHERE_EN[it.sphere_id] || "") + '</span>' +
             '<span>&middot;</span>' +
             '<span class="meta-ref">' + escapeHtml(formatEnRef(it)) + '</span>' +
+            '<span>&middot;</span>' +
+            '<span class="meta-words">' + (it._wc || 0) + ' words</span>' +
             (it.is_framework ? '<span class="meta-fw-badge">Blueprint</span>' : '') +
           '</div>' +
           '<div class="icon-rail">' +
@@ -2198,7 +2273,7 @@
       if (doneBtn) doneBtn.style.display = "inline-flex";
       const rem = Math.max(0, state.items.length - state.readSet.size);
       if (titleEl) titleEl.textContent = "#" + it.id + " · " + (POL_EN[it.polarity] || "Directive") + " · " + formatEnRef(it);
-      if (subEl) subEl.textContent = (SPHERE_EN[it.sphere_id] || "") + " · " + rem + " remaining";
+      if (subEl) subEl.textContent = (SPHERE_EN[it.sphere_id] || "") + " · " + (it._wc || 0) + " words · " + rem + " remaining";
 
       const isStarred = state.starred.has(it.uid);
       if (starBtn) starBtn.classList.toggle("active", isStarred);
@@ -2493,6 +2568,20 @@
         localStorage.setItem(LS_SPACE, sp);
         document.querySelectorAll("[data-set-space]").forEach(function(sb) { sb.classList.toggle("active", sb === b); });
         playClickSfx(660, 0.04);
+      });
+
+      document.getElementById("btn-sort-cycle")?.addEventListener("click", function() {
+        playClickSfx(660, 0.04);
+        const order = ["default", "shortest", "longest"];
+        const next = order[(order.indexOf(state.sortMode) + 1) % order.length];
+        setSortMode(next, false);
+      });
+
+      document.getElementById("sort-choices")?.addEventListener("click", function(e) {
+        const b = e.target.closest("[data-set-sort]");
+        if (!b) return;
+        playClickSfx(660, 0.04);
+        setSortMode(b.getAttribute("data-set-sort"), false);
       });
 
       function adjustFont(delta) {

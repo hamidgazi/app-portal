@@ -1,7 +1,7 @@
 // Fatawa Razviya Unified PWA Studio Service Worker
 // Cache-first strategy for shell assets, network-first for data bundles
 
-const CACHE_NAME = 'fatawa-studio-v2.4.0';
+const CACHE_NAME = 'fatawa-studio-v2.5.0';
 const SHELL_ASSETS = [
   './index.html',
   './studio.html',
