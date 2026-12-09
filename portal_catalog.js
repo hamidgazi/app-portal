@@ -2,7 +2,7 @@
 window.PORTAL_CATALOG = {
   "version": "2.6.0",
   "lastUpdated": "Antigravity Files",
-  "totalApps": 47,
+  "totalApps": 41,
   "coreApps": 27,
   "categories": [
     "Islamic & Faith",
@@ -10,8 +10,7 @@ window.PORTAL_CATALOG = {
     "Health & Nutrition",
     "Windows Workstation",
     "Android Native & Systems",
-    "Knowledge & Engineering",
-    "Discovered Tools"
+    "Knowledge & Engineering"
   ],
   "apps": [
     {
@@ -984,108 +983,6 @@ window.PORTAL_CATALOG = {
       "relPath": "Common-Resources/WhatsApp-Gate-Kit/WHATSAPP_GATE_TEMPLATE.html",
       "portalHref": "./Common-Resources/WhatsApp-Gate-Kit/WHATSAPP_GATE_TEMPLATE.html",
       "serverHref": "./Common-Resources/WhatsApp-Gate-Kit/WHATSAPP_GATE_TEMPLATE.html"
-    },
-    {
-      "id": "08-Namaz-Prayer-Times__src__html__index_shell_html",
-      "title": "Namaz Times &mdash; Adajan Patiya, Surat (Hanafi)",
-      "category": "Discovered Tools",
-      "icon": "📄",
-      "badge": "08-Namaz-Prayer-Times",
-      "description": "Accurate Namaz & Salah timings for Surat (Hanafi) with Sehri & Iftar countdown.",
-      "tags": [
-        "08-namaz-prayer-times",
-        "index_shell.html"
-      ],
-      "primary": false,
-      "isSubTool": true,
-      "relPath": "08-Namaz-Prayer-Times/src/html/index_shell.html",
-      "portalHref": "./08-Namaz-Prayer-Times/src/html/index_shell.html",
-      "serverHref": "./08-Namaz-Prayer-Times/src/html/index_shell.html"
-    },
-    {
-      "id": "08-Namaz-Prayer-Times__src__html__v3_city_custom_html",
-      "title": "V3 City Custom",
-      "category": "Discovered Tools",
-      "icon": "📄",
-      "badge": "08-Namaz-Prayer-Times",
-      "description": "HTML application located in 08-Namaz-Prayer-Times.",
-      "tags": [
-        "08-namaz-prayer-times",
-        "v3_city_custom.html"
-      ],
-      "primary": false,
-      "isSubTool": true,
-      "relPath": "08-Namaz-Prayer-Times/src/html/v3_city_custom.html",
-      "portalHref": "./08-Namaz-Prayer-Times/src/html/v3_city_custom.html",
-      "serverHref": "./08-Namaz-Prayer-Times/src/html/v3_city_custom.html"
-    },
-    {
-      "id": "08-Namaz-Prayer-Times__src__html__v3_modals_html",
-      "title": "V3 Modals",
-      "category": "Discovered Tools",
-      "icon": "📄",
-      "badge": "08-Namaz-Prayer-Times",
-      "description": "HTML application located in 08-Namaz-Prayer-Times.",
-      "tags": [
-        "08-namaz-prayer-times",
-        "v3_modals.html"
-      ],
-      "primary": false,
-      "isSubTool": true,
-      "relPath": "08-Namaz-Prayer-Times/src/html/v3_modals.html",
-      "portalHref": "./08-Namaz-Prayer-Times/src/html/v3_modals.html",
-      "serverHref": "./08-Namaz-Prayer-Times/src/html/v3_modals.html"
-    },
-    {
-      "id": "08-Namaz-Prayer-Times__src__html__v3_settings_html",
-      "title": "V3 Settings",
-      "category": "Discovered Tools",
-      "icon": "📄",
-      "badge": "08-Namaz-Prayer-Times",
-      "description": "HTML application located in 08-Namaz-Prayer-Times.",
-      "tags": [
-        "08-namaz-prayer-times",
-        "v3_settings.html"
-      ],
-      "primary": false,
-      "isSubTool": true,
-      "relPath": "08-Namaz-Prayer-Times/src/html/v3_settings.html",
-      "portalHref": "./08-Namaz-Prayer-Times/src/html/v3_settings.html",
-      "serverHref": "./08-Namaz-Prayer-Times/src/html/v3_settings.html"
-    },
-    {
-      "id": "08-Namaz-Prayer-Times__src__html__v3_tools_html",
-      "title": "V3 Tools",
-      "category": "Discovered Tools",
-      "icon": "📄",
-      "badge": "08-Namaz-Prayer-Times",
-      "description": "HTML application located in 08-Namaz-Prayer-Times.",
-      "tags": [
-        "08-namaz-prayer-times",
-        "v3_tools.html"
-      ],
-      "primary": false,
-      "isSubTool": true,
-      "relPath": "08-Namaz-Prayer-Times/src/html/v3_tools.html",
-      "portalHref": "./08-Namaz-Prayer-Times/src/html/v3_tools.html",
-      "serverHref": "./08-Namaz-Prayer-Times/src/html/v3_tools.html"
-    },
-    {
-      "id": "08-Namaz-Prayer-Times__src__html__widget_shell_html",
-      "title": "📌 Namaz Times — Sticky Clock",
-      "category": "Discovered Tools",
-      "icon": "📄",
-      "badge": "08-Namaz-Prayer-Times",
-      "description": "HTML application located in 08-Namaz-Prayer-Times.",
-      "tags": [
-        "08-namaz-prayer-times",
-        "widget_shell.html"
-      ],
-      "primary": false,
-      "isSubTool": true,
-      "relPath": "08-Namaz-Prayer-Times/src/html/widget_shell.html",
-      "portalHref": "./08-Namaz-Prayer-Times/src/html/widget_shell.html",
-      "serverHref": "./08-Namaz-Prayer-Times/src/html/widget_shell.html"
     }
   ]
 };
