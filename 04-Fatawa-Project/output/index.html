@@ -1,0 +1,2319 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="obsidian" data-lang="ur" data-font="mehr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+  <meta name="theme-color" content="#07090e">
+  <meta name="description" content="Fatawa Razawiya Digital Studio: Search and read all 5,568 Fatawa and 185 Classical Treatises across 30 volumes with authentic Urdu Nastaliq typography.">
+  <title>Fatawa Studio — Complete 30-Volume Encyclopedia</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="ai_search.css">
+
+  <style>
+    @font-face {
+      font-family: 'MehrNastaliqWeb';
+      src: url('fonts/Mehr_Nastaliq_Web_3.ttf') format('truetype');
+      font-display: swap;
+    }
+
+    :root {
+      --font-ui: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mehr: 'MehrNastaliqWeb', 'Jameel Noori Nastaleeq', 'Noto Naskh Arabic', serif;
+      --font-jameel: 'Jameel Noori Nastaleeq', 'MehrNastaliqWeb', 'Noto Naskh Arabic', serif;
+      --font-naskh: 'Noto Naskh Arabic', 'Segoe UI', 'Arial', sans-serif;
+      --font-sans: 'Noto Sans Arabic', 'Segoe UI', 'Arial', sans-serif;
+      --active-ur-font: var(--font-mehr);
+      --font-size-ur: 21px;
+      --line-height-ur: 2.1;
+      --measure: 880px;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-full: 9999px;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    [data-font="naskh"]  { --active-ur-font: var(--font-naskh);  --line-height-ur: 1.85; }
+    [data-font="sans"]   { --active-ur-font: var(--font-sans);   --line-height-ur: 1.80; }
+    [data-font="jameel"] { --active-ur-font: var(--font-jameel); --line-height-ur: 2.25; }
+
+    /* THEME 1: ROYAL MIDNIGHT OBSIDIAN & CHAMPAGNE GOLD (DEFAULT) */
+    [data-theme="obsidian"], [data-theme="emerald"] {
+      --bg-body: #07090e;
+      --bg-header: rgba(10, 14, 22, 0.92);
+      --bg-card: #0c111a;
+      --bg-card-hover: #101723;
+      --bg-subtle: rgba(255, 255, 255, 0.03);
+      --border-hairline: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.15);
+      --text-main: #f8fafc;
+      --text-quote: #cbd5e1;
+      --text-muted: #64748b;
+      --text-dim: #94a3b8;
+      --gold: #fbbf24;
+      --gold-soft: rgba(251, 191, 36, 0.10);
+      --gold-border: rgba(251, 191, 36, 0.38);
+      --p1: #10b981;
+      --p2: #38bdf8;
+      --p3: #a78bfa;
+      --p4: #fbbf24;
+      --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.35);
+      --shadow-pop: 0 18px 44px rgba(0, 0, 0, 0.72);
+
+      /* Align AI Search Modal with Atelier Obsidian */
+      --ai-search-bg-backdrop: rgba(4, 6, 11, 0.84);
+      --ai-search-bg-card: #0c111a;
+      --ai-search-bg-input: #07090e;
+      --ai-search-bg-item: #101723;
+      --ai-search-bg-item-hover: #161f30;
+      --ai-search-border: rgba(255, 255, 255, 0.09);
+      --ai-search-border-focus: #fbbf24;
+      --ai-search-accent: #fbbf24;
+      --ai-search-accent-gradient: linear-gradient(135deg, #fbbf24, #d97706);
+      --ai-search-text-main: #f8fafc;
+      --ai-search-text-muted: #94a3b8;
+      --ai-search-text-dim: #64748b;
+      --ai-search-highlight-bg: rgba(251, 191, 36, 0.20);
+      --ai-search-highlight-text: #fbbf24;
+    }
+
+    /* THEME 2: TRUE AMOLED PITCH BLACK */
+    [data-theme="amoled"], [data-theme="dark"] {
+      --bg-body: #000000;
+      --bg-header: rgba(6, 6, 8, 0.94);
+      --bg-card: #080a0f;
+      --bg-card-hover: #0e121b;
+      --bg-subtle: rgba(255, 255, 255, 0.035);
+      --border-hairline: rgba(255, 255, 255, 0.10);
+      --border-strong: rgba(255, 255, 255, 0.18);
+      --text-main: #ffffff;
+      --text-quote: #d1d5db;
+      --text-muted: #71717a;
+      --text-dim: #a1a1aa;
+      --gold: #fbbf24;
+      --gold-soft: rgba(251, 191, 36, 0.10);
+      --gold-border: rgba(251, 191, 36, 0.42);
+      --p1: #34d399;
+      --p2: #38bdf8;
+      --p3: #c4b5fd;
+      --p4: #fbbf24;
+      --shadow-card: none;
+      --shadow-pop: 0 20px 48px rgba(0, 0, 0, 0.92);
+
+      --ai-search-bg-backdrop: rgba(0, 0, 0, 0.88);
+      --ai-search-bg-card: #080a0f;
+      --ai-search-bg-input: #000000;
+      --ai-search-bg-item: #0d1018;
+      --ai-search-bg-item-hover: #141925;
+      --ai-search-border: rgba(255, 255, 255, 0.12);
+      --ai-search-border-focus: #fbbf24;
+      --ai-search-accent: #fbbf24;
+    }
+
+    /* THEME 3: WARM MANUSCRIPT IVORY (PARCHMENT) */
+    [data-theme="sepia"] {
+      --bg-body: #f7f2e7;
+      --bg-header: rgba(252, 249, 242, 0.94);
+      --bg-card: #fffdf8;
+      --bg-card-hover: #ffffff;
+      --bg-subtle: rgba(120, 90, 40, 0.045);
+      --border-hairline: rgba(146, 112, 54, 0.18);
+      --border-strong: rgba(146, 112, 54, 0.30);
+      --text-main: #1c1917;
+      --text-quote: #44403c;
+      --text-muted: #78716c;
+      --text-dim: #57534e;
+      --gold: #9a6700;
+      --gold-soft: rgba(154, 103, 0, 0.09);
+      --gold-border: rgba(154, 103, 0, 0.35);
+      --p1: #047857;
+      --p2: #0369a1;
+      --p3: #6d28d9;
+      --p4: #9a6700;
+      --shadow-card: 0 2px 12px rgba(92, 68, 28, 0.06);
+      --shadow-pop: 0 12px 32px rgba(92, 68, 28, 0.16);
+
+      --ai-search-bg-backdrop: rgba(40, 30, 15, 0.55);
+      --ai-search-bg-card: #fffdf8;
+      --ai-search-bg-input: #f7f2e7;
+      --ai-search-bg-item: #f9f5ec;
+      --ai-search-bg-item-hover: #efe8d8;
+      --ai-search-border: rgba(146, 112, 54, 0.22);
+      --ai-search-border-focus: #9a6700;
+      --ai-search-accent: #9a6700;
+      --ai-search-text-main: #1c1917;
+      --ai-search-text-muted: #57534e;
+      --ai-search-text-dim: #78716c;
+      --ai-search-highlight-bg: rgba(154, 103, 0, 0.18);
+      --ai-search-highlight-text: #78350f;
+    }
+
+    /* THEME 4: CRISP DAYLIGHT */
+    [data-theme="light"] {
+      --bg-body: #f8fafc;
+      --bg-header: rgba(255, 255, 255, 0.94);
+      --bg-card: #ffffff;
+      --bg-card-hover: #fcfdfe;
+      --bg-subtle: rgba(15, 23, 42, 0.03);
+      --border-hairline: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text-main: #0f172a;
+      --text-quote: #334155;
+      --text-muted: #64748b;
+      --text-dim: #475569;
+      --gold: #b45309;
+      --gold-soft: rgba(180, 83, 9, 0.08);
+      --gold-border: rgba(180, 83, 9, 0.32);
+      --p1: #059669;
+      --p2: #0284c7;
+      --p3: #7c3aed;
+      --p4: #b45309;
+      --shadow-card: 0 2px 10px rgba(15, 23, 42, 0.04);
+      --shadow-pop: 0 12px 32px rgba(15, 23, 42, 0.12);
+
+      --ai-search-bg-backdrop: rgba(15, 23, 42, 0.45);
+      --ai-search-bg-card: #ffffff;
+      --ai-search-bg-input: #f1f5f9;
+      --ai-search-bg-item: #f8fafc;
+      --ai-search-bg-item-hover: #f1f5f9;
+      --ai-search-border: #e2e8f0;
+      --ai-search-border-focus: #b45309;
+      --ai-search-accent: #b45309;
+      --ai-search-text-main: #0f172a;
+      --ai-search-text-muted: #475569;
+      --ai-search-text-dim: #64748b;
+      --ai-search-highlight-bg: rgba(180, 83, 9, 0.16);
+      --ai-search-highlight-text: #92400e;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      max-width: 100%;
+      overflow-x: clip;
+    }
+
+    body {
+      background: var(--bg-body);
+      color: var(--text-main);
+      font-family: var(--font-ui);
+      font-size: 14px;
+      line-height: 1.5;
+      direction: ltr;
+      text-align: left;
+      min-height: 100dvh;
+      padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+      -webkit-font-smoothing: antialiased;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    @media (min-width: 900px) {
+      body { padding-bottom: 52px; }
+    }
+
+    button, a {
+      font-family: inherit;
+      color: inherit;
+      text-decoration: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      user-select: none;
+      touch-action: manipulation;
+    }
+
+    svg.ic {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      stroke-width: 1.65;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       1. ATELIER 2-TIER CALM HEADER
+       ========================================================================== */
+    .atelier-header {
+      position: sticky;
+      top: 0;
+      z-index: 800;
+      background: var(--bg-header);
+      border-bottom: 1px solid var(--border-hairline);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .header-row1 {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid var(--gold-border);
+      background: var(--gold-soft);
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-copy { min-width: 0; }
+    .brand-copy h1 {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-copy span {
+      font-size: 11px;
+      color: var(--text-muted);
+      display: block;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .search-trigger-bar {
+      flex: 1;
+      max-width: 400px;
+      height: 38px;
+      padding: 0 12px;
+      border-radius: var(--radius-full);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-muted);
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+    .search-trigger-bar:hover {
+      border-color: var(--gold-border);
+      color: var(--text-main);
+      background: var(--bg-card);
+    }
+    .search-trigger-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      overflow: hidden;
+    }
+    .search-trigger-left span {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .kbd-hint {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-muted);
+      border: 1px solid var(--border-hairline);
+      padding: 1px 6px;
+      border-radius: 5px;
+      flex-shrink: 0;
+    }
+
+    .header-utils {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .util-btn {
+      height: 36px;
+      padding: 0 12px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-subtle);
+      color: var(--text-dim);
+      font-size: 12.5px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+    }
+    .util-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text-main);
+      background: var(--bg-card);
+    }
+    .util-btn.wisdom-link {
+      border-color: var(--gold-border);
+      background: var(--gold-soft);
+      color: var(--gold);
+      font-weight: 600;
+    }
+    .util-btn.display-trigger .live-meta {
+      font-size: 11px;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    /* Tier 2 Sub-bar: Parts + Quick Tools */
+    .header-row2 {
+      border-top: 1px solid var(--border-hairline);
+      padding: 6px 16px;
+    }
+
+    .subbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    #ai-search-floating-pill, .ai-search-floating-pill { display: none !important; }
+
+    .part-strip {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      flex: 1;
+      min-width: 0;
+    }
+    .part-strip::-webkit-scrollbar { display: none; }
+
+    .part-pill {
+      height: 32px;
+      padding: 0 10px;
+      border-radius: var(--radius-full);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+      border: 1px solid transparent;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.16s ease;
+    }
+    .part-pill:hover {
+      color: var(--text-main);
+      background: var(--bg-subtle);
+    }
+    .part-pill.active {
+      color: var(--gold);
+      background: var(--gold-soft);
+      border-color: var(--gold-border);
+      font-weight: 600;
+    }
+    .part-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .pill-cnt {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .part-pill.active .pill-cnt { color: var(--gold); opacity: 0.85; }
+
+    .subbar-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .tool-pill {
+      height: 32px;
+      padding: 0 11px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-card);
+      color: var(--text-dim);
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.16s ease;
+    }
+    .tool-pill:hover, .tool-pill.filtered {
+      border-color: var(--gold-border);
+      color: var(--gold);
+    }
+
+    /* Part 4 Secondary Subtabs */
+    .part4-subbar {
+      display: none;
+      border-top: 1px solid var(--border-hairline);
+      background: var(--bg-subtle);
+      padding: 6px 16px;
+    }
+    .part4-subbar.visible { display: block; }
+    .part4-subbar-inner {
+      max-width: var(--measure);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .part4-subbtn {
+      height: 28px;
+      padding: 0 12px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .part4-subbtn.active {
+      border-color: var(--gold-border);
+      background: var(--gold-soft);
+      color: var(--gold);
+    }
+
+    @media (max-width: 720px) {
+      .search-trigger-bar { display: none; }
+      .util-btn .hide-sm { display: none; }
+      .brand-copy span { display: none; }
+      .subbar-right { display: none; }
+    }
+
+    /* ==========================================================================
+       2. CENTERED 880PX EDITORIAL READING STREAM
+       ========================================================================== */
+    .editorial-main {
+      width: 100%;
+      max-width: var(--measure);
+      margin: 0 auto;
+      padding: 16px 16px 24px;
+    }
+
+    .telemetry-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .telemetry-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .active-filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--gold);
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      padding: 2px 10px;
+      border-radius: var(--radius-full);
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+    .telemetry-right {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .sort-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 28px;
+      padding: 3px 10px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-card);
+      color: var(--text-dim);
+      font-size: 11.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: all 0.16s ease;
+    }
+    .sort-pill:hover { border-color: var(--border-strong); color: var(--text-main); }
+    .sort-pill.active {
+      border-color: var(--gold-border);
+      background: var(--gold-soft);
+      color: var(--gold);
+    }
+    .text-link-btn {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--gold);
+      padding: 2px 4px;
+    }
+    .text-link-btn:hover { text-decoration: underline; }
+
+    /* ==========================================================================
+       3. FLAT ATELIER FATAWA CARDS (ZERO CARD-CEPTION)
+       ========================================================================== */
+    #cards-container {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .atelier-card {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-left: 3px solid var(--p1);
+      border-radius: var(--radius-md);
+      padding: 18px 22px 20px;
+      box-shadow: var(--shadow-card);
+      transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.25s ease;
+      content-visibility: auto;
+      contain-intrinsic-size: 240px;
+      max-width: 100%;
+    }
+    .atelier-card:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-strong);
+    }
+    .atelier-card.part-p2 { border-left-color: var(--p2); }
+    .atelier-card.part-p3 { border-left-color: var(--p3); }
+    .atelier-card.part-p4 { border-left-color: var(--p4); }
+    .atelier-card.illuminated-card {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 2px var(--gold-border), var(--shadow-pop);
+    }
+
+    .card-top-bar {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .meta-breadcrumb {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      font-size: 12px;
+      color: var(--text-muted);
+      min-width: 0;
+    }
+    .meta-serial {
+      font-weight: 700;
+      color: var(--text-dim);
+      font-variant-numeric: tabular-nums;
+    }
+    .meta-part-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 600;
+      color: var(--p1);
+    }
+    .part-p2 .meta-part-tag { color: var(--p2); }
+    .part-p3 .meta-part-tag { color: var(--p3); }
+    .part-p4 .meta-part-tag { color: var(--p4); }
+    .meta-ref { color: var(--gold); font-weight: 500; white-space: nowrap; }
+    .meta-words { font-size: 11px; color: var(--text-muted); }
+    .meta-lesson-ur {
+      font-family: var(--active-ur-font);
+      font-size: 15px;
+      color: var(--text-dim);
+      line-height: 1.5;
+    }
+
+    .icon-rail {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+      position: relative;
+    }
+    .rail-btn {
+      position: relative;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.16s ease;
+    }
+    .rail-btn::after { content: ""; position: absolute; inset: -8px; }
+    .rail-btn:hover { background: var(--bg-subtle); color: var(--text-main); }
+    .rail-btn.is-starred { color: var(--gold); }
+    .rail-btn.is-starred svg { fill: currentColor; }
+
+    /* Card More Menu */
+    .card-more-menu {
+      position: absolute;
+      top: 38px;
+      right: 0;
+      min-width: 184px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-pop);
+      padding: 6px;
+      z-index: 50;
+      display: none;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .card-more-menu.open { display: flex; }
+    .more-menu-item {
+      width: 100%;
+      min-height: 40px;
+      padding: 6px 10px;
+      border-radius: 7px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-quote);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-align: left;
+    }
+    .more-menu-item:hover { background: var(--bg-subtle); color: var(--text-main); }
+
+    /* Section Labels & RTL Fatwa Content */
+    .eyebrow-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .ur-question {
+      font-family: var(--active-ur-font);
+      font-size: calc(var(--font-size-ur) + 1px);
+      font-weight: 700;
+      line-height: var(--line-height-ur);
+      color: var(--text-main);
+      direction: rtl;
+      text-align: right;
+      margin-bottom: 14px;
+      overflow-wrap: break-word;
+    }
+
+    .ur-answer-rule {
+      direction: rtl;
+      text-align: right;
+      border-right: 2px solid var(--gold-border);
+      padding: 2px 16px 2px 4px;
+      margin-top: 6px;
+    }
+    .ur-answer-text {
+      font-family: var(--active-ur-font);
+      font-size: var(--font-size-ur);
+      line-height: var(--line-height-ur);
+      color: var(--text-quote);
+      overflow-wrap: break-word;
+      white-space: pre-line;
+    }
+    .ur-source-foot {
+      margin-top: 10px;
+      font-family: var(--active-ur-font);
+      font-size: 15.5px;
+      color: var(--text-muted);
+      direction: rtl;
+      text-align: right;
+    }
+
+    .roman-block {
+      display: none;
+      margin-top: 8px;
+      font-family: var(--font-ui);
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--text-dim);
+      direction: ltr;
+      text-align: left;
+      padding: 8px 12px;
+      border-left: 2px solid var(--border-strong);
+      background: var(--bg-subtle);
+      border-radius: 0 8px 8px 0;
+    }
+
+    [data-lang="ur"] .roman-block { display: none; }
+    [data-lang="roman"] .ur-only-block { display: none; }
+    [data-lang="roman"] .roman-block { display: block; color: var(--text-main); font-size: 14.5px; }
+    [data-lang="both"] .roman-block { display: block; }
+
+    .expand-fatwa-btn {
+      margin-top: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--gold);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 0;
+    }
+    .expand-fatwa-btn:hover { text-decoration: underline; }
+
+    /* Compact Accordion Mode */
+    .acc-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-left: 3px solid var(--p1);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+    .acc-item.part-p2 { border-left-color: var(--p2); }
+    .acc-item.part-p3 { border-left-color: var(--p3); }
+    .acc-item.part-p4 { border-left-color: var(--p4); }
+    .acc-trigger {
+      width: 100%;
+      min-height: 60px;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      text-align: left;
+    }
+    .acc-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+    .acc-num { font-size: 12px; font-weight: 700; color: var(--text-dim); font-variant-numeric: tabular-nums; }
+    .acc-vol { font-size: 11px; color: var(--gold); font-weight: 500; }
+    .acc-ur-preview {
+      flex: 1;
+      min-width: 0;
+      font-family: var(--active-ur-font);
+      font-size: 19px;
+      font-weight: 600;
+      line-height: 1.8;
+      color: var(--text-main);
+      direction: rtl;
+      text-align: right;
+    }
+    .acc-panel {
+      display: none;
+      padding: 0 20px 18px;
+      border-top: 1px solid var(--border-hairline);
+    }
+    .acc-item.open .acc-panel { display: block; padding-top: 14px; }
+    .acc-item.open .acc-arrow { transform: rotate(180deg); }
+
+    /* Checklist Index Table Mode */
+    .checklist-shell {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      overflow-x: auto;
+    }
+    .checklist-table { width: 100%; border-collapse: collapse; }
+    .checklist-table th, .checklist-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border-hairline);
+      vertical-align: middle;
+    }
+    .checklist-table th {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      background: var(--bg-subtle);
+      text-align: left;
+    }
+
+    /* Loading & Empty states */
+    .loading-state, .empty-state {
+      text-align: center;
+      padding: 48px 20px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      color: var(--text-muted);
+    }
+    .spinner {
+      width: 28px;
+      height: 28px;
+      border: 2px solid var(--border-strong);
+      border-top-color: var(--gold);
+      border-radius: 50%;
+      margin: 0 auto 12px;
+      animation: spin 0.75s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ==========================================================================
+       4. DRAWERS & SHEETS (DISPLAY / TOPICS & VOLUMES / BOOKMARKS / FOCUS READ)
+       ========================================================================== */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .sheet-backdrop.open { opacity: 1; pointer-events: auto; }
+
+    .atelier-sheet {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      max-height: 85dvh;
+      overflow-y: auto;
+      background: var(--bg-card);
+      border-top: 1px solid var(--border-strong);
+      border-radius: 18px 18px 0 0;
+      padding: 20px;
+      z-index: 1010;
+      box-shadow: var(--shadow-pop);
+      transform: translateY(105%);
+      transition: transform 0.26s var(--ease);
+    }
+    .atelier-sheet.open { transform: translateY(0); }
+
+    @media (min-width: 760px) {
+      .atelier-sheet {
+        max-width: 580px;
+        margin: 0 auto;
+        bottom: 24px;
+        border: 1px solid var(--border-strong);
+        border-radius: 18px;
+      }
+      .atelier-sheet.wide-sheet { max-width: 780px; }
+      .atelier-sheet:not(.open) {
+        transform: translateY(24px);
+        opacity: 0;
+        pointer-events: none;
+      }
+      .atelier-sheet.open {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .sheet-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+    .sheet-head h2 { font-size: 15px; font-weight: 700; }
+
+    .opt-group { margin-bottom: 18px; }
+    .opt-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      display: block;
+    }
+    .opt-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .opt-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .opt-btn {
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-subtle);
+      color: var(--text-dim);
+      font-size: 13px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: all 0.16s ease;
+    }
+    .opt-btn:hover { border-color: var(--border-strong); color: var(--text-main); }
+    .opt-btn.active {
+      border-color: var(--gold-border);
+      background: var(--gold-soft);
+      color: var(--gold);
+      font-weight: 600;
+    }
+    .swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.25);
+      flex-shrink: 0;
+    }
+
+    .vol-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(68px, 1fr));
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+    .vol-chip {
+      min-height: 38px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-subtle);
+      color: var(--text-dim);
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .vol-chip:hover { border-color: var(--border-strong); color: var(--text-main); }
+    .vol-chip.active {
+      border-color: var(--gold-border);
+      background: var(--gold-soft);
+      color: var(--gold);
+    }
+
+    .chapter-list { display: flex; flex-direction: column; gap: 6px; }
+    .chapter-row-btn {
+      min-height: 48px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+    }
+    .chapter-row-btn:hover { border-color: var(--border-strong); }
+    .chapter-row-btn.active { border-color: var(--gold-border); background: var(--gold-soft); color: var(--gold); }
+
+    /* ==========================================================================
+       5. MOBILE BOTTOM DOCK (< 900PX) & TOAST
+       ========================================================================== */
+    .mobile-dock {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 900;
+      background: var(--bg-header);
+      border-top: 1px solid var(--border-hairline);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      display: flex;
+      align-items: stretch;
+      justify-content: space-around;
+      padding: 4px 6px calc(4px + env(safe-area-inset-bottom, 0px));
+    }
+    @media (min-width: 900px) { .mobile-dock { display: none; } }
+
+    .dock-btn {
+      flex: 1;
+      min-height: 50px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+      border-radius: 8px;
+    }
+    .dock-btn.active { color: var(--gold); }
+
+    .toast-msg {
+      position: fixed;
+      bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+      left: 50%;
+      transform: translateX(-50%) translateY(12px);
+      background: var(--bg-card);
+      border: 1px solid var(--gold-border);
+      color: var(--text-main);
+      padding: 8px 18px;
+      border-radius: var(--radius-full);
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: var(--shadow-pop);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 1200;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+    @media (min-width: 900px) { .toast-msg { bottom: 28px; } }
+    .toast-msg.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    #scroll-sentinel {
+      text-align: center;
+      padding: 28px 12px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 640px) {
+      .header-row1 { padding: 10px 12px; gap: 8px; }
+      .header-row2 { padding: 6px 12px; }
+      .atelier-card { padding: 16px 14px 18px; max-width: 100%; overflow: hidden; }
+      .editorial-main { padding: 12px 12px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="atelier-header">
+    <div class="header-row1">
+      <div class="brand-lockup">
+        <div class="brand-mark" aria-hidden="true">
+          <svg class="ic" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+        </div>
+        <div class="brand-copy">
+          <h1>Fatawa Studio</h1>
+          <span>5,753 Authentic Works · Fatawa Razawiya</span>
+        </div>
+      </div>
+
+      <button id="btn-global-search" class="search-trigger-bar" type="button" title="Search all 5,753 works (Ctrl+K)">
+        <span class="search-trigger-left">
+          <svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+          <span>Search 5,753 fatwas &amp; treatises...</span>
+        </span>
+        <span class="kbd-hint">Ctrl+K</span>
+      </button>
+
+      <div class="header-utils">
+        <button id="btn-display-header" class="util-btn display-trigger" type="button" title="Display &amp; Typography Settings">
+          <span>Aa</span>
+          <span class="hide-sm">Display</span>
+          <span class="live-meta hide-sm" id="display-live-label">Obsidian · Mehr</span>
+        </button>
+        <a href="wisdom.html" class="util-btn wisdom-link" title="Open Hikmat-e-Razaviya (750 Practical Directives)">
+          <svg class="ic" viewBox="0 0 24 24"><path d="M12 2 19 9 12 22 5 9Z"/><path d="M5 9h14"/></svg>
+          <span>Wisdom</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="header-row2">
+      <div class="subbar-inner">
+        <div class="part-strip" role="tablist">
+          <button class="part-pill active" data-part="part1" type="button">
+            <span class="part-dot" style="background:var(--p1);"></span>
+            <span>Part 1: Short</span>
+            <span class="pill-cnt">(924)</span>
+          </button>
+          <button class="part-pill" data-part="part2" type="button">
+            <span class="part-dot" style="background:var(--p2);"></span>
+            <span>Part 2: Medium</span>
+            <span class="pill-cnt">(2,270)</span>
+          </button>
+          <button class="part-pill" data-part="part3" type="button">
+            <span class="part-dot" style="background:var(--p3);"></span>
+            <span>Part 3: Long</span>
+            <span class="pill-cnt">(1,650)</span>
+          </button>
+          <button class="part-pill" data-part="part4" type="button">
+            <span class="part-dot" style="background:var(--p4);"></span>
+            <span>Part 4: Rasail</span>
+            <span class="pill-cnt">(909)</span>
+          </button>
+        </div>
+
+        <div class="subbar-right">
+          <button id="btn-topics-trigger" class="tool-pill" type="button">
+            <svg class="ic" viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h14"/></svg>
+            <span id="filter-btn-label">Vol / Topics</span>
+          </button>
+          <button id="btn-bookmarks-trigger" class="tool-pill" type="button">
+            <svg class="ic" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <span>Saved (<span id="bookmark-count">0</span>)</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="part4-subbar" id="part4SubtabsBar">
+      <div class="part4-subbar-inner">
+        <button id="btnSubtabRasail" class="part4-subbtn active" type="button">185 Classical Monographs (Rasail)</button>
+        <button id="btnSubtabExtended" class="part4-subbtn" type="button">724 Extended Fatwas (&gt; 1,000 words)</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="editorial-main">
+    <div class="telemetry-row">
+      <div class="telemetry-left">
+        <span id="telemetry-count">Loading Part 1: Short (924)...</span>
+        <span id="active-filter-chip" class="active-filter-chip" style="display:none;"></span>
+      </div>
+      <div class="telemetry-right">
+        <button id="btn-reset-filters" class="text-link-btn" type="button" style="display:none;">Reset filter</button>
+        <button id="btn-sort-cycle" class="sort-pill" type="button" title="Sort by word count (Default / Shortest / Longest)">
+          <svg class="ic" style="width:13px;height:13px;" viewBox="0 0 24 24"><path d="m3 16 4 4 4-4"/><path d="M7 20V4"/><path d="m21 8-4-4-4 4"/><path d="M17 4v16"/></svg>
+          <span id="sort-pill-label">Sort: Default</span>
+        </button>
+        <span id="telemetry-part-desc">Fatawa Razawiya · Vol 1–30</span>
+      </div>
+    </div>
+
+    <section id="cards-container" aria-live="polite"></section>
+    <div id="scroll-sentinel">End of current stream</div>
+  </main>
+
+  <nav class="mobile-dock" aria-label="Studio navigation">
+    <button class="dock-btn" id="dock-topics" type="button">
+      <svg class="ic" viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h14"/></svg>
+      <span>Filter</span>
+    </button>
+    <button class="dock-btn" id="dock-search" type="button">
+      <svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <span>Search</span>
+    </button>
+    <button class="dock-btn" id="dock-bookmarks" type="button">
+      <svg class="ic" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      <span>Saved (<span id="bookmark-count-mob">0</span>)</span>
+    </button>
+    <button class="dock-btn" id="dock-display" type="button">
+      <svg class="ic" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+      <span>Display</span>
+    </button>
+    <a class="dock-btn" href="wisdom.html">
+      <svg class="ic" viewBox="0 0 24 24"><path d="M12 2 19 9 12 22 5 9Z"/></svg>
+      <span>Wisdom</span>
+    </a>
+  </nav>
+
+  <div class="sheet-backdrop" id="sheet-backdrop"></div>
+
+  <!-- UNIFIED DISPLAY SHEET -->
+  <aside class="atelier-sheet" id="display-sheet" aria-label="Display Settings">
+    <div class="sheet-head">
+      <h2>Display &amp; Reading Preferences</h2>
+      <button class="rail-btn close-sheet" type="button" title="Close">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div class="opt-group">
+      <span class="opt-label">Color Theme</span>
+      <div class="opt-grid">
+        <button class="opt-btn theme-opt active" data-theme="obsidian" type="button">
+          <span>Midnight Obsidian</span><span class="swatch" style="background:#07090e; border-color:#fbbf24;"></span>
+        </button>
+        <button class="opt-btn theme-opt" data-theme="amoled" type="button">
+          <span>AMOLED Black</span><span class="swatch" style="background:#000000; border-color:#52525b;"></span>
+        </button>
+        <button class="opt-btn theme-opt" data-theme="sepia" type="button">
+          <span>Manuscript Ivory</span><span class="swatch" style="background:#f7f2e7; border-color:#9a6700;"></span>
+        </button>
+        <button class="opt-btn theme-opt" data-theme="light" type="button">
+          <span>Crisp Daylight</span><span class="swatch" style="background:#ffffff; border-color:#94a3b8;"></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="opt-group">
+      <span class="opt-label">Layout Density</span>
+      <div class="opt-grid-3">
+        <button class="opt-btn density-opt active" data-density="detailed" type="button"><span>Detailed</span></button>
+        <button class="opt-btn density-opt" data-density="accordion" type="button"><span>Compact</span></button>
+        <button class="opt-btn density-opt" data-density="checklist" type="button"><span>Index Table</span></button>
+      </div>
+    </div>
+
+    <div class="opt-group">
+      <span class="opt-label">Sort Order (Word Count)</span>
+      <div class="opt-grid-3" id="sort-choices">
+        <button class="opt-btn sort-opt active" data-sort="default" type="button" style="justify-content:center;"><span>Default #</span></button>
+        <button class="opt-btn sort-opt" data-sort="shortest" type="button" style="justify-content:center;"><span>Shortest First</span></button>
+        <button class="opt-btn sort-opt" data-sort="longest" type="button" style="justify-content:center;"><span>Longest First</span></button>
+      </div>
+    </div>
+
+    <div class="opt-group">
+      <span class="opt-label">Content Language</span>
+      <div class="opt-grid-3">
+        <button class="opt-btn lang-opt active" data-lang="ur" type="button"><span>Urdu Only</span></button>
+        <button class="opt-btn lang-opt" data-lang="roman" type="button"><span>Roman Urdu</span></button>
+        <button class="opt-btn lang-opt" data-lang="both" type="button"><span>Bilingual</span></button>
+      </div>
+    </div>
+
+    <div class="opt-group">
+      <span class="opt-label">Urdu Script Font</span>
+      <div class="opt-grid">
+        <button class="opt-btn font-opt active" data-font="mehr" type="button"><span>Mehr Nastaliq</span><span style="font-family:var(--font-mehr);font-size:17px;">نستعلیق</span></button>
+        <button class="opt-btn font-opt" data-font="naskh" type="button"><span>Noto Naskh</span><span style="font-family:var(--font-naskh);font-size:14px;">نسخ</span></button>
+        <button class="opt-btn font-opt" data-font="sans" type="button"><span>Noto Sans</span><span style="font-family:var(--font-sans);font-size:14px;">سادہ</span></button>
+        <button class="opt-btn font-opt" data-font="jameel" type="button"><span>Jameel Noori</span><span style="font-family:var(--font-jameel);font-size:17px;">جمیل</span></button>
+      </div>
+    </div>
+
+    <div class="opt-group">
+      <span class="opt-label">Urdu Text Size</span>
+      <div class="opt-grid" style="grid-template-columns: 1fr auto 1fr;">
+        <button class="opt-btn" id="btn-font-dec" type="button" style="justify-content:center;">A&minus;</button>
+        <div style="display:flex;align-items:center;justify-content:center;padding:0 12px;font-weight:700;color:var(--gold);" id="font-size-val">21px</div>
+        <button class="opt-btn" id="btn-font-inc" type="button" style="justify-content:center;">A+</button>
+      </div>
+    </div>
+
+    <div class="opt-group" style="margin-bottom:4px;">
+      <span class="opt-label">Tactile Sound Effects</span>
+      <button class="opt-btn" id="btn-sfx-toggle" type="button" style="width:100%;">
+        <span>UI Tap &amp; Chime Feedback</span>
+        <span id="sfx-state-label" style="color:var(--gold);font-weight:600;">Enabled</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- VOLUMES & TOPICS SHEET -->
+  <aside class="atelier-sheet" id="topics-sheet" aria-label="Filter by Volume or Chapter">
+    <div class="sheet-head">
+      <h2>Filter by Volume (1–30) &amp; Chapter</h2>
+      <button class="rail-btn close-sheet" type="button" title="Close">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <span class="opt-label">Select Volume (All 30 Volumes)</span>
+    <div class="vol-grid" id="volumes-grid"></div>
+
+    <span class="opt-label">Chapters (Rasail &amp; Tagged Entries)</span>
+    <div class="chapter-list" id="topics-list"></div>
+  </aside>
+
+  <!-- BOOKMARKS SHEET -->
+  <aside class="atelier-sheet" id="bookmarks-sheet" aria-label="Saved Fatawa">
+    <div class="sheet-head">
+      <h2>Saved Works</h2>
+      <button class="rail-btn close-sheet" type="button" title="Close">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="chapter-list" id="bookmarks-list"></div>
+  </aside>
+
+  <!-- FOCUS READER MODAL SHEET (For Full Extended Answers) -->
+  <aside class="atelier-sheet wide-sheet" id="focus-sheet" aria-label="Focus Reading Mode">
+    <div class="sheet-head">
+      <h2 id="focus-sheet-title">Fatwa Focus View</h2>
+      <button class="rail-btn close-sheet" type="button" title="Close">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div id="focus-sheet-body"></div>
+  </aside>
+
+  <div class="toast-msg" id="toast-msg" role="status">Copied to clipboard</div>
+
+  <!-- Zero-CORS Preloaded Metadata & Global Search Index -->
+  <script src="data/fatawa_meta.js"></script>
+  <script src="global_search_index.js"></script>
+  <script src="ai_search.js"></script>
+
+  <script>
+    // 1. NON-MUSICAL PROCEDURAL SFX (AudioContext ONLY - zero audio media tags)
+    const AudioFX = {
+      enabled: true,
+      ctx: null,
+      init() {
+        if (!this.ctx && (window.AudioContext || window.webkitAudioContext)) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          this.ctx = new AC();
+        }
+      },
+      click() {
+        if (!this.enabled) return;
+        try {
+          this.init();
+          if (!this.ctx) return;
+          if (this.ctx.state === 'suspended') this.ctx.resume();
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(520, this.ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(160, this.ctx.currentTime + 0.022);
+          gain.gain.setValueAtTime(0.032, this.ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.022);
+          osc.connect(gain); gain.connect(this.ctx.destination);
+          osc.start(); osc.stop(this.ctx.currentTime + 0.022);
+        } catch (e) {}
+      },
+      chime() {
+        if (!this.enabled) return;
+        try {
+          this.init();
+          if (!this.ctx) return;
+          if (this.ctx.state === 'suspended') this.ctx.resume();
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(784, this.ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(1175, this.ctx.currentTime + 0.09);
+          gain.gain.setValueAtTime(0.04, this.ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.09);
+          osc.connect(gain); gain.connect(this.ctx.destination);
+          osc.start(); osc.stop(this.ctx.currentTime + 0.09);
+        } catch (e) {}
+      }
+    };
+
+    // 2. MONOLINE SVG ICON FACTORIES (1.5px stroke, zero OS emojis)
+    const SVG = {
+      star: '<svg class="ic" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
+      copy: '<svg class="ic" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+      more: '<svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>',
+      share: '<svg class="ic" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>',
+      book: '<svg class="ic" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>',
+      chev: '<svg class="ic acc-arrow" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>'
+    };
+
+    // 3. STUDIO STATE
+    const StudioState = {
+      currentPart: 'part1', // 'part1', 'part2', 'part3', 'part4_rasail', 'part4_ext'
+      viewMode: 'detailed', // 'detailed', 'accordion', 'checklist'
+      langMode: 'ur',       // 'ur', 'roman', 'both'
+      theme: 'obsidian',    // 'obsidian', 'amoled', 'sepia', 'light'
+      font: 'mehr',
+      fontSize: 21,
+      selectedTopicId: 0,
+      selectedVolume: 0,
+      sortMode: 'default',  // 'default', 'shortest', 'longest'
+      renderedCount: 0,
+      pageSize: 15,
+      activeDataset: [],
+      bookmarks: [],
+      dataCache: { part1: null, part2: null, part3: null, part4_ext: null, part4_rasail: null }
+    };
+
+    const PART_INFO = {
+      part1:        { label: 'Short Fatwa',   cls: 'part-p1', desc: 'Part 1 · 924 Short Rulings (<=60 words)' },
+      part2:        { label: 'Medium Fatwa',  cls: 'part-p2', desc: 'Part 2 · 2,270 Medium Rulings (61–250 words)' },
+      part3:        { label: 'Long Fatwa',    cls: 'part-p3', desc: 'Part 3 · 1,650 Detailed Rulings (251–1,000 words)' },
+      part4_ext:    { label: 'Extended',      cls: 'part-p4', desc: 'Part 4 · 724 Extended Fatawa (>1,000 words)' },
+      part4_rasail: { label: 'Monograph',     cls: 'part-p4', desc: 'Part 4 · 185 Classical Monographs (Rasail)' }
+    };
+
+    function escapeHTML(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function getWordCount(item) {
+      if (!item) return 0;
+      if (typeof item._wc === 'number') return item._wc;
+      const explicit = item.word_count || item.estimated_words;
+      if (typeof explicit === 'number' && explicit > 0) {
+        item._wc = explicit;
+        return explicit;
+      }
+      const txt = ((item.question || item.question_ur || item.title_ur || '') + ' ' + (item.answer || item.answer_ur || '')).trim();
+      item._wc = txt ? txt.split(/\s+/).filter(Boolean).length : 0;
+      return item._wc;
+    }
+
+    function parseVolNum(val) {
+      if (typeof val === 'number') return val;
+      const s = String(val || '')
+        .replace(/[۰-۹]/g, d => String.fromCharCode(d.charCodeAt(0) - 1776 + 48))
+        .replace(/[٠-٩]/g, d => String.fromCharCode(d.charCodeAt(0) - 1632 + 48));
+      const m = s.match(/\d+/);
+      return m ? parseInt(m[0], 10) : 0;
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast-msg');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2100);
+    }
+
+    // 4. DYNAMIC ON-DEMAND ZERO-CORS BUNDLE LOADER
+    function loadPartBundle(partKey, callback) {
+      if (StudioState.dataCache[partKey]) {
+        callback(StudioState.dataCache[partKey]);
+        return;
+      }
+
+      const container = document.getElementById('cards-container');
+      if (container) {
+        container.innerHTML = '<div class="loading-state"><div class="spinner"></div><div>Loading authenticated bundle...</div></div>';
+      }
+
+      const fileMap = {
+        part1: 'data/fatawa_part1.js',
+        part2: 'data/fatawa_part2.js',
+        part3: 'data/fatawa_part3.js',
+        part4_ext: 'data/fatawa_part4.js',
+        part4_rasail: 'data/fatawa_rasail.js'
+      };
+      const varMap = {
+        part1: 'FATAWA_PART1',
+        part2: 'FATAWA_PART2',
+        part3: 'FATAWA_PART3',
+        part4_ext: 'FATAWA_PART4',
+        part4_rasail: 'FATAWA_RASAIL'
+      };
+
+      const script = document.createElement('script');
+      script.src = fileMap[partKey];
+      script.onload = () => {
+        StudioState.dataCache[partKey] = window[varMap[partKey]] || [];
+        callback(StudioState.dataCache[partKey]);
+      };
+      script.onerror = () => {
+        if (container) {
+          container.innerHTML = '<div class="empty-state">Unable to load data bundle: ' + escapeHTML(fileMap[partKey]) + '</div>';
+        }
+      };
+      document.head.appendChild(script);
+    }
+
+    // 5. FILTER & SORT COMPILATION
+    function compileActiveDataset(rawItems) {
+      if (!Array.isArray(rawItems)) return [];
+      const filtered = rawItems.filter(item => {
+        if (StudioState.selectedTopicId > 0) {
+          const itemTopic = item.topic_id || item.chapter_id || (item.topic ? item.topic.id : 0);
+          if (itemTopic !== StudioState.selectedTopicId) return false;
+        }
+        if (StudioState.selectedVolume > 0) {
+          const v = parseVolNum(item.volume_num || item.volume || item.volume_db);
+          if (v !== StudioState.selectedVolume) return false;
+        }
+        return true;
+      });
+      if (StudioState.sortMode === 'shortest') {
+        filtered.sort((a, b) => getWordCount(a) - getWordCount(b));
+      } else if (StudioState.sortMode === 'longest') {
+        filtered.sort((a, b) => getWordCount(b) - getWordCount(a));
+      }
+      return filtered;
+    }
+
+    // 6. SENTINEL VIRTUALIZER
+    let sentinelObserver = null;
+    function setupSentinel() {
+      if (sentinelObserver) sentinelObserver.disconnect();
+      const sentinel = document.getElementById('scroll-sentinel');
+      if (!sentinel) return;
+      sentinelObserver = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (e.isIntersecting) renderNextBatch();
+        });
+      }, { rootMargin: '480px' });
+      sentinelObserver.observe(sentinel);
+    }
+
+    function renderActivePart() {
+      loadPartBundle(StudioState.currentPart, items => {
+        StudioState.activeDataset = compileActiveDataset(items);
+        StudioState.renderedCount = 0;
+
+        const container = document.getElementById('cards-container');
+        if (container) container.innerHTML = '';
+
+        if (StudioState.activeDataset.length === 0) {
+          if (container) {
+            container.innerHTML = '<div class="empty-state"><p style="color:var(--text-main);font-weight:600;margin-bottom:6px;">No entries match the current filter</p><p>Try clearing the volume or chapter filter.</p></div>';
+          }
+          updateTelemetryBar();
+          return;
+        }
+
+        renderNextBatch();
+        setupSentinel();
+        updateTelemetryBar();
+      });
+    }
+
+    function renderNextBatch(limitOverride) {
+      const targetEnd = limitOverride || (StudioState.renderedCount + StudioState.pageSize);
+      if (StudioState.renderedCount >= StudioState.activeDataset.length) {
+        const s = document.getElementById('scroll-sentinel');
+        if (s) s.textContent = 'Showing all ' + StudioState.activeDataset.length.toLocaleString() + ' entries';
+        return;
+      }
+
+      const container = document.getElementById('cards-container');
+      if (!container) return;
+      const nextItems = StudioState.activeDataset.slice(StudioState.renderedCount, Math.min(targetEnd, StudioState.activeDataset.length));
+
+      if (StudioState.viewMode === 'checklist') {
+        let shell = container.querySelector('.checklist-shell');
+        if (!shell) {
+          shell = document.createElement('div');
+          shell.className = 'checklist-shell';
+          shell.innerHTML = '<table class="checklist-table"><thead><tr><th style="width:68px;">#</th><th style="width:92px;">Ref</th><th>Title / Question</th><th style="width:76px;text-align:right;">Save</th></tr></thead><tbody></tbody></table>';
+          container.appendChild(shell);
+        }
+        const tbody = shell.querySelector('tbody');
+        const frag = document.createDocumentFragment();
+        nextItems.forEach((item, idx) => frag.appendChild(createChecklistRow(item, StudioState.renderedCount + idx + 1)));
+        tbody.appendChild(frag);
+      } else {
+        const frag = document.createDocumentFragment();
+        nextItems.forEach((item, idx) => {
+          const serial = StudioState.renderedCount + idx + 1;
+          if (StudioState.currentPart === 'part4_rasail') {
+            frag.appendChild(createRasailCard(item, serial));
+          } else {
+            frag.appendChild(createFatwaCard(item, serial, StudioState.viewMode));
+          }
+        });
+        container.appendChild(frag);
+      }
+
+      StudioState.renderedCount += nextItems.length;
+      const s = document.getElementById('scroll-sentinel');
+      if (s) {
+        s.textContent = StudioState.renderedCount < StudioState.activeDataset.length
+          ? 'Scroll to load more (' + StudioState.renderedCount.toLocaleString() + ' / ' + StudioState.activeDataset.length.toLocaleString() + ')'
+          : 'All ' + StudioState.activeDataset.length.toLocaleString() + ' entries loaded';
+      }
+      updateTelemetryBar();
+    }
+
+    function updateTelemetryBar() {
+      const info = PART_INFO[StudioState.currentPart] || PART_INFO.part1;
+      const totalRaw = (StudioState.dataCache[StudioState.currentPart] || []).length || StudioState.activeDataset.length;
+      const cntEl = document.getElementById('telemetry-count');
+      if (cntEl) {
+        cntEl.textContent = 'Showing ' + StudioState.activeDataset.length.toLocaleString() + ' of ' + totalRaw.toLocaleString() + ' works';
+      }
+      const descEl = document.getElementById('telemetry-part-desc');
+      if (descEl) descEl.textContent = info.desc;
+
+      const chip = document.getElementById('active-filter-chip');
+      const rstBtn = document.getElementById('btn-reset-filters');
+      const trigBtn = document.getElementById('btn-topics-trigger');
+      const filters = [];
+      if (StudioState.selectedVolume > 0) filters.push('Vol ' + StudioState.selectedVolume);
+      if (StudioState.selectedTopicId > 0) filters.push('Chapter #' + StudioState.selectedTopicId);
+
+      if (filters.length > 0) {
+        if (chip) { chip.textContent = filters.join(' · '); chip.style.display = 'inline-flex'; }
+        if (rstBtn) rstBtn.style.display = 'inline-block';
+        if (trigBtn) trigBtn.classList.add('filtered');
+      } else {
+        if (chip) chip.style.display = 'none';
+        if (rstBtn) rstBtn.style.display = 'none';
+        if (trigBtn) trigBtn.classList.remove('filtered');
+      }
+    }
+
+    function getCitationString(item, isRasail) {
+      const v = parseVolNum(item.volume || item.volume_db);
+      if (isRasail) {
+        const span = item.start_page ? ('pp. ' + item.start_page + (item.end_page ? '–' + item.end_page : '')) : '';
+        return (v ? 'Vol ' + v : 'Vol —') + (span ? ', ' + span : '');
+      }
+      const pg = item.page || item.question_page || '';
+      return (v ? 'Vol ' + v : 'Vol —') + (pg ? ', p. ' + pg : '');
+    }
+
+    // 7. ATELIER CARD BUILDERS
+    function createFatwaCard(item, serial, mode) {
+      const gid = item.global_id || item.id || serial;
+      const key = 'fatwa-' + gid;
+      const isBookmarked = StudioState.bookmarks.some(b => b.key === key);
+      const pInfo = PART_INFO[StudioState.currentPart] || PART_INFO.part1;
+      const cite = getCitationString(item, false);
+      const qUr = item.question || item.question_ur || '';
+      const aUr = item.answer || item.answer_ur || '';
+      const qRo = item.question_roman || '';
+      const aRo = item.answer_roman || '';
+      const wc = getWordCount(item);
+      const wordsTxt = wc ? (wc.toLocaleString() + ' words') : '';
+
+      if (mode === 'accordion') {
+        const acc = document.createElement('article');
+        acc.className = 'acc-item ' + pInfo.cls;
+        acc.id = 'card-' + key;
+
+        const firstLine = (qUr.split('\n')[0] || qUr).slice(0, 140);
+        acc.innerHTML =
+          '<button class="acc-trigger" type="button">' +
+            '<div class="acc-meta"><span class="acc-num">#' + serial + '</span><span class="acc-vol">' + escapeHTML(cite) + '</span></div>' +
+            '<div class="acc-ur-preview" dir="rtl" lang="ur">' + escapeHTML(firstLine) + '</div>' +
+            SVG.chev +
+          '</button>' +
+          '<div class="acc-panel">' +
+            buildFatwaBodyHTML(qUr, aUr, qRo, aRo, item, false) +
+          '</div>';
+        acc.querySelector('.acc-trigger').addEventListener('click', () => {
+          AudioFX.click();
+          acc.classList.toggle('open');
+        });
+        return acc;
+      }
+
+      const card = document.createElement('article');
+      card.className = 'atelier-card ' + pInfo.cls;
+      card.id = 'card-' + key;
+
+      const isLong = aUr.length > 900;
+      const displayAnswer = isLong ? (aUr.slice(0, 880) + '...') : aUr;
+
+      card.innerHTML =
+        '<div class="card-top-bar">' +
+          '<div class="meta-breadcrumb">' +
+            '<span class="meta-serial">#' + serial + '</span>' +
+            '<span>&middot;</span>' +
+            '<span class="meta-part-tag"><span class="part-dot" style="background:currentColor;"></span>' + pInfo.label + '</span>' +
+            '<span>&middot;</span>' +
+            '<span class="meta-ref">' + escapeHTML(cite) + '</span>' +
+            (wordsTxt ? '<span>&middot;</span><span class="meta-words">' + escapeHTML(wordsTxt) + '</span>' : '') +
+            (item.lesson_name ? '<bdi class="meta-lesson-ur" dir="rtl" lang="ur">' + escapeHTML(item.lesson_name) + '</bdi>' : '') +
+          '</div>' +
+          '<div class="icon-rail">' +
+            '<button class="rail-btn act-star ' + (isBookmarked ? 'is-starred' : '') + '" type="button" title="Save bookmark">' + SVG.star + '</button>' +
+            '<button class="rail-btn act-copy" type="button" title="Copy Urdu text + citation">' + SVG.copy + '</button>' +
+            '<button class="rail-btn act-more" type="button" title="More options">' + SVG.more + '</button>' +
+            '<div class="card-more-menu">' +
+              '<button class="more-menu-item act-focus" type="button">' + SVG.book + '<span>Focus Reader</span></button>' +
+              '<button class="more-menu-item act-share" type="button">' + SVG.share + '<span>Share on WhatsApp</span></button>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+        buildFatwaBodyHTML(qUr, displayAnswer, qRo, aRo, item, isLong);
+
+      bindCardActions(card, key, {
+        title: (qUr.split('\n')[0] || qUr).slice(0, 85),
+        cite: cite,
+        part: StudioState.currentPart,
+        copyText: qUr + '\n\nالجواب:\n' + aUr + '\n\n(' + (item.reference || cite) + ')',
+        item: item,
+        isRasail: false
+      });
+
+      const expBtn = card.querySelector('.expand-fatwa-btn');
+      if (expBtn) {
+        expBtn.addEventListener('click', () => {
+          AudioFX.click();
+          openFocusReader(item, cite, false, '#' + serial + ' · ' + pInfo.label + ' · ' + cite);
+        });
+      }
+
+      return card;
+    }
+
+    function buildFatwaBodyHTML(qUr, aUr, qRo, aRo, item, isTruncated) {
+      return (
+        '<div class="eyebrow-label">Question</div>' +
+        '<div class="ur-question ur-only-block" dir="rtl" lang="ur">' + escapeHTML(qUr) + '</div>' +
+        (qRo ? '<div class="roman-block"><strong>Question:</strong> ' + escapeHTML(qRo) + '</div>' : '') +
+        '<div class="eyebrow-label" style="margin-top:6px;">Ruling / Answer</div>' +
+        '<div class="ur-answer-rule ur-only-block">' +
+          '<div class="ur-answer-text" dir="rtl" lang="ur">' + escapeHTML(aUr) + '</div>' +
+          (item.reference ? '<div class="ur-source-foot" dir="rtl" lang="ur">&mdash; ' + escapeHTML(item.reference) + '</div>' : '') +
+        '</div>' +
+        (aRo ? '<div class="roman-block"><strong>Answer:</strong> ' + escapeHTML(aRo) + '</div>' : '') +
+        (isTruncated ? '<button class="expand-fatwa-btn" type="button">' + SVG.book + '<span>Read complete ruling in Focus Mode (' + (item.word_count ? item.word_count.toLocaleString() : 'full') + ' words)</span></button>' : '')
+      );
+    }
+
+    function createRasailCard(item, serial) {
+      const rid = item.catalog_id || serial;
+      const key = 'resala-' + rid;
+      const isBookmarked = StudioState.bookmarks.some(b => b.key === key);
+      const cite = getCitationString(item, true);
+      const secText = item.sections_count ? (item.sections_count + ' sections') : '';
+      const wordsTxt = item.estimated_words ? ('~' + item.estimated_words.toLocaleString() + ' words') : '';
+
+      const card = document.createElement('article');
+      card.className = 'atelier-card part-p4';
+      card.id = 'card-' + key;
+
+      card.innerHTML =
+        '<div class="card-top-bar">' +
+          '<div class="meta-breadcrumb">' +
+            '<span class="meta-serial">#' + serial + '</span>' +
+            '<span>&middot;</span>' +
+            '<span class="meta-part-tag"><span class="part-dot" style="background:var(--p4);"></span>Monograph</span>' +
+            '<span>&middot;</span>' +
+            '<span class="meta-ref">' + escapeHTML(cite) + '</span>' +
+            (secText ? '<span>&middot;</span><span class="meta-words">' + escapeHTML(secText) + '</span>' : '') +
+            (wordsTxt ? '<span>&middot;</span><span class="meta-words">' + escapeHTML(wordsTxt) + '</span>' : '') +
+          '</div>' +
+          '<div class="icon-rail">' +
+            '<button class="rail-btn act-star ' + (isBookmarked ? 'is-starred' : '') + '" type="button" title="Save monograph">' + SVG.star + '</button>' +
+            '<button class="rail-btn act-copy" type="button" title="Copy title &amp; citation">' + SVG.copy + '</button>' +
+            '<button class="rail-btn act-more" type="button" title="More options">' + SVG.more + '</button>' +
+            '<div class="card-more-menu">' +
+              '<button class="more-menu-item act-share" type="button">' + SVG.share + '<span>Share on WhatsApp</span></button>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="eyebrow-label">Classical Treatise (Risala)</div>' +
+        '<div class="ur-question ur-only-block" dir="rtl" lang="ur">' + escapeHTML(item.title_ur) + '</div>' +
+        (item.title_roman ? '<div class="roman-block"><strong>Title:</strong> ' + escapeHTML(item.title_roman) + '</div>' : '') +
+        '<div class="ur-answer-rule">' +
+          (item.topic_name_ur ? '<div class="ur-answer-text ur-only-block" dir="rtl" lang="ur" style="font-size:18px;">موضوع: ' + escapeHTML(item.topic_name_ur) + '</div>' : '') +
+          (item.reference ? '<div class="ur-source-foot" dir="rtl" lang="ur">&mdash; ' + escapeHTML(item.reference) + (item.page_span_ur ? ' (' + escapeHTML(item.page_span_ur) + ')' : '') + '</div>' : '') +
+        '</div>';
+
+      bindCardActions(card, key, {
+        title: item.title_ur,
+        cite: cite,
+        part: 'part4_rasail',
+        copyText: item.title_ur + '\n' + (item.reference || cite),
+        item: item,
+        isRasail: true
+      });
+      return card;
+    }
+
+    function createChecklistRow(item, serial) {
+      const isRasail = StudioState.currentPart === 'part4_rasail';
+      const key = isRasail ? ('resala-' + (item.catalog_id || serial)) : ('fatwa-' + (item.global_id || serial));
+      const cite = getCitationString(item, isRasail);
+      const isBookmarked = StudioState.bookmarks.some(b => b.key === key);
+      const textUr = isRasail ? item.title_ur : ((item.question || '').split('\n')[0] || '');
+
+      const tr = document.createElement('tr');
+      tr.id = 'card-' + key;
+      tr.innerHTML =
+        '<td style="font-weight:700;color:var(--text-dim);font-variant-numeric:tabular-nums;">#' + serial + '</td>' +
+        '<td style="color:var(--gold);font-size:12px;font-weight:500;white-space:nowrap;">' + escapeHTML(cite) + '</td>' +
+        '<td><div dir="rtl" lang="ur" style="font-family:var(--active-ur-font);font-size:18.5px;line-height:1.75;text-align:right;">' + escapeHTML(textUr.slice(0, 160)) + (textUr.length > 160 ? '...' : '') + '</div></td>' +
+        '<td style="text-align:right;"><button class="rail-btn act-star ' + (isBookmarked ? 'is-starred' : '') + '" type="button" title="Save">' + SVG.star + '</button></td>';
+
+      tr.querySelector('.act-star').addEventListener('click', ev => {
+        const btn = ev.currentTarget;
+        const added = toggleBookmark(key, { title: textUr.slice(0, 85), cite: cite, part: StudioState.currentPart });
+        btn.classList.toggle('is-starred', added);
+      });
+      return tr;
+    }
+
+    function bindCardActions(card, key, meta) {
+      const starBtn = card.querySelector('.act-star');
+      const copyBtn = card.querySelector('.act-copy');
+      const moreBtn = card.querySelector('.act-more');
+      const menu = card.querySelector('.card-more-menu');
+      const shareBtn = card.querySelector('.act-share');
+      const focusBtn = card.querySelector('.act-focus');
+
+      if (starBtn) {
+        starBtn.addEventListener('click', () => {
+          const added = toggleBookmark(key, meta);
+          starBtn.classList.toggle('is-starred', added);
+        });
+      }
+      if (copyBtn) {
+        copyBtn.addEventListener('click', () => {
+          AudioFX.click();
+          copyText(meta.copyText);
+        });
+      }
+      if (moreBtn && menu) {
+        moreBtn.addEventListener('click', ev => {
+          ev.stopPropagation();
+          AudioFX.click();
+          document.querySelectorAll('.card-more-menu.open').forEach(m => { if (m !== menu) m.classList.remove('open'); });
+          menu.classList.toggle('open');
+        });
+      }
+      if (shareBtn) {
+        shareBtn.addEventListener('click', () => {
+          AudioFX.click();
+          if (menu) menu.classList.remove('open');
+          window.open('https://wa.me/?text=' + encodeURIComponent(meta.copyText), '_blank');
+        });
+      }
+      if (focusBtn && meta.item) {
+        focusBtn.addEventListener('click', () => {
+          AudioFX.click();
+          if (menu) menu.classList.remove('open');
+          openFocusReader(meta.item, meta.cite, meta.isRasail, meta.cite);
+        });
+      }
+    }
+
+    function openFocusReader(item, cite, isRasail, headerTitle) {
+      const titleEl = document.getElementById('focus-sheet-title');
+      const bodyEl = document.getElementById('focus-sheet-body');
+      if (!titleEl || !bodyEl) return;
+      titleEl.textContent = headerTitle || cite;
+      const qUr = item.question || item.question_ur || item.title_ur || '';
+      const aUr = item.answer || item.answer_ur || '';
+      bodyEl.innerHTML = buildFatwaBodyHTML(qUr, aUr, item.question_roman || '', item.answer_roman || '', item, false);
+      openSheet('focus-sheet');
+    }
+
+    function copyText(txt) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => showToast('Copied to clipboard')).catch(() => showToast('Copy unavailable'));
+      } else {
+        showToast('Clipboard not supported');
+      }
+    }
+
+    // 8. BOOKMARKS
+    function toggleBookmark(key, meta) {
+      const idx = StudioState.bookmarks.findIndex(b => b.key === key);
+      if (idx > -1) {
+        StudioState.bookmarks.splice(idx, 1);
+        AudioFX.click();
+        showToast('Removed from Saved');
+      } else {
+        StudioState.bookmarks.unshift({ key: key, title: meta.title, cite: meta.cite, part: meta.part });
+        AudioFX.chime();
+        showToast('Saved to Bookmarks');
+      }
+      localStorage.setItem('fatawa_studio_bookmarks', JSON.stringify(StudioState.bookmarks));
+      updateBookmarksBadge();
+      return idx === -1;
+    }
+
+    function updateBookmarksBadge() {
+      const n = StudioState.bookmarks.length;
+      const a = document.getElementById('bookmark-count');
+      const b = document.getElementById('bookmark-count-mob');
+      if (a) a.textContent = n;
+      if (b) b.textContent = n;
+    }
+
+    function renderBookmarksSheet() {
+      const list = document.getElementById('bookmarks-list');
+      if (!list) return;
+      if (StudioState.bookmarks.length === 0) {
+        list.innerHTML = '<div style="padding:28px;text-align:center;color:var(--text-muted);">No saved works yet. Tap the star icon on any fatwa or treatise.</div>';
+        return;
+      }
+      list.innerHTML = '';
+      StudioState.bookmarks.forEach(bm => {
+        const row = document.createElement('button');
+        row.className = 'chapter-row-btn';
+        row.type = 'button';
+        row.innerHTML =
+          '<div style="min-width:0;flex:1;">' +
+            '<div style="font-size:11.5px;color:var(--gold);font-weight:600;">' + escapeHTML(bm.cite || '') + '</div>' +
+            '<div dir="rtl" lang="ur" style="font-family:var(--active-ur-font);font-size:17.5px;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + escapeHTML(bm.title || '') + '</div>' +
+          '</div>';
+        row.addEventListener('click', () => {
+          closeAllSheets();
+          jumpToCardKey(bm.part || 'part1', bm.key);
+        });
+        list.appendChild(row);
+      });
+    }
+
+    // 9. VOLUMES & CHAPTERS SHEET
+    function renderTopicsAndVolumesSheet() {
+      const volGrid = document.getElementById('volumes-grid');
+      if (volGrid) {
+        volGrid.innerHTML = '';
+        const allBtn = document.createElement('button');
+        allBtn.className = 'vol-chip' + (StudioState.selectedVolume === 0 ? ' active' : '');
+        allBtn.type = 'button';
+        allBtn.textContent = 'All';
+        allBtn.addEventListener('click', () => {
+          StudioState.selectedVolume = 0;
+          closeAllSheets();
+          renderActivePart();
+        });
+        volGrid.appendChild(allBtn);
+
+        for (let v = 1; v <= 30; v++) {
+          const vb = document.createElement('button');
+          vb.className = 'vol-chip' + (StudioState.selectedVolume === v ? ' active' : '');
+          vb.type = 'button';
+          vb.textContent = 'V' + v;
+          vb.title = 'Volume ' + v;
+          vb.addEventListener('click', () => {
+            AudioFX.click();
+            StudioState.selectedVolume = v;
+            closeAllSheets();
+            renderActivePart();
+          });
+          volGrid.appendChild(vb);
+        }
+      }
+
+      const list = document.getElementById('topics-list');
+      if (list && window.FATAWA_META && Array.isArray(window.FATAWA_META.chapters)) {
+        list.innerHTML = '';
+        const allRow = document.createElement('button');
+        allRow.className = 'chapter-row-btn' + (StudioState.selectedTopicId === 0 ? ' active' : '');
+        allRow.type = 'button';
+        allRow.innerHTML = '<span style="font-weight:600;">All Chapters (No topic filter)</span>';
+        allRow.addEventListener('click', () => {
+          StudioState.selectedTopicId = 0;
+          closeAllSheets();
+          renderActivePart();
+        });
+        list.appendChild(allRow);
+
+        window.FATAWA_META.chapters.forEach(ch => {
+          const btn = document.createElement('button');
+          btn.className = 'chapter-row-btn' + (StudioState.selectedTopicId === ch.id ? ' active' : '');
+          btn.type = 'button';
+          btn.innerHTML =
+            '<span><strong>' + ch.id + '.</strong> ' + escapeHTML(ch.title_en || ch.title_ro || '') + '</span>' +
+            '<span dir="rtl" lang="ur" style="font-family:var(--active-ur-font);font-size:17px;color:var(--text-dim);">' + escapeHTML(ch.title_ur || '') + '</span>';
+          btn.addEventListener('click', () => {
+            AudioFX.click();
+            StudioState.selectedTopicId = ch.id;
+            closeAllSheets();
+            renderActivePart();
+          });
+          list.appendChild(btn);
+        });
+      }
+    }
+
+    // 10. DISPLAY SETTINGS CONTROLLERS
+    function updateDisplayLabel() {
+      const themeNames = { obsidian: 'Obsidian', amoled: 'AMOLED', sepia: 'Parchment', light: 'Daylight' };
+      const fontNames = { mehr: 'Mehr', naskh: 'Naskh', sans: 'Sans', jameel: 'Jameel' };
+      const el = document.getElementById('display-live-label');
+      if (el) el.textContent = (themeNames[StudioState.theme] || 'Obsidian') + ' · ' + (fontNames[StudioState.font] || 'Mehr');
+    }
+
+    function setTheme(theme) {
+      const norm = theme === 'emerald' ? 'obsidian' : (theme === 'dark' ? 'amoled' : theme);
+      StudioState.theme = norm;
+      document.documentElement.setAttribute('data-theme', norm);
+      localStorage.setItem('fatawa_studio_theme', norm);
+      document.querySelectorAll('.theme-opt').forEach(b => b.classList.toggle('active', b.dataset.theme === norm));
+      updateDisplayLabel();
+    }
+
+    function setFont(font) {
+      StudioState.font = font;
+      document.documentElement.setAttribute('data-font', font);
+      localStorage.setItem('fatawa_studio_font', font);
+      document.querySelectorAll('.font-opt').forEach(b => b.classList.toggle('active', b.dataset.font === font));
+      updateDisplayLabel();
+    }
+
+    function setFontSize(px) {
+      const clamped = Math.max(16, Math.min(34, px));
+      StudioState.fontSize = clamped;
+      document.documentElement.style.setProperty('--font-size-ur', clamped + 'px');
+      localStorage.setItem('fatawa_studio_fontsize', clamped);
+      const val = document.getElementById('font-size-val');
+      if (val) val.textContent = clamped + 'px';
+    }
+
+    function setDensity(mode) {
+      StudioState.viewMode = mode;
+      localStorage.setItem('fatawa_studio_density', mode);
+      document.querySelectorAll('.density-opt').forEach(b => b.classList.toggle('active', b.dataset.density === mode));
+      renderActivePart();
+    }
+
+    function syncSortControls() {
+      const labels = { default: 'Sort: Default', shortest: 'Sort: Shortest', longest: 'Sort: Longest' };
+      const pill = document.getElementById('btn-sort-cycle');
+      const lbl = document.getElementById('sort-pill-label');
+      if (lbl) lbl.textContent = labels[StudioState.sortMode] || 'Sort: Default';
+      if (pill) pill.classList.toggle('active', StudioState.sortMode !== 'default');
+      document.querySelectorAll('.sort-opt').forEach(b => b.classList.toggle('active', b.dataset.sort === StudioState.sortMode));
+    }
+
+    function setSortMode(mode, silent) {
+      const norm = (mode === 'shortest' || mode === 'longest') ? mode : 'default';
+      StudioState.sortMode = norm;
+      try { localStorage.setItem('fatawa_studio_sort', norm); } catch (e) {}
+      syncSortControls();
+      renderActivePart();
+      if (!silent) {
+        const names = { default: 'Default Order', shortest: 'Shortest First', longest: 'Longest First' };
+        showToast('Sorted: ' + (names[norm] || 'Default Order'));
+      }
+    }
+
+    function setLangMode(mode) {
+      StudioState.langMode = mode;
+      document.documentElement.setAttribute('data-lang', mode);
+      localStorage.setItem('fatawa_studio_lang', mode);
+      document.querySelectorAll('.lang-opt').forEach(b => b.classList.toggle('active', b.dataset.lang === mode));
+    }
+
+    function setPart(partKey) {
+      StudioState.currentPart = partKey;
+      const isP4 = partKey === 'part4_rasail' || partKey === 'part4_ext';
+      document.querySelectorAll('.part-pill').forEach(btn => {
+        const dp = btn.getAttribute('data-part');
+        btn.classList.toggle('active', isP4 ? dp === 'part4' : dp === partKey);
+      });
+      const subBar = document.getElementById('part4SubtabsBar');
+      if (subBar) subBar.classList.toggle('visible', isP4);
+      const rBtn = document.getElementById('btnSubtabRasail');
+      const eBtn = document.getElementById('btnSubtabExtended');
+      if (rBtn) rBtn.classList.toggle('active', partKey === 'part4_rasail');
+      if (eBtn) eBtn.classList.toggle('active', partKey === 'part4_ext');
+
+      renderActivePart();
+    }
+
+    // 11. SHEETS
+    function openSheet(id) {
+      closeAllSheets();
+      const bd = document.getElementById('sheet-backdrop');
+      const sh = document.getElementById(id);
+      if (bd) bd.classList.add('open');
+      if (sh) sh.classList.add('open');
+    }
+    function closeAllSheets() {
+      const bd = document.getElementById('sheet-backdrop');
+      if (bd) bd.classList.remove('open');
+      document.querySelectorAll('.atelier-sheet.open').forEach(s => s.classList.remove('open'));
+    }
+
+    // 12. AI SEARCH & DEEP-LINKING
+    function jumpToCardKey(partKey, targetKey) {
+      StudioState.selectedVolume = 0;
+      StudioState.selectedTopicId = 0;
+      setPart(partKey);
+
+      let attempts = 0;
+      const timer = setInterval(() => {
+        attempts++;
+        let el = document.getElementById('card-' + targetKey);
+        if (!el && StudioState.activeDataset.length > 0) {
+          const isRasail = partKey === 'part4_rasail';
+          const numId = parseInt(String(targetKey).replace(/\D+/g, ''), 10);
+          const idx = StudioState.activeDataset.findIndex(it => (isRasail ? it.catalog_id : it.global_id) === numId);
+          if (idx > -1 && idx >= StudioState.renderedCount) {
+            renderNextBatch(idx + 5);
+            el = document.getElementById('card-' + targetKey);
+          }
+        }
+        if (el) {
+          clearInterval(timer);
+          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          el.classList.add('illuminated-card');
+          setTimeout(() => el.classList.remove('illuminated-card'), 4000);
+        } else if (attempts > 25) {
+          clearInterval(timer);
+        }
+      }, 120);
+    }
+
+    function handleSearchItemSelect(item) {
+      let targetPart = 'part1';
+      if (item.category && item.category.includes('Part 2')) targetPart = 'part2';
+      else if (item.category && item.category.includes('Part 3')) targetPart = 'part3';
+      else if (item.category && item.category.includes('Part 4')) {
+        targetPart = (item.url && item.url.includes('#resala-')) ? 'part4_rasail' : 'part4_ext';
+      }
+      const key = (item.url && item.url.includes('#')) ? item.url.split('#')[1] : (item.target_id || '');
+      if (key) {
+        jumpToCardKey(targetPart, key);
+      } else {
+        setPart(targetPart);
+      }
+    }
+
+    function setupAISearchInterceptor() {
+      if (typeof window.AISearch === 'undefined' || !window.FATAWA_SEARCH_INDEX) return;
+      AISearch.init({
+        autoCrawl: false,
+        enableFloatingPill: false,
+        data: window.FATAWA_SEARCH_INDEX,
+        categories: ['All', 'Part 1 (Short)', 'Part 2 (Medium)', 'Part 3 (Long)', 'Part 4 (Rasail & Kutub)'],
+        placeholder: 'Search all 5,753 works in Urdu or Roman Urdu...',
+        onSelect: function(item) {
+          handleSearchItemSelect(item);
+        }
+      });
+    }
+
+    // 13. DEFENSIVE BOOTLOADER ISOLATION (Directive 5 Compliance)
+    function bootApp() {
+      // Module 1: Preferences
+      try {
+        setTheme(localStorage.getItem('fatawa_studio_theme') || 'obsidian');
+        setFont(localStorage.getItem('fatawa_studio_font') || 'mehr');
+        setFontSize(parseInt(localStorage.getItem('fatawa_studio_fontsize') || '21', 10));
+        setLangMode(localStorage.getItem('fatawa_studio_lang') || 'ur');
+
+        const savedDensity = localStorage.getItem('fatawa_studio_density') || 'detailed';
+        StudioState.viewMode = savedDensity;
+        document.querySelectorAll('.density-opt').forEach(b => b.classList.toggle('active', b.dataset.density === savedDensity));
+
+        const savedSort = localStorage.getItem('fatawa_studio_sort') || 'default';
+        StudioState.sortMode = (savedSort === 'shortest' || savedSort === 'longest') ? savedSort : 'default';
+        syncSortControls();
+
+        const sfxPref = localStorage.getItem('fatawa_studio_sfx');
+        AudioFX.enabled = sfxPref !== 'off';
+        const sfxLbl = document.getElementById('sfx-state-label');
+        if (sfxLbl) sfxLbl.textContent = AudioFX.enabled ? 'Enabled' : 'Muted';
+
+        const savedBookmarks = localStorage.getItem('fatawa_studio_bookmarks');
+        if (savedBookmarks) {
+          StudioState.bookmarks = JSON.parse(savedBookmarks);
+          updateBookmarksBadge();
+        }
+      } catch (e) { console.error('Studio Module 1 error:', e); }
+
+      // Module 2: Navigation & Controls
+      try {
+        document.querySelectorAll('.part-pill').forEach(btn => {
+          btn.addEventListener('click', () => {
+            AudioFX.click();
+            const dp = btn.getAttribute('data-part');
+            setPart(dp === 'part4' ? 'part4_rasail' : dp);
+          });
+        });
+
+        const btnSubRasail = document.getElementById('btnSubtabRasail');
+        const btnSubExt = document.getElementById('btnSubtabExtended');
+        if (btnSubRasail) btnSubRasail.addEventListener('click', () => { AudioFX.click(); setPart('part4_rasail'); });
+        if (btnSubExt) btnSubExt.addEventListener('click', () => { AudioFX.click(); setPart('part4_ext'); });
+
+        const openSearch = () => {
+          AudioFX.click();
+          if (typeof AISearch !== 'undefined' && AISearch.open) AISearch.open();
+        };
+        const btnSearch = document.getElementById('btn-global-search');
+        const dockSearch = document.getElementById('dock-search');
+        if (btnSearch) btnSearch.addEventListener('click', openSearch);
+        if (dockSearch) dockSearch.addEventListener('click', openSearch);
+
+        const openDisp = () => { AudioFX.click(); openSheet('display-sheet'); };
+        const btnDisp = document.getElementById('btn-display-header');
+        const dockDisp = document.getElementById('dock-display');
+        if (btnDisp) btnDisp.addEventListener('click', openDisp);
+        if (dockDisp) dockDisp.addEventListener('click', openDisp);
+
+        const openTopics = () => { AudioFX.click(); renderTopicsAndVolumesSheet(); openSheet('topics-sheet'); };
+        const btnTopics = document.getElementById('btn-topics-trigger');
+        const dockTopics = document.getElementById('dock-topics');
+        if (btnTopics) btnTopics.addEventListener('click', openTopics);
+        if (dockTopics) dockTopics.addEventListener('click', openTopics);
+
+        const openSaved = () => { AudioFX.click(); renderBookmarksSheet(); openSheet('bookmarks-sheet'); };
+        const btnSaved = document.getElementById('btn-bookmarks-trigger');
+        const dockSaved = document.getElementById('dock-bookmarks');
+        if (btnSaved) btnSaved.addEventListener('click', openSaved);
+        if (dockSaved) dockSaved.addEventListener('click', openSaved);
+
+        const rstBtn = document.getElementById('btn-reset-filters');
+        if (rstBtn) {
+          rstBtn.addEventListener('click', () => {
+            AudioFX.click();
+            StudioState.selectedVolume = 0;
+            StudioState.selectedTopicId = 0;
+            renderActivePart();
+          });
+        }
+
+        const bd = document.getElementById('sheet-backdrop');
+        if (bd) bd.addEventListener('click', closeAllSheets);
+        document.querySelectorAll('.close-sheet').forEach(b => b.addEventListener('click', closeAllSheets));
+
+        document.addEventListener('click', () => {
+          document.querySelectorAll('.card-more-menu.open').forEach(m => m.classList.remove('open'));
+        });
+      } catch (e) { console.error('Studio Module 2 error:', e); }
+
+      // Module 3: Display Settings Listeners
+      try {
+        document.querySelectorAll('.theme-opt').forEach(b => b.addEventListener('click', () => { AudioFX.click(); setTheme(b.dataset.theme); }));
+        document.querySelectorAll('.density-opt').forEach(b => b.addEventListener('click', () => { AudioFX.click(); setDensity(b.dataset.density); }));
+        document.querySelectorAll('.sort-opt').forEach(b => b.addEventListener('click', () => { AudioFX.click(); setSortMode(b.dataset.sort, false); }));
+        const sortCycleBtn = document.getElementById('btn-sort-cycle');
+        if (sortCycleBtn) {
+          sortCycleBtn.addEventListener('click', () => {
+            AudioFX.click();
+            const order = ['default', 'shortest', 'longest'];
+            const next = order[(order.indexOf(StudioState.sortMode) + 1) % order.length];
+            setSortMode(next, false);
+          });
+        }
+        document.querySelectorAll('.lang-opt').forEach(b => b.addEventListener('click', () => { AudioFX.click(); setLangMode(b.dataset.lang); }));
+        document.querySelectorAll('.font-opt').forEach(b => b.addEventListener('click', () => { AudioFX.click(); setFont(b.dataset.font); }));
+
+        const dec = document.getElementById('btn-font-dec');
+        const inc = document.getElementById('btn-font-inc');
+        if (dec) dec.addEventListener('click', () => { AudioFX.click(); setFontSize(StudioState.fontSize - 1); });
+        if (inc) inc.addEventListener('click', () => { AudioFX.click(); setFontSize(StudioState.fontSize + 1); });
+
+        const sfxBtn = document.getElementById('btn-sfx-toggle');
+        if (sfxBtn) {
+          sfxBtn.addEventListener('click', () => {
+            AudioFX.enabled = !AudioFX.enabled;
+            localStorage.setItem('fatawa_studio_sfx', AudioFX.enabled ? 'on' : 'off');
+            const lbl = document.getElementById('sfx-state-label');
+            if (lbl) lbl.textContent = AudioFX.enabled ? 'Enabled' : 'Muted';
+            if (AudioFX.enabled) AudioFX.chime();
+          });
+        }
+      } catch (e) { console.error('Studio Module 3 error:', e); }
+
+      // Module 4: Initialize Search, Hash Deep-Link & Part 1 Render
+      try {
+        setupAISearchInterceptor();
+        if (window.location.hash && window.location.hash.includes('resala-')) {
+          setPart('part4_rasail');
+        } else {
+          renderActivePart();
+        }
+      } catch (e) { console.error('Studio Module 4 error:', e); }
+    }
+
+    document.addEventListener('DOMContentLoaded', bootApp);
+  </script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "name": "Arabic Mastery v3.6 — Guided Level-Unlock Arabic Companion",
+  "short_name": "Arabic Mastery",
+  "description": "Guided Level-by-Level Arabic Mastery PWA (Levels 0-4): 1,158+ Vocab, 10 Roleplays, Ear Gym, Visual Atlas, Bidirectional SRS & 456 Balanced Drills.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#faf7f0",
+  "theme_color": "#9a5d08",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

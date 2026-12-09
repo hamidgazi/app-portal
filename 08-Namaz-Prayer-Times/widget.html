@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#060a12">
+  <title>📌 Namaz Times — Sticky Clock</title>
+  <link rel="icon" type="image/x-icon" href="icons/app.ico">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: #060a12;
+      color: #f8fafc;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      user-select: none;
+      -webkit-font-smoothing: antialiased;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    body {
+      padding: 6px;
+    }
+
+    .widget-card {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(145deg, #0f172a 0%, #070d19 100%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 8px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7);
+      position: relative;
+    }
+
+    .widget-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      line-height: 1;
+      padding-bottom: 4px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .widget-badge-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .widget-live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 8px #10b981;
+      animation: widgetPulse 2s infinite ease-in-out;
+    }
+
+    .widget-prayer-name {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #f8fafc;
+    }
+
+    .widget-city-tag {
+      font-size: 11px;
+      color: #cbd5e1;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 110px;
+    }
+
+    .widget-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .widget-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #cbd5e1;
+      font-size: 13px;
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+
+    .widget-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      transform: scale(1.08);
+    }
+
+    .widget-btn:active {
+      transform: scale(0.95);
+    }
+
+    .widget-body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: 1;
+      padding: 2px 0;
+    }
+
+    .widget-countdown-giant {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-weight: 900;
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 5px;
+      line-height: 1;
+      text-align: center;
+      transition: color 0.3s ease;
+    }
+
+    .widget-countdown-number {
+      font-size: clamp(34px, 15vw, 48px);
+      letter-spacing: -0.03em;
+      font-weight: 900;
+    }
+
+    .widget-countdown-unit {
+      font-size: clamp(12px, 5vw, 16px);
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      opacity: 0.85;
+    }
+
+    /* Dynamic Urgency Colors (4-Tier Bahar-e-Shariat Chromatic Spectrum) */
+    .urgency-normal {
+      color: #34d399;
+      text-shadow: 0 0 20px rgba(16, 185, 129, 0.45);
+    }
+
+    .urgency-amber {
+      color: #fbbf24;
+      text-shadow: 0 0 20px rgba(251, 191, 36, 0.45);
+    }
+
+    .urgency-warning {
+      color: #f97316;
+      text-shadow: 0 0 20px rgba(249, 115, 22, 0.5);
+    }
+
+    .urgency-alert {
+      color: #f87171;
+      text-shadow: 0 0 20px rgba(239, 68, 68, 0.6);
+      animation: widgetUrgentPulse 1.4s infinite ease-in-out;
+    }
+
+    @keyframes widgetPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+    }
+
+    @keyframes widgetUrgentPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.02); }
+    }
+
+    .widget-footer {
+      font-size: 11px;
+      color: #cbd5e1;
+      font-weight: 600;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      padding-top: 4px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="widget-card">
+    <div class="widget-header">
+      <div class="widget-badge-group">
+        <span class="widget-live-dot"></span>
+        <span id="txtPrayerName" class="widget-prayer-name">--</span>
+      </div>
+      <div id="txtCityName" class="widget-city-tag">Surat</div>
+      <div class="widget-actions">
+        <button id="btnGuide" class="widget-btn" title="Bahar-e-Shariat Timing Guide" aria-label="Timing Guide">📖</button>
+        <button id="btnPip" class="widget-btn" title="Always on Top (Floating Stick Note)" aria-label="Always on Top">📌</button>
+        <button id="btnExpand" class="widget-btn" title="Open Full App" aria-label="Open Full App">⤢</button>
+      </div>
+    </div>
+
+    <div class="widget-body">
+      <div id="countdownGiant" class="widget-countdown-giant urgency-normal">
+        <span id="countdownNumber" class="widget-countdown-number">--</span>
+        <span id="countdownUnit" class="widget-countdown-unit">MIN LEFT</span>
+      </div>
+    </div>
+
+    <div id="txtSubtext" class="widget-footer">Ends at --:-- • Next: --</div>
+  </div>
+
+  <script>
+    const DEG2RAD = Math.PI / 180.0;
+    const RAD2DEG = 180.0 / Math.PI;
+
+    function fixAngle(a) { a = a % 360.0; return a < 0 ? a + 360.0 : a; }
+    function fixHour(h) { h = h % 24.0; return h < 0 ? h + 24.0 : h; }
+
+    const CALC_CONVENTIONS = {
+      KARACHI:     { name: "Karachi 18°/18°", fajrAngle: 18.0, ishaAngle: 18.0, ishaFixedMin: null },
+      MWL:         { name: "MWL 18°/17°",     fajrAngle: 18.0, ishaAngle: 17.0, ishaFixedMin: null },
+      ISNA:        { name: "ISNA 15°/15°",    fajrAngle: 15.0, ishaAngle: 15.0, ishaFixedMin: null },
+      UMM_AL_QURA: { name: "Umm al-Qura",     fajrAngle: 18.5, ishaAngle: null, ishaFixedMin: 90 },
+      EGYPT:       { name: "Egypt 19.5°/17.5°", fajrAngle: 19.5, ishaAngle: 17.5, ishaFixedMin: null },
+    SHAFAQ_AHMAR: { name: "Shafaq Ahmar 18°/15°", fajrAngle: 18.0, ishaAngle: 15.0, ishaFixedMin: null },
+    CUSTOM:      { name: "Custom Angles", fajrAngle: 18.0, ishaAngle: 18.0, ishaFixedMin: null }
+    };
+
+    function getJulianDay(year, month, day, utcFraction = 0) {
+      if (month <= 2) { year -= 1; month += 12; }
+      const a = Math.floor(year / 100);
+      const b = 2 - a + Math.floor(a / 4);
+      return Math.floor(365.25 * (year + 4716)) + Math.floor(30.6001 * (month + 1)) + day + b - 1524.5 + utcFraction;
+    }
+
+    function applyHighLatFallback(sunriseRaw, maghribRaw, angleDeg, isFajr, highLatRule) {
+      const nightDuration = fixHour(24.0 - maghribRaw + sunriseRaw);
+      let fraction = 1.0 / 7.0;
+      if (highLatRule === 'MIDNIGHT') {
+        fraction = 0.5;
+      } else if (highLatRule === 'ANGLE_BASED') {
+        fraction = (angleDeg || 18.0) / 60.0;
+      }
+      const portion = nightDuration * fraction;
+      return isFajr ? fixHour(sunriseRaw - portion) : fixHour(maghribRaw + portion);
+    }
+
+    function calculateSolarCoordinates(jd) {
+      const T = (jd - 2451545.0) / 36525.0;
+      const L0 = fixAngle(280.46646 + 36000.76983 * T);
+      const M = fixAngle(357.52911 + 35999.05029 * T);
+      const C = (1.914602 - 0.004817 * T) * Math.sin(M * DEG2RAD)
+              + (0.019993 - 0.000101 * T) * Math.sin(2 * M * DEG2RAD)
+              + 0.000289 * Math.sin(3 * M * DEG2RAD);
+      const trueLong = fixAngle(L0 + C);
+      const eps = 23.439291 - 0.0130042 * T;
+      const sinDec = Math.sin(eps * DEG2RAD) * Math.sin(trueLong * DEG2RAD);
+      const declination = Math.asin(sinDec);
+      
+      const y = Math.tan((eps / 2.0) * DEG2RAD) ** 2;
+      const eotRad = y * Math.sin(2 * L0 * DEG2RAD)
+                   - 2 * 0.0167086 * Math.sin(M * DEG2RAD)
+                   + 4 * 0.0167086 * y * Math.sin(M * DEG2RAD) * Math.cos(2 * L0 * DEG2RAD)
+                   - 0.5 * (y ** 2) * Math.sin(4 * L0 * DEG2RAD)
+                   - 1.25 * (0.0167086 ** 2) * Math.sin(2 * M * DEG2RAD);
+      const eotMinutes = 4.0 * (eotRad * RAD2DEG);
+
+      return { declination, eotMinutes };
+    }
+
+    function computeHourAngle(altitudeDeg, latDeg, declinationRad) {
+      const altRad = altitudeDeg * DEG2RAD;
+      const latRad = latDeg * DEG2RAD;
+      const cosH = (Math.sin(altRad) - Math.sin(latRad) * Math.sin(declinationRad)) /
+                   (Math.cos(latRad) * Math.cos(declinationRad));
+      if (cosH > 1.0 || cosH < -1.0) return null;
+      return (Math.acos(cosH) * RAD2DEG) / 15.0;
+    }
+
+    function roundForward(decimalHour) {
+      const totalSeconds = Math.round(decimalHour * 3600);
+      let hours = Math.floor(totalSeconds / 3600) % 24;
+      let minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+      if (seconds > 0) minutes++;
+      if (minutes >= 60) { minutes = 0; hours = (hours + 1) % 24; }
+      return hours + (minutes / 60.0);
+    }
+
+    function roundBackward(decimalHour) {
+      const totalSeconds = Math.floor(decimalHour * 3600);
+      const hours = Math.floor(totalSeconds / 3600) % 24;
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      return hours + (minutes / 60.0);
+    }
+
+// Barometric altitude refraction correction relative to standard sea-level refraction (0.5667°).
+function getRefractionElevationCorrectionDeg(elevationMeters) {
+  const h = Math.max(0, elevationMeters || 0);
+  if (h <= 0) return 0;
+  const pressure = 1013.25 * Math.pow(1 - 2.25577e-5 * h, 5.25588);
+  const tempC = Math.max(-15, Math.min(35, 15 - 0.0065 * h));
+  const refraction = 0.5667 * (pressure / 1013.25) * (288.15 / (273.15 + tempC));
+  return 0.5667 - refraction;
+}
+    // --- ACCURATE ASTRONOMICAL SOLAR ENGINE (JEAN MEEUS) ---
+
+    function getTimezoneOffsetHours(date, ianaTz, fallbackOffset = 5.5) {
+      if (ianaTz) {
+        try {
+          const parts = new Intl.DateTimeFormat('en-US', { timeZone: ianaTz, timeZoneName: 'shortOffset' }).formatToParts(date);
+          const val = (parts.find(p => p.type === 'timeZoneName') || {}).value || '';
+          const m = val.match(/GMT([+-])(\d{1,2})(?::?(\d{2}))?/i);
+          if (m) {
+            const sign = m[1] === '-' ? -1 : 1;
+            return sign * (parseInt(m[2], 10) + (parseInt(m[3] || '0', 10) / 60.0));
+          }
+          if (val === 'GMT' || val === 'UTC') return 0;
+        } catch (_) {}
+      }
+      return (typeof fallbackOffset === 'number' && !isNaN(fallbackOffset)) ? fallbackOffset : 5.5;
+    }
+
+    // Load saved settings if any
+    let cityName = 'Adajan Patiya, Surat';
+    let lat = 21.1960;
+    let lng = 72.7940;
+    let elevationMeters = 0;
+    let tzOffsetFallback = 5.5;
+    let ianaTz = 'Asia/Kolkata';
+    let asrMethod = 'HANAFI';
+    let calcMethod = 'KARACHI';
+    let highLatRule = 'ANGLE_BASED';
+    let ihtiyatMode = 'STANDARD';
+    try {
+      const savedCity = localStorage.getItem('namaz_city_name');
+      const savedLat = parseFloat(localStorage.getItem('namaz_lat'));
+      const savedLng = parseFloat(localStorage.getItem('namaz_lng'));
+      const savedElev = parseFloat(localStorage.getItem('namaz_elevation'));
+      const savedTz = parseFloat(localStorage.getItem('namaz_tz_offset'));
+      const savedIana = localStorage.getItem('namaz_iana_tz');
+      const savedAsr = localStorage.getItem('namaz_asr_method');
+      const savedCalc = localStorage.getItem('namaz_calc_method');
+      const savedHighLat = localStorage.getItem('namaz_high_lat_rule') || localStorage.getItem('namaz_highlat_rule');
+      const savedIhtiyat = localStorage.getItem('namaz_ihtiyat');
+      if (savedCity) cityName = savedCity;
+      if (!isNaN(savedLat) && !isNaN(savedLng)) {
+        lat = savedLat;
+        lng = savedLng;
+      }
+      if (!isNaN(savedElev)) elevationMeters = Math.max(0, savedElev);
+      if (!isNaN(savedTz)) tzOffsetFallback = savedTz;
+      else if (!(lat >= 6.0 && lat <= 37.5 && lng >= 68.0 && lng <= 97.5)) tzOffsetFallback = Math.round((lng / 15.0) * 2) / 2;
+      if (savedIana) ianaTz = savedIana;
+      else if (!(lat >= 6.0 && lat <= 37.5 && lng >= 68.0 && lng <= 97.5)) ianaTz = '';
+      if (savedAsr === 'SHAFI' || savedAsr === 'HANAFI') asrMethod = savedAsr;
+      if (savedCalc && CALC_CONVENTIONS[savedCalc]) calcMethod = savedCalc;
+      if (savedHighLat) highLatRule = savedHighLat;
+      if (savedIhtiyat) ihtiyatMode = savedIhtiyat;
+    } catch (_) {}
+
+    // v3.0.0: masjid offsets + custom angles shared with the main app via localStorage
+    let widgetOffsets = {};
+    try { widgetOffsets = JSON.parse(localStorage.getItem('namaz_custom_offsets') || '{}') || {}; } catch (_) {}
+    try {
+      const ca = JSON.parse(localStorage.getItem('namaz_custom_angles') || 'null');
+      if (ca && ca.fajr >= 10 && ca.fajr <= 22) CALC_CONVENTIONS.CUSTOM.fajrAngle = ca.fajr;
+      if (ca && ca.isha >= 10 && ca.isha <= 22) CALC_CONVENTIONS.CUSTOM.ishaAngle = ca.isha;
+    } catch (_) {}
+    function wOff(key, v) {
+      const m = Math.max(-15, Math.min(15, parseInt(widgetOffsets[key], 10) || 0));
+      return m ? fixHour(v + m / 60.0) : v;
+    }
+
+    // City wall-clock as a Date whose local fields equal the city's clock (fixes remote-city countdowns).
+    let _widgetClockFmt = null;
+    function getWidgetCityNow() {
+      const real = new Date();
+      try {
+        if (ianaTz) {
+          if (!_widgetClockFmt) {
+            _widgetClockFmt = new Intl.DateTimeFormat('en-GB', { timeZone: ianaTz, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric' });
+          }
+          const p = {};
+          _widgetClockFmt.formatToParts(real).forEach((x) => { if (x.type !== 'literal') p[x.type] = parseInt(x.value, 10); });
+          return new Date(p.year, p.month - 1, p.day, p.hour % 24, p.minute, p.second, real.getMilliseconds());
+        }
+        const u = new Date(real.getTime() + tzOffsetFallback * 3600000);
+        return new Date(u.getUTCFullYear(), u.getUTCMonth(), u.getUTCDate(), u.getUTCHours(), u.getUTCMinutes(), u.getUTCSeconds(), real.getMilliseconds());
+      } catch (_) { return real; }
+    }
+
+    function calculateTimes(latVal, lngVal, date) {
+      const year = date.getFullYear();
+      const month = date.getMonth() + 1;
+      const day = date.getDate();
+      const tzOffsetHours = getTimezoneOffsetHours(date, ianaTz, tzOffsetFallback);
+      const conv = CALC_CONVENTIONS[calcMethod] || CALC_CONVENTIONS.KARACHI;
+      const asrFactor = asrMethod === 'SHAFI' ? 1.0 : 2.0;
+      const dipDeg = elevationMeters > 0 ? 0.02933314 * Math.sqrt(elevationMeters) : 0.0;
+      const horizonAltDeg = -0.8333 - dipDeg + getRefractionElevationCorrectionDeg(elevationMeters);
+
+      const jd0 = getJulianDay(year, month, day, 0);
+      const approxNoonUTC = 12.0 - (lngVal / 15.0);
+      const solarNoon = calculateSolarCoordinates(jd0 + approxNoonUTC / 24.0);
+      const transitUTCNoon = 12.0 - (lngVal / 15.0) - (solarNoon.eotMinutes / 60.0);
+      const dhuhrTransit = fixHour(transitUTCNoon + tzOffsetHours);
+
+      const h0Est = computeHourAngle(horizonAltDeg, latVal, solarNoon.declination) || 6.0;
+      const fajrDep = -(conv.fajrAngle || 18.0);
+      const hFajrEst = computeHourAngle(fajrDep, latVal, solarNoon.declination) || (h0Est + 1.5);
+      const noonAltEst = 90.0 - Math.abs(latVal - (solarNoon.declination * RAD2DEG));
+      const noonShadowEst = Math.tan((90.0 - noonAltEst) * DEG2RAD);
+      const hAsrEst = computeHourAngle(Math.atan(1.0 / (asrFactor + noonShadowEst)) * RAD2DEG, latVal, solarNoon.declination) || 3.0;
+      const ishaDep = -(conv.ishaAngle || 18.0);
+      const hIshaEst = computeHourAngle(ishaDep, latVal, solarNoon.declination) || (h0Est + 1.5);
+
+      const solarSunrise = calculateSolarCoordinates(jd0 + (transitUTCNoon - h0Est) / 24.0);
+      const trSunriseUTC = 12.0 - (lngVal / 15.0) - (solarSunrise.eotMinutes / 60.0);
+      const h0Rise = computeHourAngle(horizonAltDeg, latVal, solarSunrise.declination) || h0Est;
+      const sunriseRaw = fixHour(trSunriseUTC + tzOffsetHours - h0Rise);
+
+      const solarMaghrib = calculateSolarCoordinates(jd0 + (transitUTCNoon + h0Est) / 24.0);
+      const trMaghribUTC = 12.0 - (lngVal / 15.0) - (solarMaghrib.eotMinutes / 60.0);
+      const h0Set = computeHourAngle(horizonAltDeg, latVal, solarMaghrib.declination) || h0Est;
+      const maghribRaw = fixHour(trMaghribUTC + tzOffsetHours + h0Set);
+
+      const solarFajr = calculateSolarCoordinates(jd0 + (transitUTCNoon - hFajrEst) / 24.0);
+      const trFajrUTC = 12.0 - (lngVal / 15.0) - (solarFajr.eotMinutes / 60.0);
+      const hFajr = computeHourAngle(fajrDep, latVal, solarFajr.declination);
+      const fajrRaw = hFajr !== null
+        ? fixHour(trFajrUTC + tzOffsetHours - hFajr)
+        : applyHighLatFallback(sunriseRaw, maghribRaw, conv.fajrAngle || 18.0, true, highLatRule);
+
+      const solarAsr = calculateSolarCoordinates(jd0 + (transitUTCNoon + hAsrEst) / 24.0);
+      const trAsrUTC = 12.0 - (lngVal / 15.0) - (solarAsr.eotMinutes / 60.0);
+      const dhuhrTransitAsr = fixHour(trAsrUTC + tzOffsetHours);
+      const noonAltitude = 90.0 - Math.abs(latVal - (solarAsr.declination * RAD2DEG));
+      const noonShadow = Math.tan((90.0 - noonAltitude) * DEG2RAD);
+      const asrAltitude = Math.atan(1.0 / (asrFactor + noonShadow)) * RAD2DEG;
+      const hAsr = computeHourAngle(asrAltitude, latVal, solarAsr.declination) || 3.0;
+      const asrRaw = fixHour(dhuhrTransitAsr + hAsr);
+
+      let ishaRaw;
+      if (conv.ishaFixedMin) {
+        ishaRaw = fixHour(maghribRaw + (conv.ishaFixedMin / 60.0));
+      } else {
+        const solarIsha = calculateSolarCoordinates(jd0 + (transitUTCNoon + hIshaEst) / 24.0);
+        const trIshaUTC = 12.0 - (lngVal / 15.0) - (solarIsha.eotMinutes / 60.0);
+        const hIsha = computeHourAngle(ishaDep, latVal, solarIsha.declination);
+        ishaRaw = hIsha !== null
+          ? fixHour(trIshaUTC + tzOffsetHours + hIsha)
+          : applyHighLatFallback(sunriseRaw, maghribRaw, conv.ishaAngle || 18.0, false, highLatRule);
+      }
+
+      let suhoorBufferMin = 3;
+      let maghribBufferMin = 3;
+      if (ihtiyatMode === 'ASTRONOMICAL') {
+        suhoorBufferMin = 0;
+        maghribBufferMin = 0;
+      } else if (ihtiyatMode === 'RAMADAN_SAFE') {
+        suhoorBufferMin = 10;
+        maghribBufferMin = 3;
+      }
+
+      return {
+        fajr: wOff('fajr', roundForward(fajrRaw)),
+        suhoor: wOff('suhoor', roundBackward(fajrRaw - (suhoorBufferMin / 60.0))),
+        sunrise: wOff('sunrise', roundBackward(sunriseRaw)),
+        dhuhr: wOff('dhuhr', roundForward(dhuhrTransit + (1.0 / 60.0))),
+        asr: wOff('asr', roundForward(asrRaw)),
+        sunset: roundBackward(maghribRaw),
+        maghrib: wOff('maghrib', roundForward(maghribRaw + (maghribBufferMin / 60.0))),
+        isha: wOff('isha', roundForward(ishaRaw))
+      };
+    }
+
+    function decimalToDateTime(decHour, baseDate) {
+      const d = new Date(baseDate);
+      const h = Math.floor(decHour);
+      const remainderMinutes = (decHour - h) * 60.0;
+      const m = Math.floor(remainderMinutes);
+      const s = Math.round((remainderMinutes - m) * 60.0);
+      d.setHours(h, m, s, 0);
+      return d;
+    }
+
+    function formatTime12(dateOrDec) {
+      let h, m;
+      if (dateOrDec instanceof Date) {
+        h = dateOrDec.getHours();
+        m = dateOrDec.getMinutes();
+      } else {
+        h = Math.floor(dateOrDec);
+        m = Math.round((dateOrDec - h) * 60.0);
+      }
+      if (m >= 60) {
+        h = (h + Math.floor(m / 60)) % 24;
+        m = m % 60;
+      }
+      const ampm = h >= 12 ? 'PM' : 'AM';
+      const dispH = h % 12 || 12;
+      return `${dispH}:${String(m).padStart(2, '0')} ${ampm}`;
+    }
+
+    const elCityName = document.getElementById('txtCityName');
+    if (elCityName) elCityName.innerText = cityName.split(',')[0];
+
+    let activePipWin = null;
+
+    function updateWidget() {
+      const now = getWidgetCityNow();
+      const todayTimes = calculateTimes(lat, lng, now);
+
+      const tSuhoor = decimalToDateTime(todayTimes.suhoor, now);
+      const tFajr = decimalToDateTime(todayTimes.fajr, now);
+      const tSunrise = decimalToDateTime(todayTimes.sunrise, now);
+      const tDhuhr = decimalToDateTime(todayTimes.dhuhr, now);
+      const tAsr = decimalToDateTime(todayTimes.asr, now);
+      const tSunset = decimalToDateTime(todayTimes.sunset, now);
+      const tMaghrib = decimalToDateTime(todayTimes.maghrib, now);
+      const tIsha = decimalToDateTime(todayTimes.isha, now);
+
+      const tomorrow = new Date(now);
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      const tomorrowTimes = calculateTimes(lat, lng, tomorrow);
+      const tNextFajr = decimalToDateTime(tomorrowTimes.fajr, tomorrow);
+      const tNextSuhoor = decimalToDateTime(tomorrowTimes.suhoor, tomorrow);
+
+      const yesterday = new Date(now);
+      yesterday.setDate(yesterday.getDate() - 1);
+      const yesterdayTimes = calculateTimes(lat, lng, yesterday);
+      const tPrevSunset = decimalToDateTime(yesterdayTimes.sunset, yesterday);
+      const tMidnightToday = new Date((tSunset.getTime() + tNextFajr.getTime()) / 2);
+      const tMidnightPrev = new Date((tPrevSunset.getTime() + tFajr.getTime()) / 2);
+
+      let pName = 'SALAH';
+      let targetDate = tDhuhr;
+      let nextName = 'Dhuhr';
+      let isPastMidnight = false;
+
+      const isFriday = now.getDay() === 5;
+      const dhuhrTitle = isFriday ? 'JUMMAH' : 'DHUHR';
+
+      if (now >= tFajr && now < tSunrise) {
+        pName = 'FAJR';
+        targetDate = tSunrise;
+        nextName = 'Sunrise';
+      } else if (now >= tSunrise && now < tDhuhr) {
+        pName = 'NEXT: ' + dhuhrTitle;
+        targetDate = tDhuhr;
+        nextName = dhuhrTitle;
+      } else if (now >= tDhuhr && now < tAsr) {
+        pName = dhuhrTitle;
+        targetDate = tAsr;
+        nextName = 'Asr';
+      } else if (now >= tAsr && now < tSunset) {
+        pName = 'ASR';
+        targetDate = tSunset;
+        nextName = 'Maghrib';
+      } else if (now >= tSunset && now < tIsha) {
+        pName = 'MAGHRIB';
+        targetDate = tIsha;
+        nextName = 'Isha';
+      } else if (now >= tIsha) {
+        pName = 'ISHA';
+        targetDate = tNextFajr;
+        nextName = 'Fajr';
+        isPastMidnight = now > tMidnightToday;
+      } else {
+        // 00:00 -> Fajr (Islamic night continues as ISHA until Subh Sadiq)
+        pName = 'ISHA';
+        targetDate = tFajr;
+        nextName = 'Fajr';
+        isPastMidnight = now > tMidnightPrev;
+      }
+
+      const diffMs = Math.max(0, targetDate - now);
+      const totalSec = Math.floor(diffMs / 1000);
+      const totalMin = Math.floor(totalSec / 60);
+      const hours = Math.floor(totalSec / 3600);
+      const mins = Math.floor((totalSec % 3600) / 60);
+      const secs = totalSec % 60;
+
+      let numStr = '';
+      let unitStr = 'MIN LEFT';
+
+      if (hours > 0) {
+        numStr = mins > 0 ? `${hours}h ${mins}m` : `${hours}h`;
+        unitStr = 'LEFT';
+      } else if (totalMin > 0) {
+        numStr = `${totalMin}`;
+        unitStr = totalMin === 1 ? 'MIN LEFT' : 'MINS LEFT';
+      } else {
+        numStr = `${secs}`;
+        unitStr = 'SEC LEFT';
+      }
+
+      let redThresh = 10;
+      let orangeThresh = 20;
+      let amberThresh = 35;
+      if (pName === 'ASR') {
+        redThresh = 10;
+        orangeThresh = 20;
+        amberThresh = 35;
+      } else if (pName === 'DHUHR' || pName === 'JUMMAH') {
+        redThresh = 12;
+        orangeThresh = 25;
+        amberThresh = 45;
+      } else if (pName === 'MAGHRIB') {
+        redThresh = 8;
+        orangeThresh = 15;
+        amberThresh = 25;
+      } else if (pName === 'FAJR') {
+        redThresh = 10;
+        orangeThresh = 18;
+        amberThresh = 30;
+      } else if (pName === 'ISHA') {
+        redThresh = 15;
+        orangeThresh = 30;
+        amberThresh = 50;
+      }
+
+      let urgencyClass = 'urgency-normal';
+      if (totalMin < redThresh) {
+        urgencyClass = 'urgency-alert';
+      } else if (totalMin <= orangeThresh) {
+        urgencyClass = 'urgency-warning';
+      } else if (totalMin <= amberThresh) {
+        urgencyClass = 'urgency-amber';
+      }
+
+      document.getElementById('txtPrayerName').innerText = pName;
+      document.getElementById('countdownNumber').innerText = numStr;
+      document.getElementById('countdownUnit').innerText = unitStr;
+      document.getElementById('countdownGiant').className = `widget-countdown-giant ${urgencyClass}`;
+      let subtext = `Ends at ${formatTime12(targetDate)} • Next: ${nextName}`;
+      if (pName === 'ASR') {
+        if (totalMin <= 20) subtext = `Iftar at ${formatTime12(targetDate)} • ⚠️ Makruh Time`;
+        else subtext = `Iftar at ${formatTime12(targetDate)} (Maghrib) • Next: Maghrib`;
+      } else if (pName === 'MAGHRIB') {
+        if (totalMin <= 15) subtext = `Ends at ${formatTime12(targetDate)} • ⚠️ Makruh Time (Stars clustered)`;
+        else subtext = `Ends at ${formatTime12(targetDate)} • Next: Isha`;
+      } else if (pName === 'ISHA') {
+        const activeSuhoor = (now < tFajr) ? tSuhoor : tNextSuhoor;
+        if (isPastMidnight) {
+          subtext = `Past Midnight (Makruh delay) • Sehri ends at ${formatTime12(activeSuhoor)}`;
+        } else {
+          subtext = `Ends at ${formatTime12(targetDate)} • Next: Fajr`;
+        }
+      } else if (now >= tSunrise && now < tDhuhr) {
+        if (now < new Date(tSunrise.getTime() + 20 * 60000)) {
+          subtext = `🚫 Wait 20m for Ishraq • ${dhuhrTitle} at ${formatTime12(tDhuhr)}`;
+        } else if (now >= new Date(tDhuhr.getTime() - 12 * 60000)) {
+          subtext = `🚫 Zawal Prohibited • ${dhuhrTitle} at ${formatTime12(tDhuhr)}`;
+        } else {
+          subtext = `Ishraq / Chasht Window • ${dhuhrTitle} at ${formatTime12(tDhuhr)}`;
+        }
+      }
+      document.getElementById('txtSubtext').innerText = subtext;
+      document.title = `📌 ${pName} • ${numStr} ${unitStr}`;
+
+      if (activePipWin && !activePipWin.closed) {
+        try {
+          const pd = activePipWin.document;
+          const pTxt = pd.getElementById('txtPrayerName');
+          const pNum = pd.getElementById('countdownNumber');
+          const pUnit = pd.getElementById('countdownUnit');
+          const pGiant = pd.getElementById('countdownGiant');
+          const pSub = pd.getElementById('txtSubtext');
+          if (pTxt) pTxt.innerText = pName;
+          if (pNum) pNum.innerText = numStr;
+          if (pUnit) pUnit.innerText = unitStr;
+          if (pGiant) pGiant.className = `widget-countdown-giant ${urgencyClass}`;
+          if (pSub) pSub.innerText = subtext;
+          pd.title = document.title;
+        } catch (_) {}
+      }
+    }
+
+    updateWidget();
+    setInterval(updateWidget, 1000);
+
+    // Timing guide
+    const btnGuide = document.getElementById('btnGuide');
+    if (btnGuide) {
+      btnGuide.addEventListener('click', () => {
+        window.location.href = 'index.html#timing-guide';
+      });
+    }
+
+    // Expand to full app
+    document.getElementById('btnExpand').addEventListener('click', () => {
+      window.location.href = 'index.html';
+    });
+
+    // Picture-in-Picture floating mode (Live synced every second)
+    document.getElementById('btnPip').addEventListener('click', async () => {
+      if ('documentPictureInPicture' in window && typeof window.documentPictureInPicture.requestWindow === 'function') {
+        try {
+          const pipWin = await window.documentPictureInPicture.requestWindow({
+            width: 290,
+            height: 175
+          });
+          activePipWin = pipWin;
+          pipWin.document.title = document.title;
+          const clone = document.querySelector('.widget-card').cloneNode(true);
+          const style = document.querySelector('style').cloneNode(true);
+          pipWin.document.head.appendChild(style);
+          pipWin.document.body.appendChild(clone);
+          pipWin.addEventListener('pagehide', () => { activePipWin = null; });
+          updateWidget();
+          return;
+        } catch (_) {}
+      }
+      alert('Picture-in-Picture is active in this dedicated window.');
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "version": "5.0.0",
+  "name": "Thela Stock Manager",
+  "updated": "2026-12-08",
+  "changelog": "v5.0.0: Warehouse Inventory OS Edition: (1) 3-Tab Top Segmented Shell (POS Entry | Insights & Stock Health | Full Ledger), (2) Unified Google Sheets Hub + 2-Way Desktop Excel Sync (sync_engine.py v2.0), (3) Resilient Offline Operation Journal (flush-before-fetch + pending overlay + clientTxId idempotency), (4) Dual-Speed POS with optional Multi-Bag Batch Tray & Smart Deficit Confirmation Guard with True Signed Balance Math, (5) Insights Tab with Per-Bag Passbook (Op+IN-OUT), Burn-Rate Forecast, Physical Stock Count Audit, Dynamic Catalog & Thresholds, Monthly SVG Charts, WhatsApp Report & JSON Backup/Restore, (6) Full 2000-Row Ledger with Running Balances, Native Edit Date Picker & Safe Delete, and Canonical 3-Sheet =SUMIFS Formula .xlsx Export, (7) Network-First v5.0.0 Service Worker."
+}

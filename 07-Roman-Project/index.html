@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="ur-Latn" data-theme="amoled" data-font-family="serif" data-ur-font="nastaliq" data-measure="balanced" data-space="balanced" data-align="left">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+  <title>Roman Urdu Islamic Library — Editorial Mobile Reader</title>
+
+  <!-- Offline PWA & Mobile Metadata -->
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" id="meta-theme-color" content="#000000">
+  <meta name="description" content="Editorial zero-box offline mobile reader for Bahar-e-Shariat (Part 16), Qareena-e-Zindagi, and Ghalat Fehmiyan Aur Unki Islaah in Roman Urdu with phonetic search and scholarly citations.">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/reader.css?v=20261208_3">
+</head>
+<body data-current-book="bahar_e_shariat_16">
+
+  <!-- ========================================================
+       CONSTANT 54PX STICKY HEADER (ZERO HYSTERESIS — ZERO BLINK)
+       ======================================================== -->
+  <header class="sticky-header" id="app-header">
+    <div class="reading-header-bar" id="reading-header-bar">
+      <!-- Left: Brand Emblem + Book Pill + Chapter Title (Tap opens Index) -->
+      <div class="reading-title-wrap" id="btn-reading-toc-jump" role="button" tabindex="0" title="Tap for Table of Contents & Chapter Outline">
+        <button type="button" class="brand-icon" id="btn-brand-home" title="Back to Library Top" aria-label="Scroll to Library Top">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+        </button>
+        <span class="reading-book-badge" id="reading-header-book-badge">BS16</span>
+        <div class="reading-title-text-group">
+          <span class="reading-header-title" id="reading-header-title">Loading Library...</span>
+          <span class="reading-header-sub" id="reading-header-sub">Preparing chapters</span>
+        </div>
+      </div>
+
+      <!-- Right: Clean SVG Action Buttons (48px physical ::after hitbox) -->
+      <div class="reading-actions">
+        <button type="button" class="icon-btn-compact lang-cycle-btn" id="btn-header-lang-cycle" title="Switch Script (Roman / Urdu / Both)" aria-label="Switch Reading Language">
+          <span id="header-lang-label">Ro</span>
+        </button>
+        <button type="button" class="icon-btn-compact" id="btn-reading-search" title="Phonetic Search" aria-label="Search Library">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+        </button>
+        <button type="button" class="icon-btn-compact aa-btn-glyph" id="btn-toggle-settings" title="Typography, Themes & Screen Awake" aria-label="Reader Typography Settings">
+          <span>Aa</span>
+        </button>
+        <button type="button" class="icon-btn-compact" id="btn-toggle-bookmarks" title="Study Hub (Bookmarks, Highlights & Quote Basket)" aria-label="Open Study Hub" style="position: relative;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>
+          </svg>
+          <span class="badge-count" id="bookmark-count-badge" style="display: none;">0</span>
+        </button>
+        <button type="button" class="icon-btn-compact" id="btn-reading-actions-menu" title="Chapter Actions, Copy & Zen Mode" aria-label="More Chapter Actions">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="1"/><circle cx="12" cy="5" r="1"/><circle cx="12" cy="19" r="1"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- 3px Hairline Reading Progress Bar -->
+    <div class="reading-progress-track" aria-hidden="true">
+      <div class="reading-progress-fill" id="reading-progress-fill"></div>
+    </div>
+  </header>
+
+  <!-- Floating Zen Mode Exit Pill -->
+  <button type="button" class="zen-exit-pill" id="btn-exit-zen" aria-label="Exit Zen Focus Mode">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"/>
+    </svg>
+    <span>Exit Zen</span>
+  </button>
+
+  <!-- Sticky Sub-Bar: In-Chapter Find Bar (Only visible when triggered) -->
+  <div class="chapter-find-bar" id="chapter-find-bar" role="search" aria-label="Find in current chapter">
+    <div class="chapter-find-inner">
+      <input type="text" id="chapter-find-input" class="chapter-find-input" placeholder="Find inside this chapter..." autocomplete="off" spellcheck="false">
+      <span class="chapter-find-count" id="chapter-find-count">0 / 0</span>
+      <button type="button" class="mini-nav-btn" id="btn-find-prev" title="Previous match" aria-label="Previous Match">↑</button>
+      <button type="button" class="mini-nav-btn" id="btn-find-next" title="Next match" aria-label="Next Match">↓</button>
+      <button type="button" class="mini-nav-btn" id="btn-find-close" title="Close Find" aria-label="Close Find">✕</button>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       IN-FLOW LIBRARY HERO (SCROLLS NATURALLY WITH PAGE)
+       ======================================================== -->
+  <section class="discovery-hero" id="discovery-header">
+    <div class="discovery-hero-inner">
+      <!-- Book Switcher Cards -->
+      <div class="book-tabs-container" id="book-tabs-container">
+        <div class="book-tabs" role="tablist" aria-label="Select Book">
+          <button type="button" class="book-tab active" data-book-id="bahar_e_shariat_16" role="tab" aria-selected="true">
+            <span class="tab-dot" style="background: #3b82f6;"></span>
+            <span class="tab-meta">
+              <span class="tab-title">Bahar-e-Shariat (Pt 16)</span>
+              <span class="tab-sub">Sadrush Shariah • <span class="tab-progress" data-progress-book="bahar_e_shariat_16">47 Bab</span></span>
+            </span>
+          </button>
+          <button type="button" class="book-tab" data-book-id="qareena_e_zindagi" role="tab" aria-selected="false">
+            <span class="tab-dot" style="background: #14b8a6;"></span>
+            <span class="tab-meta">
+              <span class="tab-title">Qareena-e-Zindagi</span>
+              <span class="tab-sub">Maulana Farooq Razvi • <span class="tab-progress" data-progress-book="qareena_e_zindagi">131 Bab</span></span>
+            </span>
+          </button>
+          <button type="button" class="book-tab" data-book-id="ghalat_fehmiyan" role="tab" aria-selected="false">
+            <span class="tab-dot" style="background: #f59e0b;"></span>
+            <span class="tab-meta">
+              <span class="tab-title">Ghalat Fehmiyan</span>
+              <span class="tab-sub">Maulana Tatheer Razvi • <span class="tab-progress" data-progress-book="ghalat_fehmiyan">185 Topics</span></span>
+            </span>
+          </button>
+          <button type="button" class="book-tab" data-book-id="islami_zindagi" role="tab" aria-selected="false">
+            <span class="tab-dot" style="background: #10b981;"></span>
+            <span class="tab-meta">
+              <span class="tab-title">Islami Zindagi <span class="tab-bilingual-tag">اردو + Roman</span></span>
+              <span class="tab-sub">Mufti Ahmad Yar Khan • <span class="tab-progress" data-progress-book="islami_zindagi">22 Bab</span></span>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Instant Search Trigger Bar -->
+      <div class="search-container">
+        <div class="search-bar-wrap" id="hero-search-wrap">
+          <span class="search-icon-prefix" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+            </svg>
+          </span>
+          <input type="text" id="search-input" class="search-input" placeholder="Search Hadith, Mas'ala, or keyword (e.g. Wudu, Nikah, Libas, Gheebat)..." autocomplete="off" spellcheck="false">
+          <button type="button" id="search-clear-btn" class="search-clear-btn" title="Clear Search" aria-label="Clear Search">✕</button>
+        </div>
+      </div>
+
+      <!-- Continue Where You Left Off Strip (Hidden until saved state > Ch 1) -->
+      <div class="resume-strip" id="resume-strip" style="display: none;" role="button" tabindex="0">
+        <div class="resume-strip-info">
+          <span class="resume-kicker">CONTINUE READING</span>
+          <span class="resume-title" id="resume-strip-title">Chapter</span>
+        </div>
+        <span class="resume-cta">Resume →</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================
+       PURE ZERO-BOX EDITORIAL ARTICLE VIEWPORT
+       ======================================================== -->
+  <main class="article-viewport" id="article-viewport">
+    <div class="loading-wrap">
+      <div class="spinner"></div>
+      <p>Loading Roman Urdu Islamic Library...</p>
+    </div>
+  </main>
+
+  <!-- ========================================================
+       QUIET FLOATING BLOCK TAP ACTION PILL (COPY / SHARE / HIGHLIGHT / NOTE)
+       ======================================================== -->
+  <div class="block-action-pill" id="block-action-pill" role="toolbar" aria-label="Paragraph Actions">
+    <button type="button" class="pill-action-btn" id="btn-pill-copy" title="Copy Ruling with Citation">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+      <span>Copy</span>
+    </button>
+    <button type="button" class="pill-action-btn" id="btn-pill-wa" title="Share Ruling on WhatsApp">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      <span>WhatsApp</span>
+    </button>
+    <button type="button" class="pill-action-btn" id="btn-pill-basket" title="Add to Multi-Quote Basket">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+      <span>Tray</span>
+    </button>
+    <button type="button" class="pill-action-btn" id="btn-pill-highlight" title="Cycle Ink Highlight">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 11-6 6v3h9l3-3"/><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/></svg>
+      <span>Mark</span>
+    </button>
+    <button type="button" class="pill-action-btn" id="btn-pill-note" title="Attach Personal Note">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+      <span>Note</span>
+    </button>
+    <button type="button" class="pill-action-close" id="btn-pill-close" title="Dismiss" aria-label="Close">✕</button>
+  </div>
+
+  <!-- ========================================================
+       SAFE-AREA BOTTOM THUMB NAVIGATION DOCK
+       ======================================================== -->
+  <nav class="bottom-nav-dock" id="bottom-nav-dock" aria-label="Chapter Navigation">
+    <div class="dock-content">
+      <button type="button" class="dock-nav-btn" id="btn-dock-prev" title="Previous Chapter">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+        <span>Prev</span>
+      </button>
+
+      <button type="button" class="dock-chapter-indicator" id="dock-chapter-indicator" title="Tap for Chapters & In-Chapter Mas'ala Outline">
+        <span class="dock-indicator-title" id="dock-indicator-title">Loading...</span>
+        <span class="dock-indicator-sub" id="dock-indicator-sub">Tap for Index &amp; Outline</span>
+      </button>
+
+      <button type="button" class="dock-icon-btn" id="btn-dock-copy" title="Quick Copy / Quote Tray" aria-label="Quick Copy or Quote Tray">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+      </button>
+
+      <button type="button" class="dock-nav-btn" id="btn-dock-next" title="Next Chapter">
+        <span>Next</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ========================================================
+       FULL-HEIGHT PHONETIC SEARCH STUDIO OVERLAY
+       ======================================================== -->
+  <div class="search-deck-overlay" id="search-deck-overlay" role="dialog" aria-modal="true" aria-labelledby="search-deck-title">
+    <div class="search-deck-panel">
+      <div class="search-deck-header">
+        <div class="search-studio-input-row">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="text" id="search-studio-input" class="search-studio-input" placeholder="Search Masail, Hadiths, Urdu/Roman (e.g. Wudu, Nikah, Angoothi)..." autocomplete="off" spellcheck="false">
+          <button type="button" class="mini-nav-btn" id="search-studio-clear" style="display: none;" aria-label="Clear Search">✕</button>
+        </div>
+        <button type="button" class="icon-btn" id="btn-close-search-deck" title="Close Search" aria-label="Close Search">✕</button>
+      </div>
+
+      <div class="search-filters-bar">
+        <div class="filter-chip-strip" id="search-book-filters">
+          <button type="button" class="filter-chip active" data-search-book="all">All Books</button>
+          <button type="button" class="filter-chip" data-search-book="bahar_e_shariat_16">Bahar-e-Shariat</button>
+          <button type="button" class="filter-chip" data-search-book="qareena_e_zindagi">Qareena-e-Zindagi</button>
+          <button type="button" class="filter-chip" data-search-book="ghalat_fehmiyan">Ghalat Fehmiyan</button>
+          <button type="button" class="filter-chip" data-search-book="islami_zindagi">Islami Zindagi</button>
+        </div>
+        <div class="filter-chip-strip" id="search-type-filters">
+          <button type="button" class="filter-chip active" data-search-type="all">All</button>
+          <button type="button" class="filter-chip" data-search-type="masala">Masail</button>
+          <button type="button" class="filter-chip" data-search-type="hadees">Ahadith</button>
+          <button type="button" class="filter-chip" data-search-type="arabic">Ayat / Duas</button>
+        </div>
+      </div>
+
+      <div class="search-status-strip">
+        <span class="search-deck-title" id="search-deck-title">Phonetic Roman-Urdu Search</span>
+        <span class="search-hint-tag">Spelling &amp; Alias Tolerant</span>
+      </div>
+
+      <div class="search-deck-body" id="search-deck-body">
+        <!-- Populated dynamically with suggested queries or grouped chapter matches -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       BACKDROP FOR DRAWERS & SHEETS
+       ======================================================== -->
+  <div class="drawer-overlay" id="drawer-overlay"></div>
+
+  <!-- ========================================================
+       LEFT DRAWER: TABLE OF CONTENTS & IN-CHAPTER OUTLINE
+       ======================================================== -->
+  <aside class="drawer-panel left" id="toc-drawer" role="dialog" aria-modal="true" aria-label="Table of Contents and Outline">
+    <div class="drawer-header">
+      <div class="drawer-title">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="8" x2="21" y1="6" y2="6"/><line x1="8" x2="21" y1="12" y2="12"/><line x1="8" x2="21" y1="18" y2="18"/><line x1="3" x2="3.01" y1="6" y2="6"/><line x1="3" x2="3.01" y1="12" y2="12"/><line x1="3" x2="3.01" y1="18" y2="18"/></svg>
+        <span id="toc-book-title">Fehrist-e-Abwaab</span>
+      </div>
+      <button type="button" class="icon-btn drawer-close-btn" title="Close" aria-label="Close Drawer">✕</button>
+    </div>
+
+    <div class="drawer-tabs" role="tablist">
+      <button type="button" class="drawer-tab active" data-toc-tab="chapters" role="tab" aria-selected="true">Chapters (<span id="toc-ch-count">0</span>)</button>
+      <button type="button" class="drawer-tab" data-toc-tab="outline" role="tab" aria-selected="false">In-Chapter Outline (<span id="toc-outline-count">0</span>)</button>
+    </div>
+
+    <div class="drawer-filter-wrap">
+      <input type="text" id="toc-filter-input" class="drawer-filter-input" placeholder="Filter chapters or Mas'ala / Hadees...">
+    </div>
+
+    <div class="drawer-body">
+      <ul class="drawer-list" id="toc-list"></ul>
+      <ul class="drawer-list" id="toc-outline-list" style="display: none;"></ul>
+    </div>
+  </aside>
+
+  <!-- ========================================================
+       RIGHT DRAWER: STUDY HUB (BOOKMARKS, NOTES & QUOTE BASKET)
+       ======================================================== -->
+  <aside class="drawer-panel right" id="bookmarks-drawer" role="dialog" aria-modal="true" aria-label="Study Hub">
+    <div class="drawer-header">
+      <div class="drawer-title">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+        <span>Study Hub</span>
+      </div>
+      <button type="button" class="icon-btn drawer-close-btn" title="Close" aria-label="Close Drawer">✕</button>
+    </div>
+
+    <div class="drawer-tabs" role="tablist">
+      <button type="button" class="drawer-tab active" data-study-tab="bookmarks" role="tab" aria-selected="true">Saved (<span id="study-bm-count">0</span>)</button>
+      <button type="button" class="drawer-tab" data-study-tab="notes" role="tab" aria-selected="false">Marks (<span id="study-notes-count">0</span>)</button>
+      <button type="button" class="drawer-tab" data-study-tab="basket" role="tab" aria-selected="false">Tray (<span id="study-basket-count">0</span>)</button>
+    </div>
+
+    <div class="drawer-body">
+      <ul class="drawer-list" id="bookmarks-list"></ul>
+      <ul class="drawer-list" id="notes-list" style="display: none;"></ul>
+      <div id="basket-panel" style="display: none;">
+        <div class="basket-actions-bar" id="basket-actions-bar" style="display: none;">
+          <button type="button" class="article-action-btn btn-primary-action" id="btn-basket-copy">Copy Combined</button>
+          <button type="button" class="article-action-btn" id="btn-basket-wa">WhatsApp</button>
+          <button type="button" class="article-action-btn" id="btn-basket-clear">Clear</button>
+        </div>
+        <ul class="drawer-list" id="basket-list"></ul>
+      </div>
+    </div>
+
+    <div class="drawer-footer-backup">
+      <button type="button" class="backup-btn" id="btn-export-backup">Export Backup JSON</button>
+      <button type="button" class="backup-btn" id="btn-import-backup">Import JSON</button>
+      <input type="file" id="import-backup-input" accept="application/json" style="display: none;">
+    </div>
+  </aside>
+
+  <!-- ========================================================
+       BOTTOM SHEET: INTERACTIVE FOOTNOTE VIEWER
+       ======================================================== -->
+  <div class="bottom-sheet" id="footnote-sheet" role="dialog" aria-modal="true" aria-labelledby="footnote-sheet-title">
+    <div class="bottom-sheet-header">
+      <span class="bottom-sheet-kicker" id="footnote-sheet-title">Footnote [1]</span>
+      <div class="bottom-sheet-nav">
+        <button type="button" class="mini-nav-btn" id="btn-prev-fn" title="Previous Footnote" aria-label="Previous Footnote">‹</button>
+        <button type="button" class="mini-nav-btn" id="btn-next-fn" title="Next Footnote" aria-label="Next Footnote">›</button>
+        <button type="button" class="mini-nav-btn" id="btn-close-footnote" title="Close" aria-label="Close Footnote">✕</button>
+      </div>
+    </div>
+    <div class="bottom-sheet-body" id="footnote-sheet-body"></div>
+  </div>
+
+  <!-- ========================================================
+       BOTTOM SHEET: CHAPTER QUICK ACTIONS MENU
+       ======================================================== -->
+  <div class="bottom-sheet" id="chapter-menu-sheet" role="dialog" aria-modal="true" aria-label="Chapter Actions">
+    <div class="bottom-sheet-header">
+      <span class="bottom-sheet-kicker" id="chapter-menu-title">Chapter Actions</span>
+      <button type="button" class="mini-nav-btn" id="btn-close-chapter-menu" aria-label="Close Menu">✕</button>
+    </div>
+    <div class="chapter-sheet-grid">
+      <button type="button" class="sheet-action-tile" id="btn-reading-copy">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+        <span>Copy Chapter</span>
+      </button>
+      <button type="button" class="sheet-action-tile" id="btn-reading-share">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        <span>WhatsApp Share</span>
+      </button>
+      <button type="button" class="sheet-action-tile" id="btn-reading-bookmark">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <span id="btn-reading-bookmark-lbl">Bookmark</span>
+      </button>
+      <button type="button" class="sheet-action-tile" id="btn-sheet-read">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+        <span id="btn-sheet-read-lbl">Mark Complete</span>
+      </button>
+      <button type="button" class="sheet-action-tile" id="btn-sheet-find">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <span>Find in Chapter</span>
+      </button>
+      <button type="button" class="sheet-action-tile" id="btn-sheet-zen">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+        <span>Zen Focus Mode</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       MODAL: Aa TYPOGRAPHY & READER STUDIO
+       ======================================================== -->
+  <div class="modal-overlay" id="settings-modal" role="dialog" aria-modal="true" aria-label="Reader Typography and Display Studio">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">Aa Reader Studio</h3>
+        <button type="button" class="icon-btn modal-close-btn" title="Close" aria-label="Close Settings">✕</button>
+      </div>
+      <div class="modal-body">
+        <!-- 4 Calibrated Eye-Care Themes -->
+        <div class="setting-group">
+          <label class="setting-label">Reading Canvas Theme</label>
+          <div class="theme-options theme-options-4">
+            <button type="button" class="theme-btn active" data-theme-val="amoled">
+              <span class="theme-swatch swatch-amoled"></span>
+              <span>AMOLED</span>
+            </button>
+            <button type="button" class="theme-btn" data-theme-val="obsidian">
+              <span class="theme-swatch swatch-obsidian"></span>
+              <span>Obsidian</span>
+            </button>
+            <button type="button" class="theme-btn" data-theme-val="sepia">
+              <span class="theme-swatch swatch-sepia"></span>
+              <span>Sepia</span>
+            </button>
+            <button type="button" class="theme-btn" data-theme-val="light">
+              <span class="theme-swatch swatch-light"></span>
+              <span>Light</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Font Family & Text Scale -->
+        <div class="setting-group">
+          <label class="setting-label">Book Typeface &amp; Size (<span id="font-size-val">17px</span>)</label>
+          <div class="segmented-2" style="margin-bottom: 8px;">
+            <button type="button" class="seg-btn active" data-font-family-val="serif">Book Serif</button>
+            <button type="button" class="seg-btn" data-font-family-val="sans">Clean Sans</button>
+          </div>
+          <div class="segmented-2" style="margin-bottom: 8px;">
+            <button type="button" class="seg-btn active" data-ur-font-val="nastaliq">اُردو نستعلیق (Nastaliq)</button>
+            <button type="button" class="seg-btn" data-ur-font-val="naskh">اُردو نسخ (Naskh)</button>
+          </div>
+          <div class="font-scale-control">
+            <button type="button" class="font-btn" id="btn-font-dec" title="Decrease font size">A-</button>
+            <span class="font-indicator" id="font-size-readout">17px</span>
+            <button type="button" class="font-btn" id="btn-font-inc" title="Increase font size">A+</button>
+          </div>
+        </div>
+
+        <!-- Line Width Measure, Spacing & Alignment -->
+        <div class="setting-group">
+          <label class="setting-label">Line Measure &amp; Breathing</label>
+          <div class="segmented-3" style="margin-bottom: 8px;">
+            <button type="button" class="seg-btn" data-measure-val="compact">Narrow</button>
+            <button type="button" class="seg-btn active" data-measure-val="balanced">Book</button>
+            <button type="button" class="seg-btn" data-measure-val="wide">Wide</button>
+          </div>
+          <div class="segmented-3" style="margin-bottom: 8px;">
+            <button type="button" class="seg-btn" data-space-val="compact">Tight</button>
+            <button type="button" class="seg-btn active" data-space-val="balanced">Balanced</button>
+            <button type="button" class="seg-btn" data-space-val="airy">Airy</button>
+          </div>
+          <div class="segmented-2">
+            <button type="button" class="seg-btn active" data-align-val="left">Left Flush</button>
+            <button type="button" class="seg-btn" data-align-val="justify">Justified</button>
+          </div>
+        </div>
+
+        <!-- Keep Screen Awake & Audio SFX -->
+        <div class="setting-group">
+          <div class="toggle-row">
+            <div>
+              <div style="font-weight: 600; font-size: 0.9rem;">Keep Screen Awake</div>
+              <small style="color: var(--text-tertiary);">Prevents phone screen dimming while reading</small>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="wake-lock-toggle">
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div class="toggle-row">
+            <div>
+              <div style="font-weight: 600; font-size: 0.9rem;">Tactile Acoustic Clicks</div>
+              <small style="color: var(--text-tertiary);">Non-musical Web Audio feedback (Zero music)</small>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="sound-fx-toggle" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="setting-group" style="padding-top: 10px; border-top: 1px solid var(--border-color); font-size: 0.78rem; color: var(--text-tertiary);">
+          <p><strong>Roman Urdu Islamic Library • Bilingual Edition v2.5</strong></p>
+          <p>Curated by Hamid Gazi (Surat) • 4 Canonical Books • 385 Chapters &amp; Topics</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       MODAL: PERSONAL STUDY NOTE EDITOR
+       ======================================================== -->
+  <div class="modal-overlay" id="note-modal" role="dialog" aria-modal="true" aria-label="Edit Study Note">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">Personal Study Note</h3>
+        <button type="button" class="icon-btn modal-close-btn" title="Close" aria-label="Close Note Editor">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="note-preview-quote" id="note-block-preview"></div>
+        <textarea id="note-textarea" class="note-textarea" rows="4" placeholder="Write your reflection, fatwa note, or cross-reference..."></textarea>
+        <div class="note-modal-actions">
+          <button type="button" class="article-action-btn" id="btn-delete-note">Delete Note</button>
+          <button type="button" class="article-action-btn btn-primary-action" id="btn-save-note">Save Note</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       BACK TO TOP FAB & TOAST BANNER
+       ======================================================== -->
+  <button type="button" class="fab-top" id="fab-back-to-top" title="Scroll to top" aria-label="Scroll to top">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+  </button>
+
+  <div class="toast-banner" id="toast-banner" role="status" aria-live="polite">
+    <span class="toast-dot" id="toast-icon" aria-hidden="true">✓</span>
+    <span id="toast-message">Copied to clipboard!</span>
+  </div>
+
+  <!-- Scripts -->
+  <script src="data/library_catalog.js?v=20261208_3"></script>
+  <script src="js/search.js?v=20261208_3"></script>
+  <script src="js/app.js?v=20261208_3"></script>
+</body>
+</html>

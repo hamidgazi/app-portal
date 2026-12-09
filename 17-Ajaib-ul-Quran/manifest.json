@@ -1,0 +1,32 @@
+{
+  "id": "17-ajaib-ul-quran-reader-v1.2",
+  "name": "Ajaib-ul-Quran ma Gharaib-ul-Quran",
+  "short_name": "Ajaib-ul-Quran",
+  "description": "Offline-first Urdu stories reader for Ajaib-ul-Quran ma Gharaib-ul-Quran sorted shortest to longest, with canonical Quranic Ayat, Kanzul Iman, Kanzul Irfan & Sirat-ul-Jinan Tafsir.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#07090e",
+  "theme_color": "#07090e",
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

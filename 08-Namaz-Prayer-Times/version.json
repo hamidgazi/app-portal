@@ -1,0 +1,6 @@
+{
+  "version": "3.0.0",
+  "name": "Namaz Times",
+  "updated": "2026-12-08",
+  "changelog": "v3.0.0: Single-source modular build (src/ -> build.js); selected-city wall-clock for live clock, countdowns, alerts & Hijri rollover (fixes remote-city viewing); barometric altitude refraction; Shafaq Ahmar & custom twilight angles; per-prayer +/-15 min masjid offsets & Jamaat (Iqamah) times; Qibla Studio (bearing, distance, live compass, solar shadow); private Salah & Qaza-e-Umri ledger with JSON backup/restore; Hijri events & Sunnah-fast badges; Ctrl+K fuzzy Roman-Urdu search; non-musical alert profiles incl. voice; timezone-anchored .ics with Sehri/Iftar/Jummah; Almanac midnight-wrap & hemisphere fixes; custom coordinates; PWA, escaping, focus-trap & accessibility hardening."
+}

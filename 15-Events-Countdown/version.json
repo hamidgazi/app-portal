@@ -1,0 +1,6 @@
+{
+  "version": "2.1.0",
+  "name": "Events Countdown",
+  "updated": "2026-12-02",
+  "changelog": "v2.1.0: Android-First UI/UX Redesign. Centered Bottom Dock + FAB with zero More-tab collision, full-color header emoji + single-line date & pulse strip, expandable Search toggle button, sleek 2-column Hero spotlight (2+ upcoming cards visible above the fold on 360x800 phones), strict separation excluding recurring birthdays from All Events, 100dvh flex shell pinning footer cleanly above dock, and Material >= 40-48px touch targets."
+}

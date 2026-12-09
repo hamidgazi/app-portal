@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="obsidian" data-font="naskh" data-space="balanced" data-align="right">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+  <meta name="theme-color" content="#07090e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="description" content="Ajaib-ul-Quran ma Gharaib-ul-Quran — Offline-first Urdu Quranic stories reader sorted strictly from shortest to longest, with canonical Arabic Ayat, Kanzul Iman, Kanzul Irfan & Sirat-ul-Jinan Tafsir.">
+  <title>Ajaib-ul-Quran ma Gharaib-ul-Quran — Shortest to Longest Reader</title>
+
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/reader.css">
+</head>
+<body>
+  <!-- Sticky Top Bar -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-wrap">
+        <div class="brand-badge" aria-hidden="true">📖</div>
+        <div class="brand-titles">
+          <div class="brand-ur">عجائب القرآن مع غرائب القرآن</div>
+          <div class="brand-sub" id="header-sub-status">Shortest → Longest • Loading...</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="btn-toggle-search" title="Search Stories & Ayat (Ctrl+K)" aria-label="Search">🔍</button>
+        <button type="button" class="icon-btn" id="btn-open-fihrist" title="Hierarchical Fihrist (138 Articles • 241 Index Topics)" aria-label="Fihrist Index">📑</button>
+        <button type="button" class="icon-btn" id="btn-quick-starred" title="Starred Stories" aria-label="Starred Stories">
+          ⭐<span class="count-dot" id="star-count-dot" style="display:none;">0</span>
+        </button>
+        <button type="button" class="icon-btn hide-mobile-dock" id="btn-open-settings" title="Display, Fonts & Progress Backup" aria-label="Settings">⚙️</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-shell">
+    <!-- Collapsible Search Bar -->
+    <div class="search-bar-box" id="search-bar-box">
+      <div class="search-input-wrap">
+        <span aria-hidden="true">🔍</span>
+        <input type="text" id="search-input" class="search-input" placeholder="Search Urdu title, story text, or Kanzul Iman..." autocomplete="off" spellcheck="false">
+        <button type="button" class="search-clear" id="btn-search-clear" aria-label="Clear search">✕</button>
+      </div>
+    </div>
+
+    <!-- Resume / Next Shortest Hero Banner -->
+    <section class="resume-banner" id="resume-banner" role="button" tabindex="0" aria-label="Open next shortest or last read story">
+      <div class="resume-info">
+        <div class="resume-kicker" id="resume-kicker">NEXT SHORTEST UNREAD</div>
+        <div class="resume-title-ur" id="resume-title-ur">لوڈ ہو رہا ہے...</div>
+        <div class="resume-meta" id="resume-meta">Preparing corpus...</div>
+      </div>
+      <button type="button" class="resume-cta" id="btn-resume-cta">Read Now →</button>
+    </section>
+
+    <!-- Multi-Tier Filter Ribbon -->
+    <section class="filter-dock" aria-label="Story Filters">
+      <!-- Queue Status Tabs -->
+      <div class="pill-strip" id="status-tabs">
+        <button type="button" class="filter-pill active-emerald" data-status="unread">Unread (<span id="cnt-unread">0</span>)</button>
+        <button type="button" class="filter-pill" data-status="read">Completed (<span id="cnt-read">0</span>)</button>
+        <button type="button" class="filter-pill" data-status="starred">Starred (<span id="cnt-starred">0</span>)</button>
+        <button type="button" class="filter-pill" data-status="all">All (<span id="cnt-all">0</span>)</button>
+      </div>
+
+      <!-- Part, Length Tier & Sort Order -->
+      <div class="pill-strip" id="secondary-filters">
+        <button type="button" class="filter-pill active" data-part="all">All Parts (138)</button>
+        <button type="button" class="filter-pill" data-part="ajaib">عجائب القرآن (67)</button>
+        <button type="button" class="filter-pill" data-part="gharaib">غرائب القرآن (71)</button>
+        <button type="button" class="filter-pill" data-tier="all" id="btn-tier-cycle">Length: All</button>
+        <button type="button" class="filter-pill active" id="btn-sort-cycle">Sort: Shortest → Longest</button>
+        <button type="button" class="filter-pill" id="btn-open-prefaces">📜 Prefaces (3)</button>
+      </div>
+    </section>
+
+    <!-- Telemetry & Progress Strip -->
+    <div class="telemetry-bar">
+      <div id="telemetry-showing">Showing 0 stories</div>
+      <div class="progress-track-wrap">
+        <div class="progress-bar-bg" aria-hidden="true">
+          <div class="progress-bar-fill" id="progress-bar-fill"></div>
+        </div>
+        <span id="progress-pct-label">0% Complete</span>
+      </div>
+    </div>
+
+    <!-- Story Cards Stream -->
+    <section class="stories-list" id="stories-container" aria-live="polite"></section>
+    <div class="load-more-wrap" id="load-more-wrap" style="display:none;">
+      <button type="button" class="load-more-btn" id="btn-load-more">Show More Stories</button>
+    </div>
+    <div id="scroll-sentinel" style="height: 2px;"></div>
+  </main>
+
+  <!-- Mobile Bottom Thumb Dock (<760px) -->
+  <nav class="mobile-bottom-dock" id="mobile-bottom-dock" aria-label="Mobile Navigation">
+    <button type="button" class="dock-btn active" data-dock-action="stories">
+      <span class="dock-ico" aria-hidden="true">📖</span>
+      <span class="dock-lbl">Stories</span>
+    </button>
+    <button type="button" class="dock-btn" data-dock-action="search">
+      <span class="dock-ico" aria-hidden="true">🔍</span>
+      <span class="dock-lbl">Search</span>
+    </button>
+    <button type="button" class="dock-btn" data-dock-action="fihrist">
+      <span class="dock-ico" aria-hidden="true">📑</span>
+      <span class="dock-lbl">Fihrist</span>
+    </button>
+    <button type="button" class="dock-btn" data-dock-action="prefaces">
+      <span class="dock-ico" aria-hidden="true">📜</span>
+      <span class="dock-lbl">Prefaces</span>
+    </button>
+    <button type="button" class="dock-btn" data-dock-action="settings">
+      <span class="dock-ico" aria-hidden="true">⚙️</span>
+      <span class="dock-lbl">Display</span>
+    </button>
+  </nav>
+
+  <!-- Backdrop -->
+  <div class="sheet-backdrop" id="sheet-backdrop"></div>
+
+  <!-- Full Story Focus Reader Modal / 100dvh Mobile Book Canvas -->
+  <section class="modal-sheet wide-reader" id="focus-sheet" role="dialog" aria-modal="true" aria-labelledby="focus-header-label">
+    <div class="reader-progress-track" id="reader-progress-track" aria-hidden="true">
+      <div class="reader-progress-fill" id="reader-progress-fill"></div>
+    </div>
+    <div class="sheet-header" id="focus-sheet-header">
+      <div style="min-width:0; flex:1;">
+        <div id="focus-header-label" style="font-size:12px; font-weight:700; color:var(--emerald); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">STORY READER</div>
+        <div id="focus-sub-meta" style="font-size:11.5px; color:var(--text-muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">—</div>
+      </div>
+      <div class="focus-header-actions">
+        <button type="button" class="icon-btn focus-aa-btn" id="btn-focus-aa" title="Typography, Theme & Screen Awake" aria-label="Reader Typography">Aa</button>
+        <button type="button" class="icon-btn" id="btn-focus-toc" title="Sections Inside Story" aria-label="Story Sections" style="display:none;">📑</button>
+        <button type="button" class="icon-btn" id="btn-focus-star" title="Star Story" aria-label="Star Story">☆</button>
+        <button type="button" class="icon-btn hide-focus-mobile" id="btn-focus-copy" title="Copy Urdu Story" aria-label="Copy Story">📋</button>
+        <button type="button" class="icon-btn hide-focus-mobile" id="btn-focus-whatsapp" title="Share on WhatsApp" aria-label="Share on WhatsApp">💬</button>
+        <button type="button" class="icon-btn" id="btn-focus-close" title="Close Reader" aria-label="Close">✕</button>
+      </div>
+    </div>
+
+    <!-- Inline Reader Aa Studio Popover -->
+    <div class="reader-popover" id="reader-aa-popover" role="dialog" aria-label="Quick Reader Display">
+      <div class="popover-head">
+        <span>READER STUDIO</span>
+        <button type="button" class="mini-btn" id="btn-aa-close" aria-label="Close Reader Studio">✕</button>
+      </div>
+      <div class="setting-group" style="margin-bottom:12px;">
+        <div class="setting-label">Theme</div>
+        <div class="choice-grid choice-grid-4">
+          <button type="button" class="choice-btn" data-set-theme="obsidian">Obsidian</button>
+          <button type="button" class="choice-btn" data-set-theme="amoled">AMOLED</button>
+          <button type="button" class="choice-btn" data-set-theme="parchment">Parchment</button>
+          <button type="button" class="choice-btn" data-set-theme="light">Light</button>
+        </div>
+      </div>
+      <div class="setting-group" style="margin-bottom:12px;">
+        <div class="setting-label">Urdu Font &amp; Size (<span id="aa-size-readout">20px</span>)</div>
+        <div class="choice-grid choice-grid-3" style="margin-bottom:8px;">
+          <button type="button" class="choice-btn" data-set-font="naskh">Naskh</button>
+          <button type="button" class="choice-btn" data-set-font="mehr">Mehr</button>
+          <button type="button" class="choice-btn" data-set-font="nafees">Nafees</button>
+        </div>
+        <div class="choice-grid choice-grid-3">
+          <button type="button" class="choice-btn" id="btn-aa-dec">A-</button>
+          <button type="button" class="choice-btn" id="btn-aa-reset">20px</button>
+          <button type="button" class="choice-btn" id="btn-aa-inc">A+</button>
+        </div>
+      </div>
+      <div class="setting-group" style="margin-bottom:0;">
+        <div class="setting-label">Alignment &amp; Reading Comfort</div>
+        <div class="choice-grid choice-grid-3">
+          <button type="button" class="choice-btn" data-set-align="right">Right RTL</button>
+          <button type="button" class="choice-btn" data-set-align="justify">Justify</button>
+          <button type="button" class="choice-btn" id="btn-aa-wakelock">☀️ Awake: Off</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- In-Story Sub-Headings Jump Popover -->
+    <div class="reader-popover" id="reader-toc-popover" role="dialog" aria-label="Story Sections">
+      <div class="popover-head">
+        <span>IN THIS STORY</span>
+        <button type="button" class="mini-btn" id="btn-toc-close" aria-label="Close Sections">✕</button>
+      </div>
+      <div class="reader-toc-list" id="reader-toc-list"></div>
+    </div>
+
+    <div class="sheet-body" id="focus-scroll-body"></div>
+    <div class="sheet-footer" id="focus-sheet-footer">
+      <button type="button" class="focus-nav-btn" id="btn-focus-prev">← Prev</button>
+      <button type="button" class="focus-nav-btn primary" id="btn-focus-done">✓ Mark Read & Next</button>
+      <button type="button" class="focus-nav-btn" id="btn-focus-next">Next →</button>
+    </div>
+  </section>
+
+  <!-- Quran Study Drawer (Kanzul Iman + Kanzul Irfan + Sirat-ul-Jinan Tafsir) -->
+  <section class="modal-sheet wide-reader" id="tafsir-sheet" role="dialog" aria-modal="true" aria-labelledby="tafsir-sheet-title" style="z-index: 950;">
+    <div class="sheet-header">
+      <div>
+        <div id="tafsir-sheet-title" style="font-size:13px; font-weight:700; color:var(--emerald);">QURAN STUDY & TAFSIR</div>
+        <div id="tafsir-sheet-sub" style="font-size:11.5px; color:var(--text-muted);">Kanzul Iman • Kanzul Irfan • Sirat-ul-Jinan</div>
+      </div>
+      <button type="button" class="icon-btn" id="btn-tafsir-close" aria-label="Close Tafsir Drawer">✕</button>
+    </div>
+    <div class="sheet-body" id="tafsir-sheet-body"></div>
+  </section>
+
+  <!-- Fihrist (138 Articles + Nested Sub-Headings Jump Drawer) -->
+  <section class="modal-sheet" id="fihrist-sheet" role="dialog" aria-modal="true" aria-labelledby="fihrist-sheet-title">
+    <div class="sheet-header">
+      <div>
+        <div id="fihrist-sheet-title" style="font-size:13px; font-weight:700; color:var(--gold);">FIHRIST (138 ARTICLES • 241 TOPICS)</div>
+        <div style="font-size:11.5px; color:var(--text-muted);">Tap any article or indented sub-topic to jump straight there</div>
+      </div>
+      <button type="button" class="icon-btn" id="btn-fihrist-close" aria-label="Close Fihrist">✕</button>
+    </div>
+    <div style="padding: 10px 18px; border-bottom: 1px solid var(--border-hairline);">
+      <input type="text" id="fihrist-filter-input" class="search-input" style="width:100%; background:var(--bg-subtle); padding:8px 12px; border-radius:10px; border:1px solid var(--border-hairline);" placeholder="Filter main titles & sub-headings..." autocomplete="off">
+    </div>
+    <div class="sheet-body" id="fihrist-list-body" style="padding: 6px 12px 24px;"></div>
+  </section>
+
+  <!-- Editorial Prefaces Drawer -->
+  <section class="modal-sheet" id="prefaces-sheet" role="dialog" aria-modal="true" aria-labelledby="prefaces-sheet-title">
+    <div class="sheet-header">
+      <div>
+        <div id="prefaces-sheet-title" style="font-size:13px; font-weight:700; color:var(--gold);">BOOK PREFACES &amp; INTRODUCTIONS (3)</div>
+        <div style="font-size:11.5px; color:var(--text-muted);">Pesh Lafz, Author Foreword &amp; Arz-e-Musannif</div>
+      </div>
+      <button type="button" class="icon-btn" id="btn-prefaces-close" aria-label="Close Prefaces">✕</button>
+    </div>
+    <div class="sheet-body" id="prefaces-list-body" style="padding: 10px 14px 24px;"></div>
+  </section>
+
+  <!-- Display Settings & Progress Backup Drawer -->
+  <section class="modal-sheet" id="settings-sheet" role="dialog" aria-modal="true" aria-labelledby="settings-sheet-title">
+    <div class="sheet-header">
+      <div id="settings-sheet-title" style="font-size:13px; font-weight:700; color:var(--gold);">DISPLAY, TYPOGRAPHY & BACKUP</div>
+      <button type="button" class="icon-btn" id="btn-settings-close" aria-label="Close Settings">✕</button>
+    </div>
+    <div class="sheet-body">
+      <div class="setting-group">
+        <div class="setting-label">Reading Theme</div>
+        <div class="choice-grid" id="theme-choices">
+          <button type="button" class="choice-btn" data-set-theme="obsidian">Obsidian</button>
+          <button type="button" class="choice-btn" data-set-theme="amoled">AMOLED</button>
+          <button type="button" class="choice-btn" data-set-theme="parchment">Parchment</button>
+          <button type="button" class="choice-btn" data-set-theme="light">Light</button>
+        </div>
+      </div>
+
+      <div class="setting-group">
+        <div class="setting-label">Urdu Typeface</div>
+        <div class="choice-grid" id="font-choices">
+          <button type="button" class="choice-btn" data-set-font="naskh">Noto Naskh</button>
+          <button type="button" class="choice-btn" data-set-font="mehr">Mehr Nastaliq</button>
+          <button type="button" class="choice-btn" data-set-font="nafees">Nafees Nastaliq</button>
+        </div>
+      </div>
+
+      <div class="setting-group">
+        <div class="setting-label">Urdu Font Size (<span id="font-size-readout">20px</span>)</div>
+        <div class="choice-grid">
+          <button type="button" class="choice-btn" id="btn-font-dec">A-</button>
+          <button type="button" class="choice-btn" id="btn-font-reset">Reset</button>
+          <button type="button" class="choice-btn" id="btn-font-inc">A+</button>
+        </div>
+      </div>
+
+      <div class="setting-group">
+        <div class="setting-label">Urdu Alignment &amp; Spacing Density</div>
+        <div class="choice-grid" id="align-choices" style="margin-bottom:8px;">
+          <button type="button" class="choice-btn" data-set-align="right">Right Aligned</button>
+          <button type="button" class="choice-btn" data-set-align="justify">Justified</button>
+        </div>
+        <div class="choice-grid" id="space-choices">
+          <button type="button" class="choice-btn" data-set-space="compact">Compact</button>
+          <button type="button" class="choice-btn" data-set-space="balanced">Balanced</button>
+          <button type="button" class="choice-btn" data-set-space="airy">Airy</button>
+        </div>
+      </div>
+
+      <div class="setting-group">
+        <div class="setting-label">Length Tier Filter</div>
+        <div class="choice-grid" id="tier-choices">
+          <button type="button" class="choice-btn" data-set-tier="all">All</button>
+          <button type="button" class="choice-btn" data-set-tier="quick">Quick (&le;420w)</button>
+          <button type="button" class="choice-btn" data-set-tier="short">Short (&le;750w)</button>
+          <button type="button" class="choice-btn" data-set-tier="medium">Medium (&le;1250w)</button>
+          <button type="button" class="choice-btn" data-set-tier="deep">Deep (1250w+)</button>
+        </div>
+      </div>
+
+      <div class="setting-group">
+        <div class="setting-label">Tactile UI Sound FX & Progress Backup</div>
+        <div class="choice-grid">
+          <button type="button" class="choice-btn" id="btn-toggle-sfx">SFX: <span id="sfx-state-badge">On</span></button>
+          <button type="button" class="choice-btn" id="btn-export-progress">Export JSON</button>
+          <button type="button" class="choice-btn" id="btn-import-progress">Import JSON</button>
+          <button type="button" class="choice-btn" id="btn-reset-progress">Reset Read</button>
+        </div>
+        <input type="file" id="import-progress-file" accept=".json,application/json" style="display:none;">
+      </div>
+    </div>
+  </section>
+
+  <!-- Undo / Feedback Toast -->
+  <div class="toast-pill" id="toast-pill" role="status" aria-live="polite">
+    <span id="toast-message">Saved</span>
+    <button type="button" class="toast-undo-btn" id="btn-toast-undo" style="display:none;">Undo</button>
+  </div>
+
+  <!-- Zero-CORS Precompiled Corpus -->
+  <script src="data/ajaib_stories_data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

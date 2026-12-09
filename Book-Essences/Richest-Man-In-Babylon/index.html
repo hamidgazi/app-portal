@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <title>The Richest Man in Babylon — Master Essence &amp; Action Playbook</title>
+  <style>
+    :root {
+      --bg-amoled: #000000;
+      --bg-surface: #0b0d12;
+      --bg-elevated: #141821;
+      --bg-hover: #1b2130;
+      --border: rgba(255, 255, 255, 0.10);
+      --gold: #f59e0b;
+      --emerald: #10b981;
+      --cyan: #38bdf8;
+      --rose: #f43f5e;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --nav-height: 64px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { background: var(--bg-amoled); color: var(--text); font-family: var(--font-sans); scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+    body {
+      background: var(--bg-amoled);
+      color: var(--text);
+      line-height: 1.62;
+      padding: 12px 14px calc(var(--nav-height) + env(safe-area-inset-bottom, 16px) + 24px);
+      min-height: 100dvh;
+    }
+
+    .app-shell { max-width: 1040px; margin: 0 auto; }
+
+    .hero {
+      background: linear-gradient(145deg, rgba(245, 158, 11, 0.16), rgba(16, 185, 129, 0.08) 60%, rgba(56, 189, 248, 0.07));
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 18px;
+      padding: 20px 18px;
+      margin-bottom: 14px;
+    }
+    .hero-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+    .pill-badge {
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px;
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+      background: rgba(245, 158, 11, 0.16); color: var(--gold); border: 1px solid rgba(245, 158, 11, 0.4);
+    }
+    .sfx-btn {
+      background: var(--bg-elevated); color: var(--text-muted); border: 1px solid var(--border);
+      border-radius: 10px; padding: 8px 12px; min-height: 44px; font-size: 0.82rem; font-weight: 600;
+      cursor: pointer; touch-action: manipulation; user-select: none;
+    }
+    .sfx-btn.active { color: var(--gold); border-color: rgba(245, 158, 11, 0.45); }
+
+    h1 {
+      font-size: clamp(1.45rem, 3.6vw, 2.15rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.2;
+      background: linear-gradient(90deg, #f59e0b, #fbbf24, #10b981);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 6px;
+    }
+    .hero-sub { color: var(--text-muted); font-size: 0.92rem; }
+
+    .toolbar {
+      position: sticky; top: 0; z-index: 40; background: rgba(0, 0, 0, 0.92); backdrop-filter: blur(12px);
+      padding: 10px 0; margin-bottom: 12px; border-bottom: 1px solid var(--border);
+    }
+    .search-row { display: flex; gap: 8px; align-items: center; }
+    .search-input {
+      flex: 1; min-width: 0; background: var(--bg-surface); border: 1px solid var(--border); border-radius: 12px;
+      color: var(--text); padding: 12px 14px; font-size: 16px; min-height: 48px; outline: none;
+    }
+    .search-input:focus { border-color: var(--gold); }
+    .clear-btn {
+      background: var(--bg-elevated); border: 1px solid var(--border); color: var(--text-muted);
+      border-radius: 12px; padding: 0 14px; min-height: 48px; font-weight: 600; cursor: pointer; touch-action: manipulation;
+    }
+
+    .desktop-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .nav-tab {
+      background: var(--bg-surface); border: 1px solid var(--border); color: var(--text-muted);
+      padding: 10px 14px; min-height: 48px; border-radius: 12px; font-weight: 600; font-size: 0.88rem;
+      cursor: pointer; touch-action: manipulation; user-select: none; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .nav-tab:hover { background: var(--bg-hover); color: var(--text); }
+    .nav-tab.active { background: rgba(245, 158, 11, 0.16); color: var(--gold); border-color: var(--gold); }
+
+    .view-panel { display: none; }
+    .view-panel.active { display: block; }
+
+    .playbook-controls { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .btn-ghost {
+      background: var(--bg-surface); border: 1px solid var(--border); color: var(--text);
+      border-radius: 10px; padding: 8px 14px; min-height: 44px; font-size: 0.85rem; font-weight: 600;
+      cursor: pointer; touch-action: manipulation;
+    }
+    .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+    .search-status { font-size: 0.85rem; color: var(--gold); font-weight: 600; }
+
+    .module-card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 16px; margin-bottom: 12px; overflow: hidden; }
+    .module-card.hidden-by-search { display: none; }
+    .module-header {
+      width: 100%; background: transparent; border: none; color: var(--text); padding: 16px; min-height: 58px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left;
+      cursor: pointer; user-select: none; touch-action: manipulation;
+    }
+    .module-header:hover { background: rgba(255, 255, 255, 0.03); }
+    .module-title-wrap { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .mod-tag {
+      flex-shrink: 0; font-family: var(--font-mono); font-size: 0.74rem; font-weight: 700; padding: 4px 8px;
+      border-radius: 8px; background: rgba(245, 158, 11, 0.14); color: var(--gold); border: 1px solid rgba(245, 158, 11, 0.32);
+    }
+    .mod-title { font-size: 1.03rem; font-weight: 700; line-height: 1.3; }
+    .chevron { flex-shrink: 0; font-size: 0.9rem; color: var(--text-muted); transition: transform 0.2s ease; }
+    .module-card.open .chevron { transform: rotate(180deg); color: var(--gold); }
+    .module-body { display: none; padding: 0 16px 18px; border-top: 1px solid var(--border); }
+    .module-card.open .module-body { display: block; }
+    .module-body h3 { color: var(--gold); font-size: 0.98rem; margin: 16px 0 8px; font-weight: 700; }
+    .module-body p { margin-bottom: 10px; color: #e2e8f0; font-size: 0.94rem; }
+    .module-body ul, .module-body ol { padding-left: 20px; margin-bottom: 12px; color: #e2e8f0; font-size: 0.93rem; }
+    .module-body li { margin-bottom: 6px; }
+
+    .callout {
+      background: rgba(245, 158, 11, 0.08); border-left: 3px solid var(--gold);
+      border-radius: 0 10px 10px 0; padding: 11px 14px; margin: 12px 0; font-size: 0.92rem;
+    }
+    .callout.emerald { background: rgba(16, 185, 129, 0.08); border-left-color: var(--emerald); }
+
+    .table-wrap { overflow-x: auto; width: 100%; margin: 12px 0; border: 1px solid var(--border); border-radius: 12px; -webkit-overflow-scrolling: touch; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; min-width: 520px; }
+    th { background: #141923; color: var(--gold); text-align: left; padding: 10px 12px; font-weight: 700; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    td { padding: 9px 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.06); vertical-align: top; color: #e2e8f0; }
+    tr:last-child td { border-bottom: none; }
+    tr:nth-child(even) td { background: rgba(255, 255, 255, 0.015); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+    .calc-card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px; }
+    .calc-card h2 { font-size: 1.06rem; color: var(--gold); margin-bottom: 4px; }
+    .calc-desc { font-size: 0.84rem; color: var(--text-muted); margin-bottom: 14px; }
+
+    .field-row { margin-bottom: 12px; }
+    .field-row label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--text-muted); margin-bottom: 4px; }
+    .field-row input, .field-row select {
+      width: 100%; background: var(--bg-elevated); border: 1px solid var(--border); color: var(--text);
+      border-radius: 10px; padding: 11px 12px; font-size: 16px; min-height: 46px; outline: none;
+    }
+    .field-row input:focus, .field-row select:focus { border-color: var(--gold); }
+
+    .result-box { background: #05070b; border: 1px solid rgba(245, 158, 11, 0.35); border-radius: 12px; padding: 12px 14px; margin-top: 12px; font-size: 0.9rem; }
+    .result-stat { display: flex; justify-content: space-between; gap: 8px; padding: 5px 0; border-bottom: 1px dashed rgba(255, 255, 255, 0.08); }
+    .result-stat:last-child { border-bottom: none; }
+    .result-val { font-weight: 700; color: var(--gold); font-family: var(--font-mono); text-align: right; }
+    .result-val.emerald { color: var(--emerald); }
+    .result-val.cyan { color: var(--cyan); }
+    .result-val.rose { color: var(--rose); }
+
+    .gate-item {
+      display: flex; align-items: flex-start; gap: 12px; padding: 12px; border: 1px solid var(--border);
+      border-radius: 12px; margin-bottom: 8px; cursor: pointer; user-select: none; touch-action: manipulation; min-height: 50px;
+      background: var(--bg-elevated);
+    }
+    .gate-item.pass { border-color: rgba(16, 185, 129, 0.45); background: rgba(16, 185, 129, 0.08); }
+    .gate-box {
+      width: 24px; height: 24px; flex-shrink: 0; border-radius: 7px; border: 2px solid var(--text-muted);
+      display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.88rem; margin-top: 2px;
+    }
+    .gate-item.pass .gate-box { background: var(--emerald); border-color: var(--emerald); color: #000; }
+
+    .quote-card {
+      background: var(--bg-surface); border: 1px solid var(--border); border-left: 3px solid var(--gold);
+      border-radius: 12px; padding: 14px 16px; margin-bottom: 10px;
+    }
+    .quote-text { font-size: 0.95rem; font-style: italic; color: #f1f5f9; margin-bottom: 6px; }
+    .quote-meta { font-size: 0.78rem; color: var(--gold); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+
+    .progress-bar-wrap { background: var(--bg-elevated); border-radius: 999px; height: 12px; overflow: hidden; margin: 10px 0 16px; border: 1px solid var(--border); }
+    .progress-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--gold), var(--emerald)); transition: width 0.25s ease; }
+    .check-item {
+      display: flex; align-items: flex-start; gap: 12px; padding: 14px; background: var(--bg-surface);
+      border: 1px solid var(--border); border-radius: 12px; margin-bottom: 10px; cursor: pointer; user-select: none; touch-action: manipulation; min-height: 52px;
+    }
+    .check-item.done { border-color: rgba(16, 185, 129, 0.45); background: rgba(16, 185, 129, 0.07); }
+    .check-box {
+      width: 24px; height: 24px; flex-shrink: 0; border-radius: 7px; border: 2px solid var(--text-muted);
+      display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.9rem; margin-top: 2px;
+    }
+    .check-item.done .check-box { background: var(--emerald); border-color: var(--emerald); color: #000000; }
+    .check-text strong { display: block; font-size: 0.94rem; }
+    .check-text span { font-size: 0.84rem; color: var(--text-muted); }
+
+    .mobile-dock {
+      display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+      background: rgba(8, 10, 15, 0.97); backdrop-filter: blur(14px); border-top: 1px solid var(--border);
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px)); justify-content: space-around; gap: 4px;
+    }
+    .dock-btn {
+      flex: 1; background: transparent; border: none; color: var(--text-muted); padding: 6px 4px; min-height: 48px;
+      border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+      font-size: 0.72rem; font-weight: 600; cursor: pointer; touch-action: manipulation;
+    }
+    .dock-btn.active { color: var(--gold); background: rgba(245, 158, 11, 0.12); }
+
+    @media (max-width: 720px) {
+      .desktop-tabs { display: none; }
+      .mobile-dock { display: flex; }
+      body { padding: 10px 10px calc(76px + env(safe-area-inset-bottom, 16px)); }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div class="hero-top">
+        <span class="pill-badge">🏺 Babylonian Wealth Blueprint • India 2026</span>
+        <button id="sfxToggleBtn" class="sfx-btn active" type="button">🔊 Tactile SFX: ON</button>
+      </div>
+      <h1>The Richest Man in Babylon — Master Playbook</h1>
+      <p class="hero-sub">All 39,815 words of George S. Clason's classic distilled into the 7 Cures, 5 Laws of Gold, 10/70/20 Clay-Tablet Debt Treaty, interactive Gold Risk Gate &amp; Purse Allocator.</p>
+    </header>
+
+    <div class="toolbar">
+      <div class="search-row">
+        <input id="searchInput" class="search-input" type="search" placeholder="Search laws, parables, e.g. 10%, Seven Cures, Five Laws, Dabasir, Arkad..." autocomplete="off">
+        <button id="clearSearchBtn" class="clear-btn" type="button">Clear</button>
+      </div>
+      <div id="desktopTabs" class="desktop-tabs">
+        <button class="nav-tab active" data-tab="playbook" type="button">📜 Playbook</button>
+        <button class="nav-tab" data-tab="tools" type="button">⚖️ Purse &amp; Risk Gate</button>
+        <button class="nav-tab" data-tab="quotes" type="button">💬 Maxims</button>
+        <button class="nav-tab" data-tab="checklist" type="button">✅ 7-Cures Plan</button>
+      </div>
+    </div>
+
+    <!-- VIEW 1: PLAYBOOK -->
+    <section id="viewPlaybook" class="view-panel active">
+      <div class="playbook-controls">
+        <span id="searchStatus" class="search-status">Showing all 6 modules</span>
+        <div style="display:flex; gap:8px;">
+          <button id="expandAllBtn" class="btn-ghost" type="button">Expand All</button>
+          <button id="collapseAllBtn" class="btn-ghost" type="button">Collapse All</button>
+        </div>
+      </div>
+
+      <article class="module-card open" data-search="cheat sheet 10% 70% 20% arkad seven cures five laws india 2026">
+        <button class="module-header" type="button">
+          <div class="module-title-wrap"><span class="mod-tag">M0</span><span class="mod-title">1-Page Master Babylonian Laws Cheat Sheet</span></div>
+          <span class="chevron">▼</span>
+        </button>
+        <div class="module-body">
+          <div class="callout"><strong>Core Thesis:</strong> A fat purse empties fast without a continuous golden stream. Wealth obeys the exact same laws today as 6,000 years ago: keep ≥10%, control expenses, compound every return, protect principal, insure against crises, and act decisively.</div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Law / Cure</th><th>Core Rule</th><th>Proof / Ratio</th><th>India 2026 Execution</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Arkad Law 1</strong></td><td>Pay yourself first</td><td>Keep <strong>≥ 10%</strong> of all earnings</td><td>Auto-SIP ≥10–20% on payday before spending</td></tr>
+                <tr><td><strong>Arkad Law 2</strong></td><td>Seek competent counsel</td><td>Don't ask brickmakers about jewels</td><td>Use SEBI/audited data &amp; operators—skip social tips</td></tr>
+                <tr><td><strong>Arkad Law 3</strong></td><td>Compound gold's children</td><td>Reinvest all interest/dividends</td><td>Pick <strong>Direct – Growth</strong> MFs (auto-compounding)</td></tr>
+                <tr><td><strong>Cure 2</strong></td><td>Control expenditures</td><td>Live within <strong>90%</strong> (<strong>70%</strong> if in debt)</td><td>Demand 100% appreciated value per ₹1 spent</td></tr>
+                <tr><td><strong>Cure 3</strong></td><td>Make gold multiply</td><td>10 silver @ 25%/4 yrs → <strong>167 in 50 yrs (17×)</strong></td><td>Long-term Nifty 50 / Flexi-cap Equity SIPs</td></tr>
+                <tr><td><strong>Cure 4</strong></td><td>Guard principal from loss</td><td>Safety of principal comes first</td><td>Reject 25%+ quick schemes &amp; F&amp;O speculation</td></tr>
+                <tr><td><strong>Cure 5</strong></td><td>Profitable dwelling</td><td>Own thy own home (when math works)</td><td>Rent in 20s (2–3% India yield); buy settled with strong down payment</td></tr>
+                <tr><td><strong>Cure 6</strong></td><td>Insure future income</td><td>2 silver/wk × 20 yrs → <strong>4,000 silver</strong></td><td>Pure Term Life (20–25×) + Health + EPF/PPF/NPS</td></tr>
+                <tr><td><strong>Cure 7</strong></td><td>Increase earning power</td><td>Definite targets + skill mastery</td><td>Continuous upskilling + 4 Pillars of Self-Respect</td></tr>
+                <tr><td><strong>Clay Tablets</strong></td><td>Free-Man Debt Treaty</td><td><strong>10% Save · 70% Live · 20% Debt</strong></td><td>Cleared Dabasir's debts in 12 moons; Prof. Shrewsbury in ~2 yrs</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </article>
+
+      <article class="module-card" data-search="bansir kobbi arkad algamish azmur aggar three laws will power zero sum">
+        <button class="module-header" type="button">
+          <div class="module-title-wrap"><span class="mod-tag">M1</span><span class="mod-title">Origin Laws — Bansir, Kobbi &amp; Arkad's Bargain</span></div>
+          <span class="chevron">▼</span>
+        </button>
+        <div class="module-body">
+          <p><strong>The Parable:</strong> Chariot builder Bansir and lyre player Kobbi mastered their crafts yet stayed broke because they never studied the laws of wealth. Poor scribe <strong>Arkad</strong> traded an all-night carving job for money-lender <strong>Algamish's</strong> secret and forged 3 foundational rules from early blunders:</p>
+          <ul>
+            <li><strong>1. Keep ≥1/10th First:</strong> Pay yourself before clothing, sandals, food, or charity.</li>
+            <li><strong>2. Never Trust Brickmakers With Jewels:</strong> In Year 1, Arkad gave his savings to brickmaker <em>Azmur</em> to buy Phoenician gems in Tyre—and got worthless glass. Consult proven experts only.</li>
+            <li><strong>3. Never Eat the Children of Savings:</strong> In Year 2, Arkad spent the rental earned from shieldmaker <em>Aggar</em> on honey, wine, and robes. Reinvest every return so both principal and its "children" labor for you.</li>
+          </ul>
+          <p><strong>Will Power:</strong> Carrying one pebble across the bridge for 100 days—finishing reasonable tasks you commit to, without quitting.</p>
+        </div>
+      </article>
+
+      <article class="module-card" data-search="seven cures lean purse sargon egg merchant budget 167 silver ansan 4000 self respect">
+        <button class="module-header" type="button">
+          <div class="module-title-wrap"><span class="mod-tag">M2</span><span class="mod-title">The Seven Cures for a Lean Purse (King Sargon's Blueprint)</span></div>
+          <span class="chevron">▼</span>
+        </button>
+        <div class="module-body">
+          <ol>
+            <li><strong>Start Thy Purse to Fattening:</strong> Put 10 eggs in a basket each morning, remove max 9 each evening—the basket overflows. Keep ≥10%.</li>
+            <li><strong>Control Thy Expenditures:</strong> "Necessary expenses" expand to equal income unless fought. Cut casual wishes inside your 90% budget; demand 100% value per coin.</li>
+            <li><strong>Make Thy Gold Multiply:</strong> Farmer's 10 silver @ 25%/4 yrs became <strong>30.5 at age 20</strong> and <strong>167 at age 50 (~17×)</strong>. Compound relentlessly.</li>
+            <li><strong>Guard Treasures From Loss:</strong> Security of principal first; "the penalty of risk is probable loss." Verify borrower repayment capacity before lending.</li>
+            <li><strong>Make Thy Dwelling Profitable:</strong> Turn rent drag into equity when settled (in India 2026, avoid 2–3% rental-yield buying too young; buy once ready).</li>
+            <li><strong>Insure a Future Income:</strong> <em>Ansan</em> saved 2 silver/wk → 1,040 in 8 yrs, 4,000 in 20 yrs. Arkad even predicted Life Insurance—lock Pure Term + Health + NPS/EPF early.</li>
+            <li><strong>Increase Ability to Earn:</strong> Replace vague wishes ("be rich") with concrete targets (5 → 10 → 1,000 gold) and sharpen craft + the 4 Pillars of Self-Respect (pay debts promptly, care for family, write a will, practice measured charity).</li>
+          </ol>
+        </div>
+      </article>
+
+      <article class="module-card" data-search="five laws of gold kalabab nomasir nineveh horse race bronze syndicate">
+        <button class="module-header" type="button">
+          <div class="module-title-wrap"><span class="mod-tag">M3</span><span class="mod-title">The Five Laws of Gold (Nomasir's 10-Year Test)</span></div>
+          <span class="chevron">▼</span>
+        </button>
+        <div class="module-body">
+          <p><strong>Parable:</strong> Arkad gave son <strong>Nomasir</strong> one bag of gold and a clay tablet of the 5 Laws, telling him to prove himself in 10 years. Nomasir lost the gold on a rigged Nineveh horse race and a reckless retail partner. Only after memorizing the tablet, working as a wall-crew manager, saving coppers (Law 1), and joining a vetted bronze-gate syndicate (Laws 2–3) did he return with <strong>3 bags of gold</strong>.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Law</th><th>Core Principle</th><th>Action Filter</th></tr></thead>
+              <tbody>
+                <tr><td><strong>1st</strong></td><td>Save ≥10% for your future &amp; family estate</td><td>Fund investments from automated surplus, never debt</td></tr>
+                <tr><td><strong>2nd</strong></td><td>Put gold into profitable employment</td><td>Buy income-producing assets (equities, bonds, rental)</td></tr>
+                <tr><td><strong>3rd</strong></td><td>Seek counsel of men wise in handling gold</td><td>Vet deals with domain pros &amp; audited numbers</td></tr>
+                <tr><td><strong>4th</strong></td><td>Avoid businesses/purposes unfamiliar to you</td><td>Never invest in assets whose cashflow you can't explain</td></tr>
+                <tr><td><strong>5th</strong></td><td>Flee impossible returns, tricksters &amp; romantic dreams</td><td>Reject 25–100% "guaranteed" tips &amp; speculative hype</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </article>
+
+      <article class="module-card" data-search="goddess good luck procrastination sheep syndicate gambling mathon gold lender ox ass banzar walls protection">
+        <button class="module-header" type="button">
+          <div class="module-title-wrap"><span class="mod-tag">M4</span><span class="mod-title">Luck, Decisive Action, Lending &amp; Financial Walls</span></div>
+          <span class="chevron">▼</span>
+        </button>
+        <div class="module-body">
+          <h3>Goddess of Good Luck = Action</h3>
+          <p>Gambling reverses the odds (the 6-sided cube gives keepers a <strong>20% guaranteed edge</strong>). Real luck favors decisive action: delaying on a 12-man irrigation syndicate for fine robes or refusing a dawn deposit on <strong>900 cheap sheep</strong> (sold next morning for 3×) proves procrastination is wealth's silent thief.</p>
+          <h3>Mathon the Gold Lender (Collateral &amp; Emotion)</h3>
+          <p>Spearmaker <strong>Rodan</strong> received 50 gold pieces; his sister begged him to fund her inexperienced husband Araman. Mathon told the <em>Ox-and-Ass Fable</em> (don't pull your friend's plow onto your own back) and classified loans: (1) <strong>Property-backed</strong> (safest), (2) <strong>Steady earning-capacity</strong> (safe), (3) <strong>Emotional/unskilled</strong> (fatal). Offer at most 1 year's savings (1 piece) against a vetted plan.</p>
+          <h3>Walls of Babylon = Insurance &amp; Reserves</h3>
+          <p>Guard <strong>Banzar</strong> held the 160-ft walls for 3 weeks and 5 days against Assyrian sieges. Modern walls = Health Insurance + Term Life + Emergency Fund.</p>
+        </div>
+      </article>
+
+      <article class="module-card" data-search="camel trader dabasir sira clay tablets 10 70 20 shrewsbury debt treaty luckiest man sharru nada work">
+        <button class="module-header" type="button">
+          <div class="module-title-wrap"><span class="mod-tag">M5</span><span class="mod-title">The 10/70/20 Debt Slayer &amp; Free-Man Work Ethic</span></div>
+          <span class="chevron">▼</span>
+        </button>
+        <div class="module-body">
+          <h3>Dabasir &amp; The 5 Clay Tablets (Proven 1934 &amp; 1936)</h3>
+          <p>Ruined by credit luxuries and sold into Syrian slavery, <strong>Dabasir</strong> embraced the <em>soul of a free man</em> ("life as problems to solve") and executed the <strong>10 / 70 / 20 Treaty</strong> across all creditors—clearing 119 silver + 141 copper in <strong>12 moons</strong> (and replicated by Prof. Shrewsbury in 1936 to clear college debts in ~2 years):</p>
+          <ul>
+            <li><strong>10% Keep First:</strong> Saved even while repaying debt (built 21 silver in 6 moons).</li>
+            <li><strong>70% Living Cap:</strong> Strict 100% cash/UPI living—zero new credit.</li>
+            <li><strong>20% Pro-Rata Debt Payoff:</strong> Divided evenly across every creditor monthly via transparent written agreement.</li>
+          </ul>
+          <h3>The Luckiest Man in Babylon (Work = Best Friend)</h3>
+          <p>Merchant prince <strong>Sharru Nada</strong> cured spoiled <em>Hadan Gula's</em> arrogance by revealing he and Arad Gula started as chained slaves. Unlike shirker <em>Zabado</em> or violent <em>Pirate</em>, embracing diligent work (baking honey cakes for 1/4 gross share) earned Sharru Nada freedom and partnership.</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- VIEW 2: PURSE & RISK GATE -->
+    <section id="viewTools" class="view-panel">
+      <div class="grid-2">
+        <!-- Calc 1: 10/70/20 Purse & Gold Multiplier -->
+        <div class="calc-card">
+          <h2>🏺 10 / 70 / 20 Babylonian Purse Allocator</h2>
+          <p class="calc-desc">Split monthly income using Arkad &amp; Dabasir's exact ratios and project your compounding "golden army."</p>
+          <div class="field-row">
+            <label for="bInc">Monthly Take-Home Income (₹)</label>
+            <input id="bInc" type="number" value="60000" min="1000">
+          </div>
+          <div class="field-row">
+            <label for="bMode">Current Financial Mode</label>
+            <select id="bMode">
+              <option value="debt">In Debt (10% Save / 70% Live / 20% Debt)</option>
+              <option value="free" selected>Debt-Free (20% Save / 80% Live &amp; Joy)</option>
+              <option value="agg">Aggressive Arkad (30% Save / 70% Live)</option>
+            </select>
+          </div>
+          <div class="field-row">
+            <label for="bRate">Expected Compounding Return (% p.a.)</label>
+            <input id="bRate" type="number" value="12" min="1" max="25" step="0.5">
+          </div>
+          <div id="bPurseOut" class="result-box"></div>
+        </div>
+
+        <!-- Calc 2: Clay Tablet Debt Eliminator -->
+        <div class="calc-card">
+          <h2>🧱 Clay-Tablet Debt Eliminator</h2>
+          <p class="calc-desc">See how fast Dabasir's 20% pro-rata debt pool clears your total outstanding loans.</p>
+          <div class="field-row">
+            <label for="dTotal">Total Outstanding Debt (₹)</label>
+            <input id="dTotal" type="number" value="300000" min="0">
+          </div>
+          <div class="field-row">
+            <label for="dMonthly">Monthly Income Dedicated to 20% Debt Pool (₹)</label>
+            <input id="dMonthly" type="number" value="12000" min="500">
+          </div>
+          <div class="field-row">
+            <label for="dApr">Weighted Avg Interest Rate (% p.a.)</label>
+            <input id="dApr" type="number" value="14" min="0" max="48" step="0.5">
+          </div>
+          <div id="dOut" class="result-box"></div>
+        </div>
+
+        <!-- Tool 3: 5-Laws Investment Risk Gate -->
+        <div class="calc-card" style="grid-column: 1 / -1;">
+          <h2>🛡️ Five Laws of Gold — Pre-Investment Risk Gate</h2>
+          <p class="calc-desc">Tap each law that your prospective investment genuinely passes before parting with ₹1:</p>
+          <div id="gateList"></div>
+          <div id="gateVerdict" class="result-box"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: QUOTES & MAXIMS -->
+    <section id="viewQuotes" class="view-panel">
+      <div id="quotesContainer"></div>
+    </section>
+
+    <!-- VIEW 4: CHECKLIST -->
+    <section id="viewChecklist" class="view-panel">
+      <div class="calc-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+          <div>
+            <h2>✅ Seven Cures Execution Checklist</h2>
+            <p id="checkProgressLabel" class="calc-desc" style="margin-bottom:0;">0 of 7 cures locked in</p>
+          </div>
+          <button id="resetChecklistBtn" class="btn-ghost" type="button">Reset</button>
+        </div>
+        <div class="progress-bar-wrap"><div id="checkProgressBar" class="progress-bar-fill"></div></div>
+        <div id="checklistContainer"></div>
+      </div>
+    </section>
+  </div>
+
+  <nav id="mobileDock" class="mobile-dock">
+    <button class="dock-btn active" data-tab="playbook" type="button"><span>📜</span><span>Playbook</span></button>
+    <button class="dock-btn" data-tab="tools" type="button"><span>⚖️</span><span>Purse/Gate</span></button>
+    <button class="dock-btn" data-tab="quotes" type="button"><span>💬</span><span>Maxims</span></button>
+    <button class="dock-btn" data-tab="checklist" type="button"><span>✅</span><span>7 Cures</span></button>
+  </nav>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var sfxEnabled = true;
+      var audioCtx = null;
+      function playClick(freq, dur) {
+        if (!sfxEnabled) return;
+        try {
+          var Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          if (!audioCtx) audioCtx = new Ctx();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          var osc = audioCtx.createOscillator();
+          var gain = audioCtx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(freq || 500, audioCtx.currentTime);
+          gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + (dur || 0.045));
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + (dur || 0.045));
+        } catch (e) {}
+      }
+
+      function formatINR(n) { return "₹" + Math.round(Number(n) || 0).toLocaleString("en-IN"); }
+      function formatCrL(n) {
+        n = Number(n) || 0;
+        if (n >= 10000000) return "₹" + (n / 10000000).toFixed(2) + " Cr";
+        if (n >= 100000) return "₹" + (n / 100000).toFixed(2) + " L";
+        return formatINR(n);
+      }
+
+      function initTabs() {
+        var map = {
+          playbook: document.getElementById("viewPlaybook"),
+          tools: document.getElementById("viewTools"),
+          quotes: document.getElementById("viewQuotes"),
+          checklist: document.getElementById("viewChecklist")
+        };
+        function switchTab(t) {
+          Object.keys(map).forEach(function (k) { if (map[k]) map[k].classList.toggle("active", k === t); });
+          document.querySelectorAll(".nav-tab, .dock-btn").forEach(function (b) {
+            b.classList.toggle("active", b.getAttribute("data-tab") === t);
+          });
+          playClick(540, 0.04);
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+        document.querySelectorAll(".nav-tab, .dock-btn").forEach(function (b) {
+          b.addEventListener("click", function () { switchTab(b.getAttribute("data-tab")); });
+        });
+        var sfxBtn = document.getElementById("sfxToggleBtn");
+        if (sfxBtn) {
+          sfxBtn.addEventListener("click", function () {
+            sfxEnabled = !sfxEnabled;
+            sfxBtn.textContent = sfxEnabled ? "🔊 Tactile SFX: ON" : "🔇 Tactile SFX: OFF";
+            sfxBtn.classList.toggle("active", sfxEnabled);
+            if (sfxEnabled) playClick(640, 0.05);
+          });
+        }
+      }
+
+      function initPlaybook() {
+        var cards = Array.from(document.querySelectorAll(".module-card"));
+        var inp = document.getElementById("searchInput");
+        var clr = document.getElementById("clearSearchBtn");
+        var exp = document.getElementById("expandAllBtn");
+        var col = document.getElementById("collapseAllBtn");
+        var st = document.getElementById("searchStatus");
+
+        cards.forEach(function (c) {
+          var h = c.querySelector(".module-header");
+          if (h) h.addEventListener("click", function () {
+            c.classList.toggle("open");
+            playClick(c.classList.contains("open") ? 580 : 410, 0.04);
+          });
+        });
+        if (exp) exp.addEventListener("click", function () { cards.forEach(function (c) { c.classList.add("open"); }); playClick(620, 0.05); });
+        if (col) col.addEventListener("click", function () { cards.forEach(function (c) { c.classList.remove("open"); }); playClick(380, 0.05); });
+
+        function filter() {
+          var q = (inp ? inp.value : "").trim().toLowerCase();
+          if (!q) {
+            cards.forEach(function (c) { c.classList.remove("hidden-by-search"); });
+            if (st) st.textContent = "Showing all " + cards.length + " modules";
+            return;
+          }
+          var toks = q.split(/\s+/);
+          var vis = 0;
+          cards.forEach(function (c) {
+            var hay = ((c.getAttribute("data-search") || "") + " " + c.textContent).toLowerCase();
+            var ok = toks.every(function (t) { return hay.indexOf(t) !== -1; });
+            c.classList.toggle("hidden-by-search", !ok);
+            if (ok) { c.classList.add("open"); vis++; }
+          });
+          if (st) st.textContent = vis + ' module(s) matched "' + q + '"';
+        }
+        if (inp) inp.addEventListener("input", filter);
+        if (clr) clr.addEventListener("click", function () { if (inp) inp.value = ""; filter(); playClick(450, 0.04); });
+      }
+
+      function initTools() {
+        var bInc = document.getElementById("bInc");
+        var bMode = document.getElementById("bMode");
+        var bRate = document.getElementById("bRate");
+        var bOut = document.getElementById("bPurseOut");
+
+        function sip(p, rPct, yrs) {
+          var r = (rPct / 100) / 12;
+          var n = yrs * 12;
+          return r > 0 ? p * (((Math.pow(1 + r, n) - 1) / r) * (1 + r)) : p * n;
+        }
+        function calcPurse() {
+          var inc = Math.max(0, Number(bInc.value) || 0);
+          var mode = bMode.value;
+          var rate = Math.max(1, Number(bRate.value) || 12);
+          var savePct = mode === "debt" ? 0.10 : (mode === "free" ? 0.20 : 0.30);
+          var debtPct = mode === "debt" ? 0.20 : 0;
+          var livePct = 1 - savePct - debtPct;
+          var saveAmt = inc * savePct;
+          bOut.innerHTML =
+            '<div class="result-stat"><span>Pay Yourself First (' + Math.round(savePct * 100) + '%)</span><span class="result-val emerald">' + formatINR(saveAmt) + '/mo</span></div>' +
+            '<div class="result-stat"><span>Living Expenses Cap (' + Math.round(livePct * 100) + '%)</span><span class="result-val cyan">' + formatINR(inc * livePct) + '/mo</span></div>' +
+            (debtPct > 0 ? '<div class="result-stat"><span>Pro-Rata Debt Pool (20%)</span><span class="result-val rose">' + formatINR(inc * debtPct) + '/mo</span></div>' : '') +
+            '<div class="result-stat"><span>Golden Army in 10 Years (@ ' + rate + '%)</span><span class="result-val">' + formatCrL(sip(saveAmt, rate, 10)) + '</span></div>' +
+            '<div class="result-stat"><span>Golden Army in 20 Years (@ ' + rate + '%)</span><span class="result-val emerald">' + formatCrL(sip(saveAmt, rate, 20)) + '</span></div>';
+        }
+        [bInc, bMode, bRate].forEach(function (el) { if (el) el.addEventListener("input", calcPurse); });
+        if (bMode) bMode.addEventListener("change", calcPurse);
+        calcPurse();
+
+        var dTotal = document.getElementById("dTotal");
+        var dMonthly = document.getElementById("dMonthly");
+        var dApr = document.getElementById("dApr");
+        var dOut = document.getElementById("dOut");
+        function calcDebt() {
+          var bal = Math.max(0, Number(dTotal.value) || 0);
+          var pmt = Math.max(1, Number(dMonthly.value) || 1);
+          var r = ((Number(dApr.value) || 0) / 100) / 12;
+          if (bal <= 0) {
+            dOut.innerHTML = '<div class="result-stat"><span>Status</span><span class="result-val emerald">Debt Free! Move 20% straight to Golden Army.</span></div>';
+            return;
+          }
+          if (pmt <= bal * r) {
+            dOut.innerHTML = '<div class="result-stat"><span>Warning</span><span class="result-val rose">Payment ≤ monthly interest! Increase pool or refinance.</span></div>';
+            return;
+          }
+          var m = 0, totInt = 0, b = bal;
+          while (b > 0.5 && m < 600) {
+            m++;
+            var intr = b * r;
+            totInt += intr;
+            b = Math.max(0, b + intr - pmt);
+          }
+          dOut.innerHTML =
+            '<div class="result-stat"><span>Months to Zero Debt</span><span class="result-val emerald">' + m + ' months (' + (m / 12).toFixed(1) + ' yrs)</span></div>' +
+            '<div class="result-stat"><span>Total Interest Paid</span><span class="result-val rose">' + formatCrL(totInt) + '</span></div>' +
+            '<div class="result-stat"><span>Total Outflow</span><span class="result-val cyan">' + formatCrL(bal + totInt) + '</span></div>';
+        }
+        [dTotal, dMonthly, dApr].forEach(function (el) { if (el) el.addEventListener("input", calcDebt); });
+        calcDebt();
+
+        var LAWS = [
+          { id: "l1", title: "Law 1: Funded from Surplus (Not Debt)", desc: "I am investing my automated ≥10% savings—never borrowed money or emergency reserves." },
+          { id: "l2", title: "Law 2: Productive Employment", desc: "This asset creates real cashflow or long-term compounding value (not idle metal/speculation)." },
+          { id: "l3", title: "Law 3: Vetted by Proven Experts", desc: "Verified via audited financials or SEBI-registered/experienced operators—not social media or 'brickmakers'." },
+          { id: "l4", title: "Law 4: Familiar & Understood", desc: "I can explain in 2 sentences how it generates profit and what can break it." },
+          { id: "l5", title: "Law 5: Realistic Returns (No Get-Rich-Quick)", desc: "It does NOT promise unrealistic 25–100%+ quick gains or rely on trickery." }
+        ];
+        var gateState = { l1: true, l2: true, l3: false, l4: false, l5: true };
+        var gateList = document.getElementById("gateList");
+        var gateVerdict = document.getElementById("gateVerdict");
+
+        function renderGate() {
+          if (!gateList || !gateVerdict) return;
+          gateList.innerHTML = "";
+          var passed = 0;
+          LAWS.forEach(function (lw) {
+            var ok = !!gateState[lw.id];
+            if (ok) passed++;
+            var row = document.createElement("div");
+            row.className = "gate-item" + (ok ? " pass" : "");
+            row.innerHTML = '<div class="gate-box">' + (ok ? "✓" : "") + '</div><div><strong>' + lw.title + '</strong><div style="font-size:0.83rem;color:var(--text-muted);">' + lw.desc + '</div></div>';
+            row.addEventListener("click", function () {
+              gateState[lw.id] = !gateState[lw.id];
+              playClick(gateState[lw.id] ? 680 : 400, 0.045);
+              renderGate();
+            });
+            gateList.appendChild(row);
+          });
+          var msg = passed === 5 ? "5/5 PASSED — Babylonian Green Light!" : (passed >= 3 ? passed + "/5 — CAUTION: Patch missing laws first." : passed + "/5 — DO NOT INVEST (Nomasir Trap!)");
+          var cls = passed === 5 ? "emerald" : (passed >= 3 ? "" : "rose");
+          gateVerdict.innerHTML = '<div class="result-stat"><span>Risk Gate Verdict</span><span class="result-val ' + cls + '">' + msg + '</span></div>';
+        }
+        renderGate();
+      }
+
+      function initQuotes() {
+        var QUOTES = [
+          { q: "A part of all you earn is yours to keep.", src: "Arkad • Pay Yourself First" },
+          { q: "A man's wealth is not in the purse he carries. A fat purse quickly empties if there be no golden stream to refill it.", src: "The Man Who Desired Gold" },
+          { q: "Every gold piece you save is a slave to work for you. Every copper it earns is its child that also can earn for you.", src: "Arkad • Compounding" },
+          { q: "What each of us calls our 'necessary expenses' will always grow to equal our incomes unless we protest to the contrary.", src: "Seven Cures • Cure 2" },
+          { q: "The penalty of risk is probable loss.", src: "Seven Cures • Cure 4" },
+          { q: "Men of action are favored by the goddess of good luck.", src: "Goddess of Good Luck" },
+          { q: "Gold flees the man who would force it to impossible earnings or followeth tricksters and schemers.", src: "Fifth Law of Gold" },
+          { q: "If you desire to help thy friend, do so in a way that will not bring thy friend's burdens upon thyself.", src: "The Gold Lender of Babylon" },
+          { q: "We cannot afford to be without adequate protection.", src: "The Walls of Babylon" },
+          { q: "The soul of a free man looks at life as a series of problems to be solved and solves them.", src: "The Camel Trader" },
+          { q: "It is easier to pay one's just debts than to avoid them.", src: "The Clay Tablets" },
+          { q: "Work, well-done, does good to the man who does it. It makes him a better man.", src: "The Luckiest Man in Babylon" }
+        ];
+        var box = document.getElementById("quotesContainer");
+        if (!box) return;
+        box.innerHTML = QUOTES.map(function (item) {
+          return '<div class="quote-card"><div class="quote-text">“' + item.q + '”</div><div class="quote-meta">' + item.src + '</div></div>';
+        }).join("");
+      }
+
+      function initChecklist() {
+        var KEY = "babylon_7_cures_v1";
+        var ITEMS = [
+          { id: "c1", title: "Cure 1: Lock Minimum 10% Pay-Yourself-First", desc: "Automate payday transfer into a dedicated investment account before spending." },
+          { id: "c2", title: "Cure 2: Enforce 90% (or 70%) Living Cap", desc: "Audit recurring expenses so lifestyle never expands to eat 100% of income." },
+          { id: "c3", title: "Cure 3: Compound Every Return", desc: "Invest in Direct – Growth vehicles so returns never leak into casual spending." },
+          { id: "c4", title: "Cure 4: Guard Principal With the 5 Laws", desc: "Demand audited fundamentals & domain counsel—zero hot tips or quick-rich bets." },
+          { id: "c5", title: "Cure 5: Optimize Housing Math", desc: "Avoid premature high-EMI traps; convert housing to profitable equity once settled." },
+          { id: "c6", title: "Cure 6: Build Your Walls (Insurance + Retirement)", desc: "Lock 6–12m Emergency Fund, Health Cover, Pure Term Life, and EPF/NPS." },
+          { id: "c7", title: "Cure 7: Sharpen Earning Craft & Self-Respect", desc: "Set specific monthly income milestones, pay debts honorably, and upgrade high-value skills." }
+        ];
+        var saved = {};
+        try { saved = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { saved = {}; }
+        var container = document.getElementById("checklistContainer");
+        var lbl = document.getElementById("checkProgressLabel");
+        var bar = document.getElementById("checkProgressBar");
+        var rst = document.getElementById("resetChecklistBtn");
+
+        function update() {
+          var done = ITEMS.filter(function (i) { return !!saved[i.id]; }).length;
+          var pct = Math.round((done / ITEMS.length) * 100);
+          if (lbl) lbl.textContent = done + " of " + ITEMS.length + " cures locked in (" + pct + "%)";
+          if (bar) bar.style.width = pct + "%";
+        }
+        function render() {
+          if (!container) return;
+          container.innerHTML = "";
+          ITEMS.forEach(function (it) {
+            var isDone = !!saved[it.id];
+            var r = document.createElement("div");
+            r.className = "check-item" + (isDone ? " done" : "");
+            r.innerHTML = '<div class="check-box">' + (isDone ? "✓" : "") + '</div><div class="check-text"><strong>' + it.title + '</strong><span>' + it.desc + '</span></div>';
+            r.addEventListener("click", function () {
+              saved[it.id] = !saved[it.id];
+              try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+              playClick(saved[it.id] ? 720 : 400, 0.05);
+              render();
+            });
+            container.appendChild(r);
+          });
+          update();
+        }
+        if (rst) rst.addEventListener("click", function () { saved = {}; try { localStorage.removeItem(KEY); } catch (e) {} playClick(350, 0.05); render(); });
+        render();
+      }
+
+      function bootApp() {
+        [initTabs, initPlaybook, initTools, initQuotes, initChecklist].forEach(function (fn) {
+          try { fn(); } catch (err) { console.error("Init error:", fn.name, err); }
+        });
+      }
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bootApp);
+      else bootApp();
+    })();
+  </script>
+</body>
+</html>

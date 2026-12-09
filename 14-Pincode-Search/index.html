@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="amoled">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta id="meta-theme-color" name="theme-color" content="#000000">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="PincodeSearch">
+  <meta name="description" content="Zero-latency offline search across 21,865 Indian courier pincodes, delivery hubs, and ODA status directly on mobile.">
+  <title>Pincode Radar &bull; Courier &amp; ODA Search v2.0</title>
+
+  <!-- PWA & Mobile Icons -->
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png">
+
+  <!-- Core Application Stylesheet -->
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <div id="app" class="app-root">
+    <!-- Top Application Header & Filter Sub-Bar -->
+    <header id="app-header" class="app-header">
+      <div class="header-content">
+        <div class="header-brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M13 2L4.5 13.5h6.5L10 22l9.5-11.5h-6.5L13 2z"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <h1 class="brand-title">PINCODE RADAR</h1>
+            <p class="brand-subtitle"><span id="brand-record-count">21,865</span> Hubs &bull; Offline v2.0</p>
+          </div>
+        </div>
+
+        <div class="header-actions" role="toolbar" aria-label="Application Controls">
+          <button id="btn-toggle-theme" class="btn-header-icon" type="button" title="Switch AMOLED / Daylight Theme" aria-label="Switch Theme (AMOLED / Daylight)">
+            <svg id="theme-icon-sun" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+            </svg>
+            <svg id="theme-icon-moon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+          </button>
+
+          <button id="btn-toggle-sound" class="btn-header-icon sound-active" type="button" title="Toggle Audio Feedback" aria-label="Toggle Sound Effects">
+            <svg id="sound-icon-on" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+            </svg>
+            <svg id="sound-icon-off" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+              <line x1="23" y1="9" x2="17" y2="15"/>
+              <line x1="17" y1="9" x2="23" y2="15"/>
+            </svg>
+          </button>
+
+          <button id="btn-toggle-numpad" class="btn-header-icon active" type="button" title="Toggle On-Screen Pin Keypad" aria-label="Toggle Pin Pad">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="2" width="16" height="20" rx="2.5"/>
+              <line x1="8" y1="7" x2="8.01" y2="7"/><line x1="12" y1="7" x2="12.01" y2="7"/><line x1="16" y1="7" x2="16.01" y2="7"/>
+              <line x1="8" y1="11.5" x2="8.01" y2="11.5"/><line x1="12" y1="11.5" x2="12.01" y2="11.5"/><line x1="16" y1="11.5" x2="16.01" y2="11.5"/>
+              <line x1="8" y1="16" x2="8.01" y2="16"/><line x1="12" y1="16" x2="12.01" y2="16"/><line x1="16" y1="16" x2="16.01" y2="16"/>
+            </svg>
+          </button>
+
+          <button id="btn-excel-updater" class="btn-header-icon" type="button" title="Update Courier Database (.csv / .json / .xlsx)" aria-label="Update Courier Database">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <ellipse cx="12" cy="5" rx="8" ry="3"/>
+              <path d="M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/>
+              <path d="M4 11v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Filter Chips Sub-Bar -->
+      <nav class="filter-chips-bar" aria-label="Search filters">
+        <button id="chip-filter-all" class="filter-chip active" data-filter="all" type="button">
+          <span>All</span>
+          <span class="chip-count" id="count-all">21,865</span>
+        </button>
+        <button id="chip-filter-std" class="filter-chip chip-std" data-filter="standard" type="button">
+          <span class="status-dot dot-std" aria-hidden="true"></span>
+          <span>Standard</span>
+        </button>
+        <button id="chip-filter-oda" class="filter-chip chip-oda" data-filter="oda" type="button">
+          <span class="status-dot dot-oda" aria-hidden="true"></span>
+          <span>ODA Only</span>
+        </button>
+        <button id="chip-filter-metro" class="filter-chip chip-metro" data-filter="metro" type="button">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4"/>
+          </svg>
+          <span>Metro Hubs</span>
+        </button>
+      </nav>
+
+      <!-- Live Search Stats & Latency Micro-Banner -->
+      <div id="search-stats-bar" class="search-stats-bar">
+        <span id="stats-match-badge" class="stats-badge">
+          Showing 50 of 21,865 pincodes
+        </span>
+        <span id="stats-speed-badge" class="stats-speed-badge">
+          <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M13 2L4.5 13.5h6.5L10 22l9.5-11.5h-6.5L13 2z"/>
+          </svg>
+          <span>&lt; 0.1 ms</span>
+        </span>
+      </div>
+    </header>
+
+    <!-- Main Results Feed (Scrollable Viewport) -->
+    <main id="main-content" class="main-content has-numpad-open">
+      <!-- Cards Container -->
+      <div id="results-container" class="results-container" role="feed" aria-busy="false" aria-live="polite">
+        <!-- Pincode Cards Dynamically Injected Here -->
+      </div>
+
+      <!-- Empty / Unserviceable State + Nearest Rescue Panel -->
+      <div id="empty-state" class="empty-state" style="display: none;">
+        <div class="empty-icon" id="empty-icon-wrap" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            <line x1="8" y1="11" x2="14" y2="11"/>
+          </svg>
+        </div>
+        <h2 id="empty-title" class="empty-title">No Matching Pincodes</h2>
+        <p id="empty-description" class="empty-description">
+          No records matched your search query. Try checking the digits or searching by city, district, or state.
+        </p>
+        <div id="nearest-rescue-box" class="nearest-rescue-box" style="display: none;">
+          <div class="nearest-rescue-title">Nearest Covered Pincodes</div>
+          <div id="nearest-rescue-list" class="nearest-rescue-list"></div>
+        </div>
+        <button id="btn-empty-reset" class="btn-empty-reset" type="button">
+          Show All Pincodes
+        </button>
+      </div>
+
+      <!-- Load More Button -->
+      <div id="load-more-container" class="load-more-container" style="display: none;">
+        <button id="btn-load-more" class="btn-load-more" type="button">
+          Load More (+50)
+        </button>
+      </div>
+
+      <!-- Sentinel for Smooth Infinite Scroll -->
+      <div id="scroll-sentinel" class="scroll-sentinel" aria-hidden="true"></div>
+    </main>
+
+    <!-- Top Dynamic-Island Toast (Non-Occluding, Never Covers Keypad) -->
+    <div id="copy-toast" class="copy-toast" role="status" aria-live="polite">
+      <svg class="toast-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="20 6 9 17 4 12"/>
+      </svg>
+      <span id="toast-message" class="toast-message">Copied to clipboard</span>
+    </div>
+
+    <!-- 100% Thumb-Zone Lean POS Bottom Cockpit -->
+    <div id="bottom-control-console" class="bottom-control-console" aria-label="Pincode Search Console">
+      <!-- Recent Searches Quick Strip -->
+      <div id="recent-searches-container" class="recent-searches-container" style="display: none;" aria-label="Recent Searches">
+        <span class="recent-label-wrap" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+          </svg>
+        </span>
+        <div id="recent-chips-list" class="recent-chips-list" role="list">
+          <!-- Dynamic Recent Search Chips -->
+        </div>
+        <button id="btn-clear-recent" class="btn-clear-recent" type="button" title="Clear recent searches" aria-label="Clear recent searches">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Flexbox Search Input Bar (Zero Clipped Text on Narrow Screens) -->
+      <div class="search-box-wrapper">
+        <button id="btn-input-mode" class="btn-input-mode mode-numeric" type="button" aria-label="Switch between Number and Text keyboard" title="Switch keyboard mode">
+          <span class="mode-label">123</span>
+        </button>
+
+        <input
+          id="search-input"
+          class="search-input mode-numeric-input"
+          type="search"
+          inputmode="none"
+          placeholder="6-digit Pincode..."
+          aria-label="Search pincode, city, or delivery hub"
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="off"
+          spellcheck="false"
+        >
+
+        <span class="desktop-hotkey-hint" aria-hidden="true">/</span>
+
+        <div class="search-right-actions">
+          <button id="btn-clear-search" class="btn-clear-search" type="button" aria-label="Clear search input" style="display: none;">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
+          <button id="btn-paste-search" class="btn-paste-search" type="button" aria-label="Paste address or pincode from clipboard" title="1-Tap Paste &amp; Extract Pincode">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+              <rect x="8" y="2" width="8" height="4" rx="1" ry="1"/>
+            </svg>
+            <span class="paste-label">Paste</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- On-Screen POS 3x4 Numeric Keypad -->
+      <div id="quick-numpad" class="quick-numpad" aria-label="On-Screen Number Keypad">
+        <!-- Slim 18px Handle Bar + Live 6-Digit Progress Dots -->
+        <div class="numpad-handle-row">
+          <div id="pin-progress-dots" class="pin-progress-dots" aria-hidden="true">
+            <span class="pin-dot"></span>
+            <span class="pin-dot"></span>
+            <span class="pin-dot"></span>
+            <span class="pin-dot pin-dot-gap"></span>
+            <span class="pin-dot"></span>
+            <span class="pin-dot"></span>
+          </div>
+          <button id="btn-close-numpad" class="btn-numpad-close" type="button" aria-label="Minimize Keypad" title="Minimize Keypad">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="numpad-grid">
+          <button type="button" class="num-key" data-key="1">1</button>
+          <button type="button" class="num-key" data-key="2">2</button>
+          <button type="button" class="num-key" data-key="3">3</button>
+          <button type="button" class="num-key" data-key="4">4</button>
+          <button type="button" class="num-key" data-key="5">5</button>
+          <button type="button" class="num-key" data-key="6">6</button>
+          <button type="button" class="num-key" data-key="7">7</button>
+          <button type="button" class="num-key" data-key="8">8</button>
+          <button type="button" class="num-key" data-key="9">9</button>
+          <button type="button" class="num-key num-key-action num-key-clear" data-key="clear" aria-label="Clear Pincode">C</button>
+          <button type="button" class="num-key" data-key="0">0</button>
+          <button type="button" class="num-key num-key-action num-key-backspace" data-key="backspace" aria-label="Backspace">
+            <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"/>
+              <line x1="18" y1="9" x2="12" y2="15"/><line x1="12" y1="9" x2="18" y2="15"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Courier Database Updater Modal (Client-Side CSV / TSV / JSON Compiler) -->
+    <div id="updater-modal" class="updater-modal" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="updater-modal-title">
+      <div class="updater-backdrop" id="updater-backdrop"></div>
+      <div class="updater-dialog">
+        <div class="updater-header">
+          <div class="updater-title-wrap">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 11v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"/>
+            </svg>
+            <h2 id="updater-modal-title" class="updater-title">Database Updater</h2>
+          </div>
+          <button id="btn-close-updater" class="btn-close-updater" type="button" aria-label="Close updater modal">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
+        </div>
+        <div class="updater-body">
+          <p class="updater-info">
+            Select a courier <code>.csv</code>, <code>.tsv</code>, or compiled <code>.json</code> file to index &amp; load directly in your browser (works 100% offline on phone &amp; PC). Binary <code>.xlsx</code> files can also be dropped onto <code>UPDATE_EXCEL.bat</code>.
+          </p>
+          <div id="drop-zone" class="drop-zone">
+            <span class="drop-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+              </svg>
+            </span>
+            <p class="drop-text">Tap to select or drag &amp; drop <code>.csv</code>, <code>.tsv</code>, <code>.json</code>, or <code>.xlsx</code></p>
+            <input type="file" id="excel-file-input" class="excel-file-input" accept=".csv,.tsv,.txt,.json,.xlsx,.xls">
+          </div>
+          <div id="updater-status" class="updater-status" style="display: none;">
+            <!-- Status messages during parsing -->
+          </div>
+        </div>
+        <div class="updater-footer">
+          <button id="btn-restore-bundled" class="btn-secondary" type="button">Restore Default Data</button>
+          <button id="btn-dismiss-updater" class="btn-primary" type="button">Done</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Zero-CORS Script Fallback (Loads window.PINCODE_DB immediately without HTTP server) -->
+  <script src="data/pincodes.js"></script>
+
+  <!-- Core Search Engine & Application Logic -->
+  <script src="app.js"></script>
+</body>
+</html>
