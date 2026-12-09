@@ -1,8 +1,8 @@
 {
   "version": "2.6.0",
   "lastUpdated": "Antigravity Files",
-  "totalApps": 46,
-  "coreApps": 26,
+  "totalApps": 47,
+  "coreApps": 27,
   "categories": [
     "Islamic & Faith",
     "Productivity & Utilities",
@@ -579,6 +579,34 @@
       "relPath": "10-Nutrition-Encyclopedia/index.html",
       "portalHref": "./10-Nutrition-Encyclopedia/index.html",
       "serverHref": "./10-Nutrition-Encyclopedia/index.html"
+    },
+    {
+      "id": "18-Newlywed-Room-Kit__index_html",
+      "title": "Newlywed Private-Suite Master Kit",
+      "category": "Health & Nutrition",
+      "icon": "💍",
+      "badge": "66 Items • Discreet Mode PWA",
+      "description": "Complete 12-category newlywed room, vanity, washroom, OTC medicine & bedside snack checklist with Halal/Wudu notes, TTC safety flags, 3-tier ₹ calculator, and 1-tap Discreet Mode.",
+      "tags": [
+        "newlywed",
+        "marriage",
+        "wedding",
+        "bridal",
+        "groom",
+        "skincare",
+        "haircare",
+        "otc",
+        "checklist",
+        "shopping",
+        "halal",
+        "wudu",
+        "pwa"
+      ],
+      "primary": true,
+      "isSubTool": false,
+      "relPath": "18-Newlywed-Room-Kit/index.html",
+      "portalHref": "./18-Newlywed-Room-Kit/index.html",
+      "serverHref": "./18-Newlywed-Room-Kit/index.html"
     },
     {
       "id": "11-Sustainable-Weight-Gain-Guide__Weight_Gain_Dashboard_html",

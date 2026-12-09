@@ -1,0 +1,1763 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+  <title>Newlywed Private-Suite Master Kit &amp; Shopping Checklist</title>
+  <meta name="description" content="Complete 12-category newlywed room shopping checklist with clinical dermatology/OTC specs, Halal/Wudu notes, TTC safety flags, 3-tier Indian brand calculator, and 1-tap Discreet Mode.">
+  <meta name="theme-color" content="#0b0d14">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b0d14'/%3E%3Ccircle cx='26' cy='34' r='12' fill='none' stroke='%23f5c451' stroke-width='4'/%3E%3Ccircle cx='38' cy='34' r='12' fill='none' stroke='%2334d399' stroke-width='4'/%3E%3Cpolygon points='32,12 36,17 32,22 28,17' fill='%23fbbf24'/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.json">
+  <style>
+    :root {
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
+      --bg-base: #090b11;
+      --bg-surface: #121622;
+      --bg-elevated: #191f30;
+      --bg-glass: rgba(18, 22, 34, 0.92);
+      --text-primary: #f3f5f9;
+      --text-secondary: #a5b0c5;
+      --text-muted: #727e97;
+      --border-subtle: rgba(255, 255, 255, 0.09);
+      --accent-gold: #f5c451;
+      --accent-gold-soft: rgba(245, 196, 81, 0.14);
+      --accent-emerald: #34d399;
+      --accent-emerald-soft: rgba(52, 211, 153, 0.14);
+      --accent-rose: #fb7185;
+      --accent-rose-soft: rgba(251, 113, 133, 0.14);
+      --accent-sky: #38bdf8;
+      --accent-sky-soft: rgba(56, 189, 248, 0.14);
+      --danger: #ef4444;
+      --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.35);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-pill: 999px;
+    }
+
+    html[data-theme="light"] {
+      --bg-base: #f7f5f0;
+      --bg-surface: #ffffff;
+      --bg-elevated: #f0ede6;
+      --bg-glass: rgba(255, 255, 255, 0.94);
+      --text-primary: #171b26;
+      --text-secondary: #4a5368;
+      --text-muted: #6e778c;
+      --border-subtle: rgba(15, 23, 42, 0.1);
+      --accent-gold: #b7791f;
+      --accent-gold-soft: rgba(183, 121, 31, 0.12);
+      --accent-emerald: #059669;
+      --accent-emerald-soft: rgba(5, 150, 105, 0.11);
+      --accent-rose: #e11d48;
+      --accent-rose-soft: rgba(225, 29, 72, 0.1);
+      --accent-sky: #0284c7;
+      --accent-sky-soft: rgba(2, 132, 199, 0.1);
+      --shadow-card: 0 6px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-base);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      line-height: 1.5;
+      min-height: 100dvh;
+      padding-bottom: calc(88px + var(--safe-bottom));
+      overflow-x: hidden;
+    }
+
+    /* Top Sticky Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--bg-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: max(10px, var(--safe-top)) max(14px, var(--safe-right)) 10px max(14px, var(--safe-left));
+    }
+
+    .header-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-emblem {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent-gold-soft), var(--accent-emerald-soft));
+      border: 1px solid var(--accent-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+
+    .brand-titles h1 {
+      margin: 0;
+      font-size: 1.02rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-titles p {
+      margin: 0;
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn, .discreet-pill {
+      min-height: 48px;
+      min-width: 48px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+      touch-action: manipulation;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 0 12px;
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .icon-btn {
+      padding: 0;
+      font-size: 1.08rem;
+    }
+
+    .icon-btn:active, .discreet-pill:active {
+      transform: scale(0.96);
+    }
+
+    .discreet-pill.is-active {
+      border-color: var(--accent-emerald);
+      background: var(--accent-emerald-soft);
+      color: var(--accent-emerald);
+    }
+
+    .discreet-pill.is-unlocked {
+      border-color: var(--accent-rose);
+      background: var(--accent-rose-soft);
+      color: var(--accent-rose);
+    }
+
+    /* Container */
+    .main-wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 14px max(14px, var(--safe-right)) 24px max(14px, var(--safe-left));
+    }
+
+    /* Dashboard Summary Card */
+    .summary-cockpit {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 14px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .stat-tile {
+      background: var(--bg-elevated);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .stat-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+      display: block;
+    }
+
+    .stat-val {
+      font-size: 1.18rem;
+      font-weight: 800;
+      margin-top: 2px;
+      display: block;
+    }
+
+    .stat-sub {
+      font-size: 0.73rem;
+      color: var(--text-muted);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--bg-elevated);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-gold), var(--accent-emerald));
+      border-radius: var(--radius-pill);
+      transition: width 0.25s ease;
+    }
+
+    /* Tier Switcher */
+    .tier-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--bg-elevated);
+      padding: 4px;
+      border-radius: var(--radius-md);
+    }
+
+    .tier-btn {
+      min-height: 48px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+      touch-action: manipulation;
+      padding: 6px 8px;
+      text-align: center;
+      line-height: 1.2;
+    }
+
+    .tier-btn.active {
+      background: var(--bg-surface);
+      color: var(--accent-gold);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+      border: 1px solid var(--accent-gold);
+    }
+
+    /* Search & Filter Controls */
+    .controls-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    .search-row {
+      position: relative;
+      margin-bottom: 10px;
+    }
+
+    .search-input {
+      width: 100%;
+      min-height: 48px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      padding: 0 44px 0 40px;
+      font-size: 0.94rem;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent-gold);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+      font-size: 1rem;
+    }
+
+    .clear-search-btn {
+      position: absolute;
+      right: 4px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 44px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .chip-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .chip-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip-scroll + .chip-scroll {
+      margin-top: 6px;
+    }
+
+    .filter-chip {
+      min-height: 48px;
+      padding: 0 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      font-size: 0.81rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      user-select: none;
+      touch-action: manipulation;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .filter-chip.active {
+      background: var(--accent-gold-soft);
+      color: var(--accent-gold);
+      border-color: var(--accent-gold);
+    }
+
+    /* Discreet Hidden Banner */
+    .discreet-notice-card {
+      background: var(--bg-surface);
+      border: 1px dashed var(--accent-emerald);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      user-select: none;
+      touch-action: manipulation;
+      min-height: 56px;
+    }
+
+    .discreet-notice-text {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    .discreet-notice-text strong {
+      color: var(--accent-emerald);
+      display: block;
+      font-size: 0.9rem;
+    }
+
+    /* Category Section */
+    .category-block {
+      margin-bottom: 20px;
+    }
+
+    .category-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 4px;
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 10px;
+    }
+
+    .category-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .category-title-wrap h2 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .category-count-pill {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .category-desc {
+      margin: 0 0 12px 4px;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    /* Product Card */
+    .product-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      margin-bottom: 10px;
+      overflow: hidden;
+      transition: border-color 0.15s ease, opacity 0.15s ease;
+      content-visibility: auto;
+      contain-intrinsic-size: 0 118px;
+    }
+
+    .product-card.is-checked {
+      opacity: 0.68;
+      border-color: rgba(52, 211, 153, 0.32);
+    }
+
+    .card-top-row {
+      display: flex;
+      align-items: stretch;
+      min-height: 68px;
+    }
+
+    .check-zone {
+      min-width: 56px;
+      min-height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+      touch-action: manipulation;
+      border-right: 1px solid var(--border-subtle);
+      flex-shrink: 0;
+    }
+
+    .check-box-ui {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      border: 2px solid var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #08120e;
+      transition: all 0.15s ease;
+    }
+
+    .product-card.is-checked .check-box-ui {
+      background: var(--accent-emerald);
+      border-color: var(--accent-emerald);
+    }
+
+    .card-summary-zone {
+      flex: 1;
+      padding: 12px 14px;
+      cursor: pointer;
+      user-select: none;
+      touch-action: manipulation;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .card-title-line {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .product-name {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin: 0;
+      line-height: 1.35;
+    }
+
+    .product-card.is-checked .product-name {
+      text-decoration: line-through;
+      color: var(--text-secondary);
+    }
+
+    .price-tag {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--accent-gold);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .badges-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mini-badge {
+      font-size: 0.71rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+    }
+
+    .mini-badge.owner-Her {
+      background: var(--accent-rose-soft);
+      color: var(--accent-rose);
+    }
+
+    .mini-badge.owner-Him {
+      background: var(--accent-sky-soft);
+      color: var(--accent-sky);
+    }
+
+    .mini-badge.owner-Shared {
+      background: var(--accent-emerald-soft);
+      color: var(--accent-emerald);
+    }
+
+    .mini-badge.prio-day1 {
+      border: 1px solid rgba(251, 113, 133, 0.45);
+      color: var(--accent-rose);
+    }
+
+    .active-brand-preview {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .expand-hint {
+      font-size: 0.74rem;
+      color: var(--accent-gold);
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    /* Expandable Clinical & Brand Drawer */
+    .card-details-drawer {
+      display: none;
+      padding: 14px;
+      border-top: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      font-size: 0.84rem;
+    }
+
+    .product-card.is-expanded .card-details-drawer {
+      display: block;
+    }
+
+    .detail-grid {
+      display: grid;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .detail-item {
+      background: var(--bg-surface);
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .detail-item strong {
+      color: var(--accent-gold);
+      display: inline-block;
+      margin-right: 4px;
+    }
+
+    .tiers-comparison {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 8px;
+    }
+
+    .tier-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 9px 11px;
+    }
+
+    .tier-box.selected-tier {
+      border-color: var(--accent-gold);
+      background: var(--accent-gold-soft);
+    }
+
+    .tier-box-hdr {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .tier-box.selected-tier .tier-box-hdr {
+      color: var(--accent-gold);
+    }
+
+    .delete-custom-btn {
+      margin-top: 10px;
+      min-height: 48px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1px solid var(--danger);
+      background: transparent;
+      color: var(--danger);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Red-Flag Blacklist Accordion */
+    .blacklist-card {
+      background: var(--bg-surface);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      border-radius: var(--radius-lg);
+      margin-top: 20px;
+      overflow: hidden;
+    }
+
+    .blacklist-header {
+      min-height: 56px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      user-select: none;
+      touch-action: manipulation;
+      background: rgba(239, 68, 68, 0.08);
+      font-weight: 700;
+      color: var(--accent-rose);
+    }
+
+    .blacklist-body {
+      display: none;
+      padding: 14px;
+      gap: 10px;
+    }
+
+    .blacklist-card.is-open .blacklist-body {
+      display: grid;
+    }
+
+    .blacklist-row {
+      background: var(--bg-elevated);
+      border-radius: 10px;
+      padding: 11px 13px;
+      border-left: 3px solid var(--danger);
+      font-size: 0.83rem;
+    }
+
+    /* Bottom Sticky Action Dock */
+    .bottom-dock {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      background: var(--bg-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border-subtle);
+      padding: 8px max(12px, var(--safe-right)) calc(8px + var(--safe-bottom)) max(12px, var(--safe-left));
+    }
+
+    .dock-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .dock-btn {
+      min-height: 48px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 0.77rem;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+      touch-action: manipulation;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 0 8px;
+      text-align: center;
+    }
+
+    .dock-btn.primary-action {
+      background: var(--accent-emerald-soft);
+      border-color: var(--accent-emerald);
+      color: var(--accent-emerald);
+    }
+
+    /* Modal for Custom Item */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(0, 0, 0, 0.7);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 460px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .modal-box h3 {
+      margin: 0 0 12px 0;
+      font-size: 1.05rem;
+    }
+
+    .form-field {
+      margin-bottom: 12px;
+    }
+
+    .form-field label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .form-field input, .form-field select {
+      width: 100%;
+      min-height: 48px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      padding: 0 12px;
+      font-size: 0.9rem;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+      margin-top: 14px;
+    }
+
+    .toast-banner {
+      position: fixed;
+      bottom: calc(74px + var(--safe-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--accent-gold);
+      border-radius: var(--radius-pill);
+      padding: 10px 18px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      z-index: 120;
+      box-shadow: var(--shadow-card);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .toast-banner.visible {
+      opacity: 1;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      background: var(--bg-surface);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+    }
+
+    @media print {
+      .app-header, .controls-panel, .bottom-dock, .discreet-notice-card {
+        display: none !important;
+      }
+      body {
+        background: #ffffff;
+        color: #000000;
+        padding-bottom: 0;
+      }
+      .product-card {
+        break-inside: avoid;
+        border: 1px solid #cccccc;
+        margin-bottom: 6px;
+      }
+      .card-details-drawer {
+        display: block !important;
+        background: #fafafa;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-block">
+        <div class="brand-emblem" aria-hidden="true">💍</div>
+        <div class="brand-titles">
+          <h1>Newlywed Private-Suite Kit</h1>
+          <p>12 Room Categories • Halal/Wudu &amp; TTC Verified</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" id="btnDiscreetToggle" class="discreet-pill is-active" aria-pressed="true" title="Hide or show intimate &amp; family-planning category when around family or shopkeepers">
+          <span id="discreetIcon">🔒</span>
+          <span id="discreetLabel">Discreet ON</span>
+        </button>
+        <button type="button" id="btnSoundToggle" class="icon-btn" aria-label="Toggle UI tap sound effects" title="Toggle UI sound effects">🔊</button>
+        <button type="button" id="btnThemeToggle" class="icon-btn" aria-label="Toggle dark and light theme" title="Switch theme">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <!-- Live Shopping Progress & 3-Tier Budget Cockpit -->
+    <section class="summary-cockpit" aria-label="Shopping Progress and Budget">
+      <div class="stats-grid">
+        <div class="stat-tile">
+          <span class="stat-label">Items Purchased</span>
+          <span class="stat-val" id="statPurchased">0 / 0</span>
+          <span class="stat-sub" id="statPercent">0% Ready</span>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-label">Day-1 Must-Haves Left</span>
+          <span class="stat-val" id="statDay1Left">0</span>
+          <span class="stat-sub">Wedding-night &amp; week-1 essentials</span>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-label">Est. Remaining To Buy</span>
+          <span class="stat-val" id="statRemainingCost">₹0</span>
+          <span class="stat-sub" id="statTotalSuiteCost">Full suite: ₹0</span>
+        </div>
+      </div>
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBarWrap">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="tier-bar" role="group" aria-label="Select Brand Budget Tier">
+        <button type="button" class="tier-btn" data-tier="budget">Smart Budget<br><small>Pharmacy/FMCG</small></button>
+        <button type="button" class="tier-btn active" data-tier="mid">Mid-Clinical ⭐<br><small>Recommended</small></button>
+        <button type="button" class="tier-btn" data-tier="premium">Premium Trousseau<br><small>Luxury/Gift</small></button>
+      </div>
+    </section>
+
+    <!-- Search & Multi-Filter Matrix -->
+    <section class="controls-panel" aria-label="Search and Filters">
+      <div class="search-row">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input type="search" id="searchInput" class="search-input" placeholder="Search item, brand (Cetaphil, Ajmal, Dolo), Wudu, TTC..." autocomplete="off">
+        <button type="button" id="btnClearSearch" class="clear-search-btn" aria-label="Clear search">✕</button>
+      </div>
+
+      <!-- Row 1: Owner + Status + Priority -->
+      <div class="chip-scroll" id="ownerPriorityBar">
+        <button type="button" class="filter-chip active" data-filter-group="owner" data-val="all">All Users</button>
+        <button type="button" class="filter-chip" data-filter-group="owner" data-val="Shared">👫 Shared</button>
+        <button type="button" class="filter-chip" data-filter-group="owner" data-val="Her">👰 Bride (Her)</button>
+        <button type="button" class="filter-chip" data-filter-group="owner" data-val="Him">🤵 Groom (Him)</button>
+        <button type="button" class="filter-chip" data-filter-group="status" data-val="todo">🛒 To Buy Only</button>
+        <button type="button" class="filter-chip" data-filter-group="priority" data-val="day1">🔴 Day-1 Must</button>
+      </div>
+
+      <!-- Row 2: Category Jump Pills -->
+      <div class="chip-scroll" id="categoryFilterBar"></div>
+    </section>
+
+    <!-- Discreet Mode Notice Card -->
+    <div id="discreetBannerCard" class="discreet-notice-card" role="button" tabindex="0">
+      <div class="discreet-notice-text">
+        <strong>🔒 Family-Safe Discreet Mode is ON</strong>
+        <span>Intimate wellness &amp; family-planning items are hidden while browsing around family or shops. Tap here to view privately.</span>
+      </div>
+      <span style="font-weight:700;color:var(--accent-emerald);white-space:nowrap;">Unlock 🔓</span>
+    </div>
+
+    <!-- Dynamic Checklist Container -->
+    <div id="checklistContainer"></div>
+
+    <!-- 7 Newlywed Red-Flag Traps Accordion -->
+    <section class="blacklist-card" id="blacklistSection">
+      <div class="blacklist-header" id="blacklistToggleHdr" role="button" tabindex="0" aria-expanded="false">
+        <span>🚫 7 Newlywed Traps &amp; Dangerous Products to Strictly Avoid</span>
+        <span id="blacklistChevron">▼</span>
+      </div>
+      <div class="blacklist-body" id="blacklistBody"></div>
+    </section>
+  </main>
+
+  <!-- Sticky Mobile Thumb Dock -->
+  <nav class="bottom-dock" aria-label="Quick Actions">
+    <div class="dock-inner">
+      <button type="button" class="dock-btn" id="btnAddCustom">➕ Custom Item</button>
+      <button type="button" class="dock-btn primary-action" id="btnShareWhatsApp">📲 WhatsApp List</button>
+      <button type="button" class="dock-btn" id="btnCopyList">📋 Copy Remaining</button>
+      <button type="button" class="dock-btn" id="btnPrintChecklist">🖨️ Print / Reset</button>
+    </div>
+  </nav>
+
+  <!-- Custom Item Modal -->
+  <div class="modal-backdrop" id="customModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="customModalTitle">
+    <div class="modal-box">
+      <h3 id="customModalTitle">➕ Add Personal Room Item</h3>
+      <div class="form-field">
+        <label for="customNameInput">Product Name &amp; Brand</label>
+        <input type="text" id="customNameInput" placeholder="e.g., Rx Thyroid / Favorite Attar / Dry Fruit Box">
+      </div>
+      <div class="form-field">
+        <label for="customCategorySelect">Category</label>
+        <select id="customCategorySelect"></select>
+      </div>
+      <div class="form-field">
+        <label for="customOwnerSelect">For Whom</label>
+        <select id="customOwnerSelect">
+          <option value="Shared">👫 Shared (Both)</option>
+          <option value="Her">👰 Bride (Her)</option>
+          <option value="Him">🤵 Groom (Him)</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label for="customQtyInput">Quantity &amp; Est. Price (₹)</label>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <input type="text" id="customQtyInput" placeholder="Qty: e.g. 2 packs" value="1 unit">
+          <input type="number" id="customPriceInput" placeholder="Price ₹" value="300" min="0">
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="icon-btn" id="btnCancelCustom" style="padding:0 16px;font-size:0.85rem;">Cancel</button>
+        <button type="button" class="discreet-pill is-active" id="btnSaveCustom">Save Item</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-banner" id="toastBanner" role="status" aria-live="polite"></div>
+
+  <script src="data/kit_data.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      const STORAGE_KEYS = {
+        checked: "newlywed_kit_checked_v1",
+        custom: "newlywed_kit_custom_v1",
+        tier: "newlywed_kit_tier_v1",
+        theme: "newlywed_kit_theme_v1",
+        sound: "newlywed_kit_sound_v1",
+        discreet: "newlywed_kit_discreet_v1"
+      };
+
+      const appState = {
+        checkedMap: {},
+        customItems: [],
+        expandedMap: {},
+        selectedTier: "mid",
+        ownerFilter: "all",
+        priorityFilter: "all",
+        statusFilter: "all",
+        categoryFilter: "all",
+        searchQuery: "",
+        discreetMode: true,
+        soundEnabled: true,
+        audioCtx: null
+      };
+
+      const rawData = window.NEWLYWED_KIT_DATA || { categories: [], products: [], blacklist: [] };
+
+      function showToast(msg) {
+        const banner = document.getElementById("toastBanner");
+        if (!banner) return;
+        banner.textContent = msg;
+        banner.classList.add("visible");
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(function () {
+          banner.classList.remove("visible");
+        }, 2300);
+      }
+
+      /* 1. Procedural Non-Musical UI Micro-SFX (Directive 7) */
+      function playMicroBlip(kind) {
+        if (!appState.soundEnabled) return;
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          if (!appState.audioCtx) {
+            appState.audioCtx = new AudioCtx();
+          }
+          const ctx = appState.audioCtx;
+          if (ctx.state === "suspended") {
+            ctx.resume();
+          }
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          const now = ctx.currentTime;
+          osc.type = "sine";
+          if (kind === "check") {
+            osc.frequency.setValueAtTime(520, now);
+            osc.frequency.exponentialRampToValueAtTime(780, now + 0.055);
+          } else if (kind === "uncheck") {
+            osc.frequency.setValueAtTime(420, now);
+            osc.frequency.exponentialRampToValueAtTime(300, now + 0.05);
+          } else {
+            osc.frequency.setValueAtTime(600, now);
+          }
+          gain.gain.setValueAtTime(0.045, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.065);
+        } catch (e) {
+          /* Non-blocking acoustic degradation */
+        }
+      }
+
+      /* 2. Storage Persistence Module */
+      function initStorageModule() {
+        const savedChecked = localStorage.getItem(STORAGE_KEYS.checked);
+        if (savedChecked) {
+          appState.checkedMap = JSON.parse(savedChecked) || {};
+        }
+        const savedCustom = localStorage.getItem(STORAGE_KEYS.custom);
+        if (savedCustom) {
+          appState.customItems = JSON.parse(savedCustom) || [];
+        }
+        const savedTier = localStorage.getItem(STORAGE_KEYS.tier);
+        if (savedTier && (savedTier === "budget" || savedTier === "mid" || savedTier === "premium")) {
+          appState.selectedTier = savedTier;
+        }
+        const savedSound = localStorage.getItem(STORAGE_KEYS.sound);
+        if (savedSound !== null) {
+          appState.soundEnabled = savedSound === "true";
+        }
+        /* Discreet Mode defaults strictly to ON (true) on every fresh load unless explicitly toggled in session */
+        const savedDiscreet = sessionStorage.getItem(STORAGE_KEYS.discreet);
+        appState.discreetMode = savedDiscreet === null ? true : savedDiscreet === "true";
+      }
+
+      function saveChecked() {
+        try {
+          localStorage.setItem(STORAGE_KEYS.checked, JSON.stringify(appState.checkedMap));
+        } catch (e) {}
+      }
+
+      function saveCustomItems() {
+        try {
+          localStorage.setItem(STORAGE_KEYS.custom, JSON.stringify(appState.customItems));
+        } catch (e) {}
+      }
+
+      /* 3. Theme & Audio Header Controls Module */
+      function initThemeAndAudioModule() {
+        const btnTheme = document.getElementById("btnThemeToggle");
+        const btnSound = document.getElementById("btnSoundToggle");
+        const savedTheme = localStorage.getItem(STORAGE_KEYS.theme) || "dark";
+        document.documentElement.setAttribute("data-theme", savedTheme);
+        if (btnTheme) {
+          btnTheme.textContent = savedTheme === "dark" ? "🌙" : "☀️";
+          btnTheme.addEventListener("click", function () {
+            const curr = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+            document.documentElement.setAttribute("data-theme", curr);
+            btnTheme.textContent = curr === "dark" ? "🌙" : "☀️";
+            try { localStorage.setItem(STORAGE_KEYS.theme, curr); } catch (e) {}
+            playMicroBlip("tap");
+          });
+        }
+        if (btnSound) {
+          btnSound.textContent = appState.soundEnabled ? "🔊" : "🔇";
+          btnSound.addEventListener("click", function () {
+            appState.soundEnabled = !appState.soundEnabled;
+            btnSound.textContent = appState.soundEnabled ? "🔊" : "🔇";
+            try { localStorage.setItem(STORAGE_KEYS.sound, String(appState.soundEnabled)); } catch (e) {}
+            if (appState.soundEnabled) playMicroBlip("check");
+            showToast(appState.soundEnabled ? "Tap sound effects ON" : "Tap sound effects muted");
+          });
+        }
+      }
+
+      /* 4. Discreet Mode Privacy Shield Module */
+      function syncDiscreetUI() {
+        const btn = document.getElementById("btnDiscreetToggle");
+        const icon = document.getElementById("discreetIcon");
+        const label = document.getElementById("discreetLabel");
+        const banner = document.getElementById("discreetBannerCard");
+        if (btn && icon && label) {
+          if (appState.discreetMode) {
+            btn.className = "discreet-pill is-active";
+            btn.setAttribute("aria-pressed", "true");
+            icon.textContent = "🔒";
+            label.textContent = "Discreet ON";
+          } else {
+            btn.className = "discreet-pill is-unlocked";
+            btn.setAttribute("aria-pressed", "false");
+            icon.textContent = "🔓";
+            label.textContent = "All Visible";
+          }
+        }
+        if (banner) {
+          banner.style.display = appState.discreetMode ? "flex" : "none";
+        }
+      }
+
+      function toggleDiscreetMode() {
+        appState.discreetMode = !appState.discreetMode;
+        if (appState.discreetMode && appState.categoryFilter === "intimate_wellness") {
+          appState.categoryFilter = "all";
+        }
+        try {
+          sessionStorage.setItem(STORAGE_KEYS.discreet, String(appState.discreetMode));
+        } catch (e) {}
+        playMicroBlip("tap");
+        syncDiscreetUI();
+        renderCategoryPills();
+        renderChecklist();
+        showToast(
+          appState.discreetMode
+            ? "🔒 Discreet Mode ON — Private items hidden"
+            : "🔓 Private View — All 12 categories visible"
+        );
+      }
+
+      function initDiscreetModule() {
+        syncDiscreetUI();
+        const btn = document.getElementById("btnDiscreetToggle");
+        const banner = document.getElementById("discreetBannerCard");
+        if (btn) btn.addEventListener("click", toggleDiscreetMode);
+        if (banner) {
+          banner.addEventListener("click", toggleDiscreetMode);
+          banner.addEventListener("keydown", function (ev) {
+            if (ev.key === "Enter" || ev.key === " ") {
+              ev.preventDefault();
+              toggleDiscreetMode();
+            }
+          });
+        }
+      }
+
+      /* Helpers */
+      function getAllActiveProducts() {
+        const sensitiveCatIds = {};
+        rawData.categories.forEach(function (c) {
+          if (c.sensitive) sensitiveCatIds[c.id] = true;
+        });
+        const combined = rawData.products.concat(appState.customItems);
+        return combined.filter(function (item) {
+          if (appState.discreetMode && sensitiveCatIds[item.category]) {
+            return false;
+          }
+          return true;
+        });
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function formatINR(num) {
+        return "₹" + Number(num || 0).toLocaleString("en-IN");
+      }
+
+      /* 5. Rendering & Filtering Module */
+      function renderCategoryPills() {
+        const bar = document.getElementById("categoryFilterBar");
+        if (!bar) return;
+        let html = '<button type="button" class="filter-chip ' + (appState.categoryFilter === "all" ? "active" : "") + '" data-cat="all">All Categories</button>';
+        rawData.categories.forEach(function (cat) {
+          if (appState.discreetMode && cat.sensitive) return;
+          const isAct = appState.categoryFilter === cat.id ? "active" : "";
+          const shortTitle = cat.title.split(":")[0];
+          html += '<button type="button" class="filter-chip ' + isAct + '" data-cat="' + escapeHtml(cat.id) + '">' + escapeHtml(cat.icon + " " + shortTitle) + "</button>";
+        });
+        bar.innerHTML = html;
+      }
+
+      function updateDashboardStats(visiblePool) {
+        const totalCount = visiblePool.length;
+        let boughtCount = 0;
+        let day1Left = 0;
+        let remainingCost = 0;
+        let totalCost = 0;
+        const tierKey = appState.selectedTier;
+
+        visiblePool.forEach(function (p) {
+          const price = (p.tiers && p.tiers[tierKey] ? p.tiers[tierKey].price : p.customPrice) || 0;
+          totalCost += price;
+          if (appState.checkedMap[p.id]) {
+            boughtCount += 1;
+          } else {
+            remainingCost += price;
+            if (p.priority === "day1") day1Left += 1;
+          }
+        });
+
+        const pct = totalCount > 0 ? Math.round((boughtCount / totalCount) * 100) : 0;
+        const elPurchased = document.getElementById("statPurchased");
+        const elPct = document.getElementById("statPercent");
+        const elDay1 = document.getElementById("statDay1Left");
+        const elRemCost = document.getElementById("statRemainingCost");
+        const elTotCost = document.getElementById("statTotalSuiteCost");
+        const elFill = document.getElementById("progressFill");
+        const elWrap = document.getElementById("progressBarWrap");
+
+        if (elPurchased) elPurchased.textContent = boughtCount + " / " + totalCount;
+        if (elPct) elPct.textContent = pct + "% Ready in Room";
+        if (elDay1) elDay1.textContent = String(day1Left);
+        if (elRemCost) elRemCost.textContent = formatINR(remainingCost);
+        if (elTotCost) elTotCost.textContent = "Full selected tier: " + formatINR(totalCost);
+        if (elFill) elFill.style.width = pct + "%";
+        if (elWrap) elWrap.setAttribute("aria-valuenow", String(pct));
+      }
+
+      function matchesFilters(item) {
+        if (appState.categoryFilter !== "all" && item.category !== appState.categoryFilter) return false;
+        if (appState.ownerFilter !== "all" && item.owner !== appState.ownerFilter) return false;
+        if (appState.priorityFilter === "day1" && item.priority !== "day1") return false;
+        if (appState.statusFilter === "todo" && appState.checkedMap[item.id]) return false;
+
+        if (appState.searchQuery) {
+          const q = appState.searchQuery.toLowerCase();
+          const tierBrands = item.tiers
+            ? item.tiers.budget.brand + " " + item.tiers.mid.brand + " " + item.tiers.premium.brand
+            : "";
+          const hay = (
+            item.name + " " +
+            (item.spec || "") + " " +
+            (item.swap_note || "") + " " +
+            (item.halal_wudu || "") + " " +
+            (item.ttc_safety || "") + " " +
+            tierBrands
+          ).toLowerCase();
+          if (hay.indexOf(q) === -1) return false;
+        }
+        return true;
+      }
+
+      function renderChecklist() {
+        const container = document.getElementById("checklistContainer");
+        if (!container) return;
+
+        const pool = getAllActiveProducts();
+        updateDashboardStats(pool);
+
+        const filtered = pool.filter(matchesFilters);
+        if (filtered.length === 0) {
+          container.innerHTML = '<div class="empty-state"><strong>No matching items found</strong><p>Try clearing a filter or search term.</p></div>';
+          return;
+        }
+
+        const tierKey = appState.selectedTier;
+        const prioNames = {
+          day1: "🔴 Day-1 Must",
+          week1: "🟡 Week-1 Core",
+          upgrade: "🟢 Upgrade"
+        };
+        const ownerNames = {
+          Shared: "👫 Shared",
+          Her: "👰 Bride",
+          Him: "🤵 Groom"
+        };
+
+        let outHtml = "";
+        rawData.categories.forEach(function (cat) {
+          if (appState.discreetMode && cat.sensitive) return;
+          const catItems = filtered.filter(function (i) { return i.category === cat.id; });
+          if (catItems.length === 0) return;
+
+          const doneInCat = catItems.filter(function (i) { return Boolean(appState.checkedMap[i.id]); }).length;
+          outHtml += '<section class="category-block" data-cat-section="' + escapeHtml(cat.id) + '">';
+          outHtml += '<div class="category-header">';
+          outHtml += '<div class="category-title-wrap"><span>' + escapeHtml(cat.icon) + '</span><h2>' + escapeHtml(cat.num + ". " + cat.title) + "</h2></div>";
+          outHtml += '<span class="category-count-pill">' + doneInCat + "/" + catItems.length + " Done</span>";
+          outHtml += "</div>";
+          outHtml += '<p class="category-desc">' + escapeHtml(cat.summary) + "</p>";
+
+          catItems.forEach(function (item) {
+            const isChecked = Boolean(appState.checkedMap[item.id]);
+            const isExpanded = Boolean(appState.expandedMap[item.id]);
+            const tierObj = item.tiers ? item.tiers[tierKey] : { brand: item.customBrand || "Custom Personal Item", price: item.customPrice || 0 };
+
+            outHtml += '<article class="product-card' + (isChecked ? " is-checked" : "") + (isExpanded ? " is-expanded" : "") + '" data-item-id="' + escapeHtml(item.id) + '">';
+            outHtml += '<div class="card-top-row">';
+            outHtml += '<div class="check-zone" data-action="toggle-check" role="checkbox" aria-checked="' + String(isChecked) + '" tabindex="0" aria-label="Mark ' + escapeHtml(item.name) + ' as purchased">';
+            outHtml += '<div class="check-box-ui">' + (isChecked ? "✓" : "") + "</div>";
+            outHtml += "</div>";
+
+            outHtml += '<div class="card-summary-zone" data-action="toggle-expand">';
+            outHtml += '<div class="card-title-line">';
+            outHtml += '<h3 class="product-name">' + escapeHtml(item.name) + "</h3>";
+            outHtml += '<span class="price-tag">' + formatINR(tierObj.price) + "</span>";
+            outHtml += "</div>";
+
+            outHtml += '<div class="badges-row">';
+            outHtml += '<span class="mini-badge owner-' + escapeHtml(item.owner) + '">' + escapeHtml(ownerNames[item.owner] || item.owner) + "</span>";
+            outHtml += '<span class="mini-badge prio-' + escapeHtml(item.priority) + '">' + escapeHtml(prioNames[item.priority] || "Core") + "</span>";
+            outHtml += '<span class="mini-badge">Qty: ' + escapeHtml(item.qty) + "</span>";
+            outHtml += "</div>";
+
+            outHtml += '<div class="active-brand-preview">';
+            outHtml += '<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">🏷️ ' + escapeHtml(tierObj.brand) + "</span>";
+            outHtml += '<span class="expand-hint">' + (isExpanded ? "Hide specs ▲" : "Specs &amp; 3 Tiers ▼") + "</span>";
+            outHtml += "</div>";
+            outHtml += "</div></div>";
+
+            /* Details Drawer */
+            outHtml += '<div class="card-details-drawer">';
+            outHtml += '<div class="detail-grid">';
+            if (item.spec) {
+              outHtml += '<div class="detail-item"><strong>🔬 Clinical / Expert Spec:</strong> ' + escapeHtml(item.spec) + "</div>";
+            }
+            if (item.swap_note) {
+              outHtml += '<div class="detail-item"><strong>🔄 Skin/Hair Swap &amp; Usage Tip:</strong> ' + escapeHtml(item.swap_note) + "</div>";
+            }
+            if (item.halal_wudu) {
+              outHtml += '<div class="detail-item"><strong>🕌 Halal / Wudu / Ghusl Note:</strong> ' + escapeHtml(item.halal_wudu) + "</div>";
+            }
+            if (item.ttc_safety) {
+              outHtml += '<div class="detail-item"><strong>🤰 Conception / Pregnancy (TTC) Safety:</strong> ' + escapeHtml(item.ttc_safety) + "</div>";
+            }
+            outHtml += "</div>";
+
+            if (item.tiers) {
+              outHtml += '<div class="tiers-comparison">';
+              [
+                ["budget", "Smart Budget"],
+                ["mid", "Mid-Clinical ⭐"],
+                ["premium", "Premium Trousseau"]
+              ].forEach(function (pair) {
+                const tCode = pair[0];
+                const tTitle = pair[1];
+                const tInfo = item.tiers[tCode];
+                const selCls = tCode === tierKey ? " selected-tier" : "";
+                outHtml += '<div class="tier-box' + selCls + '">';
+                outHtml += '<div class="tier-box-hdr"><span>' + escapeHtml(tTitle) + "</span><span>" + formatINR(tInfo.price) + "</span></div>";
+                outHtml += "<div>" + escapeHtml(tInfo.brand) + "</div>";
+                outHtml += "</div>";
+              });
+              outHtml += "</div>";
+            }
+
+            if (item.isCustom) {
+              outHtml += '<button type="button" class="delete-custom-btn" data-action="delete-custom" data-custom-id="' + escapeHtml(item.id) + '">🗑️ Remove Custom Item</button>';
+            }
+
+            outHtml += "</div></article>";
+          });
+
+          outHtml += "</section>";
+        });
+
+        container.innerHTML = outHtml;
+      }
+
+      function initFilterAndListEventsModule() {
+        renderCategoryPills();
+        renderChecklist();
+
+        /* Tier buttons */
+        const tierBtns = document.querySelectorAll(".tier-btn");
+        tierBtns.forEach(function (btn) {
+          if (btn.getAttribute("data-tier") === appState.selectedTier) {
+            btn.classList.add("active");
+          } else {
+            btn.classList.remove("active");
+          }
+          btn.addEventListener("click", function () {
+            const t = btn.getAttribute("data-tier");
+            if (!t) return;
+            appState.selectedTier = t;
+            try { localStorage.setItem(STORAGE_KEYS.tier, t); } catch (e) {}
+            tierBtns.forEach(function (b) { b.classList.toggle("active", b === btn); });
+            playMicroBlip("tap");
+            renderChecklist();
+          });
+        });
+
+        /* Search input */
+        const searchInput = document.getElementById("searchInput");
+        const clearBtn = document.getElementById("btnClearSearch");
+        if (searchInput) {
+          searchInput.addEventListener("input", function () {
+            appState.searchQuery = searchInput.value.trim();
+            if (clearBtn) clearBtn.style.display = appState.searchQuery ? "flex" : "none";
+            renderChecklist();
+          });
+        }
+        if (clearBtn && searchInput) {
+          clearBtn.addEventListener("click", function () {
+            searchInput.value = "";
+            appState.searchQuery = "";
+            clearBtn.style.display = "none";
+            renderChecklist();
+            searchInput.focus();
+          });
+        }
+
+        /* Owner / Priority / Status chips */
+        const opBar = document.getElementById("ownerPriorityBar");
+        if (opBar) {
+          opBar.addEventListener("click", function (ev) {
+            const chip = ev.target.closest(".filter-chip");
+            if (!chip) return;
+            const grp = chip.getAttribute("data-filter-group");
+            const val = chip.getAttribute("data-val");
+            playMicroBlip("tap");
+            if (grp === "owner") {
+              appState.ownerFilter = val;
+              opBar.querySelectorAll('[data-filter-group="owner"]').forEach(function (c) {
+                c.classList.toggle("active", c.getAttribute("data-val") === val);
+              });
+            } else if (grp === "status") {
+              appState.statusFilter = appState.statusFilter === "todo" ? "all" : "todo";
+              chip.classList.toggle("active", appState.statusFilter === "todo");
+            } else if (grp === "priority") {
+              appState.priorityFilter = appState.priorityFilter === "day1" ? "all" : "day1";
+              chip.classList.toggle("active", appState.priorityFilter === "day1");
+            }
+            renderChecklist();
+          });
+        }
+
+        /* Category pills */
+        const catBar = document.getElementById("categoryFilterBar");
+        if (catBar) {
+          catBar.addEventListener("click", function (ev) {
+            const chip = ev.target.closest(".filter-chip");
+            if (!chip) return;
+            const catId = chip.getAttribute("data-cat") || "all";
+            appState.categoryFilter = catId;
+            playMicroBlip("tap");
+            renderCategoryPills();
+            renderChecklist();
+          });
+        }
+
+        /* Delegated card interactions */
+        const listContainer = document.getElementById("checklistContainer");
+        if (listContainer) {
+          listContainer.addEventListener("click", function (ev) {
+            const delBtn = ev.target.closest('[data-action="delete-custom"]');
+            if (delBtn) {
+              const cid = delBtn.getAttribute("data-custom-id");
+              appState.customItems = appState.customItems.filter(function (x) { return x.id !== cid; });
+              delete appState.checkedMap[cid];
+              saveCustomItems();
+              saveChecked();
+              playMicroBlip("uncheck");
+              renderChecklist();
+              showToast("Custom item removed");
+              return;
+            }
+
+            const checkZone = ev.target.closest('[data-action="toggle-check"]');
+            if (checkZone) {
+              const card = checkZone.closest(".product-card");
+              if (!card) return;
+              const itemId = card.getAttribute("data-item-id");
+              const nextState = !appState.checkedMap[itemId];
+              if (nextState) {
+                appState.checkedMap[itemId] = true;
+                playMicroBlip("check");
+              } else {
+                delete appState.checkedMap[itemId];
+                playMicroBlip("uncheck");
+              }
+              saveChecked();
+              renderChecklist();
+              return;
+            }
+
+            const summaryZone = ev.target.closest('[data-action="toggle-expand"]');
+            if (summaryZone) {
+              const card = summaryZone.closest(".product-card");
+              if (!card) return;
+              const itemId = card.getAttribute("data-item-id");
+              appState.expandedMap[itemId] = !appState.expandedMap[itemId];
+              playMicroBlip("tap");
+              renderChecklist();
+            }
+          });
+        }
+      }
+
+      /* 6. Red-Flag Blacklist Module */
+      function initBlacklistModule() {
+        const body = document.getElementById("blacklistBody");
+        const hdr = document.getElementById("blacklistToggleHdr");
+        const wrap = document.getElementById("blacklistSection");
+        const chev = document.getElementById("blacklistChevron");
+        if (body && rawData.blacklist) {
+          body.innerHTML = rawData.blacklist.map(function (b) {
+            return (
+              '<div class="blacklist-row">' +
+              "<div><strong>🚫 Avoid: " + escapeHtml(b.banned) + "</strong></div>" +
+              '<div style="color:var(--text-secondary);margin:4px 0;">⚠️ ' + escapeHtml(b.hazard) + "</div>" +
+              '<div style="color:var(--accent-emerald);font-weight:600;">✅ Safe Replacement: ' + escapeHtml(b.safe_swap) + "</div>" +
+              "</div>"
+            );
+          }).join("");
+        }
+        if (hdr && wrap) {
+          hdr.addEventListener("click", function () {
+            const open = wrap.classList.toggle("is-open");
+            hdr.setAttribute("aria-expanded", String(open));
+            if (chev) chev.textContent = open ? "▲" : "▼";
+            playMicroBlip("tap");
+          });
+        }
+      }
+
+      /* 7. Custom Item & Export Dock Module */
+      function buildRemainingShoppingText() {
+        const pool = getAllActiveProducts();
+        const remaining = pool.filter(function (p) { return !appState.checkedMap[p.id]; });
+        const tierKey = appState.selectedTier;
+        const tierLabels = { budget: "Smart Budget", mid: "Mid-Clinical", premium: "Premium Trousseau" };
+        if (remaining.length === 0) {
+          return "💍 Newlywed Room Checklist: All visible items are purchased and ready!";
+        }
+        let lines = [
+          "💍 *Newlywed Room Shopping List* (" + tierLabels[tierKey] + " Tier)",
+          "Remaining items: " + remaining.length,
+          ""
+        ];
+        rawData.categories.forEach(function (cat) {
+          if (appState.discreetMode && cat.sensitive) return;
+          const items = remaining.filter(function (i) { return i.category === cat.id; });
+          if (items.length === 0) return;
+          lines.push(cat.icon + " *" + cat.title + "*");
+          items.forEach(function (i) {
+            const brand = i.tiers ? i.tiers[tierKey].brand : (i.customBrand || "Custom");
+            const price = i.tiers ? i.tiers[tierKey].price : (i.customPrice || 0);
+            lines.push("☐ " + i.name + " [" + i.owner + " | " + i.qty + "] — " + brand + " (~₹" + price + ")");
+          });
+          lines.push("");
+        });
+        return lines.join("\n");
+      }
+
+      function initDockAndCustomModalModule() {
+        const modal = document.getElementById("customModalBackdrop");
+        const catSelect = document.getElementById("customCategorySelect");
+        const btnAdd = document.getElementById("btnAddCustom");
+        const btnCancel = document.getElementById("btnCancelCustom");
+        const btnSave = document.getElementById("btnSaveCustom");
+        const btnWA = document.getElementById("btnShareWhatsApp");
+        const btnCopy = document.getElementById("btnCopyList");
+        const btnPrint = document.getElementById("btnPrintChecklist");
+
+        if (catSelect) {
+          catSelect.innerHTML = rawData.categories
+            .filter(function (c) { return !c.sensitive; })
+            .map(function (c) {
+              return '<option value="' + escapeHtml(c.id) + '">' + escapeHtml(c.icon + " " + c.title) + "</option>";
+            })
+            .join("");
+        }
+
+        if (btnAdd && modal) {
+          btnAdd.addEventListener("click", function () {
+            modal.classList.add("is-open");
+            const inp = document.getElementById("customNameInput");
+            if (inp) inp.focus();
+            playMicroBlip("tap");
+          });
+        }
+
+        if (btnCancel && modal) {
+          btnCancel.addEventListener("click", function () {
+            modal.classList.remove("is-open");
+          });
+        }
+
+        if (btnSave && modal) {
+          btnSave.addEventListener("click", function () {
+            const nameEl = document.getElementById("customNameInput");
+            const catEl = document.getElementById("customCategorySelect");
+            const ownEl = document.getElementById("customOwnerSelect");
+            const qtyEl = document.getElementById("customQtyInput");
+            const prcEl = document.getElementById("customPriceInput");
+
+            const nameVal = nameEl ? nameEl.value.trim() : "";
+            if (!nameVal) {
+              showToast("Please enter a product name");
+              return;
+            }
+            const priceNum = Math.max(0, Number(prcEl ? prcEl.value : 0) || 0);
+            const newItem = {
+              id: "cust-" + Date.now(),
+              category: catEl ? catEl.value : "room_daily",
+              name: nameVal,
+              owner: ownEl ? ownEl.value : "Shared",
+              priority: "day1",
+              qty: (qtyEl && qtyEl.value.trim()) || "1 unit",
+              spec: "Personal custom room item added by couple.",
+              isCustom: true,
+              customBrand: "Personal Selection",
+              customPrice: priceNum
+            };
+            appState.customItems.push(newItem);
+            saveCustomItems();
+            if (nameEl) nameEl.value = "";
+            modal.classList.remove("is-open");
+            playMicroBlip("check");
+            renderChecklist();
+            showToast("Added custom item to checklist");
+          });
+        }
+
+        if (btnCopy) {
+          btnCopy.addEventListener("click", function () {
+            const txt = buildRemainingShoppingText();
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(txt).then(function () {
+                playMicroBlip("check");
+                showToast("📋 Remaining shopping list copied!");
+              });
+            }
+          });
+        }
+
+        if (btnWA) {
+          btnWA.addEventListener("click", function () {
+            const txt = buildRemainingShoppingText();
+            const url = "https://wa.me/?text=" + encodeURIComponent(txt);
+            window.open(url, "_blank", "noopener,noreferrer");
+          });
+        }
+
+        if (btnPrint) {
+          btnPrint.addEventListener("click", function () {
+            window.print();
+          });
+        }
+      }
+
+      /* 8. Offline Service Worker Module */
+      function initServiceWorkerModule() {
+        if ("serviceWorker" in navigator && window.location.protocol.indexOf("http") === 0) {
+          window.addEventListener("load", function () {
+            setTimeout(function () {
+              navigator.serviceWorker.register("./sw.js").catch(function () {});
+            }, 1500);
+          });
+        }
+      }
+
+      /* Fault-Tolerant Isolated Bootloader (Directive 5) */
+      function bootNewlywedApp() {
+        const bootModules = [
+          ["Storage", initStorageModule],
+          ["ThemeAndAudio", initThemeAndAudioModule],
+          ["DiscreetShield", initDiscreetModule],
+          ["FiltersAndList", initFilterAndListEventsModule],
+          ["BlacklistGuard", initBlacklistModule],
+          ["DockAndCustomModal", initDockAndCustomModalModule],
+          ["ServiceWorker", initServiceWorkerModule]
+        ];
+
+        bootModules.forEach(function (entry) {
+          try {
+            entry[1]();
+          } catch (err) {
+            console.error("[NewlywedKit Boot Isolation] Module " + entry[0] + " failed:", err);
+          }
+        });
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", bootNewlywedApp);
+      } else {
+        bootNewlywedApp();
+      }
+    })();
+  </script>
+</body>
+</html>

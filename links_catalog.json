@@ -218,6 +218,17 @@
       "tags": ["nutrition", "weight-gain", "health", "fitness"]
     },
     {
+      "id": "live-newlywed-kit",
+      "title": "Newlywed Private-Suite Master Kit",
+      "category": "🚀 Live Web Apps",
+      "url": "https://hamidgazi.github.io/app-portal/18-Newlywed-Room-Kit/index.html",
+      "icon": "💍",
+      "badge": "66 Items • Discreet Mode",
+      "domain": "hamidgazi.github.io",
+      "description": "12-category newlywed room, vanity, washroom, OTC & snack shopping PWA with Halal/Wudu notes, TTC flags, and 1-tap Discreet Mode.",
+      "tags": ["newlywed", "wedding", "skincare", "otc", "checklist", "shopping", "halal"]
+    },
+    {
       "id": "live-make-epic-money",
       "title": "Make Epic Money Playbook",
       "category": "🚀 Live Web Apps",
