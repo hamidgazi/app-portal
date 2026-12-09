@@ -727,7 +727,7 @@ WHERE IS THE CHAIN BROKEN?
 | Dimension | 1. Al-'Adalah (العَدَالَة) — Moral Integrity | 2. Al-Dabt (الضَّبْط) — Precision & Retention |
 |-----------|---------------------------------------------|-----------------------------------------------|
 | **Core Definition** | Moral, religious, and spiritual uprightness. | Flawless accuracy and mental retention. |
-| **Requirements** | • **Islam**: Must be a practicing Muslim.<br>• **'Aql**: Sound intellect; sanity.<br>• **Bulugh**: Adulthood at time of delivery.<br>• **Taqwa**: Freedom from major sins, persistence in minor sins, or heresy.<br>• **Muru'ah**: Decency, honor, and noble conduct. | • **Dabt al-Sadr (ضَبْطُ الصَّدْر)**: Flawless memorization from hearing to delivery.<br>• **Dabt al-Kitab (ضَبْطُ الكِتَاب)**: Meticulous manuscript preservation free from tampering.<br>• **Yaqadhah (يَقَظَة)**: Constant alertness against mistake or deception. |
+| **Requirements** | • **Islam**: Must be a practicing Muslim. · **'Aql**: Sound intellect; sanity. · **Bulugh**: Adulthood at time of delivery. · **Taqwa**: Freedom from major sins, persistence in minor sins, or heresy. · **Muru'ah**: Decency, honor, and noble conduct. | • **Dabt al-Sadr (ضَبْطُ الصَّدْر)**: Flawless memorization from hearing to delivery.<br>• **Dabt al-Kitab (ضَبْطُ الكِتَاب)**: Meticulous manuscript preservation free from tampering.<br>• **Yaqadhah (يَقَظَة)**: Constant alertness against mistake or deception. |
 
 </div>
 
@@ -847,10 +847,10 @@ In his seminal work *Hujjatullah al-Balighah (حجة الله البالغة)*, 
 
 | Tier | Collections&nbsp;Included | Nature&nbsp;&&nbsp;Evidentiary&nbsp;Value |
 |------|----------------------|----------------------------|
-| **Tabaqah 1** | 1. Muwatta Imam Malik<br>2. Sahih al-Bukhari<br>3. Sahih Muslim | **Highest authenticity.** Nearly 100% of their contents are Sahih or verified through continuous community action. |
-| **Tabaqah 2** | 1. Sunan Abi Dawud<br>2. Jami' al-Tirmidhi<br>3. Sunan al-Nasa'i<br>4. Musnad Ahmad ibn Hanbal | **Next tier of legal authority.** Majority is Sahih/Hasan; weak narrations are noted or easily analyzed. |
-| **Tabaqah 3** | 1. Musannaf Abd al-Razzaq<br>2. Musannaf Ibn Abi Shaybah<br>3. Sunan al-Bayhaqi / al-Daraqutni<br>4. Musnad al-Bazzar / al-Tabarani | **Mixed collections** containing Sahih, Hasan, Da'if, Munkar, and Mawquf reports. Must be filtered by a qualified Muhaddith before citing. |
-| **Tabaqah 4** | 1. Books of Ibn Hibban (*al-Majruhin*)<br>2. Tarikh Baghdad (al-Khatib)<br>3. Tarikh Dimashq (Ibn 'Asakir)<br>4. Books of late preachers | **Critical & specialized works** written to expose fabrications, or late compilations containing weak or fabricated material. |
+| **Tabaqah 1** | 1. Muwatta Imam Malik · 2. Sahih al-Bukhari · 3. Sahih Muslim | **Highest authenticity.** Nearly 100% of their contents are Sahih or verified through continuous community action. |
+| **Tabaqah 2** | 1. Sunan Abi Dawud · 2. Jami' al-Tirmidhi · 3. Sunan al-Nasa'i · 4. Musnad Ahmad ibn Hanbal | **Next tier of legal authority.** Majority is Sahih/Hasan; weak narrations are noted or easily analyzed. |
+| **Tabaqah 3** | 1. Musannaf Abd al-Razzaq · 2. Musannaf Ibn Abi Shaybah · 3. Sunan al-Bayhaqi / al-Daraqutni · 4. Musnad al-Bazzar / al-Tabarani | **Mixed collections** containing Sahih, Hasan, Da'if, Munkar, and Mawquf reports. Must be filtered by a qualified Muhaddith before citing. |
+| **Tabaqah 4** | 1. Books of Ibn Hibban (*al-Majruhin*) · 2. Tarikh Baghdad (al-Khatib) · 3. Tarikh Dimashq (Ibn 'Asakir) · 4. Books of late preachers | **Critical & specialized works** written to expose fabrications, or late compilations containing weak or fabricated material. |
 
 </div>
 
@@ -1312,11 +1312,11 @@ If you wish to progress from a passionate beginner to an independent researcher 
 
 | Stage | Classical&nbsp;Text&nbsp;&&nbsp;Arabic | Author&nbsp;&&nbsp;Date | Focus&nbsp;&&nbsp;Learning&nbsp;Goal |
 |-------|-------------------------|---------------|-----------------------|
-| **Stage 1 (Beginner)** | **Al-Manzumah al-Bayquniyyah** (المنظومة البيقونية)<br>+ *Taysir Mustalah al-Hadith* | Umar al-Bayquni (d. ~1080 AH)<br>+ Dr. Mahmud al-Tahhan | 34 poetic verses memorizing all core Mustalah definitions rapidly. |
+| **Stage 1 (Beginner)** | **Al-Manzumah al-Bayquniyyah** (المنظومة البيقونية)<br>+ *Taysir Mustalah al-Hadith* | Umar al-Bayquni (d. ~1080 AH) · + Dr. Mahmud al-Tahhan | 34 poetic verses memorizing all core Mustalah definitions rapidly. |
 | **Stage 2 (Intermediate)** | **Nukhbat al-Fikar & Nuzhat al-Nazar** (نخبة الفكر في مصطلح أهل الأثر) | Ibn Hajar al-Asqalani (d. 852 AH) | Logical, deductive architectural framework of Hadith sciences. |
 | **Stage 3 (Advanced)** | **Muqaddimah Ibn al-Salah** (مقدمة ابن الصلاح / علوم الحديث) | Abu 'Amr Ibn al-Salah (d. 643 AH) | The master foundation text detailing all 65 classical Hadith disciplines. |
 | **Stage 4 (Mastery)** | **Tadrib al-Rawi** (تدريب الراوي في شرح تقريب النواوي) | Jalal al-Din al-Suyuti (d. 911 AH) | Exhaustive encyclopedic commentary on Imam al-Nawawi's *Taqrib*. |
-| **Stage 5 (Expert)** | **Sharh 'Ilal al-Tirmidhi** (شرح علل الترمذي)<br>+ Primary Rijal Dictionaries | Ibn Rajab al-Hanbali (d. 795 AH)<br>+ al-Mizzi & Ibn Hajar | Deepest mechanics of hidden defects (*'Ilal*), comparative Sanad analysis, and live Takhrij. |
+| **Stage 5 (Expert)** | **Sharh 'Ilal al-Tirmidhi** (شرح علل الترمذي)<br>+ Primary Rijal Dictionaries | Ibn Rajab al-Hanbali (d. 795 AH) · + al-Mizzi & Ibn Hajar | Deepest mechanics of hidden defects (*'Ilal*), comparative Sanad analysis, and live Takhrij. |
 
 </div>
 

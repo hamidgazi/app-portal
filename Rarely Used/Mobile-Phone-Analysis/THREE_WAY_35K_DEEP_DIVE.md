@@ -15,7 +15,7 @@
 | **Official Price Bracket** | ~₹35,999 (+ ₹1,500 charger = **₹37,500**) | **~₹35,999 (₹35,000 on sale)** | **~₹34,999 (Complete box)** |
 | **In-Box Charger** | ❌ **None** (Omitted by Samsung) | ✅ **80W SuperVOOC Charger IN BOX** | ✅ **90W TurboPower Charger IN BOX** |
 | **Wireless Charging** | ❌ No | ❌ No | ✅ **15W Wireless Charging** |
-| **Processor & Architecture** | **Samsung Exynos 1580 (4nm)**<br>AMD RDNA Xclipse 540 GPU | **Snapdragon 7s Gen 4 (4nm)**<br>Adreno GPU (Cool-running efficiency) | **MediaTek Dimensity 8500 Extreme (4nm)**<br>Flagship CPU/GPU with Vapor Chamber |
+| **Processor & Architecture** | **Samsung Exynos 1580 (4nm)** · AMD RDNA Xclipse 540 GPU | **Snapdragon 7s Gen 4 (4nm)** · Adreno GPU (Cool-running efficiency) | **MediaTek Dimensity 8500 Extreme (4nm)** · Flagship CPU/GPU with Vapor Chamber |
 | **Display Panel** | 6.7" FHD+ 120Hz Super AMOLED (Flat) | 6.78" 1.5K 144Hz AMOLED (Flat) | 6.8" 1.5K 144Hz pOLED (Quad-Curved) |
 | **PWM Dimming Frequency** | **480Hz PWM** (Standard, low) | **2,160Hz PWM** (High, eye-safe) | **2,160Hz PWM** (High, eye-safe) |
 | **Outdoor Sustained HBM** | ~1,000 nits | ~1,400 nits | **~1,600 nits** |

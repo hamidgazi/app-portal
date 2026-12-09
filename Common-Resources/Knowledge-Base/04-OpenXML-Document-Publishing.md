@@ -123,6 +123,7 @@
   - [6.5 Excel `.xlsb` VBA Automation, Dynamic `SEQUENCE()` Spills & PowerShell COM Interop](#65-excel-xlsb-vba-automation-dynamic-sequence-spills--powershell-com-interop)
   - [6.6 Bold-Aware Zero-Orphan Table Engineering, 2-Pass Word COM Bookmarks & Clinical Overhaul Systems](#66-bold-aware-zero-orphan-table-engineering-2-pass-word-com-bookmarks--clinical-overhaul-systems)
   - [6.7 Full-Corpus Semantic Wisdom Mining & Pure-Urdu RTL OpenXML Publishing (`04-Fatawa-Project` — Hikmat-e-Razaviya)](#67-full-corpus-semantic-wisdom-mining--pure-urdu-rtl-openxml-publishing-09-fatawa-project--hikmat-e-razaviya)
+  - [6.8 Minimum-Vertical-Height Markdown Table Engineering: Dual Chromium & Native Android Markwon Row-Height Minimization](#68-minimum-vertical-height-markdown-table-engineering-dual-chromium--native-android-markwon-row-height-minimization)
 
 ---
 
@@ -1998,3 +1999,20 @@ $excel.Quit()
 - **Pragmatic Level-by-Level Guided Unlock with Skip-Test & Explorer Escapes (`05-Arabic-Mastery v3.6`)**:
   - *The Onboarding Paradox*: Rich multi-tab learning platforms trigger first-visit analysis paralysis when beginners open Tab 1 and immediately see 38 lessons, 1,158 words, 6 Atlases, and unvowelled Harakat Peeler controls at once. Conversely, strict lesson-by-lesson sequential locks frustrate returning learners or students peeking ahead inside their current unit.
   - *The Pattern*: Lock strictly at the **Level milestone boundary (`Level 0 -> Level 4`)** while leaving every lesson inside the current unlocked Level open (`recomputeLevelUnlock()` checks Milestone Quizzes `L02`, `L12`, `L20`, `L27` >= `70%`), gate advanced subtabs/Atlases/Peeler modes (`Endings Only` & `Naked` require `Lv.3`), surface a 3-step Day-1 Onboarding modal + built-in `🧭 User Map` modal + `Daily 3-Step Checklist`, and pair every lock banner with two zero-friction escapes: a **4-question `⚡ Quick Skip-Level Test` (`>= 3/4`)** and an instant **`🔓 Explorer Mode`** override. Always keep mobile header chrome tight by placing `🧭 Map` beside `⚙ Routine` in `.habit-banner` rather than crowding the `390px` top bar.
+
+---
+
+### 6.8 Minimum-Vertical-Height Markdown Table Engineering: Dual Chromium & Native Android Markwon Row-Height Minimization
+
+- **Mathematical Formulation of Rendered Table Height ($H_{\text{table}}$)**:
+  - Across $R$ rows and $N$ columns, rendered vertical table height is governed by:
+    $$H_{\text{table}} = H_{\text{hdr}} + \sum_{r=1}^{R} \left( 2 P_y + \max_{c \in 1..N} \left[ \sum_{s=1}^{B_{r,c}+1} \left\lceil \frac{\text{Len}(T_{r,c,s}) \cdot \bar{w}_{\text{glyph}}}{W_c - 2 P_x} \right\rceil \right] \cdot \text{lh} \right)$$
+  - *Dual-Engine Column Width Divergence*:
+    - **Chromium / Web Preview (`doc_viewer.html`, VS Code)**: Allocates $W_c \propto \max(1.12 H_c, \bar{C}_c)^{0.72}$, where inherited `line-height: 1.65` and `padding: 10px 14px` inject `20px + 9px/line` of empty vertical air.
+    - **Native Android Markwon (Zettel Notes, Markor, Obsidian)**: Ignores HTML/CSS styles and slices canvas width equally ($W_c = W / N$). Adding two skinny 6-char badge columns (`For`, `Priority`) to a 3-column prose table (`N: 3 -> 5`) steals `40%` of the mobile screen (`157px/col -> 94px/col`), exploding wrapped line counts by `2.4x–4x`.
+- **The 5-Lever Minimum-Vertical-Height Solution (`-80%` to `-89%` Vertical Space Reduction)**:
+  1. **Zero Non-Scriptural `<br>` Cell Stacking**: Eliminate `<br>` tags inside English/Roman cells (preserving `<br>` strictly for Arabic/Urdu scriptural verse-translation pairs via Unicode range guard `[\u0600-\u06FF...]`), collapsing vertical stacks into inline ` · ` clauses.
+  2. **Skinny-Column Consolidation (`3–4` Balanced Columns)**: Fold short `#`, `Qty`, `Owner`, `Priority`, and `Format` tokens directly into the primary identifier column (`**Product** (\`2 btl\`·👫🔴D1)`).
+  3. **Header-Only Schema Labels**: Move repeated per-row bold field prefixes (`**Spec:**`, `**Swap:**`, `**Budget:**`) once into the header row (`Key Spec · Swap · Halal/TTC` and `3-Tier Brands (B · M · P)`).
+  4. **Stopword-Clean Telegraphic Compression**: Condense verbose narrative cells to natural clause boundaries without dangling prepositions, targeting `~1.0–1.2` lines/row on index/price tables and `~2.0` lines/row on dense clinical tables.
+  5. **Compact Portal Viewer CSS**: Set `.markdown-body table { font-size: 12.8px; line-height: 1.26; }`, `th { padding: 5px 9px; }`, `td { padding: 4px 9px; vertical-align: middle; }`, and `.doc-container { max-width: 1080px; }` in `doc_viewer.html`, paired with `optimize_all_markdown_tables.py --apply-all` and `--stats`.

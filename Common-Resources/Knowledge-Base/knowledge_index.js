@@ -4,7 +4,7 @@ window.KNOWLEDGE_INDEX = {
   "masterIndex": "Common-Resources/LESSONS_AND_LEARNINGS.md",
   "domainCount": 8,
   "totalChapters": 48,
-  "totalSubsections": 445,
+  "totalSubsections": 446,
   "domains": [
     {
       "file": "01-PWA-Mobile-UX.md",
@@ -1624,8 +1624,8 @@ window.KNOWLEDGE_INDEX = {
       "title": "📄 Domain 4: Automated Document Engineering, Office OpenXML & Executive Publishing",
       "domainCode": "04",
       "chapterCount": 6,
-      "subsectionCount": 111,
-      "sizeKB": 225.2,
+      "subsectionCount": 112,
+      "sizeKB": 227.9,
       "chapters": [
         {
           "num": 1,
@@ -2332,6 +2332,12 @@ window.KNOWLEDGE_INDEX = {
               "title": "Full-Corpus Semantic Wisdom Mining & Pure-Urdu RTL OpenXML Publishing (`04-Fatawa-Project` — Hikmat-e-Razaviya)",
               "slug": "67-full-corpus-semantic-wisdom-mining--pure-urdu-rtl-openxml-publishing-04-fatawa-project--hikmat-e-razaviya",
               "snippet": "Sliding Page-Overlap Windows for Cross-Page Ordered Manifestos:"
+            },
+            {
+              "id": "6.8",
+              "title": "Minimum-Vertical-Height Markdown Table Engineering: Dual Chromium & Native Android Markwon Row-Height Minimization",
+              "slug": "68-minimum-vertical-height-markdown-table-engineering-dual-chromium--native-android-markwon-row-height-minimization",
+              "snippet": "Mathematical Formulation of Rendered Table Height ($H_{\\text{table}}$):"
             }
           ]
         }
