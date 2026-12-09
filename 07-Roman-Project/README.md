@@ -70,7 +70,7 @@ The **Roman Urdu Publishing Division** preserves classical Hanafi jurisprudence 
 ├── scripts/
 │   └── compile_web_library.py             # Semantic Markdown AST, Stitcher, BiDi & Footnote Compiler
 ├── tests/
-│   └── test_web_reader.py                 # 55-Gate Verification Suite + V8 Dual-Script Search Tests
+│   └── test_web_reader.py                 # 61-Gate Verification Suite + Linguistic Accuracy Tests
 ├── 01-Ghalat-Fehmiyan/                    # 📕 Book 1: Ghalat Fehmiyan Aur Unki Islaah (185 Topics)
 ├── 02-Qareena-e-Zindagi/                  # 📗 Book 2: Qareena-e-Zindagi (131 Chapters)
 ├── 03-Bahar-e-Shariat-Part-16/            # 📘 Book 3: Bahar-e-Shariat Part 16 (47 Chapters)
@@ -87,7 +87,7 @@ cd "c:\Users\Shop PC 2\OneDrive\Desktop\Antigravity Files\07-Roman-Project"
 py -3.13 scripts/compile_web_library.py
 ```
 
-### Run Automated Web Reader Verification (55 Gates):
+### Run Automated Web Reader Verification (61 Gates):
 ```powershell
 cd "c:\Users\Shop PC 2\OneDrive\Desktop\Antigravity Files\07-Roman-Project"
 py -3.13 tests/test_web_reader.py
@@ -103,6 +103,6 @@ py -3.13 deploy_github.py
 
 ## 🛡️ 5. Automated Quality & Verification Status
 
-- **Web Reader & V8 Search Test Suite**: **55 / 55 checks passing ($100\%$ PASS rate)** (`0` Markdown leaks, `0` PUA leaks, `0` unwrapped inline Arabic runs across `3,131` BiDi spans, `1,885` scoped footnotes with `0` orphan refs).
+- **Web Reader & V8 Search Test Suite**: **61 / 61 checks passing ($100\%$ PASS rate)** (`0` Markdown leaks, `0` PUA glyphs across all 4 books, `0` foreign-script/macron leaks, `0` $\ge 4$-char Abjad consonant leaks, `0` unwrapped inline Arabic runs across `3,136+` BiDi spans, `1,885` scoped footnotes with `0` orphan refs).
 - **Node.js Compilation Integrity**: `node --check` verified with `0` syntax errors across `js/search.js`, `js/app.js`, `sw.js`, and `data/library_catalog.js`.
 - **Strict Zero-Music Jurisprudence**: Procedural synthetic Web Audio clicks/chimes only (`0` musical tracks).

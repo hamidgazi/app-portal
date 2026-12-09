@@ -4,7 +4,7 @@ window.KNOWLEDGE_INDEX = {
   "masterIndex": "Common-Resources/LESSONS_AND_LEARNINGS.md",
   "domainCount": 8,
   "totalChapters": 48,
-  "totalSubsections": 443,
+  "totalSubsections": 444,
   "domains": [
     {
       "file": "01-PWA-Mobile-UX.md",
@@ -1029,8 +1029,8 @@ window.KNOWLEDGE_INDEX = {
       "title": "📖 Domain 3: Scriptural Corpus Linguistics, Classical Islamic Lexicography & Digital Libraries",
       "domainCode": "03",
       "chapterCount": 8,
-      "subsectionCount": 87,
-      "sizeKB": 218.9,
+      "subsectionCount": 88,
+      "sizeKB": 221.4,
       "chapters": [
         {
           "num": 1,
@@ -1607,6 +1607,12 @@ window.KNOWLEDGE_INDEX = {
               "title": "Parallel Urdu + Roman Bilingual OCR Extraction, Zero-Jump Mode Switching & Cross-Variant Urdu KWIC Highlighting (`07-Roman-Project v2.5` — *Islami Zindagi*)",
               "slug": "831-parallel-urdu--roman-bilingual-ocr-extraction-zero-jump-mode-switching--cross-variant-urdu-kwic-highlighting-07-roman-project-v25--islami-zindagi",
               "snippet": "Dual-Script Vision Extraction & Post-OCR Boundary Auditing for InPage PUA PDFs:"
+            },
+            {
+              "id": "8.32",
+              "title": "Decoupled Glossary-Injected Neural Romanization, Context-Window Abjad Curing & Homograph Collision Defense (`07-Roman-Project v2.6`)",
+              "slug": "832-decoupled-glossary-injected-neural-romanization-context-window-abjad-curing--homograph-collision-defense-07-roman-project-v26",
+              "snippet": "Why Coupled Vision OCR + Romanization Degrades Accuracy (and How Decoupling Fixes It):"
             }
           ]
         }

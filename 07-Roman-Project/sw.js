@@ -1,5 +1,5 @@
-/* Roman Urdu Islamic Library — Offline-First Service Worker v2.5.0 */
-const CACHE_NAME = "roman-islamic-library-v2.5.0";
+/* Roman Urdu Islamic Library — Offline-First Service Worker v2.6.0 */
+const CACHE_NAME = "roman-islamic-library-v2.6.0";
 const PRECACHE_ASSETS = [
   "./",
   "./index.html",
