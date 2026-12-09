@@ -3,7 +3,7 @@
   "masterIndex": "Common-Resources/LESSONS_AND_LEARNINGS.md",
   "domainCount": 8,
   "totalChapters": 48,
-  "totalSubsections": 444,
+  "totalSubsections": 445,
   "domains": [
     {
       "file": "01-PWA-Mobile-UX.md",
@@ -2825,8 +2825,8 @@
       "title": "🔐 Domain 7: Serverless Security, Celestial Ephemeris & Precision Physiology",
       "domainCode": "07",
       "chapterCount": 4,
-      "subsectionCount": 21,
-      "sizeKB": 55.8,
+      "subsectionCount": 22,
+      "sizeKB": 58.5,
       "chapters": [
         {
           "num": 1,
@@ -2979,6 +2979,12 @@
               "title": "Veteran Non-Procedural Facial Dermatology & Automated Operation-Leak Guardrails (`09-Dermatology-Health-Guide v3.0`)",
               "slug": "48-veteran-non-procedural-facial-dermatology--automated-operation-leak-guardrails-09-dermatology-health-guide-v30",
               "snippet": "Differential Look-Alike Triage Before Active Prescribing:"
+            },
+            {
+              "id": "4.9",
+              "title": "60-Permutation Dynamic Nutrition Scaling, Script-Safe HTML Table Regexes & Grouped Landscape Spreads (`11-Sustainable-Weight-Gain-Guide v6.0`)",
+              "slug": "49-60-permutation-dynamic-nutrition-scaling-script-safe-html-table-regexes--grouped-landscape-spreads-11-sustainable-weight-gain-guide-v60",
+              "snippet": "Single Unified 5-Tier x 3-Schedule x 4-Diet-Mode Engine (Eliminating Stage+Bracket Double-Counting):"
             }
           ]
         }

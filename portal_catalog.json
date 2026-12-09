@@ -1,7 +1,7 @@
 {
   "version": "2.6.0",
   "lastUpdated": "Antigravity Files",
-  "totalApps": 41,
+  "totalApps": 42,
   "coreApps": 27,
   "categories": [
     "Islamic & Faith",
@@ -9,7 +9,8 @@
     "Health & Nutrition",
     "Windows Workstation",
     "Android Native & Systems",
-    "Knowledge & Engineering"
+    "Knowledge & Engineering",
+    "Discovered Tools"
   ],
   "apps": [
     {
@@ -609,11 +610,11 @@
     },
     {
       "id": "11-Sustainable-Weight-Gain-Guide__Weight_Gain_Dashboard_html",
-      "title": "Sustainable Weight Gain Cockpit v5.0",
+      "title": "Sustainable Weight Gain Cockpit v6.0",
       "category": "Health & Nutrition",
       "icon": "🥗",
-      "badge": "v5.0 Seasonal Cockpit",
-      "description": "Digestion-first 5-part transformation cockpit with 4-Season Indian mode, sick-day protocol, lactose-light swaps, SVG weight trend advisor, 16 superfoods & calisthenics.",
+      "badge": "v6.0 Offline PWA",
+      "description": "Offline-first PWA cockpit with 60-permutation dynamic 5-Tier menus (Halal/Eggetarian/Lactose-Light), 4-Season & Sick-Day modes, Tap-to-Eat meter, 6'0\" Smart Session Coach, Daylight theme & Ctrl+K search.",
       "tags": [
         "nutrition",
         "weight-gain",
@@ -622,7 +623,11 @@
         "macros",
         "health",
         "fitness",
-        "halal"
+        "halal",
+        "eggetarian",
+        "hypertrophy",
+        "pwa",
+        "offline"
       ],
       "primary": true,
       "isSubTool": false,
@@ -982,6 +987,23 @@
       "relPath": "Common-Resources/WhatsApp-Gate-Kit/WHATSAPP_GATE_TEMPLATE.html",
       "portalHref": "./Common-Resources/WhatsApp-Gate-Kit/WHATSAPP_GATE_TEMPLATE.html",
       "serverHref": "./Common-Resources/WhatsApp-Gate-Kit/WHATSAPP_GATE_TEMPLATE.html"
+    },
+    {
+      "id": "11-Sustainable-Weight-Gain-Guide__index_html",
+      "title": "Sustainable Weight Gain Cockpit v6.0",
+      "category": "Discovered Tools",
+      "icon": "📄",
+      "badge": "11-Sustainable-Weight-Gain-Guide",
+      "description": "HTML application located in 11-Sustainable-Weight-Gain-Guide.",
+      "tags": [
+        "11-sustainable-weight-gain-guide",
+        "index.html"
+      ],
+      "primary": false,
+      "isSubTool": true,
+      "relPath": "11-Sustainable-Weight-Gain-Guide/index.html",
+      "portalHref": "./11-Sustainable-Weight-Gain-Guide/index.html",
+      "serverHref": "./11-Sustainable-Weight-Gain-Guide/index.html"
     }
   ]
 }
