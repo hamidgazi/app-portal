@@ -379,6 +379,166 @@
       border-color: var(--accent-gold);
     }
 
+    /* View Mode & Price Sort Bar */
+    .view-sort-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .mode-sort-btn {
+      min-height: 48px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+      touch-action: manipulation;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 0 10px;
+      text-align: center;
+    }
+
+    .mode-sort-btn.is-highlighted {
+      border-color: var(--accent-gold);
+      background: var(--accent-gold-soft);
+      color: var(--accent-gold);
+    }
+
+    /* Clean 4-Column Price-Only Table View */
+    .price-only-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+    }
+
+    .price-table-wrap {
+      overflow-x: auto;
+      width: 100%;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .price-only-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    .price-only-table th {
+      background: var(--bg-elevated);
+      color: var(--accent-gold);
+      text-align: left;
+      padding: 12px 10px;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      border-bottom: 1px solid var(--border-subtle);
+      white-space: nowrap;
+    }
+
+    .price-only-table th.col-num,
+    .price-only-table td.col-num {
+      width: 44px;
+      text-align: center;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .price-only-table th.col-price,
+    .price-only-table td.col-price {
+      text-align: right;
+      white-space: nowrap;
+      font-weight: 800;
+      color: var(--accent-gold);
+      padding-right: 14px;
+    }
+
+    .price-row {
+      border-bottom: 1px solid var(--border-subtle);
+      cursor: pointer;
+      user-select: none;
+      touch-action: manipulation;
+      transition: background 0.12s ease, opacity 0.12s ease;
+    }
+
+    .price-row:hover {
+      background: var(--bg-elevated);
+    }
+
+    .price-row td {
+      padding: 11px 10px;
+      vertical-align: middle;
+      min-height: 48px;
+    }
+
+    .price-row.is-checked {
+      opacity: 0.58;
+    }
+
+    .price-row.is-checked .po-prod-title {
+      text-decoration: line-through;
+      color: var(--text-secondary);
+    }
+
+    .po-prod-cell {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .po-mini-check {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 2px solid var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #08120e;
+      flex-shrink: 0;
+    }
+
+    .price-row.is-checked .po-mini-check {
+      background: var(--accent-emerald);
+      border-color: var(--accent-emerald);
+    }
+
+    .po-prod-title {
+      font-weight: 700;
+      color: var(--text-primary);
+      display: block;
+      line-height: 1.3;
+    }
+
+    .po-prod-qty {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+    }
+
+    .po-brand-text {
+      color: var(--text-secondary);
+      font-size: 0.81rem;
+      line-height: 1.3;
+    }
+
+    .price-total-footer td {
+      background: var(--bg-elevated);
+      font-weight: 800;
+      padding: 13px 10px;
+      border-top: 2px solid var(--accent-gold);
+    }
+
     /* Discreet Hidden Banner */
     .discreet-notice-card {
       background: var(--bg-surface);
@@ -935,6 +1095,16 @@
         <button type="button" id="btnClearSearch" class="clear-search-btn" aria-label="Clear search">✕</button>
       </div>
 
+      <!-- View Mode (Detailed vs Price-Only) & Price Sort Controls -->
+      <div class="view-sort-bar">
+        <button type="button" id="btnViewModeToggle" class="mode-sort-btn" aria-pressed="false">
+          <span id="viewModeLabel">💰 Price-Only List</span>
+        </button>
+        <button type="button" id="btnSortOrderToggle" class="mode-sort-btn">
+          <span id="sortOrderLabel">📂 Sort: By Category</span>
+        </button>
+      </div>
+
       <!-- Row 1: Owner + Status + Priority -->
       <div class="chip-scroll" id="ownerPriorityBar">
         <button type="button" class="filter-chip active" data-filter-group="owner" data-val="all">All Users</button>
@@ -1028,7 +1198,9 @@
         tier: "newlywed_kit_tier_v1",
         theme: "newlywed_kit_theme_v1",
         sound: "newlywed_kit_sound_v1",
-        discreet: "newlywed_kit_discreet_v1"
+        discreet: "newlywed_kit_discreet_v1",
+        viewMode: "newlywed_kit_viewmode_v1",
+        sortOrder: "newlywed_kit_sortorder_v1"
       };
 
       const appState = {
@@ -1036,6 +1208,8 @@
         customItems: [],
         expandedMap: {},
         selectedTier: "mid",
+        viewMode: "detailed", /* "detailed" | "price_only" */
+        sortOrder: "category", /* "category" | "price_asc" | "price_desc" */
         ownerFilter: "all",
         priorityFilter: "all",
         statusFilter: "all",
@@ -1113,6 +1287,14 @@
         const savedSound = localStorage.getItem(STORAGE_KEYS.sound);
         if (savedSound !== null) {
           appState.soundEnabled = savedSound === "true";
+        }
+        const savedView = localStorage.getItem(STORAGE_KEYS.viewMode);
+        if (savedView === "detailed" || savedView === "price_only") {
+          appState.viewMode = savedView;
+        }
+        const savedSort = localStorage.getItem(STORAGE_KEYS.sortOrder);
+        if (savedSort === "category" || savedSort === "price_asc" || savedSort === "price_desc") {
+          appState.sortOrder = savedSort;
         }
         /* Discreet Mode defaults strictly to ON (true) on every fresh load unless explicitly toggled in session */
         const savedDiscreet = sessionStorage.getItem(STORAGE_KEYS.discreet);
@@ -1245,6 +1427,65 @@
         return "₹" + Number(num || 0).toLocaleString("en-IN");
       }
 
+      function getItemPrice(item, tierKey) {
+        if (item.tiers && item.tiers[tierKey]) {
+          return Number(item.tiers[tierKey].price) || 0;
+        }
+        return Number(item.customPrice) || 0;
+      }
+
+      function getItemBrand(item, tierKey) {
+        if (item.tiers && item.tiers[tierKey]) {
+          return item.tiers[tierKey].brand;
+        }
+        return item.customBrand || "Personal Selection";
+      }
+
+      function sortProductList(items, tierKey, sortMode) {
+        const arr = items.slice();
+        if (sortMode === "price_asc") {
+          arr.sort(function (a, b) {
+            const diff = getItemPrice(a, tierKey) - getItemPrice(b, tierKey);
+            return diff !== 0 ? diff : a.name.localeCompare(b.name);
+          });
+        } else if (sortMode === "price_desc") {
+          arr.sort(function (a, b) {
+            const diff = getItemPrice(b, tierKey) - getItemPrice(a, tierKey);
+            return diff !== 0 ? diff : a.name.localeCompare(b.name);
+          });
+        }
+        return arr;
+      }
+
+      function syncViewAndSortButtonsUI() {
+        const btnView = document.getElementById("btnViewModeToggle");
+        const lblView = document.getElementById("viewModeLabel");
+        const btnSort = document.getElementById("btnSortOrderToggle");
+        const lblSort = document.getElementById("sortOrderLabel");
+        const catBar = document.getElementById("categoryFilterBar");
+
+        if (btnView && lblView) {
+          const isPriceOnly = appState.viewMode === "price_only";
+          btnView.classList.toggle("is-highlighted", isPriceOnly);
+          btnView.setAttribute("aria-pressed", String(isPriceOnly));
+          lblView.textContent = isPriceOnly ? "💰 Price-Only: ON" : "💰 Price-Only List";
+        }
+        if (btnSort && lblSort) {
+          const s = appState.sortOrder;
+          btnSort.classList.toggle("is-highlighted", s !== "category");
+          if (s === "price_asc") {
+            lblSort.textContent = "⬆️ Price: Low → High";
+          } else if (s === "price_desc") {
+            lblSort.textContent = "⬇️ Price: High → Low";
+          } else {
+            lblSort.textContent = "📂 Sort: By Category";
+          }
+        }
+        if (catBar) {
+          catBar.style.display = appState.viewMode === "price_only" ? "none" : "flex";
+        }
+      }
+
       /* 5. Rendering & Filtering Module */
       function renderCategoryPills() {
         const bar = document.getElementById("categoryFilterBar");
@@ -1334,6 +1575,55 @@
         }
 
         const tierKey = appState.selectedTier;
+
+        /* MODE A: CLEAN 4-COLUMN PRICE-ONLY LIST (#, Product + Qty, Brand Pick, Price ₹) */
+        if (appState.viewMode === "price_only") {
+          const effectiveSort = appState.sortOrder === "category" ? "price_asc" : appState.sortOrder;
+          const sortedFlat = sortProductList(filtered, tierKey, effectiveSort);
+          let sumVisible = 0;
+          let sumUnchecked = 0;
+
+          let tableHtml = '<section class="price-only-card" aria-label="Price-Sorted Product List">';
+          tableHtml += '<div class="price-table-wrap"><table class="price-only-table">';
+          tableHtml += "<thead><tr>";
+          tableHtml += '<th class="col-num">#</th>';
+          tableHtml += "<th>Product &amp; Qty</th>";
+          tableHtml += "<th>Brand Pick</th>";
+          tableHtml += '<th class="col-price">Price (₹)</th>';
+          tableHtml += "</tr></thead><tbody>";
+
+          sortedFlat.forEach(function (item, idx) {
+            const isChecked = Boolean(appState.checkedMap[item.id]);
+            const pr = getItemPrice(item, tierKey);
+            const br = getItemBrand(item, tierKey);
+            sumVisible += pr;
+            if (!isChecked) sumUnchecked += pr;
+
+            tableHtml += '<tr class="price-row' + (isChecked ? " is-checked" : "") + '" data-action="toggle-price-row" data-item-id="' + escapeHtml(item.id) + '">';
+            tableHtml += '<td class="col-num">' + (idx + 1) + "</td>";
+            tableHtml += "<td>";
+            tableHtml += '<div class="po-prod-cell">';
+            tableHtml += '<span class="po-mini-check" aria-hidden="true">' + (isChecked ? "✓" : "") + "</span>";
+            tableHtml += "<div>";
+            tableHtml += '<span class="po-prod-title">' + escapeHtml(item.name) + "</span>";
+            tableHtml += '<span class="po-prod-qty">' + escapeHtml(item.qty) + "</span>";
+            tableHtml += "</div></div></td>";
+            tableHtml += '<td class="po-brand-text">' + escapeHtml(br) + "</td>";
+            tableHtml += '<td class="col-price">' + formatINR(pr) + "</td>";
+            tableHtml += "</tr>";
+          });
+
+          tableHtml += '<tr class="price-total-footer">';
+          tableHtml += '<td class="col-num">—</td>';
+          tableHtml += "<td>Total (" + sortedFlat.length + " Products)</td>";
+          tableHtml += '<td class="po-brand-text">To Buy: ' + formatINR(sumUnchecked) + "</td>";
+          tableHtml += '<td class="col-price">' + formatINR(sumVisible) + "</td>";
+          tableHtml += "</tr>";
+          tableHtml += "</tbody></table></div></section>";
+          container.innerHTML = tableHtml;
+          return;
+        }
+
         const prioNames = {
           day1: "🔴 Day-1 Must",
           week1: "🟡 Week-1 Core",
@@ -1345,6 +1635,93 @@
           Him: "🤵 Groom"
         };
 
+        function renderDetailedCard(item, rankPrefix) {
+          const isChecked = Boolean(appState.checkedMap[item.id]);
+          const isExpanded = Boolean(appState.expandedMap[item.id]);
+          const tierObj = { brand: getItemBrand(item, tierKey), price: getItemPrice(item, tierKey) };
+          let cardHtml = "";
+
+          cardHtml += '<article class="product-card' + (isChecked ? " is-checked" : "") + (isExpanded ? " is-expanded" : "") + '" data-item-id="' + escapeHtml(item.id) + '">';
+          cardHtml += '<div class="card-top-row">';
+          cardHtml += '<div class="check-zone" data-action="toggle-check" role="checkbox" aria-checked="' + String(isChecked) + '" tabindex="0" aria-label="Mark ' + escapeHtml(item.name) + ' as purchased">';
+          cardHtml += '<div class="check-box-ui">' + (isChecked ? "✓" : "") + "</div>";
+          cardHtml += "</div>";
+
+          cardHtml += '<div class="card-summary-zone" data-action="toggle-expand">';
+          cardHtml += '<div class="card-title-line">';
+          cardHtml += '<h3 class="product-name">' + (rankPrefix ? escapeHtml(rankPrefix) + " " : "") + escapeHtml(item.name) + "</h3>";
+          cardHtml += '<span class="price-tag">' + formatINR(tierObj.price) + "</span>";
+          cardHtml += "</div>";
+
+          cardHtml += '<div class="badges-row">';
+          cardHtml += '<span class="mini-badge owner-' + escapeHtml(item.owner) + '">' + escapeHtml(ownerNames[item.owner] || item.owner) + "</span>";
+          cardHtml += '<span class="mini-badge prio-' + escapeHtml(item.priority) + '">' + escapeHtml(prioNames[item.priority] || "Core") + "</span>";
+          cardHtml += '<span class="mini-badge">Qty: ' + escapeHtml(item.qty) + "</span>";
+          cardHtml += "</div>";
+
+          cardHtml += '<div class="active-brand-preview">';
+          cardHtml += '<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">🏷️ ' + escapeHtml(tierObj.brand) + "</span>";
+          cardHtml += '<span class="expand-hint">' + (isExpanded ? "Hide specs ▲" : "Specs &amp; 3 Tiers ▼") + "</span>";
+          cardHtml += "</div>";
+          cardHtml += "</div></div>";
+
+          cardHtml += '<div class="card-details-drawer">';
+          cardHtml += '<div class="detail-grid">';
+          if (item.spec) {
+            cardHtml += '<div class="detail-item"><strong>🔬 Clinical / Expert Spec:</strong> ' + escapeHtml(item.spec) + "</div>";
+          }
+          if (item.swap_note) {
+            cardHtml += '<div class="detail-item"><strong>🔄 Skin/Hair Swap &amp; Usage Tip:</strong> ' + escapeHtml(item.swap_note) + "</div>";
+          }
+          if (item.halal_wudu) {
+            cardHtml += '<div class="detail-item"><strong>🕌 Halal / Wudu / Ghusl Note:</strong> ' + escapeHtml(item.halal_wudu) + "</div>";
+          }
+          if (item.ttc_safety) {
+            cardHtml += '<div class="detail-item"><strong>🤰 Conception / Pregnancy (TTC) Safety:</strong> ' + escapeHtml(item.ttc_safety) + "</div>";
+          }
+          cardHtml += "</div>";
+
+          if (item.tiers) {
+            cardHtml += '<div class="tiers-comparison">';
+            [
+              ["budget", "Smart Budget"],
+              ["mid", "Mid-Clinical ⭐"],
+              ["premium", "Premium Trousseau"]
+            ].forEach(function (pair) {
+              const tCode = pair[0];
+              const tTitle = pair[1];
+              const tInfo = item.tiers[tCode];
+              const selCls = tCode === tierKey ? " selected-tier" : "";
+              cardHtml += '<div class="tier-box' + selCls + '">';
+              cardHtml += '<div class="tier-box-hdr"><span>' + escapeHtml(tTitle) + "</span><span>" + formatINR(tInfo.price) + "</span></div>";
+              cardHtml += "<div>" + escapeHtml(tInfo.brand) + "</div>";
+              cardHtml += "</div>";
+            });
+            cardHtml += "</div>";
+          }
+
+          if (item.isCustom) {
+            cardHtml += '<button type="button" class="delete-custom-btn" data-action="delete-custom" data-custom-id="' + escapeHtml(item.id) + '">🗑️ Remove Custom Item</button>';
+          }
+
+          cardHtml += "</div></article>";
+          return cardHtml;
+        }
+
+        /* MODE B1: DETAILED CARDS FLAT-SORTED BY PRICE */
+        if (appState.sortOrder !== "category") {
+          const sortedCards = sortProductList(filtered, tierKey, appState.sortOrder);
+          const dirTitle = appState.sortOrder === "price_asc" ? "Sorted by Price: Low → High" : "Sorted by Price: High → Low";
+          let flatHtml = '<section class="category-block"><div class="category-header"><div class="category-title-wrap"><span>💰</span><h2>' + escapeHtml(dirTitle) + '</h2></div><span class="category-count-pill">' + sortedCards.length + " Items</span></div>";
+          sortedCards.forEach(function (item, idx) {
+            flatHtml += renderDetailedCard(item, "#" + (idx + 1));
+          });
+          flatHtml += "</section>";
+          container.innerHTML = flatHtml;
+          return;
+        }
+
+        /* MODE B2: DETAILED CARDS GROUPED BY 12 CATEGORIES */
         let outHtml = "";
         rawData.categories.forEach(function (cat) {
           if (appState.discreetMode && cat.sensitive) return;
@@ -1360,75 +1737,7 @@
           outHtml += '<p class="category-desc">' + escapeHtml(cat.summary) + "</p>";
 
           catItems.forEach(function (item) {
-            const isChecked = Boolean(appState.checkedMap[item.id]);
-            const isExpanded = Boolean(appState.expandedMap[item.id]);
-            const tierObj = item.tiers ? item.tiers[tierKey] : { brand: item.customBrand || "Custom Personal Item", price: item.customPrice || 0 };
-
-            outHtml += '<article class="product-card' + (isChecked ? " is-checked" : "") + (isExpanded ? " is-expanded" : "") + '" data-item-id="' + escapeHtml(item.id) + '">';
-            outHtml += '<div class="card-top-row">';
-            outHtml += '<div class="check-zone" data-action="toggle-check" role="checkbox" aria-checked="' + String(isChecked) + '" tabindex="0" aria-label="Mark ' + escapeHtml(item.name) + ' as purchased">';
-            outHtml += '<div class="check-box-ui">' + (isChecked ? "✓" : "") + "</div>";
-            outHtml += "</div>";
-
-            outHtml += '<div class="card-summary-zone" data-action="toggle-expand">';
-            outHtml += '<div class="card-title-line">';
-            outHtml += '<h3 class="product-name">' + escapeHtml(item.name) + "</h3>";
-            outHtml += '<span class="price-tag">' + formatINR(tierObj.price) + "</span>";
-            outHtml += "</div>";
-
-            outHtml += '<div class="badges-row">';
-            outHtml += '<span class="mini-badge owner-' + escapeHtml(item.owner) + '">' + escapeHtml(ownerNames[item.owner] || item.owner) + "</span>";
-            outHtml += '<span class="mini-badge prio-' + escapeHtml(item.priority) + '">' + escapeHtml(prioNames[item.priority] || "Core") + "</span>";
-            outHtml += '<span class="mini-badge">Qty: ' + escapeHtml(item.qty) + "</span>";
-            outHtml += "</div>";
-
-            outHtml += '<div class="active-brand-preview">';
-            outHtml += '<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">🏷️ ' + escapeHtml(tierObj.brand) + "</span>";
-            outHtml += '<span class="expand-hint">' + (isExpanded ? "Hide specs ▲" : "Specs &amp; 3 Tiers ▼") + "</span>";
-            outHtml += "</div>";
-            outHtml += "</div></div>";
-
-            /* Details Drawer */
-            outHtml += '<div class="card-details-drawer">';
-            outHtml += '<div class="detail-grid">';
-            if (item.spec) {
-              outHtml += '<div class="detail-item"><strong>🔬 Clinical / Expert Spec:</strong> ' + escapeHtml(item.spec) + "</div>";
-            }
-            if (item.swap_note) {
-              outHtml += '<div class="detail-item"><strong>🔄 Skin/Hair Swap &amp; Usage Tip:</strong> ' + escapeHtml(item.swap_note) + "</div>";
-            }
-            if (item.halal_wudu) {
-              outHtml += '<div class="detail-item"><strong>🕌 Halal / Wudu / Ghusl Note:</strong> ' + escapeHtml(item.halal_wudu) + "</div>";
-            }
-            if (item.ttc_safety) {
-              outHtml += '<div class="detail-item"><strong>🤰 Conception / Pregnancy (TTC) Safety:</strong> ' + escapeHtml(item.ttc_safety) + "</div>";
-            }
-            outHtml += "</div>";
-
-            if (item.tiers) {
-              outHtml += '<div class="tiers-comparison">';
-              [
-                ["budget", "Smart Budget"],
-                ["mid", "Mid-Clinical ⭐"],
-                ["premium", "Premium Trousseau"]
-              ].forEach(function (pair) {
-                const tCode = pair[0];
-                const tTitle = pair[1];
-                const tInfo = item.tiers[tCode];
-                const selCls = tCode === tierKey ? " selected-tier" : "";
-                outHtml += '<div class="tier-box' + selCls + '">';
-                outHtml += '<div class="tier-box-hdr"><span>' + escapeHtml(tTitle) + "</span><span>" + formatINR(tInfo.price) + "</span></div>";
-                outHtml += "<div>" + escapeHtml(tInfo.brand) + "</div>";
-                outHtml += "</div>";
-              });
-              outHtml += "</div>";
-            }
-
-            if (item.isCustom) {
-              outHtml += '<button type="button" class="delete-custom-btn" data-action="delete-custom" data-custom-id="' + escapeHtml(item.id) + '">🗑️ Remove Custom Item</button>';
-            }
-
-            outHtml += "</div></article>";
+            outHtml += renderDetailedCard(item, "");
           });
 
           outHtml += "</section>";
@@ -1438,8 +1747,56 @@
       }
 
       function initFilterAndListEventsModule() {
+        syncViewAndSortButtonsUI();
         renderCategoryPills();
         renderChecklist();
+
+        const btnViewMode = document.getElementById("btnViewModeToggle");
+        const btnSortOrder = document.getElementById("btnSortOrderToggle");
+
+        if (btnViewMode) {
+          btnViewMode.addEventListener("click", function () {
+            if (appState.viewMode === "detailed") {
+              appState.viewMode = "price_only";
+              appState.categoryFilter = "all";
+              if (appState.sortOrder === "category") {
+                appState.sortOrder = "price_asc";
+              }
+              showToast("💰 Price-Only View (Low → High)");
+            } else {
+              appState.viewMode = "detailed";
+              showToast("📋 Detailed Category View");
+            }
+            try {
+              localStorage.setItem(STORAGE_KEYS.viewMode, appState.viewMode);
+              localStorage.setItem(STORAGE_KEYS.sortOrder, appState.sortOrder);
+            } catch (e) {}
+            playMicroBlip("tap");
+            syncViewAndSortButtonsUI();
+            renderCategoryPills();
+            renderChecklist();
+          });
+        }
+
+        if (btnSortOrder) {
+          btnSortOrder.addEventListener("click", function () {
+            if (appState.viewMode === "price_only") {
+              appState.sortOrder = appState.sortOrder === "price_asc" ? "price_desc" : "price_asc";
+            } else {
+              if (appState.sortOrder === "category") {
+                appState.sortOrder = "price_asc";
+              } else if (appState.sortOrder === "price_asc") {
+                appState.sortOrder = "price_desc";
+              } else {
+                appState.sortOrder = "category";
+              }
+            }
+            try { localStorage.setItem(STORAGE_KEYS.sortOrder, appState.sortOrder); } catch (e) {}
+            playMicroBlip("tap");
+            syncViewAndSortButtonsUI();
+            renderChecklist();
+          });
+        }
 
         /* Tier buttons */
         const tierBtns = document.querySelectorAll(".tier-btn");
@@ -1536,6 +1893,22 @@
               return;
             }
 
+            const priceRow = ev.target.closest('[data-action="toggle-price-row"]');
+            if (priceRow) {
+              const rowItemId = priceRow.getAttribute("data-item-id");
+              const nextChecked = !appState.checkedMap[rowItemId];
+              if (nextChecked) {
+                appState.checkedMap[rowItemId] = true;
+                playMicroBlip("check");
+              } else {
+                delete appState.checkedMap[rowItemId];
+                playMicroBlip("uncheck");
+              }
+              saveChecked();
+              renderChecklist();
+              return;
+            }
+
             const checkZone = ev.target.closest('[data-action="toggle-check"]');
             if (checkZone) {
               const card = checkZone.closest(".product-card");
@@ -1602,6 +1975,25 @@
         const tierLabels = { budget: "Smart Budget", mid: "Mid-Clinical", premium: "Premium Trousseau" };
         if (remaining.length === 0) {
           return "💍 Newlywed Room Checklist: All visible items are purchased and ready!";
+        }
+        if (appState.viewMode === "price_only" || appState.sortOrder !== "category") {
+          const sMode = appState.sortOrder === "price_desc" ? "price_desc" : "price_asc";
+          const sortedRem = sortProductList(remaining, tierKey, sMode);
+          const dirLbl = sMode === "price_desc" ? "High → Low" : "Low → High";
+          let totalRem = 0;
+          let pLines = [
+            "💰 *Newlywed Room Price List* (" + tierLabels[tierKey] + " • " + dirLbl + ")",
+            ""
+          ];
+          sortedRem.forEach(function (i, idx) {
+            const pr = getItemPrice(i, tierKey);
+            const br = getItemBrand(i, tierKey);
+            totalRem += pr;
+            pLines.push((idx + 1) + ". " + i.name + " (" + i.qty + ") — " + br + " — *₹" + pr.toLocaleString("en-IN") + "*");
+          });
+          pLines.push("");
+          pLines.push("*Total Remaining (" + sortedRem.length + " items): ₹" + totalRem.toLocaleString("en-IN") + "*");
+          return pLines.join("\n");
         }
         let lines = [
           "💍 *Newlywed Room Shopping List* (" + tierLabels[tierKey] + " Tier)",
