@@ -36,6 +36,7 @@
       --radius-lg: 16px;
       --radius-md: 12px;
       --radius-pill: 999px;
+      --header-h: 64px;
     }
 
     html[data-theme="light"] {
@@ -616,10 +617,13 @@
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
       margin-bottom: 10px;
-      overflow: hidden;
-      transition: border-color 0.15s ease, opacity 0.15s ease;
-      content-visibility: auto;
-      contain-intrinsic-size: 0 118px;
+      overflow: clip;
+      transition: border-color 0.15s ease, opacity 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    .product-card.is-last-read {
+      border-color: var(--accent-gold);
+      box-shadow: 0 0 0 1px var(--accent-gold-soft), 0 6px 18px rgba(245, 196, 81, 0.12);
     }
 
     .product-card.is-checked {
@@ -627,10 +631,64 @@
       border-color: rgba(52, 211, 153, 0.32);
     }
 
+    .product-card.is-checked.is-last-read {
+      opacity: 0.88;
+      border-color: var(--accent-gold);
+    }
+
     .card-top-row {
       display: flex;
       align-items: stretch;
       min-height: 68px;
+      background: var(--bg-surface);
+      border-radius: var(--radius-lg);
+    }
+
+    .product-card.is-expanded .card-top-row {
+      position: sticky;
+      top: var(--header-h);
+      z-index: 20;
+      border-bottom: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+    }
+
+    .last-read-pill {
+      display: none;
+      font-size: 0.69rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--accent-gold-soft);
+      color: var(--accent-gold);
+      border: 1px solid rgba(245, 196, 81, 0.45);
+    }
+
+    .product-card.is-last-read .last-read-pill {
+      display: inline-block;
+    }
+
+    .drawer-collapse-btn {
+      width: 100%;
+      min-height: 48px;
+      margin-top: 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--accent-gold);
+      background: var(--accent-gold-soft);
+      color: var(--accent-gold);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+      touch-action: manipulation;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .drawer-collapse-btn:active {
+      transform: scale(0.98);
     }
 
     .check-zone {
@@ -1200,13 +1258,15 @@
         sound: "newlywed_kit_sound_v1",
         discreet: "newlywed_kit_discreet_v1",
         viewMode: "newlywed_kit_viewmode_v1",
-        sortOrder: "newlywed_kit_sortorder_v1"
+        sortOrder: "newlywed_kit_sortorder_v1",
+        lastRead: "newlywed_kit_lastread_v1"
       };
 
       const appState = {
         checkedMap: {},
         customItems: [],
         expandedMap: {},
+        lastReadId: null,
         selectedTier: "mid",
         viewMode: "detailed", /* "detailed" | "price_only" */
         sortOrder: "category", /* "category" | "price_asc" | "price_desc" */
@@ -1295,6 +1355,10 @@
         const savedSort = localStorage.getItem(STORAGE_KEYS.sortOrder);
         if (savedSort === "category" || savedSort === "price_asc" || savedSort === "price_desc") {
           appState.sortOrder = savedSort;
+        }
+        const savedLastRead = sessionStorage.getItem(STORAGE_KEYS.lastRead);
+        if (savedLastRead) {
+          appState.lastReadId = savedLastRead;
         }
         /* Discreet Mode defaults strictly to ON (true) on every fresh load unless explicitly toggled in session */
         const savedDiscreet = sessionStorage.getItem(STORAGE_KEYS.discreet);
@@ -1439,6 +1503,54 @@
           return item.tiers[tierKey].brand;
         }
         return item.customBrand || "Personal Selection";
+      }
+
+      function getHeaderHeight() {
+        const hdr = document.querySelector(".app-header");
+        return hdr ? Math.ceil(hdr.getBoundingClientRect().height) : 64;
+      }
+
+      function updateHeaderHeightVar() {
+        document.documentElement.style.setProperty("--header-h", getHeaderHeight() + "px");
+      }
+
+      function setLastReadCard(itemId) {
+        appState.lastReadId = itemId;
+        try {
+          sessionStorage.setItem(STORAGE_KEYS.lastRead, itemId);
+        } catch (e) {}
+        const container = document.getElementById("checklistContainer");
+        if (!container) return;
+        container.querySelectorAll(".product-card.is-last-read").forEach(function (el) {
+          el.classList.remove("is-last-read");
+        });
+        const target = container.querySelector('.product-card[data-item-id="' + itemId + '"]');
+        if (target) {
+          target.classList.add("is-last-read");
+        }
+      }
+
+      function pinCardBelowHeader(cardEl, behaviorMode) {
+        if (!cardEl) return;
+        const hdrH = getHeaderHeight();
+        const rect = cardEl.getBoundingClientRect();
+        const desiredTop = hdrH + 10;
+        if (Math.abs(rect.top - desiredTop) <= 8) return;
+        const targetY = Math.max(0, window.scrollY + rect.top - desiredTop);
+        window.scrollTo({ top: targetY, behavior: behaviorMode || "smooth" });
+      }
+
+      function updateCategoryDonePill(cardEl) {
+        const section = cardEl ? cardEl.closest(".category-block") : null;
+        if (!section) return;
+        const pill = section.querySelector(".category-count-pill");
+        const cards = section.querySelectorAll(".product-card");
+        if (!pill || cards.length === 0) return;
+        let done = 0;
+        cards.forEach(function (c) {
+          if (c.classList.contains("is-checked")) done += 1;
+        });
+        pill.textContent = done + "/" + cards.length + " Done";
       }
 
       function sortProductList(items, tierKey, sortMode) {
@@ -1638,10 +1750,11 @@
         function renderDetailedCard(item, rankPrefix) {
           const isChecked = Boolean(appState.checkedMap[item.id]);
           const isExpanded = Boolean(appState.expandedMap[item.id]);
+          const isLastRead = appState.lastReadId === item.id;
           const tierObj = { brand: getItemBrand(item, tierKey), price: getItemPrice(item, tierKey) };
           let cardHtml = "";
 
-          cardHtml += '<article class="product-card' + (isChecked ? " is-checked" : "") + (isExpanded ? " is-expanded" : "") + '" data-item-id="' + escapeHtml(item.id) + '">';
+          cardHtml += '<article class="product-card' + (isChecked ? " is-checked" : "") + (isExpanded ? " is-expanded" : "") + (isLastRead ? " is-last-read" : "") + '" data-item-id="' + escapeHtml(item.id) + '">';
           cardHtml += '<div class="card-top-row">';
           cardHtml += '<div class="check-zone" data-action="toggle-check" role="checkbox" aria-checked="' + String(isChecked) + '" tabindex="0" aria-label="Mark ' + escapeHtml(item.name) + ' as purchased">';
           cardHtml += '<div class="check-box-ui">' + (isChecked ? "✓" : "") + "</div>";
@@ -1657,6 +1770,7 @@
           cardHtml += '<span class="mini-badge owner-' + escapeHtml(item.owner) + '">' + escapeHtml(ownerNames[item.owner] || item.owner) + "</span>";
           cardHtml += '<span class="mini-badge prio-' + escapeHtml(item.priority) + '">' + escapeHtml(prioNames[item.priority] || "Core") + "</span>";
           cardHtml += '<span class="mini-badge">Qty: ' + escapeHtml(item.qty) + "</span>";
+          cardHtml += '<span class="last-read-pill">📍 Last Read</span>';
           cardHtml += "</div>";
 
           cardHtml += '<div class="active-brand-preview">';
@@ -1704,6 +1818,7 @@
             cardHtml += '<button type="button" class="delete-custom-btn" data-action="delete-custom" data-custom-id="' + escapeHtml(item.id) + '">🗑️ Remove Custom Item</button>';
           }
 
+          cardHtml += '<button type="button" class="drawer-collapse-btn" data-action="toggle-expand">▲ Done Reading — Collapse &amp; Keep Spot</button>';
           cardHtml += "</div></article>";
           return cardHtml;
         }
@@ -1747,6 +1862,8 @@
       }
 
       function initFilterAndListEventsModule() {
+        updateHeaderHeightVar();
+        window.addEventListener("resize", updateHeaderHeightVar);
         syncViewAndSortButtonsUI();
         renderCategoryPills();
         renderChecklist();
@@ -1905,7 +2022,29 @@
                 playMicroBlip("uncheck");
               }
               saveChecked();
-              renderChecklist();
+              if (appState.statusFilter === "todo") {
+                renderChecklist();
+              } else {
+                priceRow.classList.toggle("is-checked", nextChecked);
+                const miniChk = priceRow.querySelector(".po-mini-check");
+                if (miniChk) miniChk.textContent = nextChecked ? "✓" : "";
+                const pool = getAllActiveProducts();
+                updateDashboardStats(pool);
+                const footerBrand = listContainer.querySelector(".price-total-footer .po-brand-text");
+                if (footerBrand) {
+                  const visibleRows = listContainer.querySelectorAll(".price-row");
+                  const tierKey = appState.selectedTier;
+                  let sumUnchecked = 0;
+                  visibleRows.forEach(function (rEl) {
+                    const id = rEl.getAttribute("data-item-id");
+                    if (!appState.checkedMap[id]) {
+                      const obj = pool.find(function (p) { return p.id === id; });
+                      if (obj) sumUnchecked += getItemPrice(obj, tierKey);
+                    }
+                  });
+                  footerBrand.textContent = "To Buy: " + formatINR(sumUnchecked);
+                }
+              }
               return;
             }
 
@@ -1923,18 +2062,48 @@
                 playMicroBlip("uncheck");
               }
               saveChecked();
-              renderChecklist();
+              if (appState.statusFilter === "todo") {
+                renderChecklist();
+              } else {
+                card.classList.toggle("is-checked", nextState);
+                checkZone.setAttribute("aria-checked", String(nextState));
+                const box = checkZone.querySelector(".check-box-ui");
+                if (box) box.textContent = nextState ? "✓" : "";
+                updateDashboardStats(getAllActiveProducts());
+                updateCategoryDonePill(card);
+              }
               return;
             }
 
-            const summaryZone = ev.target.closest('[data-action="toggle-expand"]');
-            if (summaryZone) {
-              const card = summaryZone.closest(".product-card");
+            const expandTrigger = ev.target.closest('[data-action="toggle-expand"]');
+            if (expandTrigger) {
+              const card = expandTrigger.closest(".product-card");
               if (!card) return;
               const itemId = card.getAttribute("data-item-id");
-              appState.expandedMap[itemId] = !appState.expandedMap[itemId];
+              const isClosing = Boolean(appState.expandedMap[itemId]);
+              appState.expandedMap[itemId] = !isClosing;
               playMicroBlip("tap");
-              renderChecklist();
+              updateHeaderHeightVar();
+              setLastReadCard(itemId);
+
+              const hint = card.querySelector(".expand-hint");
+              if (isClosing) {
+                card.classList.remove("is-expanded");
+                if (hint) hint.textContent = "Specs & 3 Tiers ▼";
+                pinCardBelowHeader(card, "auto");
+              } else {
+                card.classList.add("is-expanded");
+                if (hint) hint.textContent = "Hide specs ▲";
+                const hdrH = getHeaderHeight();
+                const rect = card.getBoundingClientRect();
+                const dockH = 74;
+                if (rect.top < hdrH + 4) {
+                  pinCardBelowHeader(card, "auto");
+                } else if (rect.bottom > window.innerHeight - dockH && rect.top > hdrH + 140) {
+                  const nudge = Math.min(rect.top - hdrH - 12, rect.bottom - (window.innerHeight - dockH) + 16);
+                  if (nudge > 12) window.scrollBy({ top: nudge, behavior: "smooth" });
+                }
+              }
             }
           });
         }
