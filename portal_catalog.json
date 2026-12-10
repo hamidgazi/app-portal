@@ -1,8 +1,8 @@
 {
   "version": "2.6.0",
   "lastUpdated": "Antigravity Files",
-  "totalApps": 42,
-  "coreApps": 27,
+  "totalApps": 43,
+  "coreApps": 28,
   "categories": [
     "Islamic & Faith",
     "Productivity & Utilities",
@@ -182,6 +182,30 @@
       "relPath": "07-Roman-Project/islami-zindagi.html",
       "portalHref": "./07-Roman-Project/islami-zindagi.html",
       "serverHref": "./07-Roman-Project/islami-zindagi.html"
+    },
+    {
+      "id": "04-Fatawa-Project__output__malfuzaat_html",
+      "title": "Malfuzaat-e-Ala Hazrat Reader",
+      "category": "Islamic & Faith",
+      "icon": "🕌",
+      "badge": "Urdu + Roman • 4 Hissay",
+      "description": "Bilingual Urdu & verified Roman Urdu PWA reader of Al-Malfuz (Parts 1–4 + Muqaddamah) with Shortest-First word sorting, collapsible Takhreej references, and Inbox-Zero read tracking.",
+      "tags": [
+        "malfuzaat",
+        "malfuz",
+        "ala hazrat",
+        "urdu",
+        "roman",
+        "wisdom",
+        "qa",
+        "islamic",
+        "pwa"
+      ],
+      "primary": true,
+      "isSubTool": false,
+      "relPath": "04-Fatawa-Project/output/malfuzaat.html",
+      "portalHref": "./04-Fatawa-Project/output/malfuzaat.html",
+      "serverHref": "./04-Fatawa-Project/output/malfuzaat.html"
     },
     {
       "id": "08-Namaz-Prayer-Times__index_html",

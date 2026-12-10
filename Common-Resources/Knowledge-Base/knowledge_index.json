@@ -3,7 +3,7 @@
   "masterIndex": "Common-Resources/LESSONS_AND_LEARNINGS.md",
   "domainCount": 8,
   "totalChapters": 48,
-  "totalSubsections": 446,
+  "totalSubsections": 447,
   "domains": [
     {
       "file": "01-PWA-Mobile-UX.md",
@@ -1028,8 +1028,8 @@
       "title": "📖 Domain 3: Scriptural Corpus Linguistics, Classical Islamic Lexicography & Digital Libraries",
       "domainCode": "03",
       "chapterCount": 8,
-      "subsectionCount": 88,
-      "sizeKB": 222.6,
+      "subsectionCount": 89,
+      "sizeKB": 225.1,
       "chapters": [
         {
           "num": 1,
@@ -1612,6 +1612,12 @@
               "title": "Decoupled Glossary-Injected Neural Romanization, Context-Window Abjad Curing & Homograph Collision Defense (`07-Roman-Project v2.6`)",
               "slug": "832-decoupled-glossary-injected-neural-romanization-context-window-abjad-curing--homograph-collision-defense-07-roman-project-v26",
               "snippet": "Why Coupled Vision OCR + Romanization Degrades Accuracy (and How Decoupling Fixes It):"
+            },
+            {
+              "id": "8.33",
+              "title": "Page-Boundary Hissa Gating, Schema-Enforced Nested-Quote OCR & Diacritic-Agnostic Roman Leak Auditing (`04-Fatawa-Project` — *Malfuzaat-e-Ala Hazrat*)",
+              "slug": "833-page-boundary-hissa-gating-schema-enforced-nested-quote-ocr--diacritic-agnostic-roman-leak-auditing-04-fatawa-project--malfuzaat-e-ala-hazrat",
+              "snippet": "Preventing Leading bismillah Blocks From Attaching Across Hissa Dividers (safha_to_hissa First):"
             }
           ]
         }

@@ -1,0 +1,1975 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="obsidian" data-font="naskh" data-ro-font="sans" data-lang="both" data-space="balanced">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+  <meta name="theme-color" content="#07090e">
+  <meta name="description" content="Malfuzaat-e-Ala Hazrat (Al-Malfuz Hissa 1-4): Complete bilingual Urdu and dictionary-verified Roman Urdu reader with Shortest-First sorting, Focus Mode, and Inbox-Zero progress tracking.">
+  <title>Malfuzaat-e-Ala Hazrat — Bilingual Urdu &amp; Roman Reader</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gulzar&family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Noto+Naskh+Arabic:wght@400;600;700&family=Noto+Nastaliq+Urdu:wght@400;700&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="manifest" href="manifest.json">
+
+  <style>
+    @font-face {
+      font-family: 'MehrNastaliqWeb';
+      src: url('fonts/Mehr_Nastaliq_Web_3.ttf') format('truetype');
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'NafeesWeb';
+      src: url('fonts/NafeesWeb.ttf') format('truetype');
+      font-display: swap;
+    }
+
+    :root {
+      --font-ui: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-ro-sans: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-ro-serif: 'Newsreader', Georgia, 'Palatino Linotype', serif;
+      --active-ro-font: var(--font-ro-sans);
+
+      --font-naskh: 'Noto Naskh Arabic', 'Segoe UI', system-ui, sans-serif;
+      --font-gulzar: 'Gulzar', 'Noto Nastaliq Urdu', 'MehrNastaliqWeb', serif;
+      --font-mehr: 'MehrNastaliqWeb', 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', serif;
+      --font-nafees: 'NafeesWeb', 'MehrNastaliqWeb', 'Noto Naskh Arabic', serif;
+      --font-sans: 'Noto Sans Arabic', 'Segoe UI', system-ui, sans-serif;
+
+      --active-ur-font: var(--font-naskh);
+      --font-size-ur: 20px;
+      --font-size-ro: 15.5px;
+      --script-mult: 1.00;
+      --line-height-ur: 1.96;
+      --ur-word-space: 0.04em;
+
+      --card-pad-v: 18px;
+      --card-pad-h: 18px;
+      --card-gap: 14px;
+
+      --measure: 860px;
+      --radius-sm: 8px;
+      --radius-md: 13px;
+      --radius-lg: 18px;
+      --radius-full: 9999px;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    [data-font="naskh"]  { --active-ur-font: var(--font-naskh);  --script-mult: 1.00; --line-height-ur: 1.96; --ur-word-space: 0.04em; }
+    [data-font="gulzar"] { --active-ur-font: var(--font-gulzar); --script-mult: 1.08; --line-height-ur: 2.18; --ur-word-space: 0.06em; }
+    [data-font="mehr"]   { --active-ur-font: var(--font-mehr);   --script-mult: 1.15; --line-height-ur: 2.38; --ur-word-space: 0.08em; }
+    [data-font="nafees"] { --active-ur-font: var(--font-nafees); --script-mult: 1.15; --line-height-ur: 2.40; --ur-word-space: 0.08em; }
+    [data-font="sans"]   { --active-ur-font: var(--font-sans);   --script-mult: 0.98; --line-height-ur: 1.88; --ur-word-space: 0.03em; }
+
+    [data-ro-font="serif"] { --active-ro-font: var(--font-ro-serif); --font-size-ro: 16.5px; }
+
+    [data-space="compact"]  { --card-pad-v: 14px; --card-pad-h: 15px; --card-gap: 10px; }
+    [data-space="balanced"] { --card-pad-v: 18px; --card-pad-h: 18px; --card-gap: 14px; }
+    [data-space="airy"]     { --card-pad-v: 24px; --card-pad-h: 22px; --card-gap: 20px; }
+
+    /* Instant CSS Language Switching (Zero DOM re-render) */
+    [data-lang="ur"] .ro-view { display: none !important; }
+    [data-lang="ro"] .ur-view { display: none !important; }
+
+    /* THEMES */
+    [data-theme="obsidian"] {
+      --bg-body: #07090e;
+      --bg-header: rgba(10, 14, 22, 0.93);
+      --bg-card: #0c111a;
+      --bg-card-hover: #101723;
+      --bg-subtle: rgba(255, 255, 255, 0.035);
+      --border-hairline: rgba(255, 255, 255, 0.085);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text-main: #f8fafc;
+      --text-quote: #cbd5e1;
+      --text-muted: #64748b;
+      --text-dim: #94a3b8;
+      --gold: #fbbf24;
+      --gold-soft: rgba(251, 191, 36, 0.10);
+      --gold-border: rgba(251, 191, 36, 0.38);
+      --edge-do: #10b981;
+      --edge-do-soft: rgba(16, 185, 129, 0.12);
+      --edge-do-border: rgba(16, 185, 129, 0.36);
+      --h1: #10b981;
+      --h2: #38bdf8;
+      --h3: #a78bfa;
+      --h4: #fbbf24;
+      --h0: #94a3b8;
+      --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.35);
+      --shadow-pop: 0 18px 44px rgba(0, 0, 0, 0.72);
+    }
+
+    [data-theme="amoled"] {
+      --bg-body: #000000;
+      --bg-header: rgba(6, 6, 8, 0.94);
+      --bg-card: #080a0f;
+      --bg-card-hover: #0e121b;
+      --bg-subtle: rgba(255, 255, 255, 0.04);
+      --border-hairline: rgba(255, 255, 255, 0.10);
+      --border-strong: rgba(255, 255, 255, 0.20);
+      --text-main: #ffffff;
+      --text-quote: #d4d4d8;
+      --text-muted: #71717a;
+      --text-dim: #a1a1aa;
+      --gold: #fbbf24;
+      --gold-soft: rgba(251, 191, 36, 0.11);
+      --gold-border: rgba(251, 191, 36, 0.42);
+      --edge-do: #34d399;
+      --edge-do-soft: rgba(52, 211, 153, 0.12);
+      --edge-do-border: rgba(52, 211, 153, 0.38);
+      --h1: #34d399;
+      --h2: #38bdf8;
+      --h3: #c4b5fd;
+      --h4: #fbbf24;
+      --h0: #a1a1aa;
+      --shadow-card: none;
+      --shadow-pop: 0 18px 44px rgba(0, 0, 0, 0.9);
+    }
+
+    [data-theme="sepia"] {
+      --bg-body: #f7f2e7;
+      --bg-header: rgba(252, 249, 242, 0.94);
+      --bg-card: #fffdf8;
+      --bg-card-hover: #ffffff;
+      --bg-subtle: rgba(120, 90, 40, 0.05);
+      --border-hairline: rgba(146, 112, 54, 0.18);
+      --border-strong: rgba(146, 112, 54, 0.32);
+      --text-main: #1c1917;
+      --text-quote: #44403c;
+      --text-muted: #78716c;
+      --text-dim: #57534e;
+      --gold: #9a6700;
+      --gold-soft: rgba(154, 103, 0, 0.09);
+      --gold-border: rgba(154, 103, 0, 0.35);
+      --edge-do: #047857;
+      --edge-do-soft: rgba(4, 120, 87, 0.09);
+      --edge-do-border: rgba(4, 120, 87, 0.32);
+      --h1: #047857;
+      --h2: #0369a1;
+      --h3: #6d28d9;
+      --h4: #9a6700;
+      --h0: #78716c;
+      --shadow-card: 0 2px 12px rgba(92, 68, 28, 0.06);
+      --shadow-pop: 0 12px 32px rgba(92, 68, 28, 0.16);
+    }
+
+    [data-theme="light"] {
+      --bg-body: #f8fafc;
+      --bg-header: rgba(255, 255, 255, 0.94);
+      --bg-card: #ffffff;
+      --bg-card-hover: #fcfdfe;
+      --bg-subtle: rgba(15, 23, 42, 0.035);
+      --border-hairline: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text-main: #0f172a;
+      --text-quote: #334155;
+      --text-muted: #64748b;
+      --text-dim: #475569;
+      --gold: #b45309;
+      --gold-soft: rgba(180, 83, 9, 0.08);
+      --gold-border: rgba(180, 83, 9, 0.32);
+      --edge-do: #059669;
+      --edge-do-soft: rgba(5, 150, 105, 0.09);
+      --edge-do-border: rgba(5, 150, 105, 0.32);
+      --h1: #059669;
+      --h2: #0284c7;
+      --h3: #7c3aed;
+      --h4: #b45309;
+      --h0: #64748b;
+      --shadow-card: 0 2px 10px rgba(15, 23, 42, 0.04);
+      --shadow-pop: 0 12px 32px rgba(15, 23, 42, 0.12);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    html, body { max-width: 100%; overflow-x: clip; }
+
+    body {
+      background: var(--bg-body);
+      color: var(--text-main);
+      font-family: var(--font-ui);
+      font-size: 14px;
+      line-height: 1.5;
+      direction: ltr;
+      text-align: left;
+      min-height: 100dvh;
+      padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+      -webkit-font-smoothing: antialiased;
+      transition: background 0.22s ease, color 0.22s ease;
+    }
+
+    @media (min-width: 900px) { body { padding-bottom: 52px; } }
+
+    button, a {
+      font-family: inherit;
+      color: inherit;
+      text-decoration: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      user-select: none;
+      touch-action: manipulation;
+    }
+
+    svg.ic {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+      flex-shrink: 0;
+    }
+
+    .bidi-rtl { unicode-bidi: isolate; direction: rtl; display: inline-block; }
+
+    /* ==========================================================================
+       1. 2-TIER CALM HEADER + COMPLETION HAIRLINE
+       ========================================================================== */
+    .atelier-header {
+      position: sticky;
+      top: 0;
+      z-index: 800;
+      background: var(--bg-header);
+      border-bottom: 1px solid var(--border-hairline);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .header-row1 {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid var(--gold-border);
+      background: var(--gold-soft);
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-copy { min-width: 0; }
+    .brand-copy h1 {
+      font-size: 14.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-copy span {
+      font-size: 11px;
+      color: var(--text-muted);
+      display: block;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-search-wrap {
+      flex: 1;
+      max-width: 320px;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .header-search-icon {
+      position: absolute;
+      left: 11px;
+      color: var(--text-muted);
+      pointer-events: none;
+      display: flex;
+    }
+    .header-search-input {
+      width: 100%;
+      height: 36px;
+      padding: 0 50px 0 34px;
+      border-radius: var(--radius-full);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-main);
+      font-family: var(--font-ui);
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .header-search-input::placeholder { color: var(--text-muted); }
+    .header-search-input:focus { border-color: var(--gold-border); background: var(--bg-card); }
+    .kbd-hint {
+      position: absolute;
+      right: 9px;
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-muted);
+      border: 1px solid var(--border-hairline);
+      padding: 1px 5px;
+      border-radius: 5px;
+      pointer-events: none;
+    }
+
+    /* Segmented 1-Tap [Both | Roman | Urdu] Pill Control */
+    .lang-seg {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-subtle);
+      gap: 2px;
+      flex-shrink: 0;
+    }
+    .lang-pill-btn {
+      height: 28px;
+      padding: 0 10px;
+      border-radius: var(--radius-full);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+    .lang-pill-btn:hover { color: var(--text-main); }
+    .lang-pill-btn.active {
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid var(--gold-border);
+    }
+
+    .header-utils {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .util-btn {
+      height: 34px;
+      padding: 0 10px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-subtle);
+      color: var(--text-dim);
+      font-size: 12px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.18s ease;
+    }
+    .util-btn:hover { border-color: var(--border-strong); color: var(--text-main); background: var(--bg-card); }
+    .util-btn.focus-trigger { border-color: var(--gold-border); background: var(--gold-soft); color: var(--gold); font-weight: 600; }
+
+    /* Tier 2 Hissa / Queue Tabs */
+    .header-row2 {
+      border-top: 1px solid var(--border-hairline);
+      padding: 6px 16px;
+    }
+    .subbar-inner {
+      max-width: var(--measure);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .filter-strip {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      flex: 1;
+      min-width: 0;
+    }
+    .filter-strip::-webkit-scrollbar { display: none; }
+
+    .tab-pill {
+      height: 31px;
+      padding: 0 11px;
+      border-radius: var(--radius-full);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+      border: 1px solid transparent;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      transition: all 0.16s ease;
+    }
+    .tab-pill:hover { color: var(--text-main); background: var(--bg-subtle); }
+    .tab-pill.active {
+      color: var(--gold);
+      background: var(--gold-soft);
+      border-color: var(--gold-border);
+      font-weight: 600;
+    }
+    .tab-pill[data-tab="read"].active {
+      color: var(--edge-do);
+      background: var(--edge-do-soft);
+      border-color: var(--edge-do-border);
+    }
+    .tab-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+    .tab-count { font-size: 11px; opacity: 0.85; font-variant-numeric: tabular-nums; }
+
+    .header-progress-track { width: 100%; height: 2.5px; background: transparent; overflow: hidden; }
+    .header-progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--gold), var(--edge-do)); transition: width 0.35s var(--ease); }
+
+    @media (max-width: 860px) {
+      .header-search-wrap { display: none; }
+      #lang-seg-desktop { display: none; }
+      .util-btn .hide-sm { display: none; }
+      .brand-copy span { display: none; }
+    }
+    @media (min-width: 861px) {
+      #lang-seg-mobile { display: none; }
+    }
+
+    /* ==========================================================================
+       2. TELEMETRY STRIP & SORT BAR
+       ========================================================================== */
+    .editorial-main {
+      width: 100%;
+      max-width: var(--measure);
+      margin: 0 auto;
+      padding: 14px 16px 28px;
+    }
+
+    .mobile-lang-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    @media (min-width: 861px) { .mobile-lang-row { display: none; } }
+
+    .telemetry-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .telemetry-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .sort-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 30px;
+      padding: 3px 11px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-card);
+      color: var(--text-dim);
+      font-size: 11.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: all 0.16s ease;
+    }
+    .sort-pill:hover { border-color: var(--border-strong); color: var(--text-main); }
+    .sort-pill.active { border-color: var(--gold-border); background: var(--gold-soft); color: var(--gold); }
+
+    .progress-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-subtle);
+      color: var(--text-dim);
+      font-size: 11.5px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    .progress-pill strong { color: var(--edge-do); }
+
+    /* ==========================================================================
+       3. BILINGUAL ATELIER CARDS & DIALOGUE TYPOGRAPHY
+       ========================================================================== */
+    #cards-container { display: flex; flex-direction: column; gap: var(--card-gap); }
+
+    .atelier-card {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-left: 3px solid var(--h1);
+      border-radius: var(--radius-md);
+      padding: var(--card-pad-v) var(--card-pad-h) 14px;
+      box-shadow: var(--shadow-card);
+      transition: border-color 0.2s ease, background 0.2s ease, opacity 0.2s ease, transform 0.22s var(--ease);
+      max-width: 100%;
+    }
+    .atelier-card:hover { background: var(--bg-card-hover); border-color: var(--border-strong); }
+    .atelier-card.hissa-2 { border-left-color: var(--h2); }
+    .atelier-card.hissa-3 { border-left-color: var(--h3); }
+    .atelier-card.hissa-4 { border-left-color: var(--h4); }
+    .atelier-card.hissa-0 { border-left-color: var(--h0); }
+
+    .atelier-card.dismissing {
+      opacity: 0;
+      transform: translateX(18px) scale(0.985);
+      max-height: 0 !important;
+      padding-top: 0 !important;
+      padding-bottom: 0 !important;
+      margin-bottom: calc(-1 * var(--card-gap));
+      border-width: 0;
+      overflow: hidden;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.22s var(--ease), max-height 0.24s var(--ease), padding 0.22s ease, margin 0.22s ease;
+    }
+
+    .card-top-bar { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+    .meta-breadcrumb { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 12px; color: var(--text-muted); min-width: 0; }
+    .meta-serial { font-weight: 700; color: var(--text-dim); font-variant-numeric: tabular-nums; }
+    .meta-hissa { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; color: var(--h1); }
+    .hissa-2 .meta-hissa { color: var(--h2); }
+    .hissa-3 .meta-hissa { color: var(--h3); }
+    .hissa-4 .meta-hissa { color: var(--h4); }
+    .hissa-0 .meta-hissa { color: var(--h0); }
+    .meta-ref { color: var(--gold); font-weight: 600; white-space: nowrap; }
+    .meta-words { font-size: 11.5px; color: var(--text-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+    .icon-rail { display: flex; align-items: center; gap: 4px; flex-shrink: 0; position: relative; }
+    .rail-btn { position: relative; width: 32px; height: 32px; border-radius: 8px; color: var(--text-muted); display: inline-flex; align-items: center; justify-content: center; transition: all 0.16s ease; }
+    .rail-btn::after { content: ""; position: absolute; inset: -8px; }
+    .rail-btn:hover { background: var(--bg-subtle); color: var(--text-main); }
+    .rail-btn.is-starred { color: var(--gold); }
+    .rail-btn.is-starred svg { fill: currentColor; }
+
+    .card-more-menu {
+      position: absolute; top: 38px; right: 0; min-width: 186px;
+      background: var(--bg-card); border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md); box-shadow: var(--shadow-pop);
+      padding: 6px; z-index: 50; display: none; flex-direction: column; gap: 2px;
+    }
+    .card-more-menu.open { display: flex; }
+    .more-menu-item {
+      width: 100%; min-height: 40px; padding: 6px 10px; border-radius: 7px;
+      font-size: 12.5px; font-weight: 500; color: var(--text-quote);
+      display: flex; align-items: center; gap: 8px; text-align: left;
+    }
+    .more-menu-item:hover { background: var(--bg-subtle); color: var(--text-main); }
+
+    /* Bilingual Titles & Dialogue Blocks */
+    .title-stack { margin-bottom: 14px; border-bottom: 1px solid var(--border-hairline); padding-bottom: 12px; }
+    .ur-title {
+      font-family: var(--active-ur-font);
+      font-size: calc((var(--font-size-ur) + 2px) * var(--script-mult));
+      font-weight: 700;
+      line-height: var(--line-height-ur);
+      word-spacing: var(--ur-word-space);
+      color: var(--text-main);
+      direction: rtl;
+      text-align: right;
+      overflow-wrap: break-word;
+    }
+    .ro-title {
+      font-family: var(--active-ro-font);
+      font-size: calc(var(--font-size-ro) + 1.5px);
+      font-weight: 700;
+      line-height: 1.48;
+      color: var(--gold);
+      margin-top: 4px;
+      overflow-wrap: break-word;
+    }
+
+    .blocks-stack { display: flex; flex-direction: column; gap: 12px; }
+
+    .dlg-block { display: flex; flex-direction: column; gap: 6px; }
+    .dlg-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-dim);
+    }
+    .dlg-badge.is-irshad { color: var(--gold); }
+    .dlg-badge.is-tarjuma { color: var(--h2); }
+
+    .arz-wrap {
+      background: var(--bg-subtle);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      border-left: 2px solid var(--border-strong);
+    }
+
+    .irshad-ur {
+      direction: rtl;
+      text-align: right;
+      border-right: 2px solid var(--gold-border);
+      padding: 2px 14px 2px 4px;
+    }
+    .irshad-ro {
+      direction: ltr;
+      text-align: left;
+      border-left: 2px solid var(--gold-border);
+      padding: 2px 4px 2px 12px;
+      margin-top: 4px;
+    }
+
+    .ur-text {
+      font-family: var(--active-ur-font);
+      font-size: calc(var(--font-size-ur) * var(--script-mult));
+      line-height: var(--line-height-ur);
+      word-spacing: var(--ur-word-space);
+      color: var(--text-main);
+      direction: rtl;
+      text-align: right;
+      overflow-wrap: break-word;
+    }
+    .irshad-ur .ur-text { color: var(--text-quote); }
+
+    .ro-text {
+      font-family: var(--active-ro-font);
+      font-size: var(--font-size-ro);
+      line-height: 1.66;
+      color: var(--text-quote);
+      direction: ltr;
+      text-align: left;
+      overflow-wrap: break-word;
+    }
+
+    .ar-block {
+      direction: rtl;
+      text-align: center;
+      font-family: var(--font-naskh);
+      font-size: calc((var(--font-size-ur) + 1px));
+      line-height: 2.0;
+      color: var(--gold);
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      overflow-wrap: break-word;
+    }
+
+    .sher-ur, .sher-ro { text-align: center; white-space: pre-line; padding: 6px 10px; border-radius: var(--radius-sm); background: var(--bg-subtle); }
+    .sher-ur { font-family: var(--active-ur-font); font-size: calc(var(--font-size-ur) * var(--script-mult)); line-height: var(--line-height-ur); color: var(--text-main); direction: rtl; }
+    .sher-ro { font-family: var(--active-ro-font); font-size: var(--font-size-ro); font-style: italic; line-height: 1.7; color: var(--text-dim); margin-top: 4px; }
+
+    /* Collapsible References (Takhreej Footnotes) */
+    .fn-toggle-wrap { margin-top: 12px; }
+    .fn-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 36px;
+      padding: 4px 12px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-subtle);
+      color: var(--text-dim);
+      font-size: 12px;
+      font-weight: 600;
+      transition: all 0.16s ease;
+    }
+    .fn-toggle-btn:hover { border-color: var(--gold-border); color: var(--gold); }
+    .fn-drawer {
+      display: none;
+      margin-top: 8px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      flex-direction: column;
+      gap: 8px;
+    }
+    .fn-drawer.open { display: flex; }
+    .fn-item { font-size: 12.5px; line-height: 1.65; color: var(--text-dim); }
+    .fn-item + .fn-item { border-top: 1px solid var(--border-hairline); padding-top: 8px; }
+    .fn-num { font-weight: 700; color: var(--gold); margin-right: 4px; }
+
+    /* Thumb-Zone Card Footer */
+    .card-footer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-hairline);
+    }
+    .footer-focus-btn {
+      min-height: 44px; padding: 0 14px; border-radius: var(--radius-full);
+      border: 1px solid var(--border-hairline); background: transparent;
+      color: var(--text-dim); font-size: 12.5px; font-weight: 500;
+      display: inline-flex; align-items: center; gap: 6px; transition: all 0.16s ease;
+    }
+    .footer-focus-btn:hover { border-color: var(--gold-border); color: var(--gold); background: var(--gold-soft); }
+
+    .mark-read-btn {
+      min-height: 44px; padding: 0 18px; border-radius: var(--radius-full);
+      border: 1px solid var(--edge-do-border); background: var(--edge-do-soft);
+      color: var(--edge-do); font-size: 13px; font-weight: 600;
+      display: inline-flex; align-items: center; gap: 7px; transition: all 0.16s ease;
+    }
+    .mark-read-btn:hover, .mark-read-btn:active { background: var(--edge-do); color: #052e16; }
+
+    .restore-read-btn {
+      min-height: 44px; padding: 0 16px; border-radius: var(--radius-full);
+      border: 1px solid var(--gold-border); background: var(--gold-soft);
+      color: var(--gold); font-size: 12.5px; font-weight: 600;
+      display: inline-flex; align-items: center; gap: 6px; transition: all 0.16s ease;
+    }
+    .restore-read-btn:hover { background: var(--gold); color: #07090e; }
+
+    .milestone-empty {
+      text-align: center; padding: 46px 22px; background: var(--bg-card);
+      border: 1px solid var(--gold-border); border-radius: var(--radius-lg); box-shadow: var(--shadow-card);
+    }
+    .milestone-badge {
+      width: 52px; height: 52px; margin: 0 auto 14px; border-radius: 50%;
+      background: var(--edge-do-soft); border: 1px solid var(--edge-do-border);
+      color: var(--edge-do); display: flex; align-items: center; justify-content: center;
+    }
+    .milestone-empty h3 { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+    .milestone-empty p { font-size: 13px; color: var(--text-dim); margin-bottom: 18px; }
+    .milestone-actions { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+
+    /* ==========================================================================
+       4. DRAWERS, SHEETS, FOCUS DECK & BOTTOM TOAST
+       ========================================================================== */
+    .sheet-backdrop {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(5px); z-index: 1000; opacity: 0;
+      pointer-events: none; transition: opacity 0.2s ease;
+    }
+    .sheet-backdrop.open { opacity: 1; pointer-events: auto; }
+
+    .atelier-sheet {
+      position: fixed; bottom: 0; left: 0; right: 0; max-height: 88dvh;
+      overflow-y: auto; background: var(--bg-card);
+      border-top: 1px solid var(--border-strong); border-radius: 18px 18px 0 0;
+      padding: 20px; z-index: 1010; box-shadow: var(--shadow-pop);
+      transform: translateY(105%); transition: transform 0.26s var(--ease);
+    }
+    .atelier-sheet.open { transform: translateY(0); }
+
+    @media (min-width: 760px) {
+      .atelier-sheet { max-width: 560px; margin: 0 auto; bottom: 24px; border: 1px solid var(--border-strong); border-radius: 18px; }
+      .atelier-sheet.focus-wide { max-width: 760px; }
+      .atelier-sheet:not(.open) { transform: translateY(24px); opacity: 0; pointer-events: none; }
+      .atelier-sheet.open { transform: translateY(0); opacity: 1; }
+    }
+
+    .focus-sheet { display: flex; flex-direction: column; padding: 0; max-height: 92dvh; }
+    .focus-top-bar { padding: 16px 20px 12px; border-bottom: 1px solid var(--border-hairline); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-shrink: 0; }
+    .focus-scroll-body { flex: 1; overflow-y: auto; padding: 20px; }
+    .focus-bottom-bar {
+      padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+      border-top: 1px solid var(--border-hairline); background: var(--bg-header);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-shrink: 0;
+    }
+    .focus-nav-btn {
+      min-height: 48px; padding: 0 14px; border-radius: var(--radius-full);
+      border: 1px solid var(--border-hairline); background: var(--bg-subtle);
+      color: var(--text-dim); font-size: 13px; font-weight: 600;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .focus-nav-btn:hover { border-color: var(--border-strong); color: var(--text-main); }
+    .focus-done-btn {
+      flex: 1; min-height: 48px; padding: 0 16px; border-radius: var(--radius-full);
+      background: var(--edge-do); color: #052e16; font-size: 13.5px; font-weight: 700;
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    }
+
+    .sheet-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border-hairline); }
+    .sheet-head h2 { font-size: 15px; font-weight: 700; }
+
+    .opt-group { margin-bottom: 16px; }
+    .opt-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: 7px; display: block; }
+    .opt-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .opt-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .opt-btn {
+      min-height: 42px; padding: 7px 11px; border-radius: var(--radius-sm);
+      border: 1px solid var(--border-hairline); background: var(--bg-subtle);
+      color: var(--text-dim); font-size: 12.5px; font-weight: 500;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      transition: all 0.16s ease;
+    }
+    .opt-btn.center { justify-content: center; }
+    .opt-btn:hover { border-color: var(--border-strong); color: var(--text-main); }
+    .opt-btn.active { border-color: var(--gold-border); background: var(--gold-soft); color: var(--gold); font-weight: 600; }
+    .opt-btn.danger-confirm { border-color: #f43f5e; color: #f43f5e; background: rgba(244, 63, 94, 0.10); }
+    .swatch { width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.25); flex-shrink: 0; }
+
+    .mobile-dock {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 900;
+      background: var(--bg-header); border-top: 1px solid var(--border-hairline);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      display: flex; align-items: stretch; justify-content: space-around;
+      padding: 4px 6px calc(4px + env(safe-area-inset-bottom, 0px));
+    }
+    @media (min-width: 900px) { .mobile-dock { display: none; } }
+
+    .dock-btn { flex: 1; min-height: 50px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11px; font-weight: 500; color: var(--text-muted); border-radius: 8px; }
+    .dock-btn.active { color: var(--gold); }
+
+    .toast-msg {
+      position: fixed;
+      bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+      left: 50%;
+      transform: translateX(-50%) translateY(12px);
+      background: var(--bg-card); border: 1px solid var(--gold-border); color: var(--text-main);
+      padding: 9px 16px; border-radius: var(--radius-full); font-size: 12.5px; font-weight: 600;
+      box-shadow: var(--shadow-pop); opacity: 0; pointer-events: none; z-index: 1200;
+      display: flex; align-items: center; gap: 12px; white-space: nowrap; transition: all 0.2s ease;
+    }
+    @media (min-width: 900px) { .toast-msg { bottom: 28px; } }
+    .toast-msg.show { opacity: 1; transform: translateX(-50%) translateY(0); pointer-events: auto; }
+    .toast-undo-btn { color: var(--gold); font-weight: 700; padding: 3px 10px; border-radius: var(--radius-full); background: var(--gold-soft); border: 1px solid var(--gold-border); font-size: 12px; }
+
+    #scroll-sentinel { text-align: center; padding: 28px 12px; font-size: 12px; color: var(--text-muted); }
+
+    @media (max-width: 640px) {
+      .header-row1 { padding: 10px 12px; gap: 8px; }
+      .header-row2 { padding: 6px 12px; }
+      .editorial-main { padding: 12px 12px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="atelier-header">
+    <div class="header-row1">
+      <div class="brand-lockup">
+        <div class="brand-mark" aria-hidden="true">
+          <svg class="ic" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M9 7h6M9 11h6"/></svg>
+        </div>
+        <div class="brand-copy">
+          <h1>Malfuzaat-e-Ala Hazrat</h1>
+          <span id="brand-sub">Al-Malfuz Hissa 1–4 · Urdu &amp; Verified Roman</span>
+        </div>
+      </div>
+
+      <div class="header-search-wrap">
+        <span class="header-search-icon">
+          <svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        </span>
+        <input id="malfuz-search-input" class="header-search-input" type="search" placeholder="Search Urdu, Roman, Safha..." autocomplete="off">
+        <span class="kbd-hint">Ctrl+K</span>
+      </div>
+
+      <div class="lang-seg" id="lang-seg-desktop" role="group" aria-label="Language Mode">
+        <button class="lang-pill-btn active" data-set-lang="both" type="button">Both</button>
+        <button class="lang-pill-btn" data-set-lang="ro" type="button">Roman</button>
+        <button class="lang-pill-btn" data-set-lang="ur" type="button">Urdu</button>
+      </div>
+
+      <div class="header-utils">
+        <button id="btn-focus-header" class="util-btn focus-trigger" type="button" title="Single-Card Focus Mode">
+          <svg class="ic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 10h8M8 14h5"/></svg>
+          <span class="hide-sm">Focus</span>
+        </button>
+        <button id="btn-display-header" class="util-btn" type="button" title="Display &amp; Typography Settings">
+          <span>Aa</span>
+          <span class="hide-sm">Display</span>
+        </button>
+        <a href="wisdom.html" class="util-btn" title="Open Hikmat-e-Razaviya">
+          <svg class="ic" viewBox="0 0 24 24"><path d="M12 2 19 9 12 22 5 9Z"/></svg>
+          <span class="hide-sm">Wisdom</span>
+        </a>
+        <a href="index.html" class="util-btn" title="Open Fatawa Studio">
+          <svg class="ic" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+          <span class="hide-sm">Studio</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="header-row2">
+      <div class="subbar-inner">
+        <div class="filter-strip" id="hissa-tabs" role="tablist">
+          <button class="tab-pill active" data-tab="all" type="button">All Unread <span class="tab-count" id="unread-tab-cnt">0</span></button>
+          <button class="tab-pill" data-tab="h1" type="button"><span class="tab-dot" style="background:var(--h1);"></span>Hissa 1</button>
+          <button class="tab-pill" data-tab="h2" type="button"><span class="tab-dot" style="background:var(--h2);"></span>Hissa 2</button>
+          <button class="tab-pill" data-tab="h3" type="button"><span class="tab-dot" style="background:var(--h3);"></span>Hissa 3</button>
+          <button class="tab-pill" data-tab="h4" type="button"><span class="tab-dot" style="background:var(--h4);"></span>Hissa 4</button>
+          <button class="tab-pill" data-tab="intro" type="button"><span class="tab-dot" style="background:var(--h0);"></span>Intro</button>
+          <button class="tab-pill" data-tab="starred" type="button">Saved</button>
+          <button class="tab-pill" data-tab="read" type="button"><span class="tab-dot" style="background:var(--edge-do);"></span>Read <span class="tab-count" id="read-tab-cnt">0</span></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="header-progress-track" aria-hidden="true">
+      <div class="header-progress-fill" id="header-progress-fill"></div>
+    </div>
+  </header>
+
+  <main class="editorial-main">
+    <div class="mobile-lang-row">
+      <div class="lang-seg" id="lang-seg-mobile" role="group" aria-label="Language Mode">
+        <button class="lang-pill-btn active" data-set-lang="both" type="button">Both</button>
+        <button class="lang-pill-btn" data-set-lang="ro" type="button">Roman</button>
+        <button class="lang-pill-btn" data-set-lang="ur" type="button">Urdu</button>
+      </div>
+      <span style="font-size:11.5px;color:var(--text-muted);" id="mobile-lang-note">Urdu + Verified Roman</span>
+    </div>
+
+    <div class="telemetry-row">
+      <div id="result-count-label">Loading Malfuzaat...</div>
+      <div class="telemetry-right">
+        <button class="sort-pill active" id="btn-sort-cycle" type="button" title="Cycle Sort Order (Shortest / Book Order / Longest)">
+          <svg class="ic" style="width:13px;height:13px;" viewBox="0 0 24 24"><path d="m3 16 4 4 4-4"/><path d="M7 20V4"/><path d="m21 8-4-4-4 4"/><path d="M17 4v16"/></svg>
+          <span id="sort-pill-label">Sort: Shortest</span>
+        </button>
+        <span class="progress-pill" id="progress-pill-label"><strong>0</strong> left &middot; 0 read (0%)</span>
+      </div>
+    </div>
+
+    <div id="cards-container"></div>
+    <div id="scroll-sentinel">Scroll to load more...</div>
+  </main>
+
+  <nav class="mobile-dock" aria-label="Mobile Navigation">
+    <button class="dock-btn" id="dock-focus" type="button">
+      <svg class="ic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 10h8M8 14h5"/></svg>
+      <span>Focus</span>
+    </button>
+    <button class="dock-btn" id="dock-search" type="button">
+      <svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <span>Search</span>
+    </button>
+    <button class="dock-btn" id="dock-saved" type="button">
+      <svg class="ic" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      <span>Saved</span>
+    </button>
+    <button class="dock-btn" id="dock-read-tab" type="button">
+      <svg class="ic" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+      <span>Read</span>
+    </button>
+    <button class="dock-btn" id="dock-display" type="button">
+      <svg class="ic" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+      <span>Display</span>
+    </button>
+  </nav>
+
+  <div class="sheet-backdrop" id="sheet-backdrop"></div>
+
+  <!-- Single-Card Focus Mode Deck -->
+  <aside class="atelier-sheet focus-sheet focus-wide" id="focus-drawer" aria-hidden="true">
+    <div class="focus-top-bar">
+      <div style="min-width:0;">
+        <div style="font-size:13px;font-weight:700;color:var(--gold);" id="focus-meta-title">Focus Mode</div>
+        <div style="font-size:11.5px;color:var(--text-muted);" id="focus-meta-sub">Single-card distraction-free reading</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;">
+        <div class="lang-seg" role="group" aria-label="Focus Language">
+          <button class="lang-pill-btn active" data-set-lang="both" type="button">Both</button>
+          <button class="lang-pill-btn" data-set-lang="ro" type="button">Roman</button>
+          <button class="lang-pill-btn" data-set-lang="ur" type="button">Urdu</button>
+        </div>
+        <button class="util-btn" id="close-focus-drawer" type="button">Close</button>
+      </div>
+    </div>
+    <div class="focus-scroll-body" id="focus-card-stage"></div>
+    <div class="focus-bottom-bar">
+      <button class="focus-nav-btn" id="focus-skip-btn" type="button">Skip &rarr;</button>
+      <button class="focus-nav-btn" id="focus-star-btn" type="button">
+        <svg class="ic" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <span id="focus-star-lbl">Save</span>
+      </button>
+      <button class="focus-done-btn" id="focus-done-next-btn" type="button">
+        <svg class="ic" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+        <span>Mark Read &amp; Next</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Unified Display, Typography & Progress Sheet -->
+  <aside class="atelier-sheet" id="settings-drawer" aria-hidden="true">
+    <div class="sheet-head">
+      <h2>Display, Typography &amp; Progress</h2>
+      <button class="util-btn" id="close-settings-drawer" type="button">Done</button>
+    </div>
+
+    <div class="opt-group">
+      <span class="opt-label">Language Display</span>
+      <div class="opt-grid-3" id="lang-choices-sheet">
+        <button class="opt-btn center active" data-set-lang="both" type="button">Both Stacked</button>
+        <button class="opt-btn center" data-set-lang="ro" type="button">Roman Only</button>
+        <button class="opt-btn center" data-set-lang="ur" type="button">Urdu Only</button>
+      </div>
+    </div>
+
+    <div class="opt-group">
+      <span class="opt-label">Sort Order (Word Count)</span>
+      <div class="opt-grid-3" id="sort-choices">
+        <button class="opt-btn center active" data-set-sort="shortest" type="button">Shortest First</button>
+        <button class="opt-btn center" data-set-sort="book" type="button">Book Order</button>
+        <button class="opt-btn center" data-set-sort="longest" type="button">Longest First</button>
+      </div>
+    </div>
+
+    <div class="opt-group">
+      <span class="opt-label">Theme Palette</span>
+      <div class="opt-grid" id="theme-choices">
+        <button class="opt-btn active" data-set-theme="obsidian" type="button"><span>Royal Obsidian</span><span class="swatch" style="background:#07090e;border-color:#fbbf24;"></span></button>
+        <button class="opt-btn" data-set-theme="amoled" type="button"><span>AMOLED Black</span><span class="swatch" style="background:#000000;"></span></button>
+        <button class="opt-btn" data-set-theme="sepia" type="button"><span>Manuscript Ivory</span><span class="swatch" style="background:#f7f2e7;border-color:#9a6700;"></span></button>
+        <button class="opt-btn" data-set-theme="light" type="button"><span>Crisp Daylight</span><span class="swatch" style="background:#ffffff;border-color:#cbd5e1;"></span></button>
+      </div>
+    </div>
+
+    <div class="opt-group">
+      <span class="opt-label">Urdu Script Font</span>
+      <div class="opt-grid" id="font-choices">
+        <button class="opt-btn active" data-set-font="naskh" type="button"><span>Noto Naskh</span><span style="font-family:var(--font-naskh);font-size:15px;">نسخ</span></button>
+        <button class="opt-btn" data-set-font="gulzar" type="button"><span>Gulzar</span><span style="font-family:var(--font-gulzar);font-size:16px;">گلزار</span></button>
+        <button class="opt-btn" data-set-font="mehr" type="button"><span>Mehr Nastaliq</span><span style="font-family:var(--font-mehr);font-size:17px;">مہر</span></button>
+        <button class="opt-btn" data-set-font="nafees" type="button"><span>Nafees Nastaliq</span><span style="font-family:var(--font-nafees);font-size:17px;">نفیس</span></button>
+        <button class="opt-btn" data-set-font="sans" type="button"><span>Noto Sans</span><span style="font-family:var(--font-sans);font-size:15px;">سادہ</span></button>
+      </div>
+    </div>
+
+    <div class="opt-group">
+      <span class="opt-label">Roman Typeface &amp; Comfort (<span id="font-size-readout">20px</span>)</span>
+      <div class="opt-grid" id="ro-font-choices" style="margin-bottom:8px;">
+        <button class="opt-btn center active" data-set-ro-font="sans" type="button">Clean Sans (Inter)</button>
+        <button class="opt-btn center" data-set-ro-font="serif" type="button">Book Serif (Newsreader)</button>
+      </div>
+      <div class="opt-grid-3" style="margin-bottom:8px;">
+        <button class="opt-btn center" id="btn-font-dec" type="button">A&minus; Smaller</button>
+        <button class="opt-btn center" id="btn-font-reset" type="button">Default</button>
+        <button class="opt-btn center" id="btn-font-inc" type="button">A+ Larger</button>
+      </div>
+      <div class="opt-grid-3" id="space-choices">
+        <button class="opt-btn center" data-set-space="compact" type="button">Compact</button>
+        <button class="opt-btn center active" data-set-space="balanced" type="button">Balanced</button>
+        <button class="opt-btn center" data-set-space="airy" type="button">Airy</button>
+      </div>
+    </div>
+
+    <div class="opt-group">
+      <span class="opt-label">Quick Search</span>
+      <input id="drawer-search-input" class="header-search-input" style="padding:0 14px;" type="search" placeholder="Search Urdu, Roman, or Safha...">
+    </div>
+
+    <div class="opt-group">
+      <span class="opt-label">Progress &amp; Backup (<span id="settings-progress-summary">0 read</span>)</span>
+      <div class="opt-grid-3">
+        <button class="opt-btn center" id="btn-export-progress" type="button">Export</button>
+        <button class="opt-btn center" id="btn-import-progress" type="button">Restore</button>
+        <button class="opt-btn center" id="btn-reset-progress" type="button">Reset All</button>
+      </div>
+      <input type="file" id="import-progress-file" accept=".json,application/json" style="display:none;">
+    </div>
+
+    <div>
+      <button class="opt-btn" style="width:100%;" id="btn-toggle-sfx" type="button">
+        <span>Tactile Click Sound</span>
+        <span id="sfx-state-badge">On</span>
+      </button>
+    </div>
+  </aside>
+
+  <div class="toast-msg" id="toast-msg" role="status">
+    <span id="toast-text">Done</span>
+    <button class="toast-undo-btn" id="toast-undo-btn" type="button" style="display:none;">Undo</button>
+  </div>
+
+  <script src="data/malfuzaat_data.js"></script>
+
+  <script>
+  (function() {
+    "use strict";
+
+    const SVG = {
+      check: '<svg class="ic" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>',
+      restore: '<svg class="ic" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>',
+      focus: '<svg class="ic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 10h8M8 14h5"/></svg>',
+      star: '<svg class="ic" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
+      more: '<svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>',
+      copy: '<svg class="ic" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+      share: '<svg class="ic" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>',
+      chev: '<svg class="ic" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>'
+    };
+
+    const LS_LANG = "malfuzaat_lang_v1";
+    const LS_SORT = "malfuzaat_sort_v1";
+    const LS_THEME = "malfuzaat_theme_v1";
+    const LS_FONT = "malfuzaat_font_v1";
+    const LS_RO_FONT = "malfuzaat_ro_font_v1";
+    const LS_SPACE = "malfuzaat_space_v1";
+    const LS_SIZE = "malfuzaat_size_v1";
+    const LS_SFX = "malfuzaat_sfx_v1";
+    const LS_READ = "malfuzaat_read_v1";
+    const LS_STAR = "malfuzaat_starred_v1";
+
+    const state = {
+      items: [],
+      malfuzItems: [],
+      filtered: [],
+      renderedCount: 0,
+      batchSize: 15,
+      activeTab: "all",
+      langMode: "both",
+      sortMode: "shortest",
+      theme: "obsidian",
+      font: "naskh",
+      roFont: "sans",
+      space: "balanced",
+      searchQuery: "",
+      readSet: new Set(),
+      readOrder: [],
+      starred: new Set(),
+      lastUndoUid: null,
+      sfxEnabled: true,
+      focusItemUid: null,
+      resetConfirmTimer: null
+    };
+
+    let audioCtx = null;
+    function playClickSfx(freq, dur) {
+      if (!state.sfxEnabled) return;
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq || 640, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.03, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + (dur || 0.04));
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.start(); osc.stop(audioCtx.currentTime + (dur || 0.04));
+      } catch (e) {}
+    }
+
+    let toastTimer = null;
+    function showToast(msg, undoUid) {
+      const el = document.getElementById("toast-msg");
+      const txt = document.getElementById("toast-text");
+      const btn = document.getElementById("toast-undo-btn");
+      if (!el || !txt) return;
+      txt.textContent = msg;
+      state.lastUndoUid = undoUid || null;
+      if (btn) btn.style.display = undoUid ? "inline-block" : "none";
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function() {
+        el.classList.remove("show");
+        state.lastUndoUid = null;
+      }, undoUid ? 4200 : 2000);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // Wrap inline Arabic runs/honorifics inside Roman Urdu prose with <span class="bidi-rtl" dir="rtl">
+    function formatRomanHtml(str) {
+      const esc = escapeHtml(str);
+      return esc.replace(/([\u0600-\u06FF\uFB50-\uFDFF\uFE70-\uFEFF]+(?:\s+[\u0600-\u06FF\uFB50-\uFDFF\uFE70-\uFEFF]+)*)/g, '<span class="bidi-rtl" dir="rtl">$1</span>');
+    }
+
+    function normSearch(s) {
+      return String(s || "")
+        .toLowerCase()
+        .replace(/[یى]/g, "ي")
+        .replace(/ک/g, "ك")
+        .replace(/ہ/g, "ه")
+        .replace(/wudu/g, "wuzu")
+        .replace(/dh/g, "z")
+        .replace(/aa/g, "a")
+        .replace(/ee/g, "i")
+        .replace(/oo/g, "u")
+        .replace(/['’\-`]/g, "");
+    }
+
+    function persistReadState() {
+      try { localStorage.setItem(LS_READ, JSON.stringify(state.readOrder)); } catch (e) {}
+    }
+
+    function syncLangControls() {
+      document.documentElement.setAttribute("data-lang", state.langMode);
+      document.querySelectorAll("[data-set-lang]").forEach(function(b) {
+        b.classList.toggle("active", b.getAttribute("data-set-lang") === state.langMode);
+      });
+      const note = document.getElementById("mobile-lang-note");
+      if (note) {
+        const map = { both: "Urdu + Verified Roman", ro: "Verified Roman Only", ur: "Verbatim Urdu Only" };
+        note.textContent = map[state.langMode] || "Urdu + Verified Roman";
+      }
+    }
+
+    function setLangMode(mode, silent) {
+      state.langMode = (mode === "ur" || mode === "ro") ? mode : "both";
+      try { localStorage.setItem(LS_LANG, state.langMode); } catch (e) {}
+      syncLangControls();
+      if (!silent) {
+        const names = { both: "Both Languages", ro: "Roman Urdu", ur: "Urdu Script" };
+        showToast("View: " + names[state.langMode]);
+      }
+    }
+
+    function syncSortControls() {
+      const labels = { shortest: "Sort: Shortest", book: "Sort: Book Order", longest: "Sort: Longest" };
+      const pill = document.getElementById("btn-sort-cycle");
+      const lbl = document.getElementById("sort-pill-label");
+      if (lbl) lbl.textContent = labels[state.sortMode] || "Sort: Shortest";
+      if (pill) pill.classList.toggle("active", state.sortMode !== "book");
+      document.querySelectorAll("[data-set-sort]").forEach(function(b) {
+        b.classList.toggle("active", b.getAttribute("data-set-sort") === state.sortMode);
+      });
+    }
+
+    function setSortMode(mode, silent) {
+      state.sortMode = (mode === "book" || mode === "longest") ? mode : "shortest";
+      try { localStorage.setItem(LS_SORT, state.sortMode); } catch (e) {}
+      syncSortControls();
+      applyFilters();
+      if (!silent) {
+        const names = { shortest: "Shortest First (Fast Reads)", book: "Original Book Order", longest: "Longest First" };
+        showToast("Sorted: " + names[state.sortMode]);
+      }
+    }
+
+    function initPreferences() {
+      try {
+        const rArr = JSON.parse(localStorage.getItem(LS_READ) || "[]");
+        state.readOrder = Array.isArray(rArr) ? rArr : [];
+        state.readSet = new Set(state.readOrder);
+        const sArr = JSON.parse(localStorage.getItem(LS_STAR) || "[]");
+        state.starred = new Set(Array.isArray(sArr) ? sArr : []);
+      } catch (e) {}
+
+      state.langMode = localStorage.getItem(LS_LANG) || "both";
+      syncLangControls();
+
+      const savedSort = localStorage.getItem(LS_SORT) || "shortest";
+      state.sortMode = (savedSort === "book" || savedSort === "longest") ? savedSort : "shortest";
+      syncSortControls();
+
+      const th = localStorage.getItem(LS_THEME) || "obsidian";
+      state.theme = ["obsidian", "amoled", "sepia", "light"].indexOf(th) !== -1 ? th : "obsidian";
+      document.documentElement.setAttribute("data-theme", state.theme);
+      document.querySelectorAll("[data-set-theme]").forEach(function(b) { b.classList.toggle("active", b.getAttribute("data-set-theme") === state.theme); });
+
+      const fn = localStorage.getItem(LS_FONT) || "naskh";
+      state.font = ["naskh", "gulzar", "mehr", "nafees", "sans"].indexOf(fn) !== -1 ? fn : "naskh";
+      document.documentElement.setAttribute("data-font", state.font);
+      document.querySelectorAll("[data-set-font]").forEach(function(b) { b.classList.toggle("active", b.getAttribute("data-set-font") === state.font); });
+
+      const rfn = localStorage.getItem(LS_RO_FONT) || "sans";
+      state.roFont = rfn === "serif" ? "serif" : "sans";
+      document.documentElement.setAttribute("data-ro-font", state.roFont);
+      document.querySelectorAll("[data-set-ro-font]").forEach(function(b) { b.classList.toggle("active", b.getAttribute("data-set-ro-font") === state.roFont); });
+
+      const sp = localStorage.getItem(LS_SPACE) || "balanced";
+      state.space = ["compact", "balanced", "airy"].indexOf(sp) !== -1 ? sp : "balanced";
+      document.documentElement.setAttribute("data-space", state.space);
+      document.querySelectorAll("[data-set-space]").forEach(function(b) { b.classList.toggle("active", b.getAttribute("data-set-space") === state.space); });
+
+      const sz = Number(localStorage.getItem(LS_SIZE) || 20);
+      document.documentElement.style.setProperty("--font-size-ur", sz + "px");
+      document.documentElement.style.setProperty("--font-size-ro", Math.max(13, sz - 4.5) + "px");
+      const roEl = document.getElementById("font-size-readout");
+      if (roEl) roEl.textContent = sz + "px";
+
+      if (localStorage.getItem(LS_SFX) === "false") {
+        state.sfxEnabled = false;
+        const b = document.getElementById("sfx-state-badge");
+        if (b) b.textContent = "Off";
+      }
+    }
+
+    function hydrateData() {
+      const data = window.MALFUZAAT_DATA;
+      if (!data || !Array.isArray(data.items)) {
+        const c = document.getElementById("cards-container");
+        if (c) c.innerHTML = '<div style="padding:48px;text-align:center;color:var(--text-muted);">Malfuzaat data bundle not loaded.</div>';
+        return false;
+      }
+      state.items = data.items;
+      state.items.forEach(function(it) {
+        const txtParts = [it.title_ur || "", it.title_ro || "", "safha " + it.safha_start];
+        (it.blocks || []).forEach(function(b) {
+          txtParts.push(b.arabic || "", b.text_ur || "", b.text_ro || "");
+        });
+        it._hayNorm = normSearch(txtParts.join(" "));
+      });
+      state.malfuzItems = state.items.filter(function(it) { return it.hissa >= 1; });
+      return true;
+    }
+
+    function applyFilters() {
+      const qNorm = normSearch(state.searchQuery.trim());
+      if (state.activeTab === "read") {
+        const mp = new Map();
+        state.items.forEach(function(it) { mp.set(it.uid, it); });
+        const list = [];
+        state.readOrder.forEach(function(uid) {
+          const it = mp.get(uid);
+          if (!it) return;
+          if (qNorm && it._hayNorm.indexOf(qNorm) === -1) return;
+          list.push(it);
+        });
+        state.filtered = list;
+      } else {
+        state.filtered = state.items.filter(function(it) {
+          if (state.readSet.has(it.uid)) return false;
+          if (state.activeTab === "all" && it.hissa === 0) return false;
+          if (state.activeTab === "h1" && it.hissa !== 1) return false;
+          if (state.activeTab === "h2" && it.hissa !== 2) return false;
+          if (state.activeTab === "h3" && it.hissa !== 3) return false;
+          if (state.activeTab === "h4" && it.hissa !== 4) return false;
+          if (state.activeTab === "intro" && it.hissa !== 0) return false;
+          if (state.activeTab === "starred" && !state.starred.has(it.uid)) return false;
+          if (qNorm && it._hayNorm.indexOf(qNorm) === -1) return false;
+          return true;
+        });
+      }
+
+      if (state.sortMode === "shortest") {
+        state.filtered.sort(function(a, b) { return (a.word_count - b.word_count) || (a.book_order - b.book_order); });
+      } else if (state.sortMode === "longest") {
+        state.filtered.sort(function(a, b) { return (b.word_count - a.word_count) || (a.book_order - b.book_order); });
+      } else if (state.activeTab !== "read") {
+        state.filtered.sort(function(a, b) { return a.book_order - b.book_order; });
+      }
+
+      const container = document.getElementById("cards-container");
+      if (container) container.innerHTML = "";
+      state.renderedCount = 0;
+      updateTelemetry();
+      renderNextBatch();
+    }
+
+    function updateTelemetry() {
+      const mTotal = state.malfuzItems.length || 1;
+      const mRead = state.malfuzItems.filter(function(x) { return state.readSet.has(x.uid); }).length;
+      const mRem = Math.max(0, mTotal - mRead);
+      const pct = Math.round((mRead / mTotal) * 100);
+
+      const resEl = document.getElementById("result-count-label");
+      const progEl = document.getElementById("progress-pill-label");
+      const unEl = document.getElementById("unread-tab-cnt");
+      const rdEl = document.getElementById("read-tab-cnt");
+      const fillEl = document.getElementById("header-progress-fill");
+      const sumEl = document.getElementById("settings-progress-summary");
+
+      if (resEl) {
+        resEl.textContent = state.activeTab === "read"
+          ? ("Read archive: " + state.filtered.length + " topics")
+          : ("Showing " + state.filtered.length + " unread in this view");
+      }
+      if (progEl) progEl.innerHTML = "<strong>" + mRem + "</strong> left &middot; " + state.readSet.size + " read (" + pct + "%)";
+      if (unEl) unEl.textContent = mRem;
+      if (rdEl) rdEl.textContent = state.readSet.size;
+      if (fillEl) fillEl.style.width = pct + "%";
+      if (sumEl) sumEl.textContent = state.readSet.size + " / " + state.items.length + " read";
+    }
+
+    function renderBlocksHtml(it) {
+      return (it.blocks || []).map(function(b) {
+        const bt = b.type || "p";
+        if (bt === "arabic" && b.arabic) {
+          return '<div class="ar-block" dir="rtl" lang="ar">' + escapeHtml(b.arabic) + '</div>';
+        }
+        if (bt === "sher") {
+          return '<div class="dlg-block">' +
+            (b.text_ur ? '<div class="ur-view sher-ur" dir="rtl" lang="ur">' + escapeHtml(b.text_ur) + '</div>' : '') +
+            (b.text_ro ? '<div class="ro-view sher-ro">' + formatRomanHtml(b.text_ro) + '</div>' : '') +
+          '</div>';
+        }
+        if (bt === "arz") {
+          return '<div class="dlg-block arz-wrap">' +
+            '<span class="dlg-badge">ARZ &middot; <span dir="rtl" lang="ur" style="font-family:var(--font-naskh);font-size:12px;">عرض</span></span>' +
+            (b.text_ur ? '<div class="ur-view ur-text" dir="rtl" lang="ur">' + escapeHtml(b.text_ur) + '</div>' : '') +
+            (b.text_ro ? '<div class="ro-view ro-text">' + formatRomanHtml(b.text_ro) + '</div>' : '') +
+          '</div>';
+        }
+        if (bt === "irshad") {
+          return '<div class="dlg-block">' +
+            '<span class="dlg-badge is-irshad">IRSHAD &middot; <span dir="rtl" lang="ur" style="font-family:var(--font-naskh);font-size:12px;">ارشاد</span></span>' +
+            (b.text_ur ? '<div class="ur-view irshad-ur"><div class="ur-text" dir="rtl" lang="ur">' + escapeHtml(b.text_ur) + '</div></div>' : '') +
+            (b.text_ro ? '<div class="ro-view irshad-ro"><div class="ro-text">' + formatRomanHtml(b.text_ro) + '</div></div>' : '') +
+          '</div>';
+        }
+        if (bt === "tarjuma") {
+          return '<div class="dlg-block">' +
+            '<span class="dlg-badge is-tarjuma">Tarjuma</span>' +
+            (b.text_ur ? '<div class="ur-view ur-text" dir="rtl" lang="ur">' + escapeHtml(b.text_ur) + '</div>' : '') +
+            (b.text_ro ? '<div class="ro-view ro-text">' + formatRomanHtml(b.text_ro) + '</div>' : '') +
+          '</div>';
+        }
+        return '<div class="dlg-block">' +
+          (b.text_ur ? '<div class="ur-view ur-text" dir="rtl" lang="ur">' + escapeHtml(b.text_ur) + '</div>' : '') +
+          (b.text_ro ? '<div class="ro-view ro-text">' + formatRomanHtml(b.text_ro) + '</div>' : '') +
+        '</div>';
+      }).join("");
+    }
+
+    function renderFootnotesHtml(it, prefixId) {
+      if (!it.footnotes || !it.footnotes.length) return "";
+      const itemsHtml = it.footnotes.map(function(fn) {
+        return '<div class="fn-item">' +
+          (fn.text_ur ? '<div class="ur-view" dir="rtl" lang="ur" style="font-family:var(--active-ur-font);font-size:calc((var(--font-size-ur) - 3px) * var(--script-mult));line-height:1.85;text-align:right;"><span class="fn-num">[' + fn.num + ']</span>' + escapeHtml(fn.text_ur) + '</div>' : '') +
+          (fn.text_ro ? '<div class="ro-view" style="margin-top:2px;"><span class="fn-num">[' + fn.num + ']</span>' + formatRomanHtml(fn.text_ro) + '</div>' : '') +
+        '</div>';
+      }).join("");
+
+      return '<div class="fn-toggle-wrap">' +
+        '<button class="fn-toggle-btn" data-act="toggle-fn" data-target="' + prefixId + '" type="button">' +
+          '<span>References (' + it.footnotes.length + ')</span>' + SVG.chev +
+        '</button>' +
+        '<div class="fn-drawer" id="' + prefixId + '">' + itemsHtml + '</div>' +
+      '</div>';
+    }
+
+    function buildCardElement(it) {
+      const card = document.createElement("article");
+      card.className = "atelier-card hissa-" + it.hissa;
+      card.id = "card-" + it.uid;
+
+      const isStarred = state.starred.has(it.uid);
+      const isReadMode = state.activeTab === "read";
+      const hLabel = it.hissa === 0 ? "Intro" : ("Hissa " + it.hissa);
+      const safhaLabel = it.safha_start === it.safha_end ? ("Safha " + it.safha_start) : ("Safha " + it.safha_start + "–" + it.safha_end);
+      const footBtn = isReadMode
+        ? '<button class="restore-read-btn" data-act="restore" data-uid="' + escapeHtml(it.uid) + '" type="button">' + SVG.restore + '<span>Restore Unread</span></button>'
+        : '<button class="mark-read-btn" data-act="read" data-uid="' + escapeHtml(it.uid) + '" type="button">' + SVG.check + '<span>Mark Read</span></button>';
+
+      card.innerHTML =
+        '<div class="card-top-bar">' +
+          '<div class="meta-breadcrumb">' +
+            '<span class="meta-serial">#' + it.id + '</span>' +
+            '<span>&middot;</span>' +
+            '<span class="meta-hissa"><span class="tab-dot" style="background:currentColor;"></span>' + hLabel + '</span>' +
+            '<span>&middot;</span>' +
+            '<span class="meta-ref">' + safhaLabel + '</span>' +
+            '<span>&middot;</span>' +
+            '<span class="meta-words">' + (it.word_count || 0) + ' words</span>' +
+          '</div>' +
+          '<div class="icon-rail">' +
+            '<button class="rail-btn ' + (isStarred ? 'is-starred' : '') + '" data-act="star" data-uid="' + escapeHtml(it.uid) + '" type="button" title="Save Bookmark" aria-label="Save Bookmark">' + SVG.star + '</button>' +
+            '<button class="rail-btn" data-act="more" data-uid="' + escapeHtml(it.uid) + '" type="button" title="Copy &amp; Share Options" aria-label="More Options">' + SVG.more + '</button>' +
+            '<div class="card-more-menu" id="menu-' + escapeHtml(it.uid) + '">' +
+              '<button class="more-menu-item" data-act="copy-both" data-uid="' + escapeHtml(it.uid) + '" type="button">' + SVG.copy + '<span>Copy Urdu + Roman</span></button>' +
+              '<button class="more-menu-item" data-act="copy-ro" data-uid="' + escapeHtml(it.uid) + '" type="button">' + SVG.copy + '<span>Copy Roman Only</span></button>' +
+              '<button class="more-menu-item" data-act="copy-ur" data-uid="' + escapeHtml(it.uid) + '" type="button">' + SVG.copy + '<span>Copy Urdu Only</span></button>' +
+              '<button class="more-menu-item" data-act="share" data-uid="' + escapeHtml(it.uid) + '" type="button">' + SVG.share + '<span>Share WhatsApp</span></button>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="title-stack">' +
+          (it.title_ur ? '<h2 class="ur-view ur-title" dir="rtl" lang="ur">' + escapeHtml(it.title_ur) + '</h2>' : '') +
+          (it.title_ro ? '<div class="ro-view ro-title">' + formatRomanHtml(it.title_ro) + '</div>' : '') +
+        '</div>' +
+        '<div class="blocks-stack">' + renderBlocksHtml(it) + '</div>' +
+        renderFootnotesHtml(it, "fn-" + it.uid) +
+        '<div class="card-footer-bar">' +
+          '<button class="footer-focus-btn" data-act="focus" data-uid="' + escapeHtml(it.uid) + '" type="button">' + SVG.focus + '<span>Focus</span></button>' +
+          footBtn +
+        '</div>';
+      return card;
+    }
+
+    function renderEmptyMilestone(container) {
+      if (state.activeTab === "read") {
+        container.innerHTML = '<div class="milestone-empty"><h3>No Read Cards Yet</h3><p>Tap <strong>Mark Read</strong> after reading a topic and it will stay tucked away here for review or restoration.</p><div class="milestone-actions"><button class="footer-focus-btn" id="empty-go-all" type="button">Browse Unread Queue</button></div></div>';
+      } else if (state.searchQuery) {
+        container.innerHTML = '<div class="milestone-empty"><h3>No Matching Unread Topics</h3><p>Try clearing your search filter or switching to the Read archive tab.</p><div class="milestone-actions"><button class="footer-focus-btn" id="empty-clear-search" type="button">Clear Search</button></div></div>';
+      } else {
+        container.innerHTML = '<div class="milestone-empty"><div class="milestone-badge">' + SVG.check + '</div><h3>All Caught Up in This View!</h3><p>Every topic here has been marked as read.</p><div class="milestone-actions"><button class="mark-read-btn" id="empty-go-all" type="button">View All Remaining</button><button class="footer-focus-btn" id="empty-go-read" type="button">Open Read Archive</button></div></div>';
+      }
+      document.getElementById("empty-go-all")?.addEventListener("click", function() { activateTab("all"); });
+      document.getElementById("empty-go-read")?.addEventListener("click", function() { activateTab("read"); });
+      document.getElementById("empty-clear-search")?.addEventListener("click", function() {
+        state.searchQuery = "";
+        const s1 = document.getElementById("malfuz-search-input");
+        const s2 = document.getElementById("drawer-search-input");
+        if (s1) s1.value = "";
+        if (s2) s2.value = "";
+        applyFilters();
+      });
+    }
+
+    function renderNextBatch() {
+      const container = document.getElementById("cards-container");
+      const sentinel = document.getElementById("scroll-sentinel");
+      if (!container) return;
+
+      if (!state.filtered.length) {
+        renderEmptyMilestone(container);
+        if (sentinel) sentinel.style.display = "none";
+        return;
+      }
+
+      const slice = state.filtered.slice(state.renderedCount, state.renderedCount + state.batchSize);
+      if (!slice.length) {
+        if (sentinel) { sentinel.style.display = "block"; sentinel.textContent = "All " + state.filtered.length + " topics loaded"; }
+        return;
+      }
+
+      const frag = document.createDocumentFragment();
+      slice.forEach(function(it) { frag.appendChild(buildCardElement(it)); });
+      container.appendChild(frag);
+      state.renderedCount += slice.length;
+
+      if (sentinel) {
+        sentinel.style.display = "block";
+        sentinel.textContent = state.renderedCount < state.filtered.length ? "Loading more..." : "All " + state.filtered.length + " topics loaded";
+      }
+    }
+
+    function backfillAfterDismiss(uid) {
+      const idx = state.filtered.findIndex(function(x) { return x.uid === uid; });
+      if (idx !== -1) {
+        state.filtered.splice(idx, 1);
+        if (state.renderedCount > idx) state.renderedCount = Math.max(0, state.renderedCount - 1);
+      }
+      if (!state.filtered.length) {
+        const c = document.getElementById("cards-container");
+        if (c) renderEmptyMilestone(c);
+        const s = document.getElementById("scroll-sentinel");
+        if (s) s.style.display = "none";
+      } else if (state.renderedCount < state.filtered.length && state.renderedCount < state.batchSize) {
+        const nextIt = state.filtered[state.renderedCount];
+        if (nextIt) {
+          document.getElementById("cards-container")?.appendChild(buildCardElement(nextIt));
+          state.renderedCount += 1;
+        }
+      }
+      updateTelemetry();
+    }
+
+    function markItemAsRead(uid, cardEl, suppressToast) {
+      if (state.readSet.has(uid)) return;
+      state.readSet.add(uid);
+      state.readOrder = state.readOrder.filter(function(x) { return x !== uid; });
+      state.readOrder.unshift(uid);
+      persistReadState();
+      playClickSfx(860, 0.055);
+
+      const item = state.items.find(function(x) { return x.uid === uid; });
+      const done = function() {
+        if (cardEl && cardEl.parentNode) cardEl.parentNode.removeChild(cardEl);
+        backfillAfterDismiss(uid);
+      };
+
+      if (cardEl) {
+        cardEl.style.maxHeight = cardEl.offsetHeight + "px";
+        requestAnimationFrame(function() { cardEl.classList.add("dismissing"); });
+        setTimeout(done, 230);
+      } else {
+        done();
+      }
+      if (!suppressToast && item) showToast("Marked #" + item.id + " as read", uid);
+    }
+
+    function restoreItemToUnread(uid, cardEl) {
+      if (!state.readSet.has(uid)) return;
+      state.readSet.delete(uid);
+      state.readOrder = state.readOrder.filter(function(x) { return x !== uid; });
+      persistReadState();
+      playClickSfx(680, 0.045);
+      if (cardEl && cardEl.parentNode) cardEl.parentNode.removeChild(cardEl);
+      backfillAfterDismiss(uid);
+      showToast("Restored back to unread queue");
+    }
+
+    function undoLastRead() {
+      const uid = state.lastUndoUid;
+      if (!uid) return;
+      state.readSet.delete(uid);
+      state.readOrder = state.readOrder.filter(function(x) { return x !== uid; });
+      persistReadState();
+      state.lastUndoUid = null;
+      document.getElementById("toast-msg")?.classList.remove("show");
+      playClickSfx(660, 0.04);
+      applyFilters();
+    }
+
+    function openFocusModeFor(uid) {
+      let target = state.items.find(function(x) { return x.uid === uid; });
+      if (!target) target = state.filtered[0] || state.malfuzItems.find(function(x) { return !state.readSet.has(x.uid); }) || null;
+      if (!target) { showToast("All topics completed!"); return; }
+      state.focusItemUid = target.uid;
+      renderFocusStage();
+      openDrawer("focus-drawer");
+    }
+
+    function renderFocusStage() {
+      const it = state.items.find(function(x) { return x.uid === state.focusItemUid; });
+      const stage = document.getElementById("focus-card-stage");
+      const tEl = document.getElementById("focus-meta-title");
+      const sEl = document.getElementById("focus-meta-sub");
+      const stBtn = document.getElementById("focus-star-btn");
+      const stLbl = document.getElementById("focus-star-lbl");
+      const doneBtn = document.getElementById("focus-done-next-btn");
+      if (!stage) return;
+
+      if (!it) {
+        stage.innerHTML = '<div style="text-align:center;padding:48px 12px;color:var(--text-dim);">No remaining unread topics in this view.</div>';
+        if (doneBtn) doneBtn.style.display = "none";
+        return;
+      }
+      if (doneBtn) doneBtn.style.display = "inline-flex";
+      const hLabel = it.hissa === 0 ? "Intro" : ("Hissa " + it.hissa);
+      if (tEl) tEl.textContent = "#" + it.id + " · " + hLabel + " · Safha " + it.safha_start;
+      if (sEl) sEl.textContent = (it.word_count || 0) + " words · " + Math.max(0, state.malfuzItems.length - state.malfuzItems.filter(function(x){return state.readSet.has(x.uid);}).length) + " remaining";
+
+      const isStarred = state.starred.has(it.uid);
+      if (stBtn) stBtn.classList.toggle("active", isStarred);
+      if (stLbl) stLbl.textContent = isStarred ? "Saved" : "Save";
+
+      stage.innerHTML =
+        '<div class="title-stack">' +
+          (it.title_ur ? '<h2 class="ur-view ur-title" dir="rtl" lang="ur">' + escapeHtml(it.title_ur) + '</h2>' : '') +
+          (it.title_ro ? '<div class="ro-view ro-title">' + formatRomanHtml(it.title_ro) + '</div>' : '') +
+        '</div>' +
+        '<div class="blocks-stack">' + renderBlocksHtml(it) + '</div>' +
+        renderFootnotesHtml(it, "fn-focus-" + it.uid);
+      stage.scrollTop = 0;
+    }
+
+    function advanceFocusNext(curUid) {
+      const pool = state.filtered.filter(function(x) { return !state.readSet.has(x.uid); });
+      const idx = pool.findIndex(function(x) { return x.uid === curUid; });
+      let nxt = null;
+      if (idx !== -1 && idx + 1 < pool.length) nxt = pool[idx + 1];
+      else if (pool.length > 0 && pool[0].uid !== curUid) nxt = pool[0];
+      else nxt = state.malfuzItems.find(function(x) { return !state.readSet.has(x.uid) && x.uid !== curUid; }) || null;
+      state.focusItemUid = nxt ? nxt.uid : null;
+      renderFocusStage();
+    }
+
+    function formatCopyText(it, mode) {
+      const hLabel = it.hissa === 0 ? "Intro" : ("Hissa " + it.hissa);
+      const lines = ["*Malfuzaat-e-Ala Hazrat (#" + it.id + " · " + hLabel + ", Safha " + it.safha_start + ")*", ""];
+      if ((mode === "ur" || mode === "both") && it.title_ur) lines.push(it.title_ur);
+      if ((mode === "ro" || mode === "both") && it.title_ro) lines.push(it.title_ro);
+      lines.push("");
+      (it.blocks || []).forEach(function(b) {
+        if (b.arabic) { lines.push(b.arabic, ""); return; }
+        if ((mode === "ur" || mode === "both") && b.text_ur) lines.push(b.text_ur);
+        if ((mode === "ro" || mode === "both") && b.text_ro) lines.push(b.text_ro);
+        lines.push("");
+      });
+      if (it.footnotes && it.footnotes.length) {
+        lines.push("References:");
+        it.footnotes.forEach(function(fn) {
+          if (mode === "ur") lines.push("[" + fn.num + "] " + (fn.text_ur || ""));
+          else lines.push("[" + fn.num + "] " + (fn.text_ro || fn.text_ur || ""));
+        });
+      }
+      return lines.join("\n").trim();
+    }
+
+    function closeMoreMenus() { document.querySelectorAll(".card-more-menu.open").forEach(function(m) { m.classList.remove("open"); }); }
+
+    function closeAllDrawers() {
+      document.getElementById("sheet-backdrop")?.classList.remove("open");
+      ["settings-drawer", "focus-drawer"].forEach(function(id) { document.getElementById(id)?.classList.remove("open"); });
+    }
+
+    function openDrawer(id) {
+      closeAllDrawers();
+      playClickSfx(620, 0.04);
+      document.getElementById("sheet-backdrop")?.classList.add("open");
+      document.getElementById(id)?.classList.add("open");
+    }
+
+    function activateTab(tab) {
+      playClickSfx(640, 0.04);
+      state.activeTab = tab;
+      document.querySelectorAll("[data-tab]").forEach(function(b) {
+        b.classList.toggle("active", b.getAttribute("data-tab") === tab);
+      });
+      applyFilters();
+    }
+
+    function bindEvents() {
+      document.addEventListener("click", function(e) {
+        if (!e.target.closest(".icon-rail")) closeMoreMenus();
+        const langBtn = e.target.closest("[data-set-lang]");
+        if (langBtn) {
+          playClickSfx(640, 0.04);
+          setLangMode(langBtn.getAttribute("data-set-lang"), false);
+        }
+        const fnBtn = e.target.closest('[data-act="toggle-fn"]');
+        if (fnBtn) {
+          playClickSfx(580, 0.03);
+          const targetId = fnBtn.getAttribute("data-target");
+          document.getElementById(targetId)?.classList.toggle("open");
+        }
+      });
+
+      document.getElementById("toast-undo-btn")?.addEventListener("click", undoLastRead);
+
+      const container = document.getElementById("cards-container");
+      if (container) {
+        container.addEventListener("click", function(e) {
+          const btn = e.target.closest("[data-act]");
+          if (!btn) return;
+          const act = btn.getAttribute("data-act");
+          if (act === "toggle-fn") return;
+          const uid = btn.getAttribute("data-uid");
+          const item = state.items.find(function(x) { return x.uid === uid; });
+          if (!item) return;
+
+          if (act === "more") {
+            e.stopPropagation();
+            const menu = document.getElementById("menu-" + uid);
+            const was = menu && menu.classList.contains("open");
+            closeMoreMenus();
+            if (menu && !was) { menu.classList.add("open"); playClickSfx(600, 0.03); }
+          } else if (act === "star") {
+            playClickSfx(740, 0.045);
+            if (state.starred.has(uid)) { state.starred.delete(uid); btn.classList.remove("is-starred"); showToast("Removed from Saved"); }
+            else { state.starred.add(uid); btn.classList.add("is-starred"); showToast("Saved to Bookmarks"); }
+            try { localStorage.setItem(LS_STAR, JSON.stringify(Array.from(state.starred))); } catch (err) {}
+          } else if (act === "read") {
+            markItemAsRead(uid, btn.closest("article"), false);
+          } else if (act === "restore") {
+            restoreItemToUnread(uid, btn.closest("article"));
+          } else if (act === "focus") {
+            openFocusModeFor(uid);
+          } else if (act === "copy-both" || act === "copy-ro" || act === "copy-ur") {
+            closeMoreMenus();
+            playClickSfx(680, 0.04);
+            const mode = act.replace("copy-", "");
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(formatCopyText(item, mode)).then(function() { showToast("Copied (" + mode.toUpperCase() + ")"); });
+            }
+          } else if (act === "share") {
+            closeMoreMenus();
+            playClickSfx(680, 0.04);
+            window.open("https://wa.me/?text=" + encodeURIComponent(formatCopyText(item, state.langMode)), "_blank");
+          }
+        });
+      }
+
+      document.getElementById("hissa-tabs")?.addEventListener("click", function(e) {
+        const b = e.target.closest("[data-tab]");
+        if (b) activateTab(b.getAttribute("data-tab"));
+      });
+
+      const s1 = document.getElementById("malfuz-search-input");
+      const s2 = document.getElementById("drawer-search-input");
+      let tmr = null;
+      if (s1) s1.addEventListener("input", function() { clearTimeout(tmr); tmr = setTimeout(function() { if (s2) s2.value = s1.value; state.searchQuery = s1.value; applyFilters(); }, 160); });
+      if (s2) s2.addEventListener("input", function() { clearTimeout(tmr); tmr = setTimeout(function() { if (s1) s1.value = s2.value; state.searchQuery = s2.value; applyFilters(); }, 160); });
+
+      document.addEventListener("keydown", function(e) {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+          e.preventDefault();
+          if (s1 && window.innerWidth > 860) { s1.focus(); s1.select(); }
+          else { openDrawer("settings-drawer"); if (s2) setTimeout(function() { s2.focus(); }, 180); }
+        }
+      });
+
+      document.getElementById("btn-sort-cycle")?.addEventListener("click", function() {
+        playClickSfx(660, 0.04);
+        const order = ["shortest", "book", "longest"];
+        setSortMode(order[(order.indexOf(state.sortMode) + 1) % order.length], false);
+      });
+      document.getElementById("sort-choices")?.addEventListener("click", function(e) {
+        const b = e.target.closest("[data-set-sort]");
+        if (b) { playClickSfx(660, 0.04); setSortMode(b.getAttribute("data-set-sort"), false); }
+      });
+
+      document.getElementById("btn-focus-header")?.addEventListener("click", function() { openFocusModeFor(); });
+      document.getElementById("btn-display-header")?.addEventListener("click", function() { openDrawer("settings-drawer"); });
+      document.getElementById("sheet-backdrop")?.addEventListener("click", closeAllDrawers);
+      document.getElementById("close-settings-drawer")?.addEventListener("click", closeAllDrawers);
+      document.getElementById("close-focus-drawer")?.addEventListener("click", closeAllDrawers);
+
+      document.getElementById("dock-focus")?.addEventListener("click", function() { openFocusModeFor(); });
+      document.getElementById("dock-search")?.addEventListener("click", function() { openDrawer("settings-drawer"); if (s2) setTimeout(function() { s2.focus(); }, 220); });
+      document.getElementById("dock-saved")?.addEventListener("click", function() { activateTab("starred"); window.scrollTo({ top: 0, behavior: "smooth" }); });
+      document.getElementById("dock-read-tab")?.addEventListener("click", function() { activateTab("read"); window.scrollTo({ top: 0, behavior: "smooth" }); });
+      document.getElementById("dock-display")?.addEventListener("click", function() { openDrawer("settings-drawer"); });
+
+      document.getElementById("focus-skip-btn")?.addEventListener("click", function() { playClickSfx(620, 0.035); advanceFocusNext(state.focusItemUid); });
+      document.getElementById("focus-star-btn")?.addEventListener("click", function() {
+        if (!state.focusItemUid) return;
+        playClickSfx(740, 0.045);
+        if (state.starred.has(state.focusItemUid)) state.starred.delete(state.focusItemUid);
+        else state.starred.add(state.focusItemUid);
+        try { localStorage.setItem(LS_STAR, JSON.stringify(Array.from(state.starred))); } catch (err) {}
+        renderFocusStage();
+      });
+      document.getElementById("focus-done-next-btn")?.addEventListener("click", function() {
+        const uid = state.focusItemUid;
+        if (!uid) return;
+        const cardEl = document.getElementById("card-" + uid);
+        advanceFocusNext(uid);
+        markItemAsRead(uid, cardEl, false);
+      });
+
+      document.getElementById("theme-choices")?.addEventListener("click", function(e) {
+        const b = e.target.closest("[data-set-theme]");
+        if (!b) return;
+        state.theme = b.getAttribute("data-set-theme");
+        document.documentElement.setAttribute("data-theme", state.theme);
+        localStorage.setItem(LS_THEME, state.theme);
+        document.querySelectorAll("[data-set-theme]").forEach(function(tb) { tb.classList.toggle("active", tb === b); });
+        playClickSfx(700, 0.04);
+      });
+
+      document.getElementById("font-choices")?.addEventListener("click", function(e) {
+        const b = e.target.closest("[data-set-font]");
+        if (!b) return;
+        state.font = b.getAttribute("data-set-font");
+        document.documentElement.setAttribute("data-font", state.font);
+        localStorage.setItem(LS_FONT, state.font);
+        document.querySelectorAll("[data-set-font]").forEach(function(fb) { fb.classList.toggle("active", fb === b); });
+        playClickSfx(700, 0.04);
+      });
+
+      document.getElementById("ro-font-choices")?.addEventListener("click", function(e) {
+        const b = e.target.closest("[data-set-ro-font]");
+        if (!b) return;
+        state.roFont = b.getAttribute("data-set-ro-font");
+        document.documentElement.setAttribute("data-ro-font", state.roFont);
+        localStorage.setItem(LS_RO_FONT, state.roFont);
+        document.querySelectorAll("[data-set-ro-font]").forEach(function(rb) { rb.classList.toggle("active", rb === b); });
+        playClickSfx(700, 0.04);
+      });
+
+      document.getElementById("space-choices")?.addEventListener("click", function(e) {
+        const b = e.target.closest("[data-set-space]");
+        if (!b) return;
+        state.space = b.getAttribute("data-set-space");
+        document.documentElement.setAttribute("data-space", state.space);
+        localStorage.setItem(LS_SPACE, state.space);
+        document.querySelectorAll("[data-set-space]").forEach(function(sb) { sb.classList.toggle("active", sb === b); });
+        playClickSfx(660, 0.04);
+      });
+
+      function adjustSize(delta) {
+        const cur = Number(localStorage.getItem(LS_SIZE) || 20);
+        const nxt = delta === 0 ? 20 : Math.max(16, Math.min(30, cur + delta));
+        document.documentElement.style.setProperty("--font-size-ur", nxt + "px");
+        document.documentElement.style.setProperty("--font-size-ro", Math.max(13, nxt - 4.5) + "px");
+        localStorage.setItem(LS_SIZE, String(nxt));
+        const r = document.getElementById("font-size-readout");
+        if (r) r.textContent = nxt + "px";
+        playClickSfx(660, 0.04);
+      }
+      document.getElementById("btn-font-dec")?.addEventListener("click", function() { adjustSize(-1); });
+      document.getElementById("btn-font-reset")?.addEventListener("click", function() { adjustSize(0); });
+      document.getElementById("btn-font-inc")?.addEventListener("click", function() { adjustSize(1); });
+
+      document.getElementById("btn-toggle-sfx")?.addEventListener("click", function() {
+        state.sfxEnabled = !state.sfxEnabled;
+        localStorage.setItem(LS_SFX, state.sfxEnabled ? "true" : "false");
+        const b = document.getElementById("sfx-state-badge");
+        if (b) b.textContent = state.sfxEnabled ? "On" : "Off";
+        if (state.sfxEnabled) playClickSfx(720, 0.05);
+      });
+
+      document.getElementById("btn-export-progress")?.addEventListener("click", function() {
+        const payload = { app: "malfuzaat-e-ala-hazrat", exportedAt: new Date().toISOString(), read: state.readOrder, starred: Array.from(state.starred) };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url; a.download = "malfuzaat_progress_" + new Date().toISOString().slice(0, 10) + ".json";
+        a.click(); setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
+        showToast("Exported " + state.readOrder.length + " read records");
+      });
+
+      document.getElementById("btn-import-progress")?.addEventListener("click", function() { document.getElementById("import-progress-file")?.click(); });
+      document.getElementById("import-progress-file")?.addEventListener("change", function(ev) {
+        const file = ev.target.files && ev.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function(re) {
+          try {
+            const parsed = JSON.parse(re.target.result);
+            if (Array.isArray(parsed.read)) {
+              parsed.read.forEach(function(uid) { if (!state.readSet.has(uid)) { state.readSet.add(uid); state.readOrder.push(uid); } });
+              persistReadState();
+            }
+            if (Array.isArray(parsed.starred)) {
+              parsed.starred.forEach(function(uid) { state.starred.add(uid); });
+              localStorage.setItem(LS_STAR, JSON.stringify(Array.from(state.starred)));
+            }
+            applyFilters();
+            showToast("Progress restored (" + state.readSet.size + " read)");
+          } catch (err) { showToast("Invalid backup JSON"); }
+        };
+        reader.readAsText(file);
+        ev.target.value = "";
+      });
+
+      const rstBtn = document.getElementById("btn-reset-progress");
+      if (rstBtn) {
+        rstBtn.addEventListener("click", function() {
+          if (!rstBtn.classList.contains("danger-confirm")) {
+            rstBtn.classList.add("danger-confirm"); rstBtn.textContent = "Confirm Reset?";
+            clearTimeout(state.resetConfirmTimer);
+            state.resetConfirmTimer = setTimeout(function() { rstBtn.classList.remove("danger-confirm"); rstBtn.textContent = "Reset All"; }, 3500);
+          } else {
+            clearTimeout(state.resetConfirmTimer);
+            rstBtn.classList.remove("danger-confirm"); rstBtn.textContent = "Reset All";
+            state.readSet.clear(); state.readOrder = []; persistReadState();
+            applyFilters();
+            showToast("Read history reset");
+          }
+        });
+      }
+    }
+
+    function initObserver() {
+      const sentinel = document.getElementById("scroll-sentinel");
+      if (!sentinel || !("IntersectionObserver" in window)) return;
+      const obs = new IntersectionObserver(function(entries) {
+        if (entries[0] && entries[0].isIntersecting) renderNextBatch();
+      }, { rootMargin: "280px" });
+      obs.observe(sentinel);
+    }
+
+    document.addEventListener("DOMContentLoaded", function() {
+      try { initPreferences(); } catch (e) { console.error("Pref error:", e); }
+      let ok = false;
+      try { ok = hydrateData(); } catch (e) { console.error("Data error:", e); }
+      try { bindEvents(); } catch (e) { console.error("Events error:", e); }
+      try { if (ok) applyFilters(); } catch (e) { console.error("Filter error:", e); }
+      try { initObserver(); } catch (e) { console.error("Observer error:", e); }
+    });
+  })();
+  </script>
+</body>
+</html>
