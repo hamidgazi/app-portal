@@ -2,8 +2,8 @@
 window.PORTAL_CATALOG = {
   "version": "2.6.0",
   "lastUpdated": "Antigravity Files",
-  "totalApps": 43,
-  "coreApps": 28,
+  "totalApps": 44,
+  "coreApps": 29,
   "categories": [
     "Islamic & Faith",
     "Productivity & Utilities",
@@ -303,6 +303,31 @@ window.PORTAL_CATALOG = {
       "relPath": "07-Roman-Project/index.html",
       "portalHref": "./07-Roman-Project/index.html",
       "serverHref": "./07-Roman-Project/index.html"
+    },
+    {
+      "id": "19-Surah-Mulk-Hifz__index_html",
+      "title": "Surah Al-Mulk 30-Day Hifz Studio",
+      "category": "Islamic & Faith",
+      "icon": "🌙",
+      "badge": "30-Day Plan • Indo-Pak PWA",
+      "description": "Nightly 20-minute Surah Al-Mulk Hifz trainer for moderate Indo-Pak readers featuring Al-Husary audio loops, 5-Act visual Mind Map, Blur Recall Lab, and Mutashabihat trap drills.",
+      "tags": [
+        "quran",
+        "mulk",
+        "hifz",
+        "memorization",
+        "mind-map",
+        "indo-pak",
+        "husary",
+        "sunnah",
+        "pwa",
+        "islamic"
+      ],
+      "primary": true,
+      "isSubTool": false,
+      "relPath": "19-Surah-Mulk-Hifz/index.html",
+      "portalHref": "./19-Surah-Mulk-Hifz/index.html",
+      "serverHref": "./19-Surah-Mulk-Hifz/index.html"
     },
     {
       "id": "02-Hadith-Roman-Urdu__web__top_100_short_hadiths_html",

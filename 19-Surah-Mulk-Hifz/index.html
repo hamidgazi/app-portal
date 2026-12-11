@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Surah Al-Mulk · 30-Day Hifz Studio</title>
+  <meta name="description" content="30-Day Surah Al-Mulk Memorization Studio: Indo-Pak Script, 5-Act Visual Mind Map, Al-Husary Audio Loops, Blur Recall Lab & Night Sunnah Tracker.">
+  <meta name="theme-color" content="#05070d">
+  <link rel="manifest" href="manifest.json?v=1.0.0">
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="stylesheet" href="css/style.css?v=1.0.0">
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-badge">الملك</div>
+        <div style="min-width:0;">
+          <div class="brand-title">Surah Al-Mulk · 30-Day Hifz</div>
+          <div class="brand-sub">Indo-Pak · 20-Min Night Sunnah Coach</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="btn-sfx-toggle" title="Toggle UI Sound Effects" aria-label="Toggle UI Sound Effects">🔔</button>
+        <button type="button" class="icon-btn" id="btn-theme-toggle" title="Toggle Night / Daylight Theme" aria-label="Toggle Theme">☀️</button>
+      </div>
+    </div>
+    <div class="progress-strip">
+      <div class="progress-track"><div class="progress-fill" id="header-progress-fill"></div></div>
+      <span id="header-progress-text">0/30 Days · 0/30 Ayahs (0%)</span>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <section class="tab-panel active" id="tab-tonight"></section>
+    <section class="tab-panel" id="tab-mindmap"></section>
+    <section class="tab-panel" id="tab-recall"></section>
+    <section class="tab-panel" id="tab-traps"></section>
+    <section class="tab-panel" id="tab-plan"></section>
+  </main>
+
+  <div class="audio-dock">
+    <div class="audio-dock-inner">
+      <div class="audio-info">
+        <div class="audio-title" id="audio-dock-title">Ayah 1 · Al-Husary (Teacher)</div>
+        <div class="audio-sub" id="audio-dock-sub">Paused · 0.85x · Loop 3x</div>
+      </div>
+      <div class="audio-controls">
+        <button type="button" class="audio-ctrl-btn" id="audio-btn-qari" title="Switch Qari">Husary</button>
+        <button type="button" class="audio-ctrl-btn" id="audio-btn-speed" title="Playback Speed">0.85x</button>
+        <button type="button" class="audio-ctrl-btn" id="audio-btn-loop" title="Repeat Loop">3x</button>
+        <button type="button" class="audio-ctrl-btn" id="audio-btn-prev" title="Previous Ayah" aria-label="Previous Ayah">⏮</button>
+        <button type="button" class="audio-ctrl-btn play-main" id="audio-btn-play" title="Play / Pause" aria-label="Play or Pause">▶</button>
+        <button type="button" class="audio-ctrl-btn" id="audio-btn-next" title="Next Ayah" aria-label="Next Ayah">⏭</button>
+      </div>
+    </div>
+  </div>
+
+  <nav class="bottom-nav" aria-label="Primary Navigation">
+    <div class="bottom-nav-inner">
+      <button type="button" class="nav-tab active" data-tab="tonight"><span class="nav-ico">🌙</span><span>Tonight</span></button>
+      <button type="button" class="nav-tab" data-tab="mindmap"><span class="nav-ico">🗺️</span><span>Mind Map</span></button>
+      <button type="button" class="nav-tab" data-tab="recall"><span class="nav-ico">🧠</span><span>Recall Lab</span></button>
+      <button type="button" class="nav-tab" data-tab="traps"><span class="nav-ico">⚡</span><span>Traps</span></button>
+      <button type="button" class="nav-tab" data-tab="plan"><span class="nav-ico">📅</span><span>30 Days</span></button>
+    </div>
+  </nav>
+
+  <div class="toast" id="app-toast" role="status" aria-live="polite"></div>
+
+  <div class="waqf-modal-backdrop" id="waqf-modal-backdrop">
+    <div class="waqf-modal" id="waqf-modal-body"></div>
+  </div>
+
+  <script src="data/mulk_data.js?v=1.0.0"></script>
+  <script src="js/app.js?v=1.0.0"></script>
+</body>
+</html>

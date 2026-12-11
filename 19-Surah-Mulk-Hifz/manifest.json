@@ -1,0 +1,21 @@
+{
+  "name": "Surah Al-Mulk 30-Day Hifz Studio",
+  "short_name": "Mulk Hifz 30",
+  "description": "30-Day Surah Al-Mulk Hifz Companion with Indo-Pak Script, 5-Act Mind Map, Al-Husary Audio Loops & Blur Recall Lab.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#05070d",
+  "theme_color": "#05070d",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
